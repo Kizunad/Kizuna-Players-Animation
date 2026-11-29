@@ -222,7 +222,24 @@ public record AnimationEntry(String id, String file, Mask mask, int priority, fl
                 "yunxi_wind_thrust", "yunxi_wind_thrust_off", "yunxi_moon_lift", "yunxi_moon_lift_off",
                 "yunxi_cloud_cleaver", "yunxi_cloud_cleaver_off",
                 "yunxi_shadow_return", "yunxi_shadow_return_off",
-                "yunxi_twin_pearls", "yunxi_twin_pearls_off").contains(id)) {
+                "yunxi_twin_pearls", "yunxi_twin_pearls_off",
+                "taiji_yanzi_chaoshui", "taiji_yanzi_chaoshui_off",
+                "taiji_huangfeng_rudong", "taiji_huangfeng_rudong_off",
+                "taiji_lingmao_bushu", "taiji_lingmao_bushu_off",
+                "taiji_qingting_dianshui", "taiji_qingting_dianshui_off",
+                "taiji_yanzi_ruchao", "taiji_yanzi_ruchao_off",
+                "taiji_fenghuang_zhanchi", "taiji_fenghuang_zhanchi_off",
+                "taiji_zuoyou_xuanfeng", "taiji_zuoyou_xuanfeng_off",
+                "taiji_wulong_baiwei", "taiji_wulong_baiwei_off",
+                "taiji_fengjuan_heye", "taiji_fengjuan_heye_off",
+                "taiji_qinglong_tanzhao", "taiji_qinglong_tanzhao_off",
+                "taiji_sheyan", "taiji_sheyan_off",
+                "taiji_baiyuan_xianguo", "taiji_baiyuan_xianguo_off",
+                "taiji_yunv_chuansuo", "taiji_yunv_chuansuo_off",
+                "taiji_baihu_jiaowei", "taiji_baihu_jiaowei_off",
+                "taiji_yutiao_longmen", "taiji_yutiao_longmen_off",
+                "taiji_wulong_jiaozhu", "taiji_wulong_jiaozhu_off",
+                "taiji_fengsao_meihua", "taiji_fengsao_meihua_off").contains(id)) {
             throw new IllegalArgumentException("此动作不支持 impact_window: " + id);
         }
     }

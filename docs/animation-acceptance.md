@@ -327,6 +327,12 @@ Gradle `checkAnimationGates` 同时覆盖这 22 段。状态切换回归的有�
 - 下卷[缠](animation-specs/piglin_sword_coil.md)与[流金](animation-specs/piglin_sword_molten.md)的主副手均进 `FULL_BODY_IDS` 与 `GRIP_IDS`，使用普通一次性上限。缠仅在 `draw` 内测一个挥击窗口；流金另从静止架势按 60 Hz 测完整剑尖轨迹，主副手均需零挥击。
 - 验收句：绕读得出「拧身绕剑 → 一刺」，抖三点依次点头、躯干、腿，弹读得出「被弹回 → 翻腕 → 反手横斩向前」；三式首末帧回到架势，剑不穿头、不穿身。
 
+#### 太极剑十七式
+
+[十七式](animation-specs/taiji_sword.md)主副手共 34 段（2026-11-29），共用 classic 源，粗臂、细臂分别跑全身与握指门禁。
+每段的 `impact_window` 等于自己的发力段；在蓄势和归架各声明一段失衡窗口（`taiji_` 前缀进 `UNBALANCED_WINDOW_PREFIXES`）。
+`swings` 只在发力段量持剑侧剑尖。动作由视频重定向后经脚本整理，只取上身和剑路，局限见规格页。
+
 #### 云溪剑谱四式
 
 十二段共用 classic 源，粗臂、细臂分别跑全身与握指门禁。直刺、轻撩、斜劈只在各自的发力段量持剑侧剑尖。三式的 `impact_window` 分别为 0.08–0.20、0.00–0.30、0.20–0.49 s。直刺在前脚上步与撤步时各有一段单撑，`unbalanced_windows` 为 0.025–0.13 和 0.235–0.45 s（2026-11-27 直刺加爆发、整招改 0.45 s 后的值）。

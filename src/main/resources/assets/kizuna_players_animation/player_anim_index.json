@@ -9044,6 +9044,2786 @@
           "weight": "heavy"
         }
       ]
+    },
+    {
+      "id": "taiji_yanzi_chaoshui",
+      "file": "animations/taiji_yanzi_chaoshui.animation.json",
+      "mask": "full",
+      "priority": 24,
+      "blend_in": 0.1,
+      "blend_out": 0.25,
+      "fpv": false,
+      "upper_while_moving": true,
+      "hand": "main",
+      "phases": [
+        {
+          "id": "thrust",
+          "start": 0.4667,
+          "end": 0.75,
+          "chain": [
+            "pelvis",
+            "waist",
+            "chest",
+            "r_upper_arm",
+            "r_forearm",
+            "r_hand"
+          ]
+        }
+      ],
+      "item_rotation": [
+        [
+          0,
+          [
+            0,
+            0,
+            0
+          ]
+        ],
+        [
+          0.35,
+          [
+            139.18,
+            -75.45,
+            0.0
+          ]
+        ],
+        [
+          0.8,
+          [
+            139.18,
+            -75.45,
+            0.0
+          ]
+        ],
+        [
+          1.15,
+          [
+            0,
+            0,
+            0
+          ]
+        ]
+      ],
+      "unbalanced_windows": [
+        [
+          0.025,
+          0.58
+        ],
+        [
+          0.785,
+          1.15
+        ]
+      ],
+      "impact_window": [
+        0.4667,
+        0.75
+      ],
+      "swings": [
+        {
+          "start": 0.53,
+          "end": 0.73,
+          "part": "main",
+          "weight": "heavy"
+        }
+      ]
+    },
+    {
+      "id": "taiji_yanzi_chaoshui_off",
+      "file": "animations/taiji_yanzi_chaoshui_off.animation.json",
+      "mask": "full",
+      "priority": 24,
+      "blend_in": 0.1,
+      "blend_out": 0.25,
+      "fpv": false,
+      "upper_while_moving": true,
+      "hand": "off",
+      "phases": [
+        {
+          "id": "thrust",
+          "start": 0.4667,
+          "end": 0.75,
+          "chain": [
+            "pelvis",
+            "waist",
+            "chest",
+            "l_upper_arm",
+            "l_forearm",
+            "l_hand"
+          ]
+        }
+      ],
+      "item_rotation": [
+        [
+          0,
+          [
+            0,
+            0,
+            0
+          ]
+        ],
+        [
+          0.35,
+          [
+            139.18,
+            75.45,
+            -0.0
+          ]
+        ],
+        [
+          0.8,
+          [
+            139.18,
+            75.45,
+            -0.0
+          ]
+        ],
+        [
+          1.15,
+          [
+            0,
+            0,
+            0
+          ]
+        ]
+      ],
+      "unbalanced_windows": [
+        [
+          0.025,
+          0.58
+        ],
+        [
+          0.785,
+          1.15
+        ]
+      ],
+      "impact_window": [
+        0.4667,
+        0.75
+      ],
+      "swings": [
+        {
+          "start": 0.53,
+          "end": 0.73,
+          "part": "off",
+          "weight": "heavy"
+        }
+      ]
+    },
+    {
+      "id": "taiji_huangfeng_rudong",
+      "file": "animations/taiji_huangfeng_rudong.animation.json",
+      "mask": "full",
+      "priority": 24,
+      "blend_in": 0.1,
+      "blend_out": 0.25,
+      "fpv": false,
+      "upper_while_moving": true,
+      "hand": "main",
+      "phases": [
+        {
+          "id": "thrust",
+          "start": 0.4333,
+          "end": 0.6,
+          "chain": [
+            "pelvis",
+            "waist",
+            "chest",
+            "r_upper_arm",
+            "r_forearm",
+            "r_hand"
+          ]
+        }
+      ],
+      "item_rotation": [
+        [
+          0,
+          [
+            0,
+            0,
+            0
+          ]
+        ],
+        [
+          0.3666,
+          [
+            143.9,
+            -14.5,
+            0.0
+          ]
+        ],
+        [
+          0.5333,
+          [
+            143.9,
+            -14.5,
+            0.0
+          ]
+        ],
+        [
+          0.9,
+          [
+            0,
+            0,
+            0
+          ]
+        ]
+      ],
+      "unbalanced_windows": [
+        [
+          0.025,
+          0.4999
+        ],
+        [
+          0.635,
+          0.9
+        ]
+      ],
+      "impact_window": [
+        0.4333,
+        0.6
+      ],
+      "swings": [
+        {
+          "start": 0.48,
+          "end": 0.58,
+          "part": "main",
+          "weight": "heavy"
+        }
+      ]
+    },
+    {
+      "id": "taiji_huangfeng_rudong_off",
+      "file": "animations/taiji_huangfeng_rudong_off.animation.json",
+      "mask": "full",
+      "priority": 24,
+      "blend_in": 0.1,
+      "blend_out": 0.25,
+      "fpv": false,
+      "upper_while_moving": true,
+      "hand": "off",
+      "phases": [
+        {
+          "id": "thrust",
+          "start": 0.4333,
+          "end": 0.6,
+          "chain": [
+            "pelvis",
+            "waist",
+            "chest",
+            "l_upper_arm",
+            "l_forearm",
+            "l_hand"
+          ]
+        }
+      ],
+      "item_rotation": [
+        [
+          0,
+          [
+            0,
+            0,
+            0
+          ]
+        ],
+        [
+          0.3666,
+          [
+            143.9,
+            14.5,
+            -0.0
+          ]
+        ],
+        [
+          0.5333,
+          [
+            143.9,
+            14.5,
+            -0.0
+          ]
+        ],
+        [
+          0.9,
+          [
+            0,
+            0,
+            0
+          ]
+        ]
+      ],
+      "unbalanced_windows": [
+        [
+          0.025,
+          0.4999
+        ],
+        [
+          0.635,
+          0.9
+        ]
+      ],
+      "impact_window": [
+        0.4333,
+        0.6
+      ],
+      "swings": [
+        {
+          "start": 0.48,
+          "end": 0.58,
+          "part": "off",
+          "weight": "heavy"
+        }
+      ]
+    },
+    {
+      "id": "taiji_lingmao_bushu",
+      "file": "animations/taiji_lingmao_bushu.animation.json",
+      "mask": "full",
+      "priority": 24,
+      "blend_in": 0.1,
+      "blend_out": 0.25,
+      "fpv": false,
+      "upper_while_moving": true,
+      "hand": "main",
+      "phases": [
+        {
+          "id": "thrust",
+          "start": 0.55,
+          "end": 0.85,
+          "chain": [
+            "pelvis",
+            "waist",
+            "chest",
+            "r_upper_arm",
+            "r_forearm",
+            "r_hand"
+          ]
+        }
+      ],
+      "item_rotation": [
+        [
+          0,
+          [
+            0,
+            0,
+            0
+          ]
+        ],
+        [
+          0.1166,
+          [
+            45.15,
+            44.67,
+            0.0
+          ]
+        ],
+        [
+          0.9,
+          [
+            45.15,
+            44.67,
+            0.0
+          ]
+        ],
+        [
+          1.25,
+          [
+            0,
+            0,
+            0
+          ]
+        ]
+      ],
+      "unbalanced_windows": [
+        [
+          0.025,
+          0.67
+        ],
+        [
+          0.885,
+          1.25
+        ]
+      ],
+      "impact_window": [
+        0.55,
+        0.85
+      ],
+      "swings": [
+        {
+          "start": 0.65,
+          "end": 0.83,
+          "part": "main",
+          "weight": "heavy"
+        }
+      ]
+    },
+    {
+      "id": "taiji_lingmao_bushu_off",
+      "file": "animations/taiji_lingmao_bushu_off.animation.json",
+      "mask": "full",
+      "priority": 24,
+      "blend_in": 0.1,
+      "blend_out": 0.25,
+      "fpv": false,
+      "upper_while_moving": true,
+      "hand": "off",
+      "phases": [
+        {
+          "id": "thrust",
+          "start": 0.55,
+          "end": 0.85,
+          "chain": [
+            "pelvis",
+            "waist",
+            "chest",
+            "l_upper_arm",
+            "l_forearm",
+            "l_hand"
+          ]
+        }
+      ],
+      "item_rotation": [
+        [
+          0,
+          [
+            0,
+            0,
+            0
+          ]
+        ],
+        [
+          0.1166,
+          [
+            45.15,
+            -44.67,
+            -0.0
+          ]
+        ],
+        [
+          0.9,
+          [
+            45.15,
+            -44.67,
+            -0.0
+          ]
+        ],
+        [
+          1.25,
+          [
+            0,
+            0,
+            0
+          ]
+        ]
+      ],
+      "unbalanced_windows": [
+        [
+          0.025,
+          0.67
+        ],
+        [
+          0.885,
+          1.25
+        ]
+      ],
+      "impact_window": [
+        0.55,
+        0.85
+      ],
+      "swings": [
+        {
+          "start": 0.65,
+          "end": 0.83,
+          "part": "off",
+          "weight": "heavy"
+        }
+      ]
+    },
+    {
+      "id": "taiji_qingting_dianshui",
+      "file": "animations/taiji_qingting_dianshui.animation.json",
+      "mask": "full",
+      "priority": 24,
+      "blend_in": 0.1,
+      "blend_out": 0.25,
+      "fpv": false,
+      "upper_while_moving": true,
+      "hand": "main",
+      "phases": [
+        {
+          "id": "thrust",
+          "start": 0.65,
+          "end": 0.85,
+          "chain": [
+            "pelvis",
+            "waist",
+            "chest",
+            "r_upper_arm",
+            "r_forearm",
+            "r_hand"
+          ]
+        }
+      ],
+      "item_rotation": [
+        [
+          0,
+          [
+            0,
+            0,
+            0
+          ]
+        ],
+        [
+          0.35,
+          [
+            142.96,
+            -4.03,
+            0.0
+          ]
+        ],
+        [
+          0.9,
+          [
+            142.96,
+            -4.03,
+            0.0
+          ]
+        ],
+        [
+          1.3,
+          [
+            0,
+            0,
+            0
+          ]
+        ]
+      ],
+      "unbalanced_windows": [
+        [
+          0.025,
+          0.73
+        ],
+        [
+          0.885,
+          1.3
+        ]
+      ],
+      "impact_window": [
+        0.65,
+        0.85
+      ],
+      "swings": [
+        {
+          "start": 0.7,
+          "end": 0.83,
+          "part": "main",
+          "weight": "heavy"
+        }
+      ]
+    },
+    {
+      "id": "taiji_qingting_dianshui_off",
+      "file": "animations/taiji_qingting_dianshui_off.animation.json",
+      "mask": "full",
+      "priority": 24,
+      "blend_in": 0.1,
+      "blend_out": 0.25,
+      "fpv": false,
+      "upper_while_moving": true,
+      "hand": "off",
+      "phases": [
+        {
+          "id": "thrust",
+          "start": 0.65,
+          "end": 0.85,
+          "chain": [
+            "pelvis",
+            "waist",
+            "chest",
+            "l_upper_arm",
+            "l_forearm",
+            "l_hand"
+          ]
+        }
+      ],
+      "item_rotation": [
+        [
+          0,
+          [
+            0,
+            0,
+            0
+          ]
+        ],
+        [
+          0.35,
+          [
+            142.96,
+            4.03,
+            -0.0
+          ]
+        ],
+        [
+          0.9,
+          [
+            142.96,
+            4.03,
+            -0.0
+          ]
+        ],
+        [
+          1.3,
+          [
+            0,
+            0,
+            0
+          ]
+        ]
+      ],
+      "unbalanced_windows": [
+        [
+          0.025,
+          0.73
+        ],
+        [
+          0.885,
+          1.3
+        ]
+      ],
+      "impact_window": [
+        0.65,
+        0.85
+      ],
+      "swings": [
+        {
+          "start": 0.7,
+          "end": 0.83,
+          "part": "off",
+          "weight": "heavy"
+        }
+      ]
+    },
+    {
+      "id": "taiji_yanzi_ruchao",
+      "file": "animations/taiji_yanzi_ruchao.animation.json",
+      "mask": "full",
+      "priority": 24,
+      "blend_in": 0.1,
+      "blend_out": 0.25,
+      "fpv": false,
+      "upper_while_moving": true,
+      "hand": "main",
+      "phases": [
+        {
+          "id": "thrust",
+          "start": 0.5,
+          "end": 0.65,
+          "chain": [
+            "pelvis",
+            "waist",
+            "chest",
+            "r_upper_arm",
+            "r_forearm",
+            "r_hand"
+          ]
+        }
+      ],
+      "item_rotation": [
+        [
+          0,
+          [
+            0,
+            0,
+            0
+          ]
+        ],
+        [
+          0.2166,
+          [
+            39.06,
+            84.55,
+            0.0
+          ]
+        ],
+        [
+          0.7,
+          [
+            39.06,
+            84.55,
+            0.0
+          ]
+        ],
+        [
+          1.0,
+          [
+            0,
+            0,
+            0
+          ]
+        ]
+      ],
+      "unbalanced_windows": [
+        [
+          0.025,
+          0.56
+        ],
+        [
+          0.685,
+          1.0
+        ]
+      ],
+      "impact_window": [
+        0.5,
+        0.65
+      ],
+      "swings": [
+        {
+          "start": 0.55,
+          "end": 0.63,
+          "part": "main",
+          "weight": "heavy"
+        }
+      ]
+    },
+    {
+      "id": "taiji_yanzi_ruchao_off",
+      "file": "animations/taiji_yanzi_ruchao_off.animation.json",
+      "mask": "full",
+      "priority": 24,
+      "blend_in": 0.1,
+      "blend_out": 0.25,
+      "fpv": false,
+      "upper_while_moving": true,
+      "hand": "off",
+      "phases": [
+        {
+          "id": "thrust",
+          "start": 0.5,
+          "end": 0.65,
+          "chain": [
+            "pelvis",
+            "waist",
+            "chest",
+            "l_upper_arm",
+            "l_forearm",
+            "l_hand"
+          ]
+        }
+      ],
+      "item_rotation": [
+        [
+          0,
+          [
+            0,
+            0,
+            0
+          ]
+        ],
+        [
+          0.2166,
+          [
+            39.06,
+            -84.55,
+            -0.0
+          ]
+        ],
+        [
+          0.7,
+          [
+            39.06,
+            -84.55,
+            -0.0
+          ]
+        ],
+        [
+          1.0,
+          [
+            0,
+            0,
+            0
+          ]
+        ]
+      ],
+      "unbalanced_windows": [
+        [
+          0.025,
+          0.56
+        ],
+        [
+          0.685,
+          1.0
+        ]
+      ],
+      "impact_window": [
+        0.5,
+        0.65
+      ],
+      "swings": [
+        {
+          "start": 0.55,
+          "end": 0.63,
+          "part": "off",
+          "weight": "heavy"
+        }
+      ]
+    },
+    {
+      "id": "taiji_fenghuang_zhanchi",
+      "file": "animations/taiji_fenghuang_zhanchi.animation.json",
+      "mask": "full",
+      "priority": 24,
+      "blend_in": 0.1,
+      "blend_out": 0.25,
+      "fpv": false,
+      "upper_while_moving": true,
+      "hand": "main",
+      "phases": [
+        {
+          "id": "thrust",
+          "start": 0.55,
+          "end": 0.75,
+          "chain": [
+            "pelvis",
+            "waist",
+            "chest",
+            "r_upper_arm",
+            "r_forearm",
+            "r_hand"
+          ]
+        }
+      ],
+      "item_rotation": [
+        [
+          0,
+          [
+            0,
+            0,
+            0
+          ]
+        ],
+        [
+          0.15,
+          [
+            48.64,
+            59.18,
+            0.0
+          ]
+        ],
+        [
+          0.8,
+          [
+            48.64,
+            59.18,
+            0.0
+          ]
+        ],
+        [
+          1.15,
+          [
+            0,
+            0,
+            0
+          ]
+        ]
+      ],
+      "unbalanced_windows": [
+        [
+          0.025,
+          0.63
+        ],
+        [
+          0.785,
+          1.15
+        ]
+      ],
+      "impact_window": [
+        0.55,
+        0.75
+      ],
+      "swings": [
+        {
+          "start": 0.6,
+          "end": 0.73,
+          "part": "main",
+          "weight": "heavy"
+        }
+      ]
+    },
+    {
+      "id": "taiji_fenghuang_zhanchi_off",
+      "file": "animations/taiji_fenghuang_zhanchi_off.animation.json",
+      "mask": "full",
+      "priority": 24,
+      "blend_in": 0.1,
+      "blend_out": 0.25,
+      "fpv": false,
+      "upper_while_moving": true,
+      "hand": "off",
+      "phases": [
+        {
+          "id": "thrust",
+          "start": 0.55,
+          "end": 0.75,
+          "chain": [
+            "pelvis",
+            "waist",
+            "chest",
+            "l_upper_arm",
+            "l_forearm",
+            "l_hand"
+          ]
+        }
+      ],
+      "item_rotation": [
+        [
+          0,
+          [
+            0,
+            0,
+            0
+          ]
+        ],
+        [
+          0.15,
+          [
+            48.64,
+            -59.18,
+            -0.0
+          ]
+        ],
+        [
+          0.8,
+          [
+            48.64,
+            -59.18,
+            -0.0
+          ]
+        ],
+        [
+          1.15,
+          [
+            0,
+            0,
+            0
+          ]
+        ]
+      ],
+      "unbalanced_windows": [
+        [
+          0.025,
+          0.63
+        ],
+        [
+          0.785,
+          1.15
+        ]
+      ],
+      "impact_window": [
+        0.55,
+        0.75
+      ],
+      "swings": [
+        {
+          "start": 0.6,
+          "end": 0.73,
+          "part": "off",
+          "weight": "heavy"
+        }
+      ]
+    },
+    {
+      "id": "taiji_zuoyou_xuanfeng",
+      "file": "animations/taiji_zuoyou_xuanfeng.animation.json",
+      "mask": "full",
+      "priority": 24,
+      "blend_in": 0.1,
+      "blend_out": 0.25,
+      "fpv": false,
+      "upper_while_moving": true,
+      "hand": "main",
+      "phases": [
+        {
+          "id": "thrust",
+          "start": 0.4667,
+          "end": 0.75,
+          "chain": [
+            "pelvis",
+            "waist",
+            "chest",
+            "r_upper_arm",
+            "r_forearm",
+            "r_hand"
+          ]
+        }
+      ],
+      "item_rotation": [
+        [
+          0,
+          [
+            0,
+            0,
+            0
+          ]
+        ],
+        [
+          0.1166,
+          [
+            33.46,
+            45.14,
+            0.0
+          ]
+        ],
+        [
+          0.8,
+          [
+            33.46,
+            45.14,
+            0.0
+          ]
+        ],
+        [
+          1.2,
+          [
+            0,
+            0,
+            0
+          ]
+        ]
+      ],
+      "unbalanced_windows": [
+        [
+          0.025,
+          0.58
+        ],
+        [
+          0.785,
+          1.2
+        ]
+      ],
+      "impact_window": [
+        0.4667,
+        0.75
+      ],
+      "swings": [
+        {
+          "start": 0.57,
+          "end": 0.7,
+          "part": "main",
+          "weight": "heavy"
+        }
+      ]
+    },
+    {
+      "id": "taiji_zuoyou_xuanfeng_off",
+      "file": "animations/taiji_zuoyou_xuanfeng_off.animation.json",
+      "mask": "full",
+      "priority": 24,
+      "blend_in": 0.1,
+      "blend_out": 0.25,
+      "fpv": false,
+      "upper_while_moving": true,
+      "hand": "off",
+      "phases": [
+        {
+          "id": "thrust",
+          "start": 0.4667,
+          "end": 0.75,
+          "chain": [
+            "pelvis",
+            "waist",
+            "chest",
+            "l_upper_arm",
+            "l_forearm",
+            "l_hand"
+          ]
+        }
+      ],
+      "item_rotation": [
+        [
+          0,
+          [
+            0,
+            0,
+            0
+          ]
+        ],
+        [
+          0.1166,
+          [
+            33.46,
+            -45.14,
+            -0.0
+          ]
+        ],
+        [
+          0.8,
+          [
+            33.46,
+            -45.14,
+            -0.0
+          ]
+        ],
+        [
+          1.2,
+          [
+            0,
+            0,
+            0
+          ]
+        ]
+      ],
+      "unbalanced_windows": [
+        [
+          0.025,
+          0.58
+        ],
+        [
+          0.785,
+          1.2
+        ]
+      ],
+      "impact_window": [
+        0.4667,
+        0.75
+      ],
+      "swings": [
+        {
+          "start": 0.57,
+          "end": 0.7,
+          "part": "off",
+          "weight": "heavy"
+        }
+      ]
+    },
+    {
+      "id": "taiji_wulong_baiwei",
+      "file": "animations/taiji_wulong_baiwei.animation.json",
+      "mask": "full",
+      "priority": 24,
+      "blend_in": 0.1,
+      "blend_out": 0.25,
+      "fpv": false,
+      "upper_while_moving": true,
+      "hand": "main",
+      "phases": [
+        {
+          "id": "thrust",
+          "start": 0.4667,
+          "end": 0.6,
+          "chain": [
+            "pelvis",
+            "waist",
+            "chest",
+            "r_upper_arm",
+            "r_forearm",
+            "r_hand"
+          ]
+        }
+      ],
+      "item_rotation": [
+        [
+          0,
+          [
+            0,
+            0,
+            0
+          ]
+        ],
+        [
+          0.2166,
+          [
+            49.77,
+            89.75,
+            0.0
+          ]
+        ],
+        [
+          0.65,
+          [
+            49.77,
+            89.75,
+            0.0
+          ]
+        ],
+        [
+          1.0,
+          [
+            0,
+            0,
+            0
+          ]
+        ]
+      ],
+      "unbalanced_windows": [
+        [
+          0.025,
+          0.52
+        ],
+        [
+          0.635,
+          1.0
+        ]
+      ],
+      "impact_window": [
+        0.4667,
+        0.6
+      ]
+    },
+    {
+      "id": "taiji_wulong_baiwei_off",
+      "file": "animations/taiji_wulong_baiwei_off.animation.json",
+      "mask": "full",
+      "priority": 24,
+      "blend_in": 0.1,
+      "blend_out": 0.25,
+      "fpv": false,
+      "upper_while_moving": true,
+      "hand": "off",
+      "phases": [
+        {
+          "id": "thrust",
+          "start": 0.4667,
+          "end": 0.6,
+          "chain": [
+            "pelvis",
+            "waist",
+            "chest",
+            "l_upper_arm",
+            "l_forearm",
+            "l_hand"
+          ]
+        }
+      ],
+      "item_rotation": [
+        [
+          0,
+          [
+            0,
+            0,
+            0
+          ]
+        ],
+        [
+          0.2166,
+          [
+            49.77,
+            -89.75,
+            -0.0
+          ]
+        ],
+        [
+          0.65,
+          [
+            49.77,
+            -89.75,
+            -0.0
+          ]
+        ],
+        [
+          1.0,
+          [
+            0,
+            0,
+            0
+          ]
+        ]
+      ],
+      "unbalanced_windows": [
+        [
+          0.025,
+          0.52
+        ],
+        [
+          0.635,
+          1.0
+        ]
+      ],
+      "impact_window": [
+        0.4667,
+        0.6
+      ],
+      "swings": [
+        {
+          "start": 0.5,
+          "end": 0.58,
+          "part": "off",
+          "weight": "light"
+        }
+      ]
+    },
+    {
+      "id": "taiji_fengjuan_heye",
+      "file": "animations/taiji_fengjuan_heye.animation.json",
+      "mask": "full",
+      "priority": 24,
+      "blend_in": 0.1,
+      "blend_out": 0.25,
+      "fpv": false,
+      "upper_while_moving": true,
+      "hand": "main",
+      "phases": [
+        {
+          "id": "thrust",
+          "start": 0.5667,
+          "end": 0.7,
+          "chain": [
+            "pelvis",
+            "waist",
+            "chest",
+            "r_upper_arm",
+            "r_forearm",
+            "r_hand"
+          ]
+        }
+      ],
+      "item_rotation": [
+        [
+          0,
+          [
+            0,
+            0,
+            0
+          ]
+        ],
+        [
+          0.2,
+          [
+            44.61,
+            -78.62,
+            0.0
+          ]
+        ],
+        [
+          0.75,
+          [
+            44.61,
+            -78.62,
+            0.0
+          ]
+        ],
+        [
+          1.1,
+          [
+            0,
+            0,
+            0
+          ]
+        ]
+      ],
+      "unbalanced_windows": [
+        [
+          0.025,
+          0.62
+        ],
+        [
+          0.735,
+          1.1
+        ]
+      ],
+      "impact_window": [
+        0.5667,
+        0.7
+      ],
+      "swings": [
+        {
+          "start": 0.6,
+          "end": 0.68,
+          "part": "main",
+          "weight": "heavy"
+        }
+      ]
+    },
+    {
+      "id": "taiji_fengjuan_heye_off",
+      "file": "animations/taiji_fengjuan_heye_off.animation.json",
+      "mask": "full",
+      "priority": 24,
+      "blend_in": 0.1,
+      "blend_out": 0.25,
+      "fpv": false,
+      "upper_while_moving": true,
+      "hand": "off",
+      "phases": [
+        {
+          "id": "thrust",
+          "start": 0.5667,
+          "end": 0.7,
+          "chain": [
+            "pelvis",
+            "waist",
+            "chest",
+            "l_upper_arm",
+            "l_forearm",
+            "l_hand"
+          ]
+        }
+      ],
+      "item_rotation": [
+        [
+          0,
+          [
+            0,
+            0,
+            0
+          ]
+        ],
+        [
+          0.2,
+          [
+            44.61,
+            78.62,
+            -0.0
+          ]
+        ],
+        [
+          0.75,
+          [
+            44.61,
+            78.62,
+            -0.0
+          ]
+        ],
+        [
+          1.1,
+          [
+            0,
+            0,
+            0
+          ]
+        ]
+      ],
+      "unbalanced_windows": [
+        [
+          0.025,
+          0.62
+        ],
+        [
+          0.735,
+          1.1
+        ]
+      ],
+      "impact_window": [
+        0.5667,
+        0.7
+      ],
+      "swings": [
+        {
+          "start": 0.6,
+          "end": 0.68,
+          "part": "off",
+          "weight": "heavy"
+        }
+      ]
+    },
+    {
+      "id": "taiji_qinglong_tanzhao",
+      "file": "animations/taiji_qinglong_tanzhao.animation.json",
+      "mask": "full",
+      "priority": 24,
+      "blend_in": 0.1,
+      "blend_out": 0.25,
+      "fpv": false,
+      "upper_while_moving": true,
+      "hand": "main",
+      "phases": [
+        {
+          "id": "thrust",
+          "start": 0.5167,
+          "end": 0.8,
+          "chain": [
+            "pelvis",
+            "waist",
+            "chest",
+            "r_upper_arm",
+            "r_forearm",
+            "r_hand"
+          ]
+        }
+      ],
+      "item_rotation": [
+        [
+          0,
+          [
+            0,
+            0,
+            0
+          ]
+        ],
+        [
+          0.3833,
+          [
+            150.86,
+            -81.28,
+            0.0
+          ]
+        ],
+        [
+          0.85,
+          [
+            150.86,
+            -81.28,
+            0.0
+          ]
+        ],
+        [
+          1.25,
+          [
+            0,
+            0,
+            0
+          ]
+        ]
+      ],
+      "unbalanced_windows": [
+        [
+          0.025,
+          0.63
+        ],
+        [
+          0.835,
+          1.25
+        ]
+      ],
+      "impact_window": [
+        0.5167,
+        0.8
+      ],
+      "swings": [
+        {
+          "start": 0.6,
+          "end": 0.78,
+          "part": "main",
+          "weight": "heavy"
+        }
+      ]
+    },
+    {
+      "id": "taiji_qinglong_tanzhao_off",
+      "file": "animations/taiji_qinglong_tanzhao_off.animation.json",
+      "mask": "full",
+      "priority": 24,
+      "blend_in": 0.1,
+      "blend_out": 0.25,
+      "fpv": false,
+      "upper_while_moving": true,
+      "hand": "off",
+      "phases": [
+        {
+          "id": "thrust",
+          "start": 0.5167,
+          "end": 0.8,
+          "chain": [
+            "pelvis",
+            "waist",
+            "chest",
+            "l_upper_arm",
+            "l_forearm",
+            "l_hand"
+          ]
+        }
+      ],
+      "item_rotation": [
+        [
+          0,
+          [
+            0,
+            0,
+            0
+          ]
+        ],
+        [
+          0.3833,
+          [
+            150.86,
+            81.28,
+            -0.0
+          ]
+        ],
+        [
+          0.85,
+          [
+            150.86,
+            81.28,
+            -0.0
+          ]
+        ],
+        [
+          1.25,
+          [
+            0,
+            0,
+            0
+          ]
+        ]
+      ],
+      "unbalanced_windows": [
+        [
+          0.025,
+          0.63
+        ],
+        [
+          0.835,
+          1.25
+        ]
+      ],
+      "impact_window": [
+        0.5167,
+        0.8
+      ],
+      "swings": [
+        {
+          "start": 0.6,
+          "end": 0.78,
+          "part": "off",
+          "weight": "heavy"
+        }
+      ]
+    },
+    {
+      "id": "taiji_sheyan",
+      "file": "animations/taiji_sheyan.animation.json",
+      "mask": "full",
+      "priority": 24,
+      "blend_in": 0.1,
+      "blend_out": 0.25,
+      "fpv": false,
+      "upper_while_moving": true,
+      "hand": "main",
+      "phases": [
+        {
+          "id": "thrust",
+          "start": 0.4167,
+          "end": 0.55,
+          "chain": [
+            "pelvis",
+            "waist",
+            "chest",
+            "r_upper_arm",
+            "r_forearm",
+            "r_hand"
+          ]
+        }
+      ],
+      "item_rotation": [
+        [
+          0,
+          [
+            0,
+            0,
+            0
+          ]
+        ],
+        [
+          0.3,
+          [
+            118.84,
+            74.93,
+            0.0
+          ]
+        ],
+        [
+          0.55,
+          [
+            118.84,
+            74.93,
+            0.0
+          ]
+        ],
+        [
+          0.85,
+          [
+            0,
+            0,
+            0
+          ]
+        ]
+      ],
+      "unbalanced_windows": [
+        [
+          0.025,
+          0.47
+        ],
+        [
+          0.585,
+          0.85
+        ]
+      ],
+      "impact_window": [
+        0.4167,
+        0.55
+      ],
+      "swings": [
+        {
+          "start": 0.45,
+          "end": 0.53,
+          "part": "main",
+          "weight": "heavy"
+        }
+      ]
+    },
+    {
+      "id": "taiji_sheyan_off",
+      "file": "animations/taiji_sheyan_off.animation.json",
+      "mask": "full",
+      "priority": 24,
+      "blend_in": 0.1,
+      "blend_out": 0.25,
+      "fpv": false,
+      "upper_while_moving": true,
+      "hand": "off",
+      "phases": [
+        {
+          "id": "thrust",
+          "start": 0.4167,
+          "end": 0.55,
+          "chain": [
+            "pelvis",
+            "waist",
+            "chest",
+            "l_upper_arm",
+            "l_forearm",
+            "l_hand"
+          ]
+        }
+      ],
+      "item_rotation": [
+        [
+          0,
+          [
+            0,
+            0,
+            0
+          ]
+        ],
+        [
+          0.3,
+          [
+            118.84,
+            -74.93,
+            -0.0
+          ]
+        ],
+        [
+          0.55,
+          [
+            118.84,
+            -74.93,
+            -0.0
+          ]
+        ],
+        [
+          0.85,
+          [
+            0,
+            0,
+            0
+          ]
+        ]
+      ],
+      "unbalanced_windows": [
+        [
+          0.025,
+          0.47
+        ],
+        [
+          0.585,
+          0.85
+        ]
+      ],
+      "impact_window": [
+        0.4167,
+        0.55
+      ],
+      "swings": [
+        {
+          "start": 0.45,
+          "end": 0.53,
+          "part": "off",
+          "weight": "heavy"
+        }
+      ]
+    },
+    {
+      "id": "taiji_baiyuan_xianguo",
+      "file": "animations/taiji_baiyuan_xianguo.animation.json",
+      "mask": "full",
+      "priority": 24,
+      "blend_in": 0.1,
+      "blend_out": 0.25,
+      "fpv": false,
+      "upper_while_moving": true,
+      "hand": "main",
+      "phases": [
+        {
+          "id": "thrust",
+          "start": 0.5167,
+          "end": 0.75,
+          "chain": [
+            "pelvis",
+            "waist",
+            "chest",
+            "r_upper_arm",
+            "r_forearm",
+            "r_hand"
+          ]
+        }
+      ],
+      "item_rotation": [
+        [
+          0,
+          [
+            0,
+            0,
+            0
+          ]
+        ],
+        [
+          0.25,
+          [
+            102.73,
+            -70.14,
+            0.0
+          ]
+        ],
+        [
+          0.8,
+          [
+            102.73,
+            -70.14,
+            0.0
+          ]
+        ],
+        [
+          1.15,
+          [
+            0,
+            0,
+            0
+          ]
+        ]
+      ],
+      "unbalanced_windows": [
+        [
+          0.025,
+          0.61
+        ],
+        [
+          0.785,
+          1.15
+        ]
+      ],
+      "impact_window": [
+        0.5167,
+        0.75
+      ],
+      "swings": [
+        {
+          "start": 0.58,
+          "end": 0.73,
+          "part": "main",
+          "weight": "heavy"
+        }
+      ]
+    },
+    {
+      "id": "taiji_baiyuan_xianguo_off",
+      "file": "animations/taiji_baiyuan_xianguo_off.animation.json",
+      "mask": "full",
+      "priority": 24,
+      "blend_in": 0.1,
+      "blend_out": 0.25,
+      "fpv": false,
+      "upper_while_moving": true,
+      "hand": "off",
+      "phases": [
+        {
+          "id": "thrust",
+          "start": 0.5167,
+          "end": 0.75,
+          "chain": [
+            "pelvis",
+            "waist",
+            "chest",
+            "l_upper_arm",
+            "l_forearm",
+            "l_hand"
+          ]
+        }
+      ],
+      "item_rotation": [
+        [
+          0,
+          [
+            0,
+            0,
+            0
+          ]
+        ],
+        [
+          0.25,
+          [
+            102.73,
+            70.14,
+            -0.0
+          ]
+        ],
+        [
+          0.8,
+          [
+            102.73,
+            70.14,
+            -0.0
+          ]
+        ],
+        [
+          1.15,
+          [
+            0,
+            0,
+            0
+          ]
+        ]
+      ],
+      "unbalanced_windows": [
+        [
+          0.025,
+          0.61
+        ],
+        [
+          0.785,
+          1.15
+        ]
+      ],
+      "impact_window": [
+        0.5167,
+        0.75
+      ],
+      "swings": [
+        {
+          "start": 0.58,
+          "end": 0.73,
+          "part": "off",
+          "weight": "heavy"
+        }
+      ]
+    },
+    {
+      "id": "taiji_yunv_chuansuo",
+      "file": "animations/taiji_yunv_chuansuo.animation.json",
+      "mask": "full",
+      "priority": 24,
+      "blend_in": 0.1,
+      "blend_out": 0.25,
+      "fpv": false,
+      "upper_while_moving": true,
+      "hand": "main",
+      "phases": [
+        {
+          "id": "thrust",
+          "start": 0.5667,
+          "end": 0.7,
+          "chain": [
+            "pelvis",
+            "waist",
+            "chest",
+            "r_upper_arm",
+            "r_forearm",
+            "r_hand"
+          ]
+        }
+      ],
+      "item_rotation": [
+        [
+          0,
+          [
+            0,
+            0,
+            0
+          ]
+        ],
+        [
+          0.15,
+          [
+            61.84,
+            54.02,
+            0.0
+          ]
+        ],
+        [
+          0.75,
+          [
+            61.84,
+            54.02,
+            0.0
+          ]
+        ],
+        [
+          1.1,
+          [
+            0,
+            0,
+            0
+          ]
+        ]
+      ],
+      "unbalanced_windows": [
+        [
+          0.025,
+          0.62
+        ],
+        [
+          0.735,
+          1.1
+        ]
+      ],
+      "impact_window": [
+        0.5667,
+        0.7
+      ],
+      "swings": [
+        {
+          "start": 0.6,
+          "end": 0.68,
+          "part": "main",
+          "weight": "heavy"
+        }
+      ]
+    },
+    {
+      "id": "taiji_yunv_chuansuo_off",
+      "file": "animations/taiji_yunv_chuansuo_off.animation.json",
+      "mask": "full",
+      "priority": 24,
+      "blend_in": 0.1,
+      "blend_out": 0.25,
+      "fpv": false,
+      "upper_while_moving": true,
+      "hand": "off",
+      "phases": [
+        {
+          "id": "thrust",
+          "start": 0.5667,
+          "end": 0.7,
+          "chain": [
+            "pelvis",
+            "waist",
+            "chest",
+            "l_upper_arm",
+            "l_forearm",
+            "l_hand"
+          ]
+        }
+      ],
+      "item_rotation": [
+        [
+          0,
+          [
+            0,
+            0,
+            0
+          ]
+        ],
+        [
+          0.15,
+          [
+            61.84,
+            -54.02,
+            -0.0
+          ]
+        ],
+        [
+          0.75,
+          [
+            61.84,
+            -54.02,
+            -0.0
+          ]
+        ],
+        [
+          1.1,
+          [
+            0,
+            0,
+            0
+          ]
+        ]
+      ],
+      "unbalanced_windows": [
+        [
+          0.025,
+          0.62
+        ],
+        [
+          0.735,
+          1.1
+        ]
+      ],
+      "impact_window": [
+        0.5667,
+        0.7
+      ],
+      "swings": [
+        {
+          "start": 0.6,
+          "end": 0.68,
+          "part": "off",
+          "weight": "heavy"
+        }
+      ]
+    },
+    {
+      "id": "taiji_baihu_jiaowei",
+      "file": "animations/taiji_baihu_jiaowei.animation.json",
+      "mask": "full",
+      "priority": 24,
+      "blend_in": 0.1,
+      "blend_out": 0.25,
+      "fpv": false,
+      "upper_while_moving": true,
+      "hand": "main",
+      "phases": [
+        {
+          "id": "thrust",
+          "start": 0.4167,
+          "end": 0.55,
+          "chain": [
+            "pelvis",
+            "waist",
+            "chest",
+            "r_upper_arm",
+            "r_forearm",
+            "r_hand"
+          ]
+        }
+      ],
+      "item_rotation": [
+        [
+          0,
+          [
+            0,
+            0,
+            0
+          ]
+        ],
+        [
+          0.3166,
+          [
+            125.39,
+            -27.01,
+            0.0
+          ]
+        ],
+        [
+          0.5333,
+          [
+            125.39,
+            -27.01,
+            0.0
+          ]
+        ],
+        [
+          0.85,
+          [
+            0,
+            0,
+            0
+          ]
+        ]
+      ],
+      "unbalanced_windows": [
+        [
+          0.025,
+          0.47
+        ],
+        [
+          0.585,
+          0.85
+        ]
+      ],
+      "impact_window": [
+        0.4167,
+        0.55
+      ],
+      "swings": [
+        {
+          "start": 0.45,
+          "end": 0.53,
+          "part": "main",
+          "weight": "light"
+        }
+      ]
+    },
+    {
+      "id": "taiji_baihu_jiaowei_off",
+      "file": "animations/taiji_baihu_jiaowei_off.animation.json",
+      "mask": "full",
+      "priority": 24,
+      "blend_in": 0.1,
+      "blend_out": 0.25,
+      "fpv": false,
+      "upper_while_moving": true,
+      "hand": "off",
+      "phases": [
+        {
+          "id": "thrust",
+          "start": 0.4167,
+          "end": 0.55,
+          "chain": [
+            "pelvis",
+            "waist",
+            "chest",
+            "l_upper_arm",
+            "l_forearm",
+            "l_hand"
+          ]
+        }
+      ],
+      "item_rotation": [
+        [
+          0,
+          [
+            0,
+            0,
+            0
+          ]
+        ],
+        [
+          0.3166,
+          [
+            125.39,
+            27.01,
+            -0.0
+          ]
+        ],
+        [
+          0.5333,
+          [
+            125.39,
+            27.01,
+            -0.0
+          ]
+        ],
+        [
+          0.85,
+          [
+            0,
+            0,
+            0
+          ]
+        ]
+      ],
+      "unbalanced_windows": [
+        [
+          0.025,
+          0.47
+        ],
+        [
+          0.585,
+          0.85
+        ]
+      ],
+      "impact_window": [
+        0.4167,
+        0.55
+      ],
+      "swings": [
+        {
+          "start": 0.45,
+          "end": 0.53,
+          "part": "off",
+          "weight": "light"
+        }
+      ]
+    },
+    {
+      "id": "taiji_yutiao_longmen",
+      "file": "animations/taiji_yutiao_longmen.animation.json",
+      "mask": "full",
+      "priority": 24,
+      "blend_in": 0.1,
+      "blend_out": 0.25,
+      "fpv": false,
+      "upper_while_moving": true,
+      "hand": "main",
+      "phases": [
+        {
+          "id": "thrust",
+          "start": 0.4333,
+          "end": 0.6,
+          "chain": [
+            "pelvis",
+            "waist",
+            "chest",
+            "r_upper_arm",
+            "r_forearm",
+            "r_hand"
+          ]
+        }
+      ],
+      "item_rotation": [
+        [
+          0,
+          [
+            0,
+            0,
+            0
+          ]
+        ],
+        [
+          0.2166,
+          [
+            86.91,
+            -0.68,
+            0.0
+          ]
+        ],
+        [
+          0.65,
+          [
+            86.91,
+            -0.68,
+            0.0
+          ]
+        ],
+        [
+          0.9,
+          [
+            0,
+            0,
+            0
+          ]
+        ]
+      ],
+      "unbalanced_windows": [
+        [
+          0.025,
+          0.4999
+        ],
+        [
+          0.635,
+          0.9
+        ]
+      ],
+      "impact_window": [
+        0.4333,
+        0.6
+      ],
+      "swings": [
+        {
+          "start": 0.5,
+          "end": 0.58,
+          "part": "main",
+          "weight": "light"
+        }
+      ]
+    },
+    {
+      "id": "taiji_yutiao_longmen_off",
+      "file": "animations/taiji_yutiao_longmen_off.animation.json",
+      "mask": "full",
+      "priority": 24,
+      "blend_in": 0.1,
+      "blend_out": 0.25,
+      "fpv": false,
+      "upper_while_moving": true,
+      "hand": "off",
+      "phases": [
+        {
+          "id": "thrust",
+          "start": 0.4333,
+          "end": 0.6,
+          "chain": [
+            "pelvis",
+            "waist",
+            "chest",
+            "l_upper_arm",
+            "l_forearm",
+            "l_hand"
+          ]
+        }
+      ],
+      "item_rotation": [
+        [
+          0,
+          [
+            0,
+            0,
+            0
+          ]
+        ],
+        [
+          0.2166,
+          [
+            86.91,
+            0.68,
+            -0.0
+          ]
+        ],
+        [
+          0.65,
+          [
+            86.91,
+            0.68,
+            -0.0
+          ]
+        ],
+        [
+          0.9,
+          [
+            0,
+            0,
+            0
+          ]
+        ]
+      ],
+      "unbalanced_windows": [
+        [
+          0.025,
+          0.4999
+        ],
+        [
+          0.635,
+          0.9
+        ]
+      ],
+      "impact_window": [
+        0.4333,
+        0.6
+      ],
+      "swings": [
+        {
+          "start": 0.5,
+          "end": 0.58,
+          "part": "off",
+          "weight": "light"
+        }
+      ]
+    },
+    {
+      "id": "taiji_wulong_jiaozhu",
+      "file": "animations/taiji_wulong_jiaozhu.animation.json",
+      "mask": "full",
+      "priority": 24,
+      "blend_in": 0.1,
+      "blend_out": 0.25,
+      "fpv": false,
+      "upper_while_moving": true,
+      "hand": "main",
+      "phases": [
+        {
+          "id": "thrust",
+          "start": 0.5667,
+          "end": 0.8,
+          "chain": [
+            "pelvis",
+            "waist",
+            "chest",
+            "r_upper_arm",
+            "r_forearm",
+            "r_hand"
+          ]
+        }
+      ],
+      "item_rotation": [
+        [
+          0,
+          [
+            0,
+            0,
+            0
+          ]
+        ],
+        [
+          0.2166,
+          [
+            86.32,
+            46.41,
+            0.0
+          ]
+        ],
+        [
+          0.85,
+          [
+            86.32,
+            46.41,
+            0.0
+          ]
+        ],
+        [
+          1.2,
+          [
+            0,
+            0,
+            0
+          ]
+        ]
+      ],
+      "unbalanced_windows": [
+        [
+          0.025,
+          0.66
+        ],
+        [
+          0.835,
+          1.2
+        ]
+      ],
+      "impact_window": [
+        0.5667,
+        0.8
+      ],
+      "swings": [
+        {
+          "start": 0.62,
+          "end": 0.78,
+          "part": "main",
+          "weight": "heavy"
+        }
+      ]
+    },
+    {
+      "id": "taiji_wulong_jiaozhu_off",
+      "file": "animations/taiji_wulong_jiaozhu_off.animation.json",
+      "mask": "full",
+      "priority": 24,
+      "blend_in": 0.1,
+      "blend_out": 0.25,
+      "fpv": false,
+      "upper_while_moving": true,
+      "hand": "off",
+      "phases": [
+        {
+          "id": "thrust",
+          "start": 0.5667,
+          "end": 0.8,
+          "chain": [
+            "pelvis",
+            "waist",
+            "chest",
+            "l_upper_arm",
+            "l_forearm",
+            "l_hand"
+          ]
+        }
+      ],
+      "item_rotation": [
+        [
+          0,
+          [
+            0,
+            0,
+            0
+          ]
+        ],
+        [
+          0.2166,
+          [
+            86.32,
+            -46.41,
+            -0.0
+          ]
+        ],
+        [
+          0.85,
+          [
+            86.32,
+            -46.41,
+            -0.0
+          ]
+        ],
+        [
+          1.2,
+          [
+            0,
+            0,
+            0
+          ]
+        ]
+      ],
+      "unbalanced_windows": [
+        [
+          0.025,
+          0.66
+        ],
+        [
+          0.835,
+          1.2
+        ]
+      ],
+      "impact_window": [
+        0.5667,
+        0.8
+      ],
+      "swings": [
+        {
+          "start": 0.62,
+          "end": 0.78,
+          "part": "off",
+          "weight": "heavy"
+        }
+      ]
+    },
+    {
+      "id": "taiji_fengsao_meihua",
+      "file": "animations/taiji_fengsao_meihua.animation.json",
+      "mask": "full",
+      "priority": 24,
+      "blend_in": 0.1,
+      "blend_out": 0.25,
+      "fpv": false,
+      "upper_while_moving": true,
+      "hand": "main",
+      "phases": [
+        {
+          "id": "thrust",
+          "start": 0.5833,
+          "end": 0.75,
+          "chain": [
+            "pelvis",
+            "waist",
+            "chest",
+            "r_upper_arm",
+            "r_forearm",
+            "r_hand"
+          ]
+        }
+      ],
+      "item_rotation": [
+        [
+          0,
+          [
+            0,
+            0,
+            0
+          ]
+        ],
+        [
+          0.4166,
+          [
+            165.52,
+            -60.3,
+            0.0
+          ]
+        ],
+        [
+          0.9333,
+          [
+            165.52,
+            -60.3,
+            0.0
+          ]
+        ],
+        [
+          1.35,
+          [
+            0,
+            0,
+            0
+          ]
+        ]
+      ],
+      "unbalanced_windows": [
+        [
+          0.025,
+          0.6499
+        ],
+        [
+          0.785,
+          1.35
+        ]
+      ],
+      "impact_window": [
+        0.5833,
+        0.75
+      ],
+      "swings": [
+        {
+          "start": 0.63,
+          "end": 0.73,
+          "part": "main",
+          "weight": "light"
+        }
+      ]
+    },
+    {
+      "id": "taiji_fengsao_meihua_off",
+      "file": "animations/taiji_fengsao_meihua_off.animation.json",
+      "mask": "full",
+      "priority": 24,
+      "blend_in": 0.1,
+      "blend_out": 0.25,
+      "fpv": false,
+      "upper_while_moving": true,
+      "hand": "off",
+      "phases": [
+        {
+          "id": "thrust",
+          "start": 0.5833,
+          "end": 0.75,
+          "chain": [
+            "pelvis",
+            "waist",
+            "chest",
+            "l_upper_arm",
+            "l_forearm",
+            "l_hand"
+          ]
+        }
+      ],
+      "item_rotation": [
+        [
+          0,
+          [
+            0,
+            0,
+            0
+          ]
+        ],
+        [
+          0.4166,
+          [
+            165.52,
+            60.3,
+            -0.0
+          ]
+        ],
+        [
+          0.9333,
+          [
+            165.52,
+            60.3,
+            -0.0
+          ]
+        ],
+        [
+          1.35,
+          [
+            0,
+            0,
+            0
+          ]
+        ]
+      ],
+      "unbalanced_windows": [
+        [
+          0.025,
+          0.6499
+        ],
+        [
+          0.785,
+          1.35
+        ]
+      ],
+      "impact_window": [
+        0.5833,
+        0.75
+      ],
+      "swings": [
+        {
+          "start": 0.63,
+          "end": 0.73,
+          "part": "off",
+          "weight": "light"
+        }
+      ]
     }
   ]
 }

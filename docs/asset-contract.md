@@ -32,6 +32,7 @@ classic 的动画不放在一个 `.bbmodel` 里，按模组分在 `models/player
 | `piglin_sword.bbmodel` | `piglin_sword_` |
 | `yunxi.bbmodel` | `yunxi_` |
 | `npc_poses.bbmodel` | `campfire_`、`idle_`（NPC 日常姿态与烤火，玩家版和村民骨架版 `_robed` 都在这里） |
+| `taiji.bbmodel` | `taiji_` |
 
 - 每个文件都带完整的骨架、几何和内嵌贴图，单独用 Blockbench 打开就能播放、编辑那一组。各文件里动画以外的部分必须一模一样；改骨架或几何要同步所有分组。
 - 动画进哪个文件只看名字，规则在 `scripts/bbmodel_store.py` 的 `GROUPS`。加新模组的动画，在那里加一行前缀，文件会在第一次写入时生成。

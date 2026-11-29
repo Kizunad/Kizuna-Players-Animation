@@ -167,6 +167,14 @@ class SwingWindowsContractTest {
             clips.put("yunxi_" + move, List.of("main"));
             clips.put("yunxi_" + move + "_off", List.of("off"));
         }
+        for (String move : List.of("yanzi_chaoshui", "huangfeng_rudong", "lingmao_bushu", "qingting_dianshui",
+                "yanzi_ruchao", "fenghuang_zhanchi", "zuoyou_xuanfeng", "wulong_baiwei",
+                "fengjuan_heye", "qinglong_tanzhao", "sheyan", "baiyuan_xianguo",
+                "yunv_chuansuo", "baihu_jiaowei", "yutiao_longmen", "wulong_jiaozhu",
+                "fengsao_meihua")) {
+            clips.put("taiji_" + move, List.of("main"));
+            clips.put("taiji_" + move + "_off", List.of("off"));
+        }
         return clips;
     }
 
@@ -175,7 +183,7 @@ class SwingWindowsContractTest {
         List<Measured> found = new ArrayList<>();
         for (String part : parts) {
             var speeds = SwingProbe.speeds(entry, skeleton, part);
-            if (id.startsWith(SWORD_PREFIX) || id.startsWith("yunxi_")) {
+            if (id.startsWith(SWORD_PREFIX) || id.startsWith("yunxi_") || id.startsWith("taiji_")) {
                 keepStrikePhases(speeds, strikePhases(id), entry.blendIn());
             }
             for (SwingProbe.Window window : SwingProbe.windows(speeds, EXTENT_SPEED)) {
