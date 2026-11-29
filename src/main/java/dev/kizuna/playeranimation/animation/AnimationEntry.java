@@ -220,7 +220,9 @@ public record AnimationEntry(String id, String file, Mask mask, int priority, fl
                 "piglin_sword_quiver", "piglin_sword_quiver_off",
                 "piglin_sword_spring_back", "piglin_sword_spring_back_off",
                 "yunxi_wind_thrust", "yunxi_wind_thrust_off", "yunxi_moon_lift", "yunxi_moon_lift_off",
-                "yunxi_cloud_cleaver", "yunxi_cloud_cleaver_off").contains(id)) {
+                "yunxi_cloud_cleaver", "yunxi_cloud_cleaver_off",
+                "yunxi_shadow_return", "yunxi_shadow_return_off",
+                "yunxi_twin_pearls", "yunxi_twin_pearls_off").contains(id)) {
             throw new IllegalArgumentException("此动作不支持 impact_window: " + id);
         }
     }

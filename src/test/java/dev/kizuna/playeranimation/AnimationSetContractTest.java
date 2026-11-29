@@ -299,7 +299,9 @@ class AnimationSetContractTest {
                 "idle_hands_behind_enter", "idle_hands_behind", "idle_hands_behind_exit",
                 "idle_hands_behind_enter_robed", "idle_hands_behind_robed", "idle_hands_behind_exit_robed",
                 "idle_lean_counter_enter", "idle_lean_counter", "idle_lean_counter_exit",
-                "idle_lean_counter_enter_robed", "idle_lean_counter_robed", "idle_lean_counter_exit_robed"), ids);
+                "idle_lean_counter_enter_robed", "idle_lean_counter_robed", "idle_lean_counter_exit_robed",
+                "yunxi_shadow_return", "yunxi_shadow_return_off",
+                "yunxi_twin_pearls", "yunxi_twin_pearls_off"), ids);
         // 已交付标记必须与打包资源一致：调度只请求已交付动作，未打包的动作不得标为已交付。
         for (PlayerAnimationAction action : PlayerAnimationAction.values()) {
             assertEquals(ids.contains(action.id()), action.delivered(), action.id());

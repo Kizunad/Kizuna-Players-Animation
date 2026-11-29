@@ -163,7 +163,7 @@ class SwingWindowsContractTest {
             clips.put("piglin_sword_" + move + "_off", List.of("off"));
         }
         for (String move : List.of("wind_thrust", "moon_lift", "cloud_cleaver", "flash_parry",
-                "flash_parry_lower", "flash_parry_hit")) {
+                "flash_parry_lower", "flash_parry_hit", "shadow_return", "twin_pearls")) {
             clips.put("yunxi_" + move, List.of("main"));
             clips.put("yunxi_" + move + "_off", List.of("off"));
         }

@@ -41,7 +41,9 @@ class UpperWhileMovingTest {
             "yunxi_cloud_cleaver", "yunxi_cloud_cleaver_off",
             "yunxi_flash_parry", "yunxi_flash_parry_off",
             "yunxi_flash_parry_hit", "yunxi_flash_parry_hit_off",
-            "yunxi_flash_parry_lower", "yunxi_flash_parry_lower_off");
+            "yunxi_flash_parry_lower", "yunxi_flash_parry_lower_off",
+                "yunxi_shadow_return", "yunxi_shadow_return_off",
+                "yunxi_twin_pearls", "yunxi_twin_pearls_off");
 
     private static AnimationClip clip(int thigh, int forearm) {
         JsonObject document = JsonParser.parseString("{\"format_version\":\"1.8.0\",\"animations\":{\"" + KEY
