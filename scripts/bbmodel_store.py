@@ -22,6 +22,8 @@ PREFIX = "animation.kizuna_players_animation.player."
 # 从上往下第一个对上前缀的算；都对不上的进 BASE。加新模组的动画就在这里加一行。
 GROUPS: tuple[tuple[str, tuple[str, ...]], ...] = (
     ("taiji", ("taiji_",)),
+    ("undead", ("undead_",)),
+    ("piglin_gold", ("swallow_gold", "gold_cast")),
     ("yunxi", ("yunxi_",)),
     ("piglin_sword", ("piglin_sword_",)),
     ("npc_poses", ("campfire_", "idle_")),

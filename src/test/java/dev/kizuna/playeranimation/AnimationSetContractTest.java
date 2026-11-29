@@ -318,7 +318,10 @@ class AnimationSetContractTest {
                 "taiji_baihu_jiaowei", "taiji_baihu_jiaowei_off",
                 "taiji_yutiao_longmen", "taiji_yutiao_longmen_off",
                 "taiji_wulong_jiaozhu", "taiji_wulong_jiaozhu_off",
-                "taiji_fengsao_meihua", "taiji_fengsao_meihua_off"), ids);
+                "taiji_fengsao_meihua", "taiji_fengsao_meihua_off",
+                "undead_leap", "undead_bronze_hide", "undead_moon_bow", "undead_moon_bow_hold",
+                "undead_throttle", "undead_throttle_hold", "undead_inhale", "undead_corpse_venom",
+                "swallow_gold", "gold_cast"), ids);
         // 已交付标记必须与打包资源一致：调度只请求已交付动作，未打包的动作不得标为已交付。
         for (PlayerAnimationAction action : PlayerAnimationAction.values()) {
             assertEquals(ids.contains(action.id()), action.delivered(), action.id());

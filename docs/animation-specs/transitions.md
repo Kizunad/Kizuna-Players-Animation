@@ -392,3 +392,23 @@
 | piglin_sword_coil / piglin_sword_coil_off / piglin_sword_molten / piglin_sword_molten_off → stance_idle | 0.25 / 0.25 | 收势完成或收到 STOP | 持段中断时从当前姿势淡回底层 |
 | stance_idle → piglin_sword_gold_splash / piglin_sword_gold_splash_off | 0.10 / 0.25 | 泼金施放 | 向后蓄势，第 12 tick 放手 |
 | piglin_sword_gold_splash / piglin_sword_gold_splash_off → stance_idle | 0.25 / 0.25 | 收势完成或收到 STOP | 第 19 tick 空手归架 |
+
+## 尸修拜月诀（2026-11-29 资源接入）
+
+规格见 [纵](undead_leap.md)、[铜皮](undead_bronze_hide.md)、[拜月](undead_moon_bow.md)、[拜月保持](undead_moon_bow_hold.md)、[掐](undead_throttle.md)、[掐住](undead_throttle_hold.md)、[吸](undead_inhale.md)、[尸毒](undead_corpse_venom.md)。僵尸由 PA-Mobs 的僵尸几何播这八段玩家骨架剪辑，站着时底层是 `stance_idle`，走动时是 `walk`。八段都是 `mask: full`、优先级 24、`hand: main`、`fpv: false`，不写 `upper_while_moving`（施放时僵尸站定）。下面的四列行加 30 条边。
+
+| 来源 → 目标 | 淡入 / 淡出 | 触发 | 约束 |
+| --- | ---: | --- | --- |
+| stance_idle / walk → undead_leap / undead_bronze_hide / undead_moon_bow / undead_throttle / undead_inhale / undead_corpse_venom | 0.10 / 0.25 | 宿主在各式起手时播放 | 纵 1.20 s、铜皮 0.80 s、拜月 2.00 s、掐 0.70 s、吸 1.40 s、尸毒 1.20 s；首帧等于 `stance_idle` 首帧 |
+| undead_leap / undead_bronze_hide / undead_inhale / undead_corpse_venom → stance_idle / walk | 0.25 / 0.25 | 播完或被打断 | 纵、吸、尸毒末帧等于 `stance_idle` 首帧；铜皮停在挺直的架子上，由时长或宿主收 |
+| undead_moon_bow → undead_moon_bow_hold | 0.05 / 0.25 | 起手播完 | 起手末帧逐骨等于循环首帧；循环 3.0 s |
+| undead_throttle → undead_throttle_hold | 0.05 / 0.25 | 抓中 | 起手末帧逐骨等于循环首帧；循环 1.0 s |
+| undead_moon_bow / undead_moon_bow_hold / undead_throttle / undead_throttle_hold → stance_idle / walk | 0.25 / 0.25 | 挨打、天亮、到时长；抓空、松手 | 从当前姿势淡回底层；右脚上过半步的掐在淡出里收回 |
+## 猪灵服金诀（2026-11-29 资源接入）
+
+规格见 [服金](swallow_gold.md)、[铸金](gold_cast.md)。猪灵由 PA-Mobs 的猪灵几何播这两段玩家骨架剪辑，站着时底层是 `stance_idle`，走动时是 `walk`。两段都是 `mask: full`、优先级 24、`hand: main`、`fpv: false`，不写 `upper_while_moving`（两式施放时移动倍率为 0）。ID 不带前缀，和猪灵目录的表现 ID 去掉命名空间后一致。下面两行加 8 条边。
+
+| 来源 → 目标 | 淡入 / 淡出 | 触发 | 约束 |
+| --- | ---: | --- | --- |
+| stance_idle / walk → swallow_gold / gold_cast | 0.10 / 0.25 | 服金施放开始；铸金持段开始（目录 at 700 ms） | 服金 1.50 s、铸金 6.50 s；首帧等于 `stance_idle` 首帧 |
+| swallow_gold / gold_cast → stance_idle / walk | 0.25 / 0.25 | 播完或收到 STOP | 末帧等于 `stance_idle` 首帧；铸金 0.70–5.00 s 定成金像一动不动 |

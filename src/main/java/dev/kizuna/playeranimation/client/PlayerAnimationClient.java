@@ -34,7 +34,10 @@ public final class PlayerAnimationClient implements ClientModInitializer {
         LevelRenderEvents.COLLECT_SUBMITS.register(FirstPersonBody::render);
         ResourceLoader.get(PackType.CLIENT_RESOURCES).registerReloadListener(PlayerAssets.id("player_assets"), ASSETS);
         ClientTickEvents.END_CLIENT_TICK.register(PLAYBACK::tick);
-        ClientPlayConnectionEvents.DISCONNECT.register((handler, client) -> PLAYBACK.clear());
+        ClientPlayConnectionEvents.DISCONNECT.register((handler, client) -> {
+            PLAYBACK.clear();
+            MobAnimationRegistry.clearBindings();
+        });
         ClientEntityEvents.ENTITY_UNLOAD.register((entity, world) -> {
             PLAYBACK.remove(entity.getUUID());
             PLAYBACK.remove(entity.getId());

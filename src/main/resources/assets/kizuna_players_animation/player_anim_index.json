@@ -11824,6 +11824,278 @@
           "weight": "light"
         }
       ]
+    },
+    {
+      "id": "undead_leap",
+      "file": "animations/undead_leap.animation.json",
+      "mask": "full",
+      "priority": 24,
+      "blend_in": 0.1,
+      "blend_out": 0.25,
+      "hand": "main",
+      "fpv": false,
+      "phases": [
+        {
+          "id": "gather",
+          "start": 0.06,
+          "end": 0.5,
+          "chain": [
+            "r_upper_arm",
+            "r_forearm",
+            "r_hand"
+          ]
+        },
+        {
+          "id": "launch",
+          "start": 0.56,
+          "end": 0.74,
+          "chain": [
+            "waist",
+            "chest",
+            "head"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "undead_bronze_hide",
+      "file": "animations/undead_bronze_hide.animation.json",
+      "mask": "full",
+      "priority": 24,
+      "blend_in": 0.1,
+      "blend_out": 0.25,
+      "hand": "main",
+      "fpv": false,
+      "phases": [
+        {
+          "id": "hunch",
+          "start": 0.12,
+          "end": 0.34,
+          "chain": [
+            "waist",
+            "chest",
+            "head"
+          ]
+        },
+        {
+          "id": "tuck",
+          "start": 0.1,
+          "end": 0.42,
+          "chain": [
+            "r_upper_arm",
+            "r_forearm",
+            "r_hand"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "undead_moon_bow",
+      "file": "animations/undead_moon_bow.animation.json",
+      "mask": "full",
+      "priority": 24,
+      "blend_in": 0.1,
+      "blend_out": 0.1,
+      "hand": "main",
+      "fpv": false,
+      "phases": [
+        {
+          "id": "drop",
+          "start": 0.1,
+          "end": 0.78,
+          "chain": [
+            "r_upper_arm",
+            "r_forearm",
+            "r_hand"
+          ]
+        },
+        {
+          "id": "look_up",
+          "start": 0.66,
+          "end": 1.9,
+          "chain": [
+            "waist",
+            "chest",
+            "head"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "undead_moon_bow_hold",
+      "file": "animations/undead_moon_bow_hold.animation.json",
+      "mask": "full",
+      "priority": 24,
+      "blend_in": 0.05,
+      "blend_out": 0.25,
+      "hand": "main",
+      "fpv": false
+    },
+    {
+      "id": "undead_throttle",
+      "file": "animations/undead_throttle.animation.json",
+      "mask": "full",
+      "priority": 24,
+      "blend_in": 0.1,
+      "blend_out": 0.1,
+      "hand": "main",
+      "fpv": false,
+      "phases": [
+        {
+          "id": "lunge",
+          "start": 0.22,
+          "end": 0.62,
+          "chain": [
+            "pelvis",
+            "waist",
+            "chest",
+            "head"
+          ]
+        },
+        {
+          "id": "reach",
+          "start": 0.16,
+          "end": 0.64,
+          "chain": [
+            "r_upper_arm",
+            "r_forearm",
+            "r_hand"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "undead_throttle_hold",
+      "file": "animations/undead_throttle_hold.animation.json",
+      "mask": "full",
+      "priority": 24,
+      "blend_in": 0.05,
+      "blend_out": 0.25,
+      "hand": "main",
+      "fpv": false
+    },
+    {
+      "id": "undead_inhale",
+      "file": "animations/undead_inhale.animation.json",
+      "mask": "full",
+      "priority": 24,
+      "blend_in": 0.1,
+      "blend_out": 0.25,
+      "hand": "main",
+      "fpv": false,
+      "phases": [
+        {
+          "id": "thrust",
+          "start": 0.88,
+          "end": 1.14,
+          "chain": [
+            "pelvis",
+            "waist",
+            "chest",
+            "head"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "undead_corpse_venom",
+      "file": "animations/undead_corpse_venom.animation.json",
+      "mask": "full",
+      "priority": 24,
+      "blend_in": 0.1,
+      "blend_out": 0.25,
+      "hand": "main",
+      "fpv": false,
+      "impact_window": [
+        0.8,
+        0.9
+      ],
+      "phases": [
+        {
+          "id": "swipe",
+          "start": 0.78,
+          "end": 0.95,
+          "chain": [
+            "pelvis",
+            "waist",
+            "chest",
+            "r_upper_arm",
+            "r_forearm",
+            "r_hand"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "swallow_gold",
+      "file": "animations/swallow_gold.animation.json",
+      "mask": "full",
+      "priority": 24,
+      "blend_in": 0.1,
+      "blend_out": 0.25,
+      "hand": "main",
+      "fpv": false,
+      "phases": [
+        {
+          "id": "fetch",
+          "start": 0.08,
+          "end": 0.46,
+          "chain": [
+            "waist",
+            "chest",
+            "head"
+          ]
+        },
+        {
+          "id": "feed",
+          "start": 0.44,
+          "end": 0.84,
+          "chain": [
+            "r_upper_arm",
+            "r_forearm",
+            "r_hand"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "gold_cast",
+      "file": "animations/gold_cast.animation.json",
+      "mask": "full",
+      "priority": 24,
+      "blend_in": 0.1,
+      "blend_out": 0.25,
+      "hand": "main",
+      "fpv": false,
+      "hand_contact_windows": [
+        [
+          0.5,
+          5.0
+        ]
+      ],
+      "phases": [
+        {
+          "id": "hunch",
+          "start": 0.06,
+          "end": 0.48,
+          "chain": [
+            "pelvis",
+            "waist",
+            "chest",
+            "head"
+          ]
+        },
+        {
+          "id": "join",
+          "start": 0.06,
+          "end": 0.48,
+          "chain": [
+            "r_upper_arm",
+            "r_forearm",
+            "r_hand"
+          ]
+        }
+      ]
     }
   ]
 }

@@ -18,6 +18,10 @@ public final class MobAnimationRegistry {
     public record Model(PlayerAssets.Model body, SkinnedMesh overlay) { }
 
     private static final Map<Identifier, Model> ENTITY_MODELS = new HashMap<>();
+    /** 按几何 ID 记住每份注册过的几何，供单个实体绑定。 */
+    private static final Map<String, Model> GEOMETRIES = new HashMap<>();
+    /** 单个实体（客户端实体 ID）绑定的几何，优先于按实体类型的几何。 */
+    private static final Map<Integer, Model> ENTITY_BINDINGS = new HashMap<>();
 
     private MobAnimationRegistry() { }
 
@@ -48,6 +52,25 @@ public final class MobAnimationRegistry {
         for (Identifier type : entityTypes) {
             ENTITY_MODELS.put(type, model);
         }
+        GEOMETRIES.put(geometryId, model);
+    }
+
+    /** 把单个实体绑到一份已注册的几何；geometryId 为空就解除。没注册过的几何报错，不留半份绑定。 */
+    public static void bind(int entityId, String geometryId) {
+        if (geometryId == null || geometryId.isEmpty()) {
+            ENTITY_BINDINGS.remove(entityId);
+            return;
+        }
+        Model model = GEOMETRIES.get(geometryId);
+        if (model == null) {
+            throw new IllegalArgumentException("几何没有注册过: " + geometryId);
+        }
+        ENTITY_BINDINGS.put(entityId, model);
+    }
+
+    /** 断线时清掉全部单实体绑定：实体 ID 只在一次连接里有意义。 */
+    public static void clearBindings() {
+        ENTITY_BINDINGS.clear();
     }
 
     private static SkinnedMesh overlay(JsonObject json, Skeleton skeleton, SkinnedMesh mesh,
@@ -66,6 +89,10 @@ public final class MobAnimationRegistry {
     }
 
     public static Model model(LivingEntity entity) {
+        Model bound = ENTITY_BINDINGS.get(entity.getId());
+        if (bound != null) {
+            return bound;
+        }
         Identifier type = BuiltInRegistries.ENTITY_TYPE.getKey(entity.getType());
         return ENTITY_MODELS.get(type);
     }

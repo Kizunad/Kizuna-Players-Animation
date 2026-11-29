@@ -327,7 +327,17 @@ public enum PlayerAnimationAction {
     YUNXI_FLASH_PARRY_HIT("yunxi_flash_parry_hit", 6),
     YUNXI_FLASH_PARRY_HIT_OFF("yunxi_flash_parry_hit_off", 6),
     YUNXI_FLASH_PARRY_LOWER("yunxi_flash_parry_lower", 6),
-    YUNXI_FLASH_PARRY_LOWER_OFF("yunxi_flash_parry_lower_off", 6);
+    YUNXI_FLASH_PARRY_LOWER_OFF("yunxi_flash_parry_lower_off", 6),
+    /** 尸修拜月诀（僵尸借玩家骨架播）。纵、铜皮、吸、尸毒按剪辑末帧自然结束；铜皮停在挺直的架子上，由时长或宿主收。 */
+    UNDEAD_LEAP("undead_leap", 24),
+    UNDEAD_BRONZE_HIDE("undead_bronze_hide", 16),
+    /** 拜月、掐的起手播完停在保持循环的首帧，宿主接 _hold；保持循环由宿主停止。 */
+    UNDEAD_MOON_BOW("undead_moon_bow", 40),
+    UNDEAD_MOON_BOW_HOLD("undead_moon_bow_hold"),
+    UNDEAD_THROTTLE("undead_throttle", 14),
+    UNDEAD_THROTTLE_HOLD("undead_throttle_hold"),
+    UNDEAD_INHALE("undead_inhale", 28),
+    UNDEAD_CORPSE_VENOM("undead_corpse_venom", 24);
 
     private final String id;
     private final int naturalDurationTicks;

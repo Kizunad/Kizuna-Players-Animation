@@ -37,6 +37,7 @@ public final class EntityAnimationApi {
             case STOP -> stop(request);
             case CLEAR -> clear(request);
             case AUTOMATIC -> automatic(request);
+            case BIND_GEOMETRY -> bind(request);
             case OPERATION_NOT_SET -> response(request.getRequestId(), EntityAnimationResponse.Code.INVALID_REQUEST,
                     "缺少操作");
         };
@@ -64,6 +65,18 @@ public final class EntityAnimationApi {
         }
         PlayerAnimationClient.PLAYBACK.automaticEntity(entity, automatic);
         return response(request.getRequestId(), EntityAnimationResponse.Code.OK, "");
+    }
+
+    private static EntityAnimationResponse bind(EntityAnimationRequest request) {
+        // 只认已经注册过的几何；实体不必已加载，卸载和断线由调用方和断线清理负责。
+        var bind = request.getBindGeometry();
+        try {
+            MobAnimationRegistry.bind(bind.getEntityId(), bind.getGeometryId());
+            return response(request.getRequestId(), EntityAnimationResponse.Code.OK, "");
+        } catch (IllegalArgumentException exception) {
+            return response(request.getRequestId(), EntityAnimationResponse.Code.GEOMETRY_INVALID,
+                    exception.getMessage());
+        }
     }
 
     private static EntityAnimationResponse register(EntityAnimationRequest request) {

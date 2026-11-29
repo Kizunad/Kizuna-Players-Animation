@@ -15,6 +15,7 @@ message EntityAnimationRequest {
     Stop stop = 4;
     Clear clear = 5;
     Automatic automatic = 6;
+    BindGeometry bind_geometry = 7;
   }
 }
 
@@ -24,6 +25,13 @@ message RegisterGeometry {
   repeated string entity_types = 3;
   // 可选的独立外层几何，位于同一 JSON 中；共享本体的骨骼枢轴和当前姿态。
   string overlay_geometry_id = 4;
+}
+
+// 单个实体改用一份已注册的几何，不跟它的实体类型走（剧情里换成人形模型的村民一类）。
+// geometry_id 必须是已经 RegisterGeometry 过的；为空表示解除，回到按实体类型的几何。实体卸载或断线后绑定失效，要重新绑。
+message BindGeometry {
+  int32 entity_id = 1;
+  string geometry_id = 2;
 }
 
 message Play {

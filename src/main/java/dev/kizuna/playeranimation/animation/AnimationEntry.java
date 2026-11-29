@@ -239,7 +239,8 @@ public record AnimationEntry(String id, String file, Mask mask, int priority, fl
                 "taiji_baihu_jiaowei", "taiji_baihu_jiaowei_off",
                 "taiji_yutiao_longmen", "taiji_yutiao_longmen_off",
                 "taiji_wulong_jiaozhu", "taiji_wulong_jiaozhu_off",
-                "taiji_fengsao_meihua", "taiji_fengsao_meihua_off").contains(id)) {
+                "taiji_fengsao_meihua", "taiji_fengsao_meihua_off",
+                "undead_corpse_venom").contains(id)) {
             throw new IllegalArgumentException("此动作不支持 impact_window: " + id);
         }
     }

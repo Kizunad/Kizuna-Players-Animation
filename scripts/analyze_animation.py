@@ -62,8 +62,17 @@ MIN_MULTI_AXIS_BONES = 3
 YUNXI_IDS = {"yunxi_" + move + hand for move in
              ("wind_thrust", "moon_lift", "cloud_cleaver", "flash_parry", "flash_parry_hit", "flash_parry_lower")
              for hand in ("", "_off")}
+# 尸修八段（僵尸借玩家骨架播，见 docs/animation-specs/undead_*.md）：纵是跳跃、掐和尸毒是攻击，吸、铜皮、拜月也是
+# 全身动作，八段都按全身查。
+UNDEAD_IDS = {"undead_leap", "undead_bronze_hide", "undead_moon_bow", "undead_moon_bow_hold", "undead_throttle",
+              "undead_throttle_hold", "undead_inhale", "undead_corpse_venom"}
+# 猪灵服金诀两段（猪灵借玩家骨架播，见 docs/animation-specs/swallow_gold.md、gold_cast.md）：服金弯腰探囊、低头送嘴，
+# 铸金弓身合掌，都按全身查。
+PIGLIN_GOLD_IDS = {"swallow_gold", "gold_cast"}
 FULL_BODY_IDS = {
     *YUNXI_IDS,
+    *UNDEAD_IDS,
+    *PIGLIN_GOLD_IDS,
     "jump",
     "equip_helmet", "equip_helmet_off", "equip_chestplate", "equip_chestplate_off",
     "equip_leggings", "equip_leggings_off", "equip_boots", "equip_boots_off",
@@ -144,7 +153,8 @@ ROBED_SUFFIX = "_robed"
 IDLE_LOOP_IDS = {f"idle_{pose}{suffix}"
                  for pose in ("akimbo", "arms_crossed", "squat", "hands_behind", "lean_counter")
                  for suffix in ("", ROBED_SUFFIX)}
-STANDING_LOOP_IDS = {"sneak", "stance_idle"} | IDLE_LOOP_IDS
+# 尸修拜月、掐的保持循环同样两脚锁定。
+STANDING_LOOP_IDS = {"sneak", "stance_idle", "undead_moon_bow_hold", "undead_throttle_hold"} | IDLE_LOOP_IDS
 # 坐地与蹲：凡是最低点贴地的骨都算支撑（臀、袍子、大腿、小腿、撑地的手），重心投影落在这些接地点的
 # 包围盒加支撑余量内；坐着的帧不查脚滑，改查臀在着地期间不滑。
 GROUND_SUPPORT_PREFIXES = ("campfire_", "idle_squat")
@@ -183,7 +193,9 @@ LOOK_LAYER_SYMMETRY_TOLERANCE_DEG = 0.05
 # 袖手拳只有崩拳的出拳超过一次性动作上限（docs/animation-specs/villager_crushing_fist.md 第 3 节）。
 # 流金剑的抖三点相隔 0.1 s、弹的回弹与反手横斩都超过一次性动作上限（docs/animation-specs/piglin_sword_quiver.md、
 # piglin_sword_spring_back.md 第 5 节）；绕不声明。
-IMPACT_WINDOW_IDS = {"attack_main", "attack_off", "mine_main", "mine_off",
+# 尸修尸毒的斜抓超过一次性动作上限（docs/animation-specs/undead_corpse_venom.md 第 5 节）。
+IMPACT_WINDOW_IDS = {"undead_corpse_venom",
+                     "attack_main", "attack_off", "mine_main", "mine_off",
                      "door_breaker_knock", "door_breaker_knock_off", "door_breaker_cleave", "door_breaker_cleave_off",
                      "door_breaker_ram", "door_breaker_ram_off", "door_breaker_hook", "door_breaker_hook_off",
                      "door_breaker_close", "door_breaker_close_off", "door_breaker_chain", "door_breaker_chain_off",
