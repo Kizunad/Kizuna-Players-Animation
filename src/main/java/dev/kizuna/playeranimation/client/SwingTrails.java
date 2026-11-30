@@ -12,6 +12,8 @@ import java.util.Deque;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.Objects;
+import java.util.function.Predicate;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.SubmitNodeCollector;
 import net.minecraft.client.renderer.rendertype.RenderTypes;
@@ -29,6 +31,9 @@ import org.joml.Vector3f;
  * 连成一条淡出的带子画出来；起挥那一刻在本机放一声破风。玩家和生物走同一条路，全在客户端，不发包。
  *
  * <p>位置记在实体自己的坐标里，带子跟着人走。兵器的带子从刃根到刃尖；拳脚只记手、脚尖这一点，沿它走过的路画一道十字细条。</p>
+ *
+ * <p>谁的挥击画风痕由 {@link #drawFor} 定，默认都画；装了功法库时由粘合层接到格斗特效的总开关，只画本机玩家自己的。
+ * 破风声不受它管，谁挥都响。</p>
  */
 public final class SwingTrails {
     /** 一条带子上的一处：两端的位置和它已经过去了多久（0 到 1，1 是该消失了）。 */
@@ -82,7 +87,9 @@ public final class SwingTrails {
     private static final double FORGET_SECONDS = 5;
     private static final int FORGET_ABOVE = 64;
     private static final Map<Integer, State> STATES = new HashMap<>();
+    private static final Predicate<LivingEntity> EVERYONE = entity -> true;
     private static int trailColor = DEFAULT_TRAIL_COLOR;
+    private static Predicate<LivingEntity> drawn = EVERYONE;
 
     private SwingTrails() {
         // 只有静态入口；状态按实体编号记，断线和换世界时清掉。
@@ -91,6 +98,11 @@ public final class SwingTrails {
     public static void clear() {
         STATES.clear();
         trailColor = DEFAULT_TRAIL_COLOR;
+    }
+
+    /** 换掉「谁的挥击画风痕」的判断。PA 自己不知道谁是玩家、谁是 NPC，规矩由上层给。 */
+    public static void drawFor(Predicate<LivingEntity> whose) {
+        drawn = Objects.requireNonNull(whose, "whose");
     }
 
     public static void setTrailColor(int rgb) {
@@ -105,13 +117,17 @@ public final class SwingTrails {
             return List.of();
         }
         State state = state(entity, now);
+        boolean draw = drawn.test(entity);
         if (animation != null) {
             swinging(animation, now, rightItem, leftItem, (limb, swing, key) -> {
                 sound(state, entity, limb, swing, key, now);
-                record(state, limb, swing.weight() == SwingWindow.Weight.HEAVY, now, pose);
+                if (draw) {
+                    record(state, limb, swing.weight() == SwingWindow.Weight.HEAVY, now, pose);
+                }
             });
         }
-        return ribbons(state, now);
+        // 不画的只出声：已记下的带子也不交出去。
+        return draw ? ribbons(state, now) : List.of();
     }
 
     /**
