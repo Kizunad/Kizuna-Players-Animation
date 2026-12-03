@@ -25,6 +25,8 @@ Vanilla 盔甲已接入身体同一帧的多关节蒙皮，袖子、胸腰、护
 
 ## 构建与运行
 
+外部贡献者先按[参与开发](https://github.com/Kizunad/Kizuna-Meridian-Mod-Framework/blob/main/CONTRIBUTING.md)用 `siblings.py` 准备同级的兄弟仓（不需要维护者用的 kz 脚本），再运行下面的命令。GameTest 和客户端运行要先用 `siblings.py --all` 编好整套 JAR。
+
 ```bash
 ./gradlew build
 ./gradlew runClient
