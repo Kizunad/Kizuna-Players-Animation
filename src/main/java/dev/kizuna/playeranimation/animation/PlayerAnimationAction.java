@@ -246,6 +246,24 @@ public enum PlayerAnimationAction {
      */
     HERB_KNIFE_DRAW("herb_knife_draw", 12),
     HERB_KNIFE_CUT("herb_knife_cut", 20),
+    CHANGBING_CHUO_DIANXI("changbing_chuo_dianxi", 14),
+    CHANGBING_CHUO_DIANXI_OFF("changbing_chuo_dianxi_off", 14),
+    CHANGBING_TIAO_SHUDUN("changbing_tiao_shudun", 16),
+    CHANGBING_TIAO_SHUDUN_OFF("changbing_tiao_shudun_off", 16),
+    CHANGBING_CHUO_SUOHOU("changbing_chuo_suohou", 15),
+    CHANGBING_CHUO_SUOHOU_OFF("changbing_chuo_suohou_off", 15),
+    CHANGBING_HUISHEN_CHEMA("changbing_huishen_chema", 20),
+    CHANGBING_HUISHEN_CHEMA_OFF("changbing_huishen_chema_off", 20),
+    CHANGBING_SAO_TIEDI("changbing_sao_tiedi", 19),
+    CHANGBING_SAO_TIEDI_OFF("changbing_sao_tiedi_off", 19),
+    CHANGBING_LUN("changbing_lun", 26),
+    CHANGBING_LUN_OFF("changbing_lun_off", 26),
+    CHANGBING_CHUO_HUAGAN("changbing_chuo_huagan", 19),
+    CHANGBING_CHUO_HUAGAN_OFF("changbing_chuo_huagan_off", 19),
+    CHANGBING_CHUO_TABU("changbing_chuo_tabu", 17),
+    CHANGBING_CHUO_TABU_OFF("changbing_chuo_tabu_off", 17),
+    CHANGBING_CHUO_HUIDIAN("changbing_chuo_huidian", 13),
+    CHANGBING_CHUO_HUIDIAN_OFF("changbing_chuo_huidian_off", 13),
     /**
      * 袖手拳（docs/animation-specs/PROGRESS-villager.md）：崩拳、撩天、背摔三式和打木桩。都是整段全身、不分主副手，
      * 左主手由运行时镜像；宿主起手时播放。时间线事件只作客户端通知：打击 hit，背摔抓实 grab、松手 release。

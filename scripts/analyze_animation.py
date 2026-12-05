@@ -172,7 +172,7 @@ LATERAL_GAIT_IDS = {"stance_walk_left", "stance_walk_right"}
 # door_breaker_chain.md、door_breaker_finale.md 第 4 节）。行矢各式的射位换步、转身与跪起同样有单脚支撑期
 # （docs/animation-specs/PROGRESS-wayfarer.md C4、C9、C10）。袖手拳背摔转身、回身时右脚离地垫步，各有一段只有左脚着地
 # （docs/animation-specs/villager_shoulder_throw.md 第 3 节）。
-UNBALANCED_WINDOW_PREFIXES = ("dodge_", "technique_dash_", "door_breaker_cleave", "door_breaker_ram", "door_breaker_hook",
+UNBALANCED_WINDOW_PREFIXES = ("dodge_", "technique_dash_", "changbing_chuo_dianxi", "changbing_tiao_shudun", "changbing_chuo_suohou", "changbing_huishen_chema", "changbing_sao_tiedi", "changbing_lun", "changbing_chuo_huagan", "changbing_chuo_tabu", "changbing_chuo_huidian", "door_breaker_cleave", "door_breaker_ram", "door_breaker_hook",
                               "door_breaker_sweep", "door_breaker_close", "door_breaker_chain", "door_breaker_finale",
                               "peddler_", "wayfarer_", "evoker_earth_legs", "evoker_water_return",
                               "villager_shoulder_throw", "yunxi_wind_thrust", "yunxi_twin_pearls", "yunxi_shadow_return", "taiji_")
@@ -195,6 +195,15 @@ LOOK_LAYER_SYMMETRY_TOLERANCE_DEG = 0.05
 # piglin_sword_spring_back.md 第 5 节）；绕不声明。
 # 尸修尸毒的斜抓超过一次性动作上限（docs/animation-specs/undead_corpse_venom.md 第 5 节）。
 IMPACT_WINDOW_IDS = {"undead_corpse_venom",
+                     "changbing_chuo_dianxi", "changbing_chuo_dianxi_off",
+                     "changbing_tiao_shudun", "changbing_tiao_shudun_off",
+                     "changbing_chuo_suohou", "changbing_chuo_suohou_off",
+                     "changbing_huishen_chema", "changbing_huishen_chema_off",
+                     "changbing_sao_tiedi", "changbing_sao_tiedi_off",
+                     "changbing_lun", "changbing_lun_off",
+                     "changbing_chuo_huagan", "changbing_chuo_huagan_off",
+                     "changbing_chuo_tabu", "changbing_chuo_tabu_off",
+                     "changbing_chuo_huidian", "changbing_chuo_huidian_off",
                      "attack_main", "attack_off", "mine_main", "mine_off",
                      "door_breaker_knock", "door_breaker_knock_off", "door_breaker_cleave", "door_breaker_cleave_off",
                      "door_breaker_ram", "door_breaker_ram_off", "door_breaker_hook", "door_breaker_hook_off",

@@ -240,6 +240,15 @@ public record AnimationEntry(String id, String file, Mask mask, int priority, fl
                 "taiji_yutiao_longmen", "taiji_yutiao_longmen_off",
                 "taiji_wulong_jiaozhu", "taiji_wulong_jiaozhu_off",
                 "taiji_fengsao_meihua", "taiji_fengsao_meihua_off",
+                "changbing_chuo_huagan", "changbing_chuo_huagan_off",
+                "changbing_chuo_tabu", "changbing_chuo_tabu_off",
+                "changbing_chuo_huidian", "changbing_chuo_huidian_off",
+                "changbing_chuo_dianxi", "changbing_chuo_dianxi_off",
+                "changbing_tiao_shudun", "changbing_tiao_shudun_off",
+                "changbing_chuo_suohou", "changbing_chuo_suohou_off",
+                "changbing_huishen_chema", "changbing_huishen_chema_off",
+                "changbing_sao_tiedi", "changbing_sao_tiedi_off",
+                "changbing_lun", "changbing_lun_off",
                 "undead_corpse_venom").contains(id)) {
             throw new IllegalArgumentException("此动作不支持 impact_window: " + id);
         }

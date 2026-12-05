@@ -28,6 +28,39 @@ import org.junit.jupiter.api.Test;
  * 每次运行都把量出来的结果写到 build/swing-windows.json，改了动作以后照它更新索引。
  */
 class SwingWindowsContractTest {
+    /** A 批（batchA，第 21–50 部 A 批七部书）各式的剪辑：主手 ID → 量的部位。 */
+    private static final java.util.Map<String, List<String>> BATCH_A_PARTS = new java.util.LinkedHashMap<>();
+    private static final java.util.Map<String, List<String>> BATCH_A_OFF_PARTS = new java.util.LinkedHashMap<>();
+    private static final List<String> BATCH_A = new java.util.ArrayList<>();
+    static {
+        BATCH_A.add("changbing_chuo_dianxi");
+        BATCH_A_PARTS.put("changbing_chuo_dianxi", List.of("main"));
+        BATCH_A_OFF_PARTS.put("changbing_chuo_dianxi", List.of("off"));
+        BATCH_A.add("changbing_tiao_shudun");
+        BATCH_A_PARTS.put("changbing_tiao_shudun", List.of("main"));
+        BATCH_A_OFF_PARTS.put("changbing_tiao_shudun", List.of("off"));
+        BATCH_A.add("changbing_chuo_suohou");
+        BATCH_A_PARTS.put("changbing_chuo_suohou", List.of("main"));
+        BATCH_A_OFF_PARTS.put("changbing_chuo_suohou", List.of("off"));
+        BATCH_A.add("changbing_huishen_chema");
+        BATCH_A_PARTS.put("changbing_huishen_chema", List.of("main"));
+        BATCH_A_OFF_PARTS.put("changbing_huishen_chema", List.of("off"));
+        BATCH_A.add("changbing_sao_tiedi");
+        BATCH_A_PARTS.put("changbing_sao_tiedi", List.of("main"));
+        BATCH_A_OFF_PARTS.put("changbing_sao_tiedi", List.of("off"));
+        BATCH_A.add("changbing_lun");
+        BATCH_A_PARTS.put("changbing_lun", List.of("main"));
+        BATCH_A_OFF_PARTS.put("changbing_lun", List.of("off"));
+        BATCH_A.add("changbing_chuo_huagan");
+        BATCH_A_PARTS.put("changbing_chuo_huagan", List.of("main"));
+        BATCH_A_OFF_PARTS.put("changbing_chuo_huagan", List.of("off"));
+        BATCH_A.add("changbing_chuo_tabu");
+        BATCH_A_PARTS.put("changbing_chuo_tabu", List.of("main"));
+        BATCH_A_OFF_PARTS.put("changbing_chuo_tabu", List.of("off"));
+        BATCH_A.add("changbing_chuo_huidian");
+        BATCH_A_PARTS.put("changbing_chuo_huidian", List.of("main"));
+        BATCH_A_OFF_PARTS.put("changbing_chuo_huidian", List.of("off"));
+    }
     private static final double EXTENT_SPEED = 4;
     private static final double QUALIFY_SPEED = 6;
     private static final double HEAVY_SPEED = 12;
@@ -151,6 +184,11 @@ class SwingWindowsContractTest {
         }
         clips.put("wayfarer_bow_strike", List.of("main"));
         clips.put("wayfarer_bow_strike_off", List.of("off"));
+        // A 批（batchA）：每部书自己的剪辑，只在发力段量
+        for (String id : BATCH_A) {
+            clips.put(id, BATCH_A_PARTS.get(id));
+            clips.put(id + "_off", BATCH_A_OFF_PARTS.get(id));
+        }
         for (String kick : KICKS) {
             clips.put("peddler_" + kick, List.of("r_foot", "l_foot"));
         }
@@ -183,6 +221,9 @@ class SwingWindowsContractTest {
         List<Measured> found = new ArrayList<>();
         for (String part : parts) {
             var speeds = SwingProbe.speeds(entry, skeleton, part);
+            if (BATCH_A.contains(id.endsWith("_off") ? id.substring(0, id.length() - 4) : id)) {
+                keepStrikePhases(speeds, strikePhases(id), entry.blendIn());
+            }
             if (id.startsWith(SWORD_PREFIX) || id.startsWith("yunxi_") || id.startsWith("taiji_")) {
                 keepStrikePhases(speeds, strikePhases(id), entry.blendIn());
             }
