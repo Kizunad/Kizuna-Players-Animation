@@ -200,6 +200,26 @@ class SwingWindowsContractTest {
             clips.put("piglin_sword_" + move, List.of("main"));
             clips.put("piglin_sword_" + move + "_off", List.of("off"));
         }
+        for (String move : List.of("chuanwei", "yuebo", "dianshui", "tanwei",
+                "cigen", "pengjian", "fenwei", "juanye",
+                "tieshui", "huifeng", "baiwei", "chuansuo",
+                "hengzhou", "jiaolang", "chougao", "huishen",
+                "raozhuang")) {
+            clips.put("wj_" + move, List.of("main"));
+            clips.put("wj_" + move + "_off", List.of("off"));
+        }
+        for (String move : List.of("duanchui", "gouyan", "bengdi", "hengzhuang",
+                "puzhuang", "xuanzhen")) {
+            clips.put("chui_" + move, List.of("main"));
+            clips.put("chui_" + move + "_off", List.of("off"));
+        }
+        for (String move : List.of("xiepi", "houliao", "yexia", "dingpi",
+                "tiedi", "chantou", "pumo", "cebai",
+                "tuodao", "puliao", "fenliao", "xuansao",
+                "titiao", "fanpi", "beiliao")) {
+            clips.put("dao_" + move, List.of("main"));
+            clips.put("dao_" + move + "_off", List.of("off"));
+        }
         for (String move : List.of("wind_thrust", "moon_lift", "cloud_cleaver", "flash_parry",
                 "flash_parry_lower", "flash_parry_hit", "shadow_return", "twin_pearls")) {
             clips.put("yunxi_" + move, List.of("main"));
@@ -225,6 +245,15 @@ class SwingWindowsContractTest {
                 keepStrikePhases(speeds, strikePhases(id), entry.blendIn());
             }
             if (id.startsWith(SWORD_PREFIX) || id.startsWith("yunxi_") || id.startsWith("taiji_")) {
+                keepStrikePhases(speeds, strikePhases(id), entry.blendIn());
+            }
+            if (id.startsWith("dao_")) {
+                keepStrikePhases(speeds, strikePhases(id), entry.blendIn());
+            }
+            if (id.startsWith("chui_")) {
+                keepStrikePhases(speeds, strikePhases(id), entry.blendIn());
+            }
+            if (id.startsWith("wj_")) {
                 keepStrikePhases(speeds, strikePhases(id), entry.blendIn());
             }
             for (SwingProbe.Window window : SwingProbe.windows(speeds, EXTENT_SPEED)) {

@@ -14,6 +14,7 @@ import org.junit.platform.launcher.listeners.SummaryGeneratingListener;
 public final class EquipVisibilityClientRunner implements ClientModInitializer {
     private boolean finished;
     private final GuardReviewRecording recording = GuardReviewRecording.requested();
+    private final FamilyReviewRecording family = FamilyReviewRecording.requested();
 
     @Override
     public void onInitializeClient() {
@@ -23,6 +24,9 @@ public final class EquipVisibilityClientRunner implements ClientModInitializer {
                 return;
             }
             if (recording != null && !recording.tick(client)) {
+                return;
+            }
+            if (family != null && !family.tick(client)) {
                 return;
             }
             finished = true;
