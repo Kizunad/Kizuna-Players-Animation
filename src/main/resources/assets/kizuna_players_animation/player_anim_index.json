@@ -11231,6 +11231,534 @@
       "fpv": false
     },
     {
+      "id": "changbing_chuo",
+      "file": "animations/changbing_chuo.animation.json",
+      "mask": "full",
+      "priority": 24,
+      "blend_in": 0.1,
+      "blend_out": 0.25,
+      "fpv": false,
+      "upper_while_moving": true,
+      "hand": "main",
+      "phases": [
+        {
+          "id": "thrust",
+          "start": 0.2,
+          "end": 0.4,
+          "chain": [
+            "pelvis",
+            "waist",
+            "chest",
+            "r_upper_arm",
+            "r_forearm",
+            "r_hand"
+          ]
+        }
+      ],
+      "item_rotation": [
+        [
+          0,
+          [
+            0,
+            0,
+            0
+          ]
+        ],
+        [
+          0.75,
+          [
+            0,
+            0,
+            0
+          ]
+        ]
+      ],
+      "unbalanced_windows": [
+        [
+          0.025,
+          0.28
+        ],
+        [
+          0.435,
+          0.75
+        ]
+      ],
+      "impact_window": [
+        0.2,
+        0.4
+      ],
+      "swings": [
+        {
+          "start": 0.27,
+          "end": 0.35,
+          "part": "main",
+          "weight": "heavy"
+        }
+      ]
+    },
+    {
+      "id": "changbing_chuo_off",
+      "file": "animations/changbing_chuo_off.animation.json",
+      "mask": "full",
+      "priority": 24,
+      "blend_in": 0.1,
+      "blend_out": 0.25,
+      "fpv": false,
+      "upper_while_moving": true,
+      "hand": "off",
+      "phases": [
+        {
+          "id": "thrust",
+          "start": 0.2,
+          "end": 0.4,
+          "chain": [
+            "pelvis",
+            "waist",
+            "chest",
+            "l_upper_arm",
+            "l_forearm",
+            "l_hand"
+          ]
+        }
+      ],
+      "item_rotation": [
+        [
+          0,
+          [
+            0,
+            0,
+            0
+          ]
+        ],
+        [
+          0.75,
+          [
+            0,
+            0,
+            0
+          ]
+        ]
+      ],
+      "unbalanced_windows": [
+        [
+          0.025,
+          0.28
+        ],
+        [
+          0.435,
+          0.75
+        ]
+      ],
+      "impact_window": [
+        0.2,
+        0.4
+      ],
+      "swings": [
+        {
+          "start": 0.27,
+          "end": 0.35,
+          "part": "off",
+          "weight": "heavy"
+        }
+      ]
+    },
+    {
+      "id": "changbing_sao",
+      "file": "animations/changbing_sao.animation.json",
+      "mask": "full",
+      "priority": 24,
+      "blend_in": 0.1,
+      "blend_out": 0.25,
+      "fpv": false,
+      "upper_while_moving": true,
+      "hand": "main",
+      "phases": [
+        {
+          "id": "thrust",
+          "start": 0.3,
+          "end": 0.55,
+          "chain": [
+            "pelvis",
+            "waist",
+            "chest",
+            "r_upper_arm",
+            "r_forearm",
+            "r_hand"
+          ]
+        }
+      ],
+      "item_rotation": [
+        [
+          0,
+          [
+            0,
+            0,
+            0
+          ]
+        ],
+        [
+          0.95,
+          [
+            0,
+            0,
+            0
+          ]
+        ]
+      ],
+      "unbalanced_windows": [
+        [
+          0.025,
+          0.4
+        ],
+        [
+          0.585,
+          0.95
+        ]
+      ],
+      "impact_window": [
+        0.3,
+        0.55
+      ],
+      "swings": [
+        {
+          "start": 0.37,
+          "end": 0.52,
+          "part": "main",
+          "weight": "heavy"
+        }
+      ]
+    },
+    {
+      "id": "changbing_sao_off",
+      "file": "animations/changbing_sao_off.animation.json",
+      "mask": "full",
+      "priority": 24,
+      "blend_in": 0.1,
+      "blend_out": 0.25,
+      "fpv": false,
+      "upper_while_moving": true,
+      "hand": "off",
+      "phases": [
+        {
+          "id": "thrust",
+          "start": 0.3,
+          "end": 0.55,
+          "chain": [
+            "pelvis",
+            "waist",
+            "chest",
+            "l_upper_arm",
+            "l_forearm",
+            "l_hand"
+          ]
+        }
+      ],
+      "item_rotation": [
+        [
+          0,
+          [
+            0,
+            0,
+            0
+          ]
+        ],
+        [
+          0.95,
+          [
+            0,
+            0,
+            0
+          ]
+        ]
+      ],
+      "unbalanced_windows": [
+        [
+          0.025,
+          0.4
+        ],
+        [
+          0.585,
+          0.95
+        ]
+      ],
+      "impact_window": [
+        0.3,
+        0.55
+      ],
+      "swings": [
+        {
+          "start": 0.37,
+          "end": 0.52,
+          "part": "off",
+          "weight": "heavy"
+        }
+      ]
+    },
+    {
+      "id": "changbing_tiao",
+      "file": "animations/changbing_tiao.animation.json",
+      "mask": "full",
+      "priority": 24,
+      "blend_in": 0.1,
+      "blend_out": 0.25,
+      "fpv": false,
+      "upper_while_moving": true,
+      "hand": "main",
+      "phases": [
+        {
+          "id": "thrust",
+          "start": 0.1833,
+          "end": 0.35,
+          "chain": [
+            "pelvis",
+            "waist",
+            "chest",
+            "r_upper_arm",
+            "r_forearm",
+            "r_hand"
+          ]
+        }
+      ],
+      "item_rotation": [
+        [
+          0,
+          [
+            0,
+            0,
+            0
+          ]
+        ],
+        [
+          0.7,
+          [
+            0,
+            0,
+            0
+          ]
+        ]
+      ],
+      "unbalanced_windows": [
+        [
+          0.025,
+          0.2499
+        ],
+        [
+          0.385,
+          0.7
+        ]
+      ],
+      "impact_window": [
+        0.1833,
+        0.35
+      ],
+      "swings": [
+        {
+          "start": 0.23,
+          "end": 0.32,
+          "part": "main",
+          "weight": "heavy"
+        }
+      ]
+    },
+    {
+      "id": "changbing_tiao_off",
+      "file": "animations/changbing_tiao_off.animation.json",
+      "mask": "full",
+      "priority": 24,
+      "blend_in": 0.1,
+      "blend_out": 0.25,
+      "fpv": false,
+      "upper_while_moving": true,
+      "hand": "off",
+      "phases": [
+        {
+          "id": "thrust",
+          "start": 0.1833,
+          "end": 0.35,
+          "chain": [
+            "pelvis",
+            "waist",
+            "chest",
+            "l_upper_arm",
+            "l_forearm",
+            "l_hand"
+          ]
+        }
+      ],
+      "item_rotation": [
+        [
+          0,
+          [
+            0,
+            0,
+            0
+          ]
+        ],
+        [
+          0.7,
+          [
+            0,
+            0,
+            0
+          ]
+        ]
+      ],
+      "unbalanced_windows": [
+        [
+          0.025,
+          0.2499
+        ],
+        [
+          0.385,
+          0.7
+        ]
+      ],
+      "impact_window": [
+        0.1833,
+        0.35
+      ],
+      "swings": [
+        {
+          "start": 0.23,
+          "end": 0.32,
+          "part": "off",
+          "weight": "heavy"
+        }
+      ]
+    },
+    {
+      "id": "changbing_huishen",
+      "file": "animations/changbing_huishen.animation.json",
+      "mask": "full",
+      "priority": 24,
+      "blend_in": 0.1,
+      "blend_out": 0.25,
+      "fpv": false,
+      "upper_while_moving": true,
+      "hand": "main",
+      "phases": [
+        {
+          "id": "thrust",
+          "start": 0.2833,
+          "end": 0.5,
+          "chain": [
+            "pelvis",
+            "waist",
+            "chest",
+            "r_upper_arm",
+            "r_forearm",
+            "r_hand"
+          ]
+        }
+      ],
+      "item_rotation": [
+        [
+          0,
+          [
+            0,
+            0,
+            0
+          ]
+        ],
+        [
+          0.9,
+          [
+            0,
+            0,
+            0
+          ]
+        ]
+      ],
+      "unbalanced_windows": [
+        [
+          0.025,
+          0.3699
+        ],
+        [
+          0.535,
+          0.9
+        ]
+      ],
+      "impact_window": [
+        0.2833,
+        0.5
+      ],
+      "swings": [
+        {
+          "start": 0.35,
+          "end": 0.47,
+          "part": "main",
+          "weight": "heavy"
+        }
+      ]
+    },
+    {
+      "id": "changbing_huishen_off",
+      "file": "animations/changbing_huishen_off.animation.json",
+      "mask": "full",
+      "priority": 24,
+      "blend_in": 0.1,
+      "blend_out": 0.25,
+      "fpv": false,
+      "upper_while_moving": true,
+      "hand": "off",
+      "phases": [
+        {
+          "id": "thrust",
+          "start": 0.2833,
+          "end": 0.5,
+          "chain": [
+            "pelvis",
+            "waist",
+            "chest",
+            "l_upper_arm",
+            "l_forearm",
+            "l_hand"
+          ]
+        }
+      ],
+      "item_rotation": [
+        [
+          0,
+          [
+            0,
+            0,
+            0
+          ]
+        ],
+        [
+          0.9,
+          [
+            0,
+            0,
+            0
+          ]
+        ]
+      ],
+      "unbalanced_windows": [
+        [
+          0.025,
+          0.3699
+        ],
+        [
+          0.535,
+          0.9
+        ]
+      ],
+      "impact_window": [
+        0.2833,
+        0.5
+      ],
+      "swings": [
+        {
+          "start": 0.35,
+          "end": 0.47,
+          "part": "off",
+          "weight": "heavy"
+        }
+      ]
+    },
+    {
       "id": "witch_imbibe",
       "file": "animations/witch_imbibe.animation.json",
       "mask": "full",
@@ -12861,6 +13389,1062 @@
           1.8,
           2.1
         ]
+      ]
+    },
+    {
+      "id": "quanjiao_zhiquan",
+      "file": "animations/quanjiao_zhiquan.animation.json",
+      "mask": "full",
+      "priority": 24,
+      "blend_in": 0.1,
+      "blend_out": 0.25,
+      "fpv": false,
+      "upper_while_moving": true,
+      "hand": "main",
+      "phases": [
+        {
+          "id": "thrust",
+          "start": 0.1333,
+          "end": 0.3,
+          "chain": [
+            "pelvis",
+            "waist",
+            "chest",
+            "r_upper_arm",
+            "r_forearm",
+            "r_hand"
+          ]
+        }
+      ],
+      "unbalanced_windows": [
+        [
+          0.025,
+          0.1999
+        ],
+        [
+          0.335,
+          0.6833
+        ]
+      ],
+      "impact_window": [
+        0.1333,
+        0.3
+      ],
+      "swings": [
+        {
+          "start": 0.18,
+          "end": 0.25,
+          "part": "r_hand",
+          "weight": "heavy"
+        }
+      ]
+    },
+    {
+      "id": "quanjiao_zhiquan_off",
+      "file": "animations/quanjiao_zhiquan_off.animation.json",
+      "mask": "full",
+      "priority": 24,
+      "blend_in": 0.1,
+      "blend_out": 0.25,
+      "fpv": false,
+      "upper_while_moving": true,
+      "hand": "off",
+      "phases": [
+        {
+          "id": "thrust",
+          "start": 0.1333,
+          "end": 0.3,
+          "chain": [
+            "pelvis",
+            "waist",
+            "chest",
+            "l_upper_arm",
+            "l_forearm",
+            "l_hand"
+          ]
+        }
+      ],
+      "unbalanced_windows": [
+        [
+          0.025,
+          0.1999
+        ],
+        [
+          0.335,
+          0.6833
+        ]
+      ],
+      "impact_window": [
+        0.1333,
+        0.3
+      ],
+      "swings": [
+        {
+          "start": 0.18,
+          "end": 0.25,
+          "part": "l_hand",
+          "weight": "heavy"
+        }
+      ]
+    },
+    {
+      "id": "quanjiao_baiquan",
+      "file": "animations/quanjiao_baiquan.animation.json",
+      "mask": "full",
+      "priority": 24,
+      "blend_in": 0.1,
+      "blend_out": 0.25,
+      "fpv": false,
+      "upper_while_moving": true,
+      "hand": "main",
+      "phases": [
+        {
+          "id": "thrust",
+          "start": 0.2,
+          "end": 0.3667,
+          "chain": [
+            "pelvis",
+            "waist",
+            "chest",
+            "r_upper_arm",
+            "r_forearm",
+            "r_hand"
+          ]
+        }
+      ],
+      "unbalanced_windows": [
+        [
+          0.025,
+          0.2666
+        ],
+        [
+          0.4017,
+          0.7
+        ]
+      ],
+      "impact_window": [
+        0.2,
+        0.3667
+      ],
+      "swings": [
+        {
+          "start": 0.25,
+          "end": 0.32,
+          "part": "r_hand",
+          "weight": "heavy"
+        }
+      ]
+    },
+    {
+      "id": "quanjiao_baiquan_off",
+      "file": "animations/quanjiao_baiquan_off.animation.json",
+      "mask": "full",
+      "priority": 24,
+      "blend_in": 0.1,
+      "blend_out": 0.25,
+      "fpv": false,
+      "upper_while_moving": true,
+      "hand": "off",
+      "phases": [
+        {
+          "id": "thrust",
+          "start": 0.2,
+          "end": 0.3667,
+          "chain": [
+            "pelvis",
+            "waist",
+            "chest",
+            "l_upper_arm",
+            "l_forearm",
+            "l_hand"
+          ]
+        }
+      ],
+      "unbalanced_windows": [
+        [
+          0.025,
+          0.2666
+        ],
+        [
+          0.4017,
+          0.7
+        ]
+      ],
+      "impact_window": [
+        0.2,
+        0.3667
+      ],
+      "swings": [
+        {
+          "start": 0.25,
+          "end": 0.32,
+          "part": "l_hand",
+          "weight": "heavy"
+        }
+      ]
+    },
+    {
+      "id": "quanjiao_shanggou",
+      "file": "animations/quanjiao_shanggou.animation.json",
+      "mask": "full",
+      "priority": 24,
+      "blend_in": 0.1,
+      "blend_out": 0.25,
+      "fpv": false,
+      "upper_while_moving": true,
+      "hand": "main",
+      "phases": [
+        {
+          "id": "thrust",
+          "start": 0.1666,
+          "end": 0.3333,
+          "chain": [
+            "pelvis",
+            "waist",
+            "chest",
+            "r_upper_arm",
+            "r_forearm",
+            "r_hand"
+          ]
+        }
+      ],
+      "unbalanced_windows": [
+        [
+          0.025,
+          0.2332
+        ],
+        [
+          0.3683,
+          0.6833
+        ]
+      ],
+      "impact_window": [
+        0.1666,
+        0.3333
+      ]
+    },
+    {
+      "id": "quanjiao_shanggou_off",
+      "file": "animations/quanjiao_shanggou_off.animation.json",
+      "mask": "full",
+      "priority": 24,
+      "blend_in": 0.1,
+      "blend_out": 0.25,
+      "fpv": false,
+      "upper_while_moving": true,
+      "hand": "off",
+      "phases": [
+        {
+          "id": "thrust",
+          "start": 0.1666,
+          "end": 0.3333,
+          "chain": [
+            "pelvis",
+            "waist",
+            "chest",
+            "l_upper_arm",
+            "l_forearm",
+            "l_hand"
+          ]
+        }
+      ],
+      "unbalanced_windows": [
+        [
+          0.025,
+          0.2332
+        ],
+        [
+          0.3683,
+          0.6833
+        ]
+      ],
+      "impact_window": [
+        0.1666,
+        0.3333
+      ]
+    },
+    {
+      "id": "quanjiao_tuizhang",
+      "file": "animations/quanjiao_tuizhang.animation.json",
+      "mask": "full",
+      "priority": 24,
+      "blend_in": 0.1,
+      "blend_out": 0.25,
+      "fpv": false,
+      "upper_while_moving": true,
+      "hand": "main",
+      "phases": [
+        {
+          "id": "thrust",
+          "start": 0.1667,
+          "end": 0.4167,
+          "chain": [
+            "pelvis",
+            "waist",
+            "chest",
+            "r_upper_arm",
+            "r_forearm",
+            "r_hand"
+          ]
+        }
+      ],
+      "unbalanced_windows": [
+        [
+          0.025,
+          0.2667
+        ],
+        [
+          0.4517,
+          0.9167
+        ]
+      ],
+      "impact_window": [
+        0.1667,
+        0.4167
+      ],
+      "swings": [
+        {
+          "start": 0.27,
+          "end": 0.35,
+          "part": "r_hand",
+          "weight": "light"
+        }
+      ]
+    },
+    {
+      "id": "quanjiao_tuizhang_off",
+      "file": "animations/quanjiao_tuizhang_off.animation.json",
+      "mask": "full",
+      "priority": 24,
+      "blend_in": 0.1,
+      "blend_out": 0.25,
+      "fpv": false,
+      "upper_while_moving": true,
+      "hand": "off",
+      "phases": [
+        {
+          "id": "thrust",
+          "start": 0.1667,
+          "end": 0.4167,
+          "chain": [
+            "pelvis",
+            "waist",
+            "chest",
+            "l_upper_arm",
+            "l_forearm",
+            "l_hand"
+          ]
+        }
+      ],
+      "unbalanced_windows": [
+        [
+          0.025,
+          0.2667
+        ],
+        [
+          0.4517,
+          0.9167
+        ]
+      ],
+      "impact_window": [
+        0.1667,
+        0.4167
+      ],
+      "swings": [
+        {
+          "start": 0.27,
+          "end": 0.35,
+          "part": "l_hand",
+          "weight": "light"
+        }
+      ]
+    },
+    {
+      "id": "quanjiao_pizhang",
+      "file": "animations/quanjiao_pizhang.animation.json",
+      "mask": "full",
+      "priority": 24,
+      "blend_in": 0.1,
+      "blend_out": 0.25,
+      "fpv": false,
+      "upper_while_moving": true,
+      "hand": "main",
+      "phases": [
+        {
+          "id": "thrust",
+          "start": 0.3,
+          "end": 0.4667,
+          "chain": [
+            "pelvis",
+            "waist",
+            "chest",
+            "r_upper_arm",
+            "r_forearm",
+            "r_hand"
+          ]
+        }
+      ],
+      "unbalanced_windows": [
+        [
+          0.025,
+          0.3666
+        ],
+        [
+          0.5017,
+          0.8667
+        ]
+      ],
+      "impact_window": [
+        0.3,
+        0.4667
+      ],
+      "swings": [
+        {
+          "start": 0.35,
+          "end": 0.42,
+          "part": "r_hand",
+          "weight": "heavy"
+        }
+      ]
+    },
+    {
+      "id": "quanjiao_pizhang_off",
+      "file": "animations/quanjiao_pizhang_off.animation.json",
+      "mask": "full",
+      "priority": 24,
+      "blend_in": 0.1,
+      "blend_out": 0.25,
+      "fpv": false,
+      "upper_while_moving": true,
+      "hand": "off",
+      "phases": [
+        {
+          "id": "thrust",
+          "start": 0.3,
+          "end": 0.4667,
+          "chain": [
+            "pelvis",
+            "waist",
+            "chest",
+            "l_upper_arm",
+            "l_forearm",
+            "l_hand"
+          ]
+        }
+      ],
+      "unbalanced_windows": [
+        [
+          0.025,
+          0.3666
+        ],
+        [
+          0.5017,
+          0.8667
+        ]
+      ],
+      "impact_window": [
+        0.3,
+        0.4667
+      ],
+      "swings": [
+        {
+          "start": 0.35,
+          "end": 0.42,
+          "part": "l_hand",
+          "weight": "heavy"
+        }
+      ]
+    },
+    {
+      "id": "quanjiao_zhouji",
+      "file": "animations/quanjiao_zhouji.animation.json",
+      "mask": "full",
+      "priority": 24,
+      "blend_in": 0.1,
+      "blend_out": 0.25,
+      "fpv": false,
+      "upper_while_moving": true,
+      "hand": "main",
+      "phases": [
+        {
+          "id": "thrust",
+          "start": 0.15,
+          "end": 0.2833,
+          "chain": [
+            "pelvis",
+            "waist",
+            "chest",
+            "r_upper_arm",
+            "r_forearm",
+            "r_hand"
+          ]
+        }
+      ],
+      "unbalanced_windows": [
+        [
+          0.025,
+          0.2033
+        ],
+        [
+          0.3183,
+          0.6
+        ]
+      ],
+      "impact_window": [
+        0.15,
+        0.2833
+      ],
+      "swings": [
+        {
+          "start": 0.18,
+          "end": 0.25,
+          "part": "r_hand",
+          "weight": "heavy"
+        }
+      ]
+    },
+    {
+      "id": "quanjiao_zhouji_off",
+      "file": "animations/quanjiao_zhouji_off.animation.json",
+      "mask": "full",
+      "priority": 24,
+      "blend_in": 0.1,
+      "blend_out": 0.25,
+      "fpv": false,
+      "upper_while_moving": true,
+      "hand": "off",
+      "phases": [
+        {
+          "id": "thrust",
+          "start": 0.15,
+          "end": 0.2833,
+          "chain": [
+            "pelvis",
+            "waist",
+            "chest",
+            "l_upper_arm",
+            "l_forearm",
+            "l_hand"
+          ]
+        }
+      ],
+      "unbalanced_windows": [
+        [
+          0.025,
+          0.2033
+        ],
+        [
+          0.3183,
+          0.6
+        ]
+      ],
+      "impact_window": [
+        0.15,
+        0.2833
+      ],
+      "swings": [
+        {
+          "start": 0.18,
+          "end": 0.25,
+          "part": "l_hand",
+          "weight": "heavy"
+        }
+      ]
+    },
+    {
+      "id": "quanjiao_zhua",
+      "file": "animations/quanjiao_zhua.animation.json",
+      "mask": "full",
+      "priority": 24,
+      "blend_in": 0.1,
+      "blend_out": 0.25,
+      "fpv": false,
+      "upper_while_moving": true,
+      "hand": "main",
+      "phases": [
+        {
+          "id": "thrust",
+          "start": 0.1667,
+          "end": 0.3167,
+          "chain": [
+            "pelvis",
+            "waist",
+            "chest",
+            "r_upper_arm",
+            "r_forearm",
+            "r_hand"
+          ]
+        }
+      ],
+      "unbalanced_windows": [
+        [
+          0.025,
+          0.2267
+        ],
+        [
+          0.3517,
+          0.7
+        ]
+      ],
+      "impact_window": [
+        0.1667,
+        0.3167
+      ]
+    },
+    {
+      "id": "quanjiao_zhua_off",
+      "file": "animations/quanjiao_zhua_off.animation.json",
+      "mask": "full",
+      "priority": 24,
+      "blend_in": 0.1,
+      "blend_out": 0.25,
+      "fpv": false,
+      "upper_while_moving": true,
+      "hand": "off",
+      "phases": [
+        {
+          "id": "thrust",
+          "start": 0.1667,
+          "end": 0.3167,
+          "chain": [
+            "pelvis",
+            "waist",
+            "chest",
+            "l_upper_arm",
+            "l_forearm",
+            "l_hand"
+          ]
+        }
+      ],
+      "unbalanced_windows": [
+        [
+          0.025,
+          0.2267
+        ],
+        [
+          0.3517,
+          0.7
+        ]
+      ],
+      "impact_window": [
+        0.1667,
+        0.3167
+      ]
+    },
+    {
+      "id": "quanjiao_dian",
+      "file": "animations/quanjiao_dian.animation.json",
+      "mask": "full",
+      "priority": 24,
+      "blend_in": 0.1,
+      "blend_out": 0.25,
+      "fpv": false,
+      "upper_while_moving": true,
+      "hand": "main",
+      "phases": [
+        {
+          "id": "thrust",
+          "start": 0.1333,
+          "end": 0.3,
+          "chain": [
+            "pelvis",
+            "waist",
+            "chest",
+            "r_upper_arm",
+            "r_forearm",
+            "r_hand"
+          ]
+        }
+      ],
+      "unbalanced_windows": [
+        [
+          0.025,
+          0.1999
+        ],
+        [
+          0.335,
+          0.6667
+        ]
+      ],
+      "impact_window": [
+        0.1333,
+        0.3
+      ]
+    },
+    {
+      "id": "quanjiao_dian_off",
+      "file": "animations/quanjiao_dian_off.animation.json",
+      "mask": "full",
+      "priority": 24,
+      "blend_in": 0.1,
+      "blend_out": 0.25,
+      "fpv": false,
+      "upper_while_moving": true,
+      "hand": "off",
+      "phases": [
+        {
+          "id": "thrust",
+          "start": 0.1333,
+          "end": 0.3,
+          "chain": [
+            "pelvis",
+            "waist",
+            "chest",
+            "l_upper_arm",
+            "l_forearm",
+            "l_hand"
+          ]
+        }
+      ],
+      "unbalanced_windows": [
+        [
+          0.025,
+          0.1999
+        ],
+        [
+          0.335,
+          0.6667
+        ]
+      ],
+      "impact_window": [
+        0.1333,
+        0.3
+      ]
+    },
+    {
+      "id": "quanjiao_xizhuang",
+      "file": "animations/quanjiao_xizhuang.animation.json",
+      "mask": "full",
+      "priority": 24,
+      "blend_in": 0.1,
+      "blend_out": 0.25,
+      "fpv": false,
+      "hand": "main",
+      "phases": [
+        {
+          "id": "thrust",
+          "start": 0.3334,
+          "end": 0.5167,
+          "chain": [
+            "pelvis",
+            "r_thigh",
+            "r_shin"
+          ]
+        }
+      ],
+      "unbalanced_windows": [
+        [
+          0.025,
+          0.4067
+        ],
+        [
+          0.5517,
+          1.05
+        ]
+      ],
+      "impact_window": [
+        0.3334,
+        0.5167
+      ]
+    },
+    {
+      "id": "quanjiao_xizhuang_off",
+      "file": "animations/quanjiao_xizhuang_off.animation.json",
+      "mask": "full",
+      "priority": 24,
+      "blend_in": 0.1,
+      "blend_out": 0.25,
+      "fpv": false,
+      "hand": "off",
+      "phases": [
+        {
+          "id": "thrust",
+          "start": 0.3334,
+          "end": 0.5167,
+          "chain": [
+            "pelvis",
+            "l_thigh",
+            "l_shin"
+          ]
+        }
+      ],
+      "unbalanced_windows": [
+        [
+          0.025,
+          0.4067
+        ],
+        [
+          0.5517,
+          1.05
+        ]
+      ],
+      "impact_window": [
+        0.3334,
+        0.5167
+      ]
+    },
+    {
+      "id": "quanjiao_qiandeng",
+      "file": "animations/quanjiao_qiandeng.animation.json",
+      "mask": "full",
+      "priority": 24,
+      "blend_in": 0.1,
+      "blend_out": 0.25,
+      "fpv": false,
+      "hand": "main",
+      "phases": [
+        {
+          "id": "thrust",
+          "start": 0.2667,
+          "end": 0.4667,
+          "chain": [
+            "pelvis",
+            "r_thigh",
+            "r_shin"
+          ]
+        }
+      ],
+      "unbalanced_windows": [
+        [
+          0.025,
+          0.3467
+        ],
+        [
+          0.5017,
+          1.15
+        ]
+      ],
+      "impact_window": [
+        0.2667,
+        0.4667
+      ],
+      "swings": [
+        {
+          "start": 0.35,
+          "end": 0.45,
+          "part": "r_foot",
+          "weight": "light"
+        }
+      ]
+    },
+    {
+      "id": "quanjiao_qiandeng_off",
+      "file": "animations/quanjiao_qiandeng_off.animation.json",
+      "mask": "full",
+      "priority": 24,
+      "blend_in": 0.1,
+      "blend_out": 0.25,
+      "fpv": false,
+      "hand": "off",
+      "phases": [
+        {
+          "id": "thrust",
+          "start": 0.2667,
+          "end": 0.4667,
+          "chain": [
+            "pelvis",
+            "l_thigh",
+            "l_shin"
+          ]
+        }
+      ],
+      "unbalanced_windows": [
+        [
+          0.025,
+          0.3467
+        ],
+        [
+          0.5017,
+          1.15
+        ]
+      ],
+      "impact_window": [
+        0.2667,
+        0.4667
+      ],
+      "swings": [
+        {
+          "start": 0.35,
+          "end": 0.45,
+          "part": "l_foot",
+          "weight": "light"
+        }
+      ]
+    },
+    {
+      "id": "quanjiao_cechuai",
+      "file": "animations/quanjiao_cechuai.animation.json",
+      "mask": "full",
+      "priority": 24,
+      "blend_in": 0.1,
+      "blend_out": 0.25,
+      "fpv": false,
+      "hand": "main",
+      "phases": [
+        {
+          "id": "thrust",
+          "start": 0.3167,
+          "end": 0.5167,
+          "chain": [
+            "pelvis",
+            "r_thigh",
+            "r_shin"
+          ]
+        }
+      ],
+      "unbalanced_windows": [
+        [
+          0.025,
+          0.3967
+        ],
+        [
+          0.5517,
+          1.25
+        ]
+      ],
+      "impact_window": [
+        0.3167,
+        0.5167
+      ],
+      "swings": [
+        {
+          "start": 0.4,
+          "end": 0.48,
+          "part": "r_foot",
+          "weight": "heavy"
+        }
+      ]
+    },
+    {
+      "id": "quanjiao_cechuai_off",
+      "file": "animations/quanjiao_cechuai_off.animation.json",
+      "mask": "full",
+      "priority": 24,
+      "blend_in": 0.1,
+      "blend_out": 0.25,
+      "fpv": false,
+      "hand": "off",
+      "phases": [
+        {
+          "id": "thrust",
+          "start": 0.3167,
+          "end": 0.5167,
+          "chain": [
+            "pelvis",
+            "l_thigh",
+            "l_shin"
+          ]
+        }
+      ],
+      "unbalanced_windows": [
+        [
+          0.025,
+          0.3967
+        ],
+        [
+          0.5517,
+          1.25
+        ]
+      ],
+      "impact_window": [
+        0.3167,
+        0.5167
+      ],
+      "swings": [
+        {
+          "start": 0.4,
+          "end": 0.48,
+          "part": "l_foot",
+          "weight": "heavy"
+        }
+      ]
+    },
+    {
+      "id": "quanjiao_saotui",
+      "file": "animations/quanjiao_saotui.animation.json",
+      "mask": "full",
+      "priority": 24,
+      "blend_in": 0.1,
+      "blend_out": 0.25,
+      "fpv": false,
+      "hand": "main",
+      "phases": [
+        {
+          "id": "thrust",
+          "start": 0.5833,
+          "end": 0.8,
+          "chain": [
+            "pelvis",
+            "r_thigh",
+            "r_shin"
+          ]
+        }
+      ],
+      "unbalanced_windows": [
+        [
+          0.025,
+          0.6699
+        ],
+        [
+          0.835,
+          1.55
+        ]
+      ],
+      "impact_window": [
+        0.5833,
+        0.8
+      ],
+      "swings": [
+        {
+          "start": 0.67,
+          "end": 0.78,
+          "part": "r_foot",
+          "weight": "heavy"
+        }
+      ]
+    },
+    {
+      "id": "quanjiao_saotui_off",
+      "file": "animations/quanjiao_saotui_off.animation.json",
+      "mask": "full",
+      "priority": 24,
+      "blend_in": 0.1,
+      "blend_out": 0.25,
+      "fpv": false,
+      "hand": "off",
+      "phases": [
+        {
+          "id": "thrust",
+          "start": 0.5833,
+          "end": 0.8,
+          "chain": [
+            "pelvis",
+            "l_thigh",
+            "l_shin"
+          ]
+        }
+      ],
+      "unbalanced_windows": [
+        [
+          0.025,
+          0.6699
+        ],
+        [
+          0.835,
+          1.55
+        ]
+      ],
+      "impact_window": [
+        0.5833,
+        0.8
+      ],
+      "swings": [
+        {
+          "start": 0.67,
+          "end": 0.78,
+          "part": "l_foot",
+          "weight": "heavy"
+        }
       ]
     },
     {

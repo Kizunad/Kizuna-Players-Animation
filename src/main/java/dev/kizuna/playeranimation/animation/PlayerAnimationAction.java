@@ -133,6 +133,14 @@ public enum PlayerAnimationAction {
     /** 万门一斩（docs/animation-specs/door_breaker_finale.md）：双手叠握荡斧、竖斧蹲蓄、起跳、落地竖劈、折身喘气，7.05 秒；1.20 秒前荡轻击、2.90 秒落地竖劈击中。 */
     DOOR_BREAKER_FINALE("door_breaker_finale", 141),
     DOOR_BREAKER_FINALE_OFF("door_breaker_finale_off", 141),
+    CHANGBING_CHUO("changbing_chuo", 15),
+    CHANGBING_CHUO_OFF("changbing_chuo_off", 15),
+    CHANGBING_SAO("changbing_sao", 19),
+    CHANGBING_SAO_OFF("changbing_sao_off", 19),
+    CHANGBING_TIAO("changbing_tiao", 14),
+    CHANGBING_TIAO_OFF("changbing_tiao_off", 14),
+    CHANGBING_HUISHEN("changbing_huishen", 18),
+    CHANGBING_HUISHEN_OFF("changbing_huishen_off", 18),
     // 千里腿九式与蹲马步（docs/animation-specs/PROGRESS-peddler.md）：宿主起手时按真实时间播放，承接时用 start_tick
     // 前推到承接入口；整段全身，不分主副手（左主手由运行时整段镜像）。
     /** 弹腿：后坐提膝、小腿弹出又收回，3.0 秒；1.05 秒击中。 */
@@ -358,6 +366,30 @@ public enum PlayerAnimationAction {
     /** 袖手拳中卷：寸劲（拳贴着对方，全身一抖，hit 1.45）、缠腕（刁腕 grab 0.90，两拧 hit 1.40、2.10，松手 release 2.50）。 */
     VILLAGER_INCH_POWER("villager_inch_power", 80),
     VILLAGER_WRIST_LOCK("villager_wrist_lock", 100),
+    QUANJIAO_ZHIQUAN("quanjiao_zhiquan", 14),
+    QUANJIAO_ZHIQUAN_OFF("quanjiao_zhiquan_off", 14),
+    QUANJIAO_BAIQUAN("quanjiao_baiquan", 14),
+    QUANJIAO_BAIQUAN_OFF("quanjiao_baiquan_off", 14),
+    QUANJIAO_SHANGGOU("quanjiao_shanggou", 14),
+    QUANJIAO_SHANGGOU_OFF("quanjiao_shanggou_off", 14),
+    QUANJIAO_TUIZHANG("quanjiao_tuizhang", 19),
+    QUANJIAO_TUIZHANG_OFF("quanjiao_tuizhang_off", 19),
+    QUANJIAO_PIZHANG("quanjiao_pizhang", 18),
+    QUANJIAO_PIZHANG_OFF("quanjiao_pizhang_off", 18),
+    QUANJIAO_ZHOUJI("quanjiao_zhouji", 12),
+    QUANJIAO_ZHOUJI_OFF("quanjiao_zhouji_off", 12),
+    QUANJIAO_ZHUA("quanjiao_zhua", 14),
+    QUANJIAO_ZHUA_OFF("quanjiao_zhua_off", 14),
+    QUANJIAO_DIAN("quanjiao_dian", 14),
+    QUANJIAO_DIAN_OFF("quanjiao_dian_off", 14),
+    QUANJIAO_XIZHUANG("quanjiao_xizhuang", 21),
+    QUANJIAO_XIZHUANG_OFF("quanjiao_xizhuang_off", 21),
+    QUANJIAO_QIANDENG("quanjiao_qiandeng", 23),
+    QUANJIAO_QIANDENG_OFF("quanjiao_qiandeng_off", 23),
+    QUANJIAO_CECHUAI("quanjiao_cechuai", 25),
+    QUANJIAO_CECHUAI_OFF("quanjiao_cechuai_off", 25),
+    QUANJIAO_SAOTUI("quanjiao_saotui", 31),
+    QUANJIAO_SAOTUI_OFF("quanjiao_saotui_off", 31),
     /**
      * 流金剑上卷（docs/animation-specs/piglin_sword_*.md）：绕（拧身绕剑一刺，hit 0.35）、抖（三点头、躯干、腿，hit 0.30、0.40、0.50）、
      * 弹（只接被挡：剑被弹回、翻腕、反手横斩向前，hit 0.25）。剑在主手播主手版，在副手播 _off 版；静止架势上整段全身，

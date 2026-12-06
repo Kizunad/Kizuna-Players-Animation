@@ -196,6 +196,30 @@ class SwingWindowsContractTest {
         for (String move : FIST_MOVES) {
             clips.put("villager_" + move, List.of("r_hand", "l_hand"));
         }
+        clips.put("quanjiao_zhiquan", List.of("r_hand"));
+        clips.put("quanjiao_zhiquan_off", List.of("l_hand"));
+        clips.put("quanjiao_baiquan", List.of("r_hand"));
+        clips.put("quanjiao_baiquan_off", List.of("l_hand"));
+        clips.put("quanjiao_shanggou", List.of("r_hand"));
+        clips.put("quanjiao_shanggou_off", List.of("l_hand"));
+        clips.put("quanjiao_tuizhang", List.of("r_hand"));
+        clips.put("quanjiao_tuizhang_off", List.of("l_hand"));
+        clips.put("quanjiao_pizhang", List.of("r_hand"));
+        clips.put("quanjiao_pizhang_off", List.of("l_hand"));
+        clips.put("quanjiao_zhouji", List.of("r_hand"));
+        clips.put("quanjiao_zhouji_off", List.of("l_hand"));
+        clips.put("quanjiao_zhua", List.of("r_hand"));
+        clips.put("quanjiao_zhua_off", List.of("l_hand"));
+        clips.put("quanjiao_dian", List.of("r_hand"));
+        clips.put("quanjiao_dian_off", List.of("l_hand"));
+        clips.put("quanjiao_xizhuang", List.of("r_foot"));
+        clips.put("quanjiao_xizhuang_off", List.of("l_foot"));
+        clips.put("quanjiao_qiandeng", List.of("r_foot"));
+        clips.put("quanjiao_qiandeng_off", List.of("l_foot"));
+        clips.put("quanjiao_cechuai", List.of("r_foot"));
+        clips.put("quanjiao_cechuai_off", List.of("l_foot"));
+        clips.put("quanjiao_saotui", List.of("r_foot"));
+        clips.put("quanjiao_saotui_off", List.of("l_foot"));
         for (String move : SWORD_MOVES) {
             clips.put("piglin_sword_" + move, List.of("main"));
             clips.put("piglin_sword_" + move + "_off", List.of("off"));
@@ -225,6 +249,10 @@ class SwingWindowsContractTest {
             clips.put("yunxi_" + move, List.of("main"));
             clips.put("yunxi_" + move + "_off", List.of("off"));
         }
+        for (String move : List.of("chuo", "sao", "tiao", "huishen")) {
+            clips.put("changbing_" + move, List.of("main"));
+            clips.put("changbing_" + move + "_off", List.of("off"));
+        }
         for (String move : List.of("yanzi_chaoshui", "huangfeng_rudong", "lingmao_bushu", "qingting_dianshui",
                 "yanzi_ruchao", "fenghuang_zhanchi", "zuoyou_xuanfeng", "wulong_baiwei",
                 "fengjuan_heye", "qinglong_tanzhao", "sheyan", "baiyuan_xianguo",
@@ -241,10 +269,8 @@ class SwingWindowsContractTest {
         List<Measured> found = new ArrayList<>();
         for (String part : parts) {
             var speeds = SwingProbe.speeds(entry, skeleton, part);
-            if (BATCH_A.contains(id.endsWith("_off") ? id.substring(0, id.length() - 4) : id)) {
-                keepStrikePhases(speeds, strikePhases(id), entry.blendIn());
-            }
-            if (id.startsWith(SWORD_PREFIX) || id.startsWith("yunxi_") || id.startsWith("taiji_")) {
+            boolean batchA = BATCH_A.contains(id.endsWith("_off") ? id.substring(0, id.length() - 4) : id);
+            if (batchA || id.startsWith(SWORD_PREFIX) || id.startsWith("yunxi_") || id.startsWith("changbing_") || id.startsWith("taiji_")) {
                 keepStrikePhases(speeds, strikePhases(id), entry.blendIn());
             }
             if (id.startsWith("dao_")) {
@@ -254,6 +280,9 @@ class SwingWindowsContractTest {
                 keepStrikePhases(speeds, strikePhases(id), entry.blendIn());
             }
             if (id.startsWith("wj_")) {
+                keepStrikePhases(speeds, strikePhases(id), entry.blendIn());
+            }
+            if (id.startsWith("quanjiao_")) {
                 keepStrikePhases(speeds, strikePhases(id), entry.blendIn());
             }
             for (SwingProbe.Window window : SwingProbe.windows(speeds, EXTENT_SPEED)) {

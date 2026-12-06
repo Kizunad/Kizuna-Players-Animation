@@ -22,6 +22,7 @@ PREFIX = "animation.kizuna_players_animation.player."
 # 从上往下第一个对上前缀的算；都对不上的进 BASE。加新模组的动画就在这里加一行。
 GROUPS: tuple[tuple[str, tuple[str, ...]], ...] = (
     ("batch_a", ("changbing_chuo_huagan", "changbing_chuo_huagan_off", "changbing_chuo_tabu", "changbing_chuo_tabu_off", "changbing_chuo_huidian", "changbing_chuo_huidian_off", "changbing_chuo_dianxi", "changbing_chuo_dianxi_off", "changbing_tiao_shudun", "changbing_tiao_shudun_off", "changbing_chuo_suohou", "changbing_chuo_suohou_off", "changbing_huishen_chema", "changbing_huishen_chema_off", "changbing_sao_tiedi", "changbing_sao_tiedi_off", "changbing_lun", "changbing_lun_off",)),
+    ("long_weapon", ("changbing_",)),
     ("taiji", ("taiji_",)),
     ("undead", ("undead_",)),
     ("piglin_gold", ("swallow_gold", "gold_cast")),
@@ -29,6 +30,7 @@ GROUPS: tuple[tuple[str, tuple[str, ...]], ...] = (
     ("piglin_sword", ("piglin_sword_",)),
     ("npc_poses", ("campfire_", "idle_")),
     ("villager", ("villager_",)),
+    ("quanjiao", ("quanjiao_",)),
     ("witch", ("witch_",)),
     ("herb_knife", ("herb_knife_",)),
     ("evoker", ("evoker_",)),

@@ -175,8 +175,8 @@ LATERAL_GAIT_IDS = {"stance_walk_left", "stance_walk_right"}
 # （docs/animation-specs/villager_shoulder_throw.md 第 3 节）。
 UNBALANCED_WINDOW_PREFIXES = ("dodge_", "technique_dash_", "changbing_chuo_dianxi", "changbing_tiao_shudun", "changbing_chuo_suohou", "changbing_huishen_chema", "changbing_sao_tiedi", "changbing_lun", "changbing_chuo_huagan", "changbing_chuo_tabu", "changbing_chuo_huidian", "door_breaker_cleave", "door_breaker_ram", "door_breaker_hook",
                               "door_breaker_sweep", "door_breaker_close", "door_breaker_chain", "door_breaker_finale",
-                              "peddler_", "wayfarer_", "evoker_earth_legs", "evoker_water_return", "wj_", "chui_", "dao_",
-                              "villager_shoulder_throw", "yunxi_wind_thrust", "yunxi_twin_pearls", "yunxi_shadow_return", "taiji_")
+                              "peddler_", "wayfarer_", "quanjiao_", "evoker_earth_legs", "evoker_water_return", "wj_", "chui_", "dao_",
+                              "villager_shoulder_throw", "yunxi_wind_thrust", "changbing_", "yunxi_twin_pearls", "yunxi_shadow_return", "taiji_")
 # 爆发窗口（索引字段 burst_windows）开放给闪避、轻步与撞门的后脚蹬伸、弓梢的前脚蹬地后撤
 # （每段至多一段、≤ 0.08 s）。
 BURST_WINDOW_PREFIXES = ("dodge_", "technique_dash_", "door_breaker_ram", "wayfarer_bow_strike")
@@ -210,10 +210,26 @@ IMPACT_WINDOW_IDS = {"undead_corpse_venom",
                      "door_breaker_ram", "door_breaker_ram_off", "door_breaker_hook", "door_breaker_hook_off",
                      "door_breaker_close", "door_breaker_close_off", "door_breaker_chain", "door_breaker_chain_off",
                      "door_breaker_finale", "door_breaker_finale_off",
+                     "changbing_chuo", "changbing_chuo_off",
+                     "changbing_sao", "changbing_sao_off",
+                     "changbing_tiao", "changbing_tiao_off",
+                     "changbing_huishen", "changbing_huishen_off",
                      "peddler_snap_kick", "peddler_push_kick", "peddler_roundhouse", "peddler_triple_kick",
                      "peddler_mule_kick", "peddler_flying_kick", "peddler_axe_kick", "peddler_whirlwind",
                      "wayfarer_bow_strike", "wayfarer_bow_strike_off",
                      "villager_crushing_fist",
+                     "quanjiao_zhiquan", "quanjiao_zhiquan_off",
+                     "quanjiao_baiquan", "quanjiao_baiquan_off",
+                     "quanjiao_shanggou", "quanjiao_shanggou_off",
+                     "quanjiao_tuizhang", "quanjiao_tuizhang_off",
+                     "quanjiao_pizhang", "quanjiao_pizhang_off",
+                     "quanjiao_zhouji", "quanjiao_zhouji_off",
+                     "quanjiao_zhua", "quanjiao_zhua_off",
+                     "quanjiao_dian", "quanjiao_dian_off",
+                     "quanjiao_xizhuang", "quanjiao_xizhuang_off",
+                     "quanjiao_qiandeng", "quanjiao_qiandeng_off",
+                     "quanjiao_cechuai", "quanjiao_cechuai_off",
+                     "quanjiao_saotui", "quanjiao_saotui_off",
                      "piglin_sword_quiver", "piglin_sword_quiver_off",
                      "piglin_sword_spring_back", "piglin_sword_spring_back_off",
                      "wj_chuanwei", "wj_chuanwei_off",
