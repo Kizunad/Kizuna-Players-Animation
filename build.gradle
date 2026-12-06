@@ -223,6 +223,9 @@ tasks.register('checkAnimationGates', Exec) {
             'undead_leap', 'undead_bronze_hide', 'undead_moon_bow', 'undead_moon_bow_hold',
             'undead_throttle', 'undead_throttle_hold', 'undead_inhale', 'undead_corpse_venom',
             'swallow_gold', 'gold_cast',
+            'golem_heave', 'golem_flood', 'golem_chisel_carve', 'golem_guard', 'golem_guard_hit', 'golem_guard_lower',
+            'golem_stagger', 'golem_copper_heave', 'golem_copper_flood', 'golem_copper_guard', 'golem_copper_guard_hit',
+            'golem_copper_guard_lower',
             // NPC 日常姿态与烤火：玩家版量粗臂、细臂，_robed（村民骨架版）只量 --robed 给的村民几何。
             'campfire_sit_down', 'campfire_warm_loop', 'campfire_hands_in_sleeves', 'campfire_sleeves_loop',
             'campfire_stand_up', 'campfire_stand_up_quick', 'idle_akimbo_enter', 'idle_akimbo', 'idle_akimbo_exit',

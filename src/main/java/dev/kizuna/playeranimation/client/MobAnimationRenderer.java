@@ -11,6 +11,8 @@ import java.util.List;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.model.EntityModel;
 import net.minecraft.client.model.HumanoidModel;
+import net.minecraft.client.model.animal.golem.CopperGolemModel;
+import net.minecraft.client.model.animal.golem.IronGolemModel;
 import net.minecraft.client.model.Model;
 import net.minecraft.client.model.geom.ModelPart;
 import net.minecraft.client.model.monster.illager.IllagerModel;
@@ -250,6 +252,28 @@ public final class MobAnimationRenderer {
             setRotation(pose, BoneId.R_THIGH, parts.rightLeg());
             setRotation(pose, BoneId.L_THIGH, parts.leftLeg());
             crossArms(pose);
+            return pose;
+        }
+        if (model instanceof IronGolemModel golem) {
+            // 原版铁傀儡不分段：整条胳膊的转角给上臂，腿给大腿。
+            ModelPart root = golem.root();
+            setRotation(pose, BoneId.HEAD, root.getChild("head"));
+            setRotation(pose, BoneId.R_UPPER_ARM, root.getChild("right_arm"));
+            setRotation(pose, BoneId.L_UPPER_ARM, root.getChild("left_arm"));
+            setRotation(pose, BoneId.R_THIGH, root.getChild("right_leg"));
+            setRotation(pose, BoneId.L_THIGH, root.getChild("left_leg"));
+            return pose;
+        }
+        if (model instanceof CopperGolemModel golem) {
+            // 原版铜傀儡的头、两臂挂在 body 下；body 的转角给胸，臂、腿同铁傀儡给上臂、大腿。
+            ModelPart root = golem.root();
+            ModelPart body = root.getChild("body");
+            setRotation(pose, BoneId.CHEST, body);
+            setRotation(pose, BoneId.HEAD, body.getChild("head"));
+            setRotation(pose, BoneId.R_UPPER_ARM, body.getChild("right_arm"));
+            setRotation(pose, BoneId.L_UPPER_ARM, body.getChild("left_arm"));
+            setRotation(pose, BoneId.R_THIGH, root.getChild("right_leg"));
+            setRotation(pose, BoneId.L_THIGH, root.getChild("left_leg"));
             return pose;
         }
         if (model instanceof IllagerModel<?> illager) {

@@ -20012,6 +20012,288 @@
           ]
         }
       ]
+    },
+    {
+      "id": "golem_heave",
+      "file": "animations/golem_heave.animation.json",
+      "mask": "full",
+      "priority": 24,
+      "blend_in": 0.15,
+      "blend_out": 0.3,
+      "hand": "main",
+      "fpv": false,
+      "phases": [
+        [
+          0.35,
+          1.05
+        ],
+        {
+          "id": "heave",
+          "start": 1.05,
+          "end": 1.35,
+          "chain": [
+            "pelvis",
+            "waist",
+            "chest",
+            "r_upper_arm",
+            "r_forearm"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "golem_flood",
+      "file": "animations/golem_flood.animation.json",
+      "mask": "full",
+      "priority": 24,
+      "blend_in": 0.15,
+      "blend_out": 0.3,
+      "hand": "main",
+      "fpv": false,
+      "phases": [
+        [
+          0.0,
+          0.55
+        ],
+        {
+          "id": "flood",
+          "start": 0.7,
+          "end": 1.7,
+          "chain": [
+            "chest",
+            "r_upper_arm",
+            "r_forearm",
+            "r_hand"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "golem_chisel_carve",
+      "file": "animations/golem_chisel_carve.animation.json",
+      "mask": "full",
+      "priority": 24,
+      "blend_in": 0.1,
+      "blend_out": 0.25,
+      "hand": "main",
+      "fpv": false,
+      "phases": [
+        [
+          0.0,
+          0.5
+        ],
+        {
+          "id": "last_tap",
+          "start": 1.95,
+          "end": 2.28,
+          "chain": [
+            "l_upper_arm",
+            "l_forearm",
+            "l_hand"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "golem_guard",
+      "file": "animations/golem_guard.animation.json",
+      "mask": "full",
+      "priority": 15,
+      "blend_in": 0.08,
+      "blend_out": 0.12,
+      "hand": "main",
+      "fpv": false,
+      "loop_region": [
+        0.5,
+        2.5
+      ],
+      "free_loop_region": true,
+      "phases": [
+        [
+          0.0,
+          0.42
+        ]
+      ]
+    },
+    {
+      "id": "golem_guard_hit",
+      "file": "animations/golem_guard_hit.animation.json",
+      "mask": "full",
+      "priority": 16,
+      "blend_in": 0.03,
+      "blend_out": 0.05,
+      "hand": "main",
+      "fpv": false,
+      "reaction": "hit",
+      "phases": [
+        {
+          "id": "impact",
+          "start": 0.0,
+          "end": 0.1,
+          "chain": [
+            "r_hand",
+            "r_forearm",
+            "r_upper_arm",
+            "chest",
+            "waist"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "golem_guard_lower",
+      "file": "animations/golem_guard_lower.animation.json",
+      "mask": "full",
+      "priority": 16,
+      "blend_in": 0.05,
+      "blend_out": 0.05,
+      "hand": "main",
+      "fpv": false,
+      "phases": [
+        {
+          "id": "release",
+          "start": 0.0,
+          "end": 0.3,
+          "chain": [
+            "r_hand",
+            "r_forearm",
+            "r_upper_arm"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "golem_stagger",
+      "file": "animations/golem_stagger.animation.json",
+      "mask": "full",
+      "priority": 26,
+      "blend_in": 0.05,
+      "blend_out": 0.45,
+      "hand": "main",
+      "fpv": false
+    },
+    {
+      "id": "golem_copper_heave",
+      "file": "animations/golem_copper_heave.animation.json",
+      "mask": "full",
+      "priority": 24,
+      "blend_in": 0.15,
+      "blend_out": 0.3,
+      "hand": "main",
+      "fpv": false,
+      "phases": [
+        [
+          0.35,
+          1.05
+        ],
+        {
+          "id": "heave",
+          "start": 1.05,
+          "end": 1.35,
+          "chain": [
+            "pelvis",
+            "waist",
+            "chest",
+            "r_upper_arm",
+            "r_forearm"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "golem_copper_flood",
+      "file": "animations/golem_copper_flood.animation.json",
+      "mask": "full",
+      "priority": 24,
+      "blend_in": 0.15,
+      "blend_out": 0.3,
+      "hand": "main",
+      "fpv": false,
+      "phases": [
+        [
+          0.0,
+          0.55
+        ],
+        {
+          "id": "flood",
+          "start": 0.7,
+          "end": 1.7,
+          "chain": [
+            "chest",
+            "r_upper_arm",
+            "r_forearm",
+            "r_hand"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "golem_copper_guard",
+      "file": "animations/golem_copper_guard.animation.json",
+      "mask": "full",
+      "priority": 15,
+      "blend_in": 0.08,
+      "blend_out": 0.12,
+      "hand": "main",
+      "fpv": false,
+      "loop_region": [
+        0.5,
+        2.5
+      ],
+      "free_loop_region": true,
+      "phases": [
+        [
+          0.0,
+          0.42
+        ]
+      ]
+    },
+    {
+      "id": "golem_copper_guard_hit",
+      "file": "animations/golem_copper_guard_hit.animation.json",
+      "mask": "full",
+      "priority": 16,
+      "blend_in": 0.03,
+      "blend_out": 0.05,
+      "hand": "main",
+      "fpv": false,
+      "reaction": "hit",
+      "phases": [
+        {
+          "id": "impact",
+          "start": 0.0,
+          "end": 0.1,
+          "chain": [
+            "r_hand",
+            "r_forearm",
+            "r_upper_arm",
+            "chest",
+            "waist"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "golem_copper_guard_lower",
+      "file": "animations/golem_copper_guard_lower.animation.json",
+      "mask": "full",
+      "priority": 16,
+      "blend_in": 0.05,
+      "blend_out": 0.05,
+      "hand": "main",
+      "fpv": false,
+      "phases": [
+        {
+          "id": "release",
+          "start": 0.0,
+          "end": 0.3,
+          "chain": [
+            "r_hand",
+            "r_forearm",
+            "r_upper_arm"
+          ]
+        }
+      ]
     }
   ]
 }

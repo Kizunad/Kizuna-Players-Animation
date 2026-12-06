@@ -25,6 +25,7 @@ GROUPS: tuple[tuple[str, tuple[str, ...]], ...] = (
     ("long_weapon", ("changbing_",)),
     ("taiji", ("taiji_",)),
     ("undead", ("undead_",)),
+    ("golem", ("golem_",)),
     ("piglin_gold", ("swallow_gold", "gold_cast")),
     ("yunxi", ("yunxi_",)),
     ("piglin_sword", ("piglin_sword_",)),

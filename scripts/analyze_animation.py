@@ -69,7 +69,14 @@ UNDEAD_IDS = {"undead_leap", "undead_bronze_hide", "undead_moon_bow", "undead_mo
 # 猪灵服金诀两段（猪灵借玩家骨架播，见 docs/animation-specs/swallow_gold.md、gold_cast.md）：服金弯腰探囊、低头送嘴，
 # 铸金弓身合掌，都按全身查。
 PIGLIN_GOLD_IDS = {"swallow_gold", "gold_cast"}
+# 傀儡两式（铁傀儡、铜傀儡借玩家骨架播，见 docs/animation-specs/golem_heave.md、golem_flood.md）和玩家对傀儡用经络凿
+# （golem_chisel_carve.md），以及傀儡自己的硬挡三段和踉跄（golem_guard*.md、golem_stagger.md，替换类人共用的
+# guard_arms*、status_stagger），铜傀儡按自己比例另做的五段（golem_copper_*）：都按全身查。
+GOLEM_IDS = {"golem_heave", "golem_flood", "golem_chisel_carve", "golem_guard", "golem_guard_hit", "golem_guard_lower",
+             "golem_stagger", "golem_copper_heave", "golem_copper_flood", "golem_copper_guard", "golem_copper_guard_hit",
+             "golem_copper_guard_lower"}
 FULL_BODY_IDS = {
+    *GOLEM_IDS,
     *YUNXI_IDS,
     *UNDEAD_IDS,
     *PIGLIN_GOLD_IDS,

@@ -390,7 +390,10 @@ class AnimationSetContractTest {
                 "taiji_fengsao_meihua", "taiji_fengsao_meihua_off",
                 "undead_leap", "undead_bronze_hide", "undead_moon_bow", "undead_moon_bow_hold",
                 "undead_throttle", "undead_throttle_hold", "undead_inhale", "undead_corpse_venom",
-                "swallow_gold", "gold_cast"), ids);
+                "swallow_gold", "gold_cast",
+                "golem_heave", "golem_flood", "golem_chisel_carve", "golem_guard", "golem_guard_hit",
+                "golem_guard_lower", "golem_stagger", "golem_copper_heave", "golem_copper_flood", "golem_copper_guard",
+                "golem_copper_guard_hit", "golem_copper_guard_lower"), ids);
         // 已交付标记必须与打包资源一致：调度只请求已交付动作，未打包的动作不得标为已交付。
         for (PlayerAnimationAction action : PlayerAnimationAction.values()) {
             assertEquals(ids.contains(action.id()), action.delivered(), action.id());

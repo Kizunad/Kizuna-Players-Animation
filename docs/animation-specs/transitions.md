@@ -412,3 +412,34 @@
 | --- | ---: | --- | --- |
 | stance_idle / walk → swallow_gold / gold_cast | 0.10 / 0.25 | 服金施放开始；铸金持段开始（目录 at 700 ms） | 服金 1.50 s、铸金 6.50 s；首帧等于 `stance_idle` 首帧 |
 | swallow_gold / gold_cast → stance_idle / walk | 0.25 / 0.25 | 播完或收到 STOP | 末帧等于 `stance_idle` 首帧；铸金 0.70–5.00 s 定成金像一动不动 |
+
+## 傀儡两式与经络凿（2026-12-04 资源接入）
+
+规格见 [铁臂](golem_heave.md)、[灌槽](golem_flood.md)、[持凿敲槽](golem_chisel_carve.md)。铁傀儡、铜傀儡由 PA-Mobs 的傀儡几何播前两段；傀儡只登记显式动作、没有自动层，底层是原版本帧姿态（原版站姿各部件零角，表里记作 `stand`）。敲槽是玩家对傀儡用经络凿时播。三段都是 `mask: full`、优先级 24、`hand: main`、`fpv: false`，首帧、末帧都是零姿态。下面四行加 8 条边。
+
+| 来源 → 目标 | 淡入 / 淡出 | 触发 | 约束 |
+| --- | ---: | --- | --- |
+| stand → golem_heave / golem_flood | 0.15 / 0.30 | 傀儡起式（Human 的 `presentation` 效果） | 铁臂 3.00 s、1.20 s 打中；灌槽 2.70 s、2.00 s 增益生效 |
+| golem_heave / golem_flood → stand | 0.30 / 0.30 | 播完或被打断 | 末帧是零姿态，淡回原版 |
+| stand / walk → golem_chisel_carve | 0.10 / 0.25 | 对带标记的傀儡开始使用经络凿 | 3.00 s，和使用时长一致；0.45、0.90、1.35、1.80、2.25 s 五下拍凿 |
+| golem_chisel_carve → stand / walk | 0.25 / 0.25 | 凿完或松手 | 松手时服务端 stop，从当前姿势淡回底层 |
+
+傀儡自己的格挡三段和踉跄（[硬挡](golem_guard.md)、[挡中](golem_guard_hit.md)、[卸闸](golem_guard_lower.md)、[踉跄](golem_stagger.md)）：宿主照旧播 `guard_arms*`、`status_stagger`，PA-Mobs 按实体类型换成这几段。挡中叠在硬挡上，首帧、末帧都是硬挡基准（格挡剪辑 0.5 s 那一帧），不单列。下面五行加 6 条边。
+
+| 来源 → 目标 | 淡入 / 淡出 | 触发 | 约束 |
+| --- | ---: | --- | --- |
+| stand → golem_guard | 0.08 / 0.12 | 傀儡起守 | 首帧零姿态；0.42 s 锁死，[0.5, 2.5] s 回绕 |
+| golem_guard → golem_guard_lower | 0.05 / 0.05 | 收势通知 | 卸闸首帧等于硬挡基准 |
+| golem_guard / golem_guard_lower → stand | 0.12 / 0.05 | 被打断；卸闸播完 | 卸闸末帧零姿态 |
+| stand → golem_stagger | 0.05 / 0.45 | 受击僵直、魅惑定身开始 | 保持末帧到醒 |
+| golem_stagger → stand | 0.45 / 0.45 | 醒时宿主停止 | 收得慢：右脚从后面挪回原位在淡出里完成 |
+
+铜傀儡躯干窄、手臂粗，两臂过身前交叉的三段按自己的比例另做（[铜傀儡变体](golem_copper.md)）：交叉处前移、往外张开、压到胸口以下。挡中、卸闸从铜的硬挡基准起，跟着另做。时长、事件、淡入淡出和铁傀儡那几段相同；踉跄两臂甩开不交叉，两种傀儡共用。下面六行加 8 条边。
+
+| 来源 → 目标 | 淡入 / 淡出 | 触发 | 约束 |
+| --- | ---: | --- | --- |
+| stand → golem_copper_heave / golem_copper_flood | 0.15 / 0.30 | 铜傀儡起式 | 同铁臂、灌槽 |
+| golem_copper_heave / golem_copper_flood → stand | 0.30 / 0.30 | 播完或被打断 | 末帧是零姿态 |
+| stand → golem_copper_guard | 0.08 / 0.12 | 铜傀儡起守 | 首帧零姿态；[0.5, 2.5] s 回绕 |
+| golem_copper_guard → golem_copper_guard_lower | 0.05 / 0.05 | 收势通知 | 卸闸首帧等于铜的硬挡基准 |
+| golem_copper_guard / golem_copper_guard_lower → stand | 0.12 / 0.05 | 被打断；卸闸播完 | 卸闸末帧零姿态 |
