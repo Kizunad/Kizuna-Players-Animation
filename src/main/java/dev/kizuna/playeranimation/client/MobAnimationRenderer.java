@@ -216,7 +216,7 @@ public final class MobAnimationRenderer {
         return true;
     }
 
-    private static boolean visible(HumanoidModel<?> biped, String path) {
+    static boolean visible(HumanoidModel<?> biped, String path) {
         String[] children = path.split("/");
         // 26.2 的 hat 挂在 head 下，头部隐藏时帽层一并隐藏。
         if (children[0].equals("hat") && (!biped.head.visible || biped.head.skipDraw)) {
@@ -238,6 +238,10 @@ public final class MobAnimationRenderer {
                 if (!part.visible || part.skipDraw) {
                     return false;
                 }
+                // 几何借给别的实体时原版模型可能没有这一节（猪灵耳朵绑到僵尸上）：没有原版开关可跟，按已走到的祖先算。
+                if (!part.hasChild(children[i])) {
+                    return true;
+                }
                 part = part.getChild(children[i]);
             }
             return part.visible && !part.skipDraw;
@@ -245,14 +249,22 @@ public final class MobAnimationRenderer {
         return true;
     }
 
-    private static boolean visible(ModelPart root, String path) {
+    static boolean visible(ModelPart root, String path) {
         ModelPart part = root;
+        // 没写 part 的方块不对应原版节点，只跟整只实体的显隐。
+        if (path.isEmpty()) {
+            return part.visible && !part.skipDraw;
+        }
         for (String name : path.split("/")) {
             if (!part.visible || part.skipDraw) {
                 return false;
             }
             // 村民动画展开的手臂来自 arms 的纹理，没有原版独立节点。
             if (name.endsWith("_arm")) {
+                return true;
+            }
+            // 原版模型没有这一节（别的实体的几何绑到这里）：没有原版开关可跟，按已走到的祖先算，不在渲染线程抛异常。
+            if (!part.hasChild(name)) {
                 return true;
             }
             part = part.getChild(name);

@@ -1,9 +1,11 @@
 package dev.kizuna.playeranimation.client;
 
+import dev.kizuna.playeranimation.animation.AnimationEntry;
 import dev.kizuna.playeranimation.animation.AnimationPlayer;
 import dev.kizuna.playeranimation.model.BoneId;
 import dev.kizuna.playeranimation.model.Pose;
 import dev.kizuna.playeranimation.model.Vec3;
+import java.util.Map;
 import net.minecraft.client.renderer.entity.state.ArmedEntityRenderState;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.world.entity.HumanoidArm;
@@ -76,7 +78,17 @@ final class SpearPoses {
 
     private static void sample(AnimationPlayer playback, String action, float progress, HumanoidArm mainArm,
                                double now) {
-        var entry = PlayerAnimationClient.ASSETS.animations().get(action);
+        sample(playback, PlayerAnimationClient.ASSETS.animations(), action, progress, mainArm, now);
+    }
+
+    static void sample(AnimationPlayer playback, Map<String, AnimationEntry> animations, String action,
+                       float progress, HumanoidArm mainArm, double now) {
+        var entry = animations.get(action);
+        // 资源包覆盖索引、少了矛剪辑时这只手回到原版姿态，不在渲染线程 NPE。
+        if (entry == null) {
+            playback.stop(action, now);
+            return;
+        }
         playback.scrub(entry, now, progress, mainArm == HumanoidArm.LEFT);
     }
 

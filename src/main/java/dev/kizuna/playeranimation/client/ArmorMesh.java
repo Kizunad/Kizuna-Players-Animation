@@ -22,10 +22,11 @@ import org.joml.Vector3f;
 
 /** 从原版盔甲绑定几何烘焙网格，复用玩家权重与骨骼，不复制材质或动画。 */
 public final class ArmorMesh {
-    private static final Map<HumanoidModel<?>, Cached> CACHE = new IdentityHashMap<>();
-    private record Cached(Skeleton skeleton, ArmorMesh mesh) { }
+    /** 按（盔甲模型实例，骨架实例）各缓存一份：同一盔甲模型轮流给不同骨架的生物用时不每帧重烘。 */
+    private static final Map<HumanoidModel<?>, Map<Skeleton, ArmorMesh>> CACHE = new IdentityHashMap<>();
     private record Binding(BoneId bone, Skeleton.Cube cube) { }
     record Corner(Vec3 position, Vec3 normal, float u, float v) { }
+    private static final int MAX_SKELETONS_PER_ARMOR = 32;
     private static final String HAT_PATH = "/hat";
     private static final float CUT_KEY_SCALE = 1024;
     private static final int AXES = 3;
@@ -47,13 +48,18 @@ public final class ArmorMesh {
     public static void clearCache() { CACHE.clear(); }
 
     public static ArmorMesh cached(HumanoidModel<?> armor, PlayerAssets.Model player) {
-        // 两种体型各有实际渲染模型实例；资源重载后不能继续使用旧骨架权重。
-        Cached cached = CACHE.get(armor);
-        if (cached == null || cached.skeleton() != player.skeleton()) {
-            cached = new Cached(player.skeleton(), new ArmorMesh(armor, player));
-            CACHE.put(armor, cached);
+        // 骨架按实例区分：资源重载换了骨架就是新键，不会拿旧骨架的权重；重载时 clearCache 清掉旧键。
+        Map<Skeleton, ArmorMesh> meshes = CACHE.computeIfAbsent(armor, ignored -> new IdentityHashMap<>());
+        ArmorMesh mesh = meshes.get(player.skeleton());
+        if (mesh == null) {
+            // 几何注册只在资源重载时换骨架，正常不会超过几份；超了说明旧骨架没清，整份丢掉重烘。
+            if (meshes.size() >= MAX_SKELETONS_PER_ARMOR) {
+                meshes.clear();
+            }
+            mesh = new ArmorMesh(armor, player);
+            meshes.put(player.skeleton(), mesh);
         }
-        return cached.mesh();
+        return mesh;
     }
 
     public List<SkinnedMesh.Surface> surfaces() { return surfaces; }
@@ -86,16 +92,21 @@ public final class ArmorMesh {
 
     private static void bakePart(ModelPart part, BoneId region, boolean hat, PlayerAssets.Model player,
                                  List<SkinnedMesh.Surface> result) {
-        List<Binding> bindings = new ArrayList<>();
+        List<Binding> found = new ArrayList<>();
+        List<Binding> inflated = new ArrayList<>();
         for (Skeleton.Bone bone : player.skeleton().bones()) {
             if (bone.id().skinPart().equals(region.skinPart())) {
                 for (Skeleton.Cube cube : bone.cubes()) {
                     if (cube.inflate() == 0) {
-                        bindings.add(new Binding((BoneId) bone.id(), cube));
+                        found.add(new Binding((BoneId) bone.id(), cube));
+                    } else {
+                        inflated.add(new Binding((BoneId) bone.id(), cube));
                     }
                 }
             }
         }
+        // 实体几何不强制有内层：这一区只有膨胀方块时按它们找最近的骨；一块都没有时整片跟这一区的骨。
+        List<Binding> bindings = found.isEmpty() ? inflated : found;
         List<SkinnedMesh.Vertex> vertices = new ArrayList<>();
         part.visit(new PoseStack(), (ignored, path, index, cuboid) -> {
             // head 的自身方块与 hat 子节点分开烘焙；其余部件只有自身方块（皮肤外层子节点在盔甲里为空）。
@@ -114,7 +125,7 @@ public final class ArmorMesh {
             }
             QuadCollector collector = new QuadCollector();
             cuboid.compile(new PoseStack().last(), collector, 0, 0, -1);
-            bakeCuboid(cuboid, collector.corners, bind, bindings, player.mesh(), vertices);
+            bakeCuboid(cuboid, collector.corners, bind, region, bindings, player.mesh(), vertices);
         });
         result.add(new SkinnedMesh.Surface(region, hat, List.copyOf(vertices)));
     }
@@ -138,7 +149,7 @@ public final class ArmorMesh {
         matrix.translate(bind.x(), bind.y(), bind.z()).rotateZYX(bind.zRot(), bind.yRot(), bind.xRot());
     }
 
-    private static void bakeCuboid(ModelPart.Cube cuboid, List<Corner> corners, Matrix4f bind,
+    private static void bakeCuboid(ModelPart.Cube cuboid, List<Corner> corners, Matrix4f bind, BoneId region,
                                     List<Binding> bindings, SkinnedMesh skin, List<SkinnedMesh.Vertex> result) {
         Vector3f min = new Vector3f(Float.POSITIVE_INFINITY);
         Vector3f max = new Vector3f(Float.NEGATIVE_INFINITY);
@@ -152,7 +163,7 @@ public final class ArmorMesh {
                 .scale((cuboid.maxX - cuboid.minX) / (max.x - min.x),
                         (cuboid.maxY - cuboid.minY) / (max.y - min.y),
                         (cuboid.maxZ - cuboid.minZ) / (max.z - min.z)).translate(-min.x, -min.y, -min.z);
-        Placement placement = new Placement(bind, uninflate, bindings, skin);
+        Placement placement = new Placement(bind, uninflate, region, bindings, skin);
         List<FaceGrid> grids = new ArrayList<>();
         for (int face = 0; face < corners.size(); face += 4) {
             grids.add(bakeGrid(corners.subList(face, face + 4), placement));
@@ -168,7 +179,8 @@ public final class ArmorMesh {
         }
     }
 
-    private record Placement(Matrix4f bind, Matrix4f uninflate, List<Binding> bindings, SkinnedMesh skin) { }
+    private record Placement(Matrix4f bind, Matrix4f uninflate, BoneId region, List<Binding> bindings,
+                             SkinnedMesh skin) { }
 
     private static FaceGrid bakeGrid(List<Corner> quad, Placement placement) {
         Vector3f qa = transform(placement.uninflate(), quad.get(0).position());
@@ -303,7 +315,7 @@ public final class ArmorMesh {
         List<Binding> bindings = placement.bindings();
         SkinnedMesh skin = placement.skin();
         Vec3 point = point(quad, u, v);
-        Binding selected = null;
+        BoneId selected = placement.region();
         float nearest = Float.POSITIVE_INFINITY;
         for (Binding binding : bindings) {
             float distance = 0;
@@ -313,7 +325,7 @@ public final class ArmorMesh {
                 distance += delta * delta;
             }
             if (distance < nearest) {
-                selected = binding;
+                selected = binding.bone();
                 nearest = distance;
             }
         }
@@ -321,7 +333,7 @@ public final class ArmorMesh {
         float texU = lerp(lerp(a.u(), b.u(), u), lerp(d.u(), c.u(), u), v);
         float texV = lerp(lerp(a.v(), b.v(), u), lerp(d.v(), c.v(), u), v);
         return new SkinnedMesh.Vertex(modelSpace(transform(bind, point)),
-                new Vec3(normal.x, -normal.y, normal.z), texU, texV, skin.weights(selected.bone(), q));
+                new Vec3(normal.x, -normal.y, normal.z), texU, texV, skin.weights(selected, q));
     }
 
     private static Vector3f transform(Matrix4f matrix, Vec3 point) {

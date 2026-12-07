@@ -7,6 +7,8 @@ import dev.kizuna.playeranimation.network.RequiredAnimationChannels;
 import dev.kizuna.playeranimation.protocol.pb.PlayerAnimationProtocol.PlayRequest;
 import dev.kizuna.playeranimation.protocol.pb.PlayerAnimationProtocol.Result;
 import dev.kizuna.playeranimation.protocol.pb.PlayerAnimationProtocol.StopRequest;
+import java.util.HashSet;
+import java.util.Set;
 import java.util.UUID;
 import java.util.ArrayList;
 import java.util.List;
@@ -19,6 +21,9 @@ import net.minecraft.network.chat.Component;
 /** 网络线程只解码；实体查询、资源查询和播放全部安排到客户端主线程。 */
 public final class ClientAnimationNetworking {
     private static final List<Result> REPLIES = new ArrayList<>();
+    /** 缺剪辑的 scrub 记过日志的动画 ID；只是防刷屏，记满就不再记新的。 */
+    private static final Set<String> MISSING_SCRUBS = new HashSet<>();
+    private static final int MAX_MISSING_SCRUBS_LOGGED = 64;
     private static RequiredAnimationChannels channels;
     private static long ticks;
     private ClientAnimationNetworking() { }
@@ -31,6 +36,7 @@ public final class ClientAnimationNetworking {
         ClientPlayConnectionEvents.DISCONNECT.register((handler, client) -> {
             channels = null;
             REPLIES.clear();
+            MISSING_SCRUBS.clear();
         });
         ClientTickEvents.END_CLIENT_TICK.register(ClientAnimationNetworking::tick);
         // 26.2 的收包回调已在客户端主线程、且属于当前连接，解码后直接处理，不再排队。
@@ -40,6 +46,11 @@ public final class ClientAnimationNetworking {
                 Result result = play(context.client(), request);
                 if (acknowledged(request, result)) {
                     reply(result);
+                } else if (result.getCode() == Result.Code.ANIMATION_NOT_FOUND
+                        && MISSING_SCRUBS.size() < MAX_MISSING_SCRUBS_LOGGED
+                        && MISSING_SCRUBS.add(request.getAnimationId())) {
+                    // 不回执的缺剪辑只在本地记一次，资源和服务端对不上时有据可查。
+                    PlayerAnimationClient.LOG.warn("服务端要摆的动画 {} 客户端没有加载", request.getAnimationId());
                 }
             } catch (InvalidProtocolBufferException | IllegalArgumentException exception) {
                 PlayerAnimationClient.LOG.error("动画播放包无法解码: {}", exception.getMessage());
@@ -58,9 +69,14 @@ public final class ClientAnimationNetworking {
     /**
      * 这条播放请求要不要回执。scrub 每 tick 都可能来，摆上了不回；
      * 没摆上才回失败，服务端收到后立即重发，不等它的刷新间隔。其余请求一律回执。
+     * 例外：客户端没有这段剪辑时重发也摆不上，回了只会让服务端每 tick 重发一遍；
+     * 不回，服务端照常按刷新间隔补发，资源重载补上剪辑后自然恢复。
      */
     static boolean acknowledged(PlayRequest request, Result result) {
-        return !request.hasNormalizedProgress() || result.getCode() != Result.Code.OK;
+        if (!request.hasNormalizedProgress()) {
+            return true;
+        }
+        return result.getCode() != Result.Code.OK && result.getCode() != Result.Code.ANIMATION_NOT_FOUND;
     }
 
     private static Result play(Minecraft client, PlayRequest request) {

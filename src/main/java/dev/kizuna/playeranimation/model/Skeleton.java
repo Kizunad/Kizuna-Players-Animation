@@ -17,6 +17,10 @@ public record Skeleton(RigLayout layout, List<Bone> bones, int textureWidth, int
     private static final int HALF_TURN_DEGREES = 180;
     private static final int THREE_QUARTER_TURN_DEGREES = 270;
     private static final float RADIANS_PER_DEGREE = (float) (Math.PI / HALF_TURN_DEGREES);
+    /** 单个方块每轴最长多少像素。原版类人生物最大的方块不到 32 像素；几何可由服务端经附属下发，必须有上限。 */
+    static final float MAX_CUBE_PIXELS = 128;
+    /** 一份几何烘焙时最多多少个格点（每面每像素一个，见 SkinnedMesh.bakeGrid）。现有几何最多约 7 千个。 */
+    static final long MAX_GRID_POINTS = 200_000;
 
     public Skeleton(List<Bone> bones) {
         this(RigLayout.HUMANOID, bones, PLAYER_TEXTURE_SIZE, PLAYER_TEXTURE_SIZE);
@@ -108,6 +112,19 @@ public record Skeleton(RigLayout layout, List<Bone> bones, int textureWidth, int
             }
             bones[bone.id().index()] = bone;
         }
+        // 烘焙按像素铺格点，总数先在这里算好，超了就拒，不让一份几何撑爆内存。
+        long gridPoints = 0;
+        for (Bone bone : bones) {
+            if (bone == null) {
+                continue;
+            }
+            for (Cube cube : bone.cubes()) {
+                gridPoints += gridPoints(cube.size());
+            }
+        }
+        if (gridPoints > MAX_GRID_POINTS) {
+            throw new IllegalArgumentException("几何太细，烘焙格点 " + gridPoints + " 超过上限 " + MAX_GRID_POINTS);
+        }
         List<Bone> ordered = new ArrayList<>();
         for (Joint id : layout.joints()) {
             if (bones[id.index()] == null) {
@@ -175,7 +192,7 @@ public record Skeleton(RigLayout layout, List<Bone> bones, int textureWidth, int
         Vec3 min = reflectedMin(origin, size);
         Placement placement = null;
         if (kind == GeometryKind.ENTITY) {
-            placement = placement(raw, min, size);
+            placement = placement(raw, min, size, inflate);
         }
         return new Cube(min, size, inflate, faces, placement);
     }
@@ -188,6 +205,10 @@ public record Skeleton(RigLayout layout, List<Bone> bones, int textureWidth, int
             if (length < 0) {
                 throw new IllegalArgumentException("方块尺寸不得为负数");
             }
+            // 写成「不小于等于」，NaN 也拒。
+            if (!(length <= MAX_CUBE_PIXELS)) {
+                throw new IllegalArgumentException("方块尺寸每轴不得超过 " + MAX_CUBE_PIXELS + " 像素: " + length);
+            }
             if (length == 0) {
                 flatAxes++;
             }
@@ -195,6 +216,14 @@ public record Skeleton(RigLayout layout, List<Bone> bones, int textureWidth, int
         if (flatAxes > 1 || (flatAxes == 1 && (kind == GeometryKind.PLAYER || inflate != 0))) {
             throw new IllegalArgumentException("仅实体允许单轴零厚度平面，且平面不得膨胀");
         }
+    }
+
+    private static long gridPoints(Vec3 size) {
+        // 与 SkinnedMesh.bakeGrid 相同：每面 (列+1)×(行+1) 个格点，三对面各两面。
+        long x = (long) Math.ceil(size.x()) + 1;
+        long y = (long) Math.ceil(size.y()) + 1;
+        long z = (long) Math.ceil(size.z()) + 1;
+        return 2 * (x * y + y * z + x * z);
     }
 
     private static Map<Face, Uv> parseFaces(JsonObject raw, JsonObject description) {
@@ -244,7 +273,7 @@ public record Skeleton(RigLayout layout, List<Bone> bones, int textureWidth, int
         return new Uv(u, v, width, height, (int) rotation);
     }
 
-    private static Placement placement(JsonObject raw, Vec3 min, Vec3 size) {
+    private static Placement placement(JsonObject raw, Vec3 min, Vec3 size, float inflate) {
         // 原版子部件的静态旋转和整块膨胀范围先烘焙，再套用同一套动画蒙皮。
         Vec3 boundsMin = min;
         Vec3 boundsSize = size;
@@ -252,6 +281,14 @@ public record Skeleton(RigLayout layout, List<Bone> bones, int textureWidth, int
             Vec3 boundsOrigin = JsonInput.vector(raw.get("inflate_origin"));
             boundsSize = JsonInput.vector(raw.get("inflate_size"));
             boundsMin = reflectedMin(boundsOrigin, boundsSize);
+        }
+        // 膨胀按顶点在边界里的比例外推，某轴边界为零时比例是 0/0；不膨胀的平面（沼骸蘑菇）不用这个比例。
+        if (inflate != 0) {
+            for (int axis = 0; axis < 3; axis++) {
+                if (!(boundsSize.axis(axis) > 0)) {
+                    throw new IllegalArgumentException("膨胀方块的 inflate_size 每轴必须为正数");
+                }
+            }
         }
         Matrix4f transform = new Matrix4f();
         if (raw.has("rotation")) {
