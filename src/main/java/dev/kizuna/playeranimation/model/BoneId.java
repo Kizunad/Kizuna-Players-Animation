@@ -2,7 +2,7 @@ package dev.kizuna.playeranimation.model;
 
 import java.util.Locale;
 
-public enum BoneId {
+public enum BoneId implements Joint {
     ROOT(null), PELVIS(ROOT), WAIST(PELVIS), CHEST(WAIST), HEAD(CHEST),
     R_UPPER_ARM(CHEST), R_FOREARM(R_UPPER_ARM), R_HAND(R_FOREARM),
     R_THUMB(R_HAND), R_FINGERS_A(R_HAND), R_FINGERS_B(R_HAND), R_ITEM(R_HAND),
@@ -48,6 +48,7 @@ public enum BoneId {
         throw new IllegalArgumentException("未知骨名: " + name);
     }
 
+    @Override
     public boolean socket() {
         return this == R_ITEM || this == L_ITEM;
     }
@@ -56,6 +57,7 @@ public enum BoneId {
         return arm;
     }
 
+    @Override
     public String skinPart() {
         return skinPart;
     }
@@ -73,8 +75,29 @@ public enum BoneId {
         return key.substring(0, 2) + (leg ? "leg" : "arm");
     }
 
+    @Override
     public BoneId mirrored() {
         // 镜像只交换解剖左右，中央骨仍使用原来的对接键。
         return mirrored;
+    }
+
+    @Override
+    public int index() {
+        return ordinal();
+    }
+
+    @Override
+    public Joint parentJoint() {
+        return parent;
+    }
+
+    @Override
+    public String key() {
+        return key;
+    }
+
+    @Override
+    public RigLayout layout() {
+        return RigLayout.HUMANOID;
     }
 }

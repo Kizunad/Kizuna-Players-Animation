@@ -75,7 +75,7 @@ class ArmorMeshTest {
     }
 
     private static ModelPart part(HumanoidModel<?> armor, SkinnedMesh.Surface surface) {
-        return switch (surface.bone()) {
+        return switch ((BoneId) surface.bone()) {
             case HEAD -> armor.head;
             case PELVIS -> armor.body;
             case R_UPPER_ARM -> armor.rightArm;

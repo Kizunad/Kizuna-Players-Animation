@@ -2,7 +2,6 @@ package dev.kizuna.playeranimation.model;
 
 import java.util.ArrayList;
 import java.util.Arrays;
-import java.util.EnumMap;
 import java.util.HashMap;
 import java.util.HashSet;
 import java.util.IdentityHashMap;
@@ -24,18 +23,19 @@ public final class SkinnedMesh {
             this(position, normal, u, v, weights, influences(weights));
         }
     }
-    public record Surface(BoneId bone, boolean outer, List<Vertex> vertices, String part) {
-        public Surface(BoneId bone, boolean outer, List<Vertex> vertices) {
+    public record Surface(Joint bone, boolean outer, List<Vertex> vertices, String part) {
+        public Surface(Joint bone, boolean outer, List<Vertex> vertices) {
             this(bone, outer, vertices, "");
         }
     }
     private record Seam(int axis, float plane, int direction) { }
     private record Bounds(Vec3 min, Vec3 max) { }
-    private record FaceBake(BoneId bone, Skeleton.Cube cube, Skeleton.Face face, Skeleton.Uv uv) { }
+    private record FaceBake(Joint bone, Skeleton.Cube cube, Skeleton.Face face, Skeleton.Uv uv) { }
     /** 一个面按像素格点烘焙好的全部顶点，[列][行]；horizontal、vertical 是这两个方向对应的方块轴。 */
     private record FaceGrid(Skeleton.Face face, int horizontal, int vertical, Vertex[][] vertices, float[] columnAt,
                             float[] rowAt) { }
-    private final Map<BoneId, Seam> seams = new EnumMap<>(BoneId.class);
+    private final Map<Joint, Seam> seams = new HashMap<>();
+    private final int boneCount;
     private final Map<String, Bounds> skinBounds = new HashMap<>();
     private final List<Surface> surfaces;
     private final int textureWidth;
@@ -43,6 +43,7 @@ public final class SkinnedMesh {
 
     public SkinnedMesh(Skeleton skeleton) {
         // 膨胀以完整原版部件为基准，使分段后的 UV 仍对应原版外层的同一像素位置。
+        boneCount = skeleton.layout().size();
         textureWidth = skeleton.textureWidth();
         textureHeight = skeleton.textureHeight();
         collectSkinBounds(skeleton);
@@ -78,7 +79,7 @@ public final class SkinnedMesh {
     private void collectSeams(Skeleton skeleton) {
         // 只连接同一原版皮肤部件的分段，头、肩、胯仍保留原版部件边界。
         for (Skeleton.Bone bone : skeleton.bones()) {
-            BoneId parent = bone.id().parent;
+            Joint parent = bone.id().parentJoint();
             if (parent == null || !parent.skinPart().equals(bone.id().skinPart())) {
                 continue;
             }
@@ -233,27 +234,27 @@ public final class SkinnedMesh {
         return null;
     }
 
-    public float[] weights(BoneId bone, Vec3 point) {
-        float[] weights = new float[BoneId.ALL.length];
+    public float[] weights(Joint bone, Vec3 point) {
+        float[] weights = new float[boneCount];
         Seam seam = seams.get(bone);
         // 切口顶点继承父骨在同一位置的权重；递归保留脚踝和脚尖相接处的连续性。
         if (seam == null) {
-            weights[bone.ordinal()] = 1;
+            weights[bone.index()] = 1;
             return weights;
         }
         float amount = Math.max(0, Math.min(1, (point.axis(seam.axis) - seam.plane)
                 * seam.direction / BEND_BAND_PIXELS));
         if (amount < 1) {
-            weights = weights(bone.parent, point);
+            weights = weights(bone.parentJoint(), point);
             for (int i = 0; i < weights.length; i++) {
                 weights[i] *= 1 - amount;
             }
         }
-        weights[bone.ordinal()] += amount;
+        weights[bone.index()] += amount;
         return weights;
     }
 
-    private FaceGrid bakeGrid(BoneId bone, Skeleton.Cube cube, Skeleton.Face face, Skeleton.Uv uv) {
+    private FaceGrid bakeGrid(Joint bone, Skeleton.Cube cube, Skeleton.Face face, Skeleton.Uv uv) {
         // 格点一像素一个，关节带内有足够顶点变形；UV 仍线性采样原有矩形。
         int horizontal = switch (face) { case EAST, WEST -> 2; default -> 0; };
         int vertical = switch (face) { case UP, DOWN -> 2; default -> 1; };
@@ -346,7 +347,7 @@ public final class SkinnedMesh {
 
     private Vertex vertex(FaceBake faceBake, float u, float v) {
         // 权重取未膨胀坐标；静态变换仅作用于烘焙后的位置与法线。
-        BoneId bone = faceBake.bone();
+        Joint bone = faceBake.bone();
         Skeleton.Cube cube = faceBake.cube();
         Skeleton.Uv uv = faceBake.uv();
         Vec3 unit = facePoint(faceBake.face(), u, v);
@@ -378,7 +379,7 @@ public final class SkinnedMesh {
                 weights(bone, point));
     }
 
-    private Vector3f inflated(BoneId bone, Skeleton.Cube cube, Vec3 point) {
+    private Vector3f inflated(Joint bone, Skeleton.Cube cube, Vec3 point) {
         // 完整部件两端各外扩指定像素；内部切口按同一比例移动，既不重复也不漏缝。
         if (cube.inflate() == 0) {
             return new Vector3f(point.x(), point.y(), point.z());

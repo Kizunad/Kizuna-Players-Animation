@@ -2,6 +2,7 @@ package dev.kizuna.playeranimation.client;
 
 import com.google.protobuf.InvalidProtocolBufferException;
 import dev.kizuna.playeranimation.animation.AnimationClip;
+import dev.kizuna.playeranimation.model.RigLayout;
 import dev.kizuna.playeranimation.protocol.pb.EntityAnimationProtocol.EntityAnimationRequest;
 import dev.kizuna.playeranimation.protocol.pb.EntityAnimationProtocol.EntityAnimationResponse;
 import dev.kizuna.playeranimation.protocol.pb.EntityAnimationProtocol.Play;
@@ -63,6 +64,12 @@ public final class EntityAnimationApi {
                 || !action.isEmpty() && !animations.containsKey(action)) {
             return response(request.getRequestId(), EntityAnimationResponse.Code.ANIMATION_NOT_FOUND, "客户端未加载自动动画");
         }
+        RigLayout rig = rigOf(entity);
+        if (animations.get(automatic.getBaseAnimationId()).rig() != rig
+                || !action.isEmpty() && animations.get(action).rig() != rig) {
+            return response(request.getRequestId(), EntityAnimationResponse.Code.RIG_MISMATCH,
+                    "自动动画的骨架与实体几何（" + rig + "）不同");
+        }
         PlayerAnimationClient.PLAYBACK.automaticEntity(entity, automatic);
         return response(request.getRequestId(), EntityAnimationResponse.Code.OK, "");
     }
@@ -84,7 +91,7 @@ public final class EntityAnimationApi {
         try {
             MobAnimationRegistry.Registration registration = new MobAnimationRegistry.Registration(
                     geometry.getGeometryId(), geometry.getGeometryJson().toByteArray(), geometry.getEntityTypesList(),
-                    geometry.getOverlayGeometryId());
+                    geometry.getOverlayGeometryId(), RigLayout.of(geometry.getRig()));
             MobAnimationRegistry.register(registration);
             return response(request.getRequestId(), EntityAnimationResponse.Code.OK, "");
         } catch (RuntimeException exception) {
@@ -114,9 +121,14 @@ public final class EntityAnimationApi {
             return response(request.getRequestId(), EntityAnimationResponse.Code.INVALID_REQUEST,
                     "播放倍率必须在 (0,1]，且不能与动画进度同时设置");
         }
-        if (!PlayerAnimationClient.ASSETS.animations().containsKey(play.getAnimationId())) {
+        var entry = PlayerAnimationClient.ASSETS.animations().get(play.getAnimationId());
+        if (entry == null) {
             return response(request.getRequestId(), EntityAnimationResponse.Code.ANIMATION_NOT_FOUND,
                     "客户端未加载动画");
+        }
+        if (entry.rig() != rigOf(entity)) {
+            return response(request.getRequestId(), EntityAnimationResponse.Code.RIG_MISMATCH,
+                    "剪辑骨架 " + entry.rig() + " 与实体几何骨架 " + rigOf(entity) + " 不同");
         }
         startPlayback(entity, request);
         return response(request.getRequestId(), EntityAnimationResponse.Code.OK, "");
@@ -177,6 +189,15 @@ public final class EntityAnimationApi {
         }
         PlayerAnimationClient.PLAYBACK.remove(request.getClear().getEntityId());
         return response(request.getRequestId(), EntityAnimationResponse.Code.OK, "");
+    }
+
+    /** 实体几何的骨架：玩家和没注册几何的实体是人形。 */
+    static RigLayout rigOf(LivingEntity entity) {
+        if (entity instanceof AbstractClientPlayer) {
+            return RigLayout.HUMANOID;
+        }
+        MobAnimationRegistry.Model model = MobAnimationRegistry.model(entity);
+        return model == null ? RigLayout.HUMANOID : model.rig();
     }
 
     private static boolean validRate(float rate) {

@@ -2,6 +2,7 @@ package dev.kizuna.playeranimation.client;
 
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
+import dev.kizuna.playeranimation.model.BoneId;
 import dev.kizuna.playeranimation.model.SkinnedMesh;
 import java.util.EnumSet;
 import java.util.HashMap;
@@ -180,10 +181,12 @@ public final class EntityFrame {
         if (!(model instanceof PlayerModel vanilla)) {
             return true;
         }
-        if (!FirstPersonBody.visible(player, surface.bone())) {
+        // 玩家模型一定是人形骨。
+        BoneId bone = (BoneId) surface.bone();
+        if (!FirstPersonBody.visible(player, bone)) {
             return false;
         }
-        return PlayerMeshRenderer.visible(vanilla, surface.bone(), surface.outer());
+        return PlayerMeshRenderer.visible(vanilla, bone, surface.outer());
     }
 
     private boolean armorVisible(HumanoidModel<?> armor, EquipmentSlot slot,

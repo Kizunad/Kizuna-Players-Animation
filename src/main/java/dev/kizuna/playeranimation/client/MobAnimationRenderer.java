@@ -4,6 +4,7 @@ import dev.kizuna.playeranimation.animation.AnimationPlayer;
 import dev.kizuna.playeranimation.model.BoneId;
 import dev.kizuna.playeranimation.model.Pose;
 import dev.kizuna.playeranimation.model.Rig;
+import dev.kizuna.playeranimation.model.RigLayout;
 import dev.kizuna.playeranimation.model.SkinnedMesh;
 import dev.kizuna.playeranimation.model.Vec3;
 import java.util.ArrayList;
@@ -48,12 +49,18 @@ public final class MobAnimationRenderer {
             return null;
         }
         PlayerAssets.Model body = model.body();
-        Pose[] sampled = samplePose(entity, state, vanilla, tickDelta, body);
+        Pose[] sampled = model.rig() == RigLayout.HUMANOID
+                ? samplePose(entity, state, vanilla, tickDelta, body)
+                : sampleOtherRig(entity, tickDelta, model.rig());
         if (sampled == null) {
             return null;
         }
         Matrix4f[] matrices = Rig.matrices(body.skeleton(), sampled);
         PlayerMeshRenderer.Frame pose = new PlayerMeshRenderer.Frame(body, matrices);
+        if (model.rig() != RigLayout.HUMANOID) {
+            // 非人形骨架（四足）只画本体：没有手、盔甲和挥砍拖尾。
+            return EntityFrame.mob(pose, new EntityFrame.MobParts(model.overlay(), List.of(), null));
+        }
         HumanoidRenderState armor = null;
         if (!(vanilla instanceof HumanoidModel<?>)) {
             armor = armorState(entity, state, tickDelta);
@@ -104,6 +111,25 @@ public final class MobAnimationRenderer {
         AimCompensation.Weights aim = AimCompensation.weights(animation, now);
         AimCompensation.apply(sampled, body.skeleton(), aim.pitch(), entity.getViewXRot(tickDelta));
         return sampled;
+    }
+
+    private static Pose[] sampleOtherRig(LivingEntity entity, float tickDelta, RigLayout rig) {
+        // 非人形骨架：自动层或零姿态打底，显式动作叠在上面；没有瞄准补偿和矛姿。
+        int entityId = entity.getId();
+        AnimationPlayer animation = PlayerAnimationClient.PLAYBACK.entity(entityId);
+        AnimationPlayer automatic = PlayerAnimationClient.PLAYBACK.automaticEntity(entityId);
+        if (animation == null && automatic == null) {
+            return null;
+        }
+        double now = PlayerPlayback.now(tickDelta);
+        Pose[] base = Rig.zeroPose(rig);
+        if (automatic != null) {
+            base = automatic.sample(base, now, false /* firstPerson */);
+        }
+        if (animation == null) {
+            return base;
+        }
+        return animation.sample(base, now, false /* firstPerson */);
     }
 
     @SuppressWarnings("unchecked")

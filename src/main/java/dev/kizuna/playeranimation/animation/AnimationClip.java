@@ -2,24 +2,36 @@ package dev.kizuna.playeranimation.animation;
 
 import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
-import dev.kizuna.playeranimation.model.BoneId;
+import dev.kizuna.playeranimation.model.Joint;
+import dev.kizuna.playeranimation.model.RigLayout;
 import dev.kizuna.playeranimation.model.Vec3;
 import java.util.ArrayList;
 import java.util.Comparator;
-import java.util.EnumMap;
+import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
 import java.util.function.Consumer;
 
-public record AnimationClip(float duration, Loop loop, Map<BoneId, Track> tracks, List<TimelineEvent> events) {
+public record AnimationClip(float duration, Loop loop, Map<Joint, Track> tracks, List<TimelineEvent> events,
+                            RigLayout rig) {
     public enum Loop { ONCE, REPEAT, HOLD }
     public record Track(Channel position, Channel rotation) { }
     public record TimelineEvent(float seconds, String name) { }
     public static final Set<String> EVENTS = Set.of(
             "hit", "release", "step_l", "step_r", "cancel_ok", "equip", "cast", "clap", "cork", "sip", "rub", "grab");
 
+    /** 人形剪辑（旧写法）。 */
+    public AnimationClip(float duration, Loop loop, Map<Joint, Track> tracks, List<TimelineEvent> events) {
+        this(duration, loop, tracks, events, RigLayout.HUMANOID);
+    }
+
     public static AnimationClip parse(JsonObject document, String key, Consumer<String> errors) {
+        return parse(document, key, errors, RigLayout.HUMANOID);
+    }
+
+    /** 按指定骨架读剪辑：骨名只认这套骨架的；写了别的骨架的骨名照常报「未知骨名」并忽略该轨道。 */
+    public static AnimationClip parse(JsonObject document, String key, Consumer<String> errors, RigLayout rig) {
         // 固定读取 Bedrock 动画，明确拒绝旧格式与动态表达式。
         if (!"1.8.0".equals(JsonInput.string(document, "format_version"))) {
             throw new IllegalArgumentException("动画 format_version 必须为 1.8.0");
@@ -41,17 +53,17 @@ public record AnimationClip(float duration, Loop loop, Map<BoneId, Track> tracks
                 throw new IllegalArgumentException("未知 loop 值: " + value);
             }
         }
-        Map<BoneId, Track> tracks = new EnumMap<>(BoneId.class);
+        Map<Joint, Track> tracks = new HashMap<>();
         for (var entry : JsonInput.object(animation, "bones").entrySet()) {
-            BoneId bone;
+            Joint bone;
             try {
-                bone = BoneId.named(entry.getKey());
+                bone = rig.named(entry.getKey());
             } catch (IllegalArgumentException exception) {
                 errors.accept(exception.getMessage() + "，忽略该轨道");
                 continue;
             }
             if (bone.socket()) {
-                errors.accept("挂点不能写动画轨道: " + bone.key);
+                errors.accept("挂点不能写动画轨道: " + bone.key());
                 continue;
             }
             JsonObject raw = entry.getValue().getAsJsonObject();
@@ -100,6 +112,6 @@ public record AnimationClip(float duration, Loop loop, Map<BoneId, Track> tracks
             }
         }
         events.sort(Comparator.comparingDouble(TimelineEvent::seconds));
-        return new AnimationClip(duration, loop, Map.copyOf(tracks), List.copyOf(events));
+        return new AnimationClip(duration, loop, Map.copyOf(tracks), List.copyOf(events), rig);
     }
 }

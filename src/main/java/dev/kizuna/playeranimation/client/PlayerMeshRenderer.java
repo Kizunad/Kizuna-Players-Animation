@@ -360,7 +360,7 @@ public final class PlayerMeshRenderer {
             RenderType type = RenderTypes.entityTranslucent(renderer.getTextureLocation(state));
             collector.submitCustomGeometry(stack, type, (pose, buffer) -> draw(frame, frame.model.mesh().surfaces(),
                     pose, buffer, light, OverlayTexture.NO_OVERLAY, -1,
-                    surface -> surface.bone().arm() && visible(model, surface.bone(), surface.outer())));
+                    surface -> surface.bone().arm() && visible(model, (BoneId) surface.bone(), surface.outer())));
         }
         firstPersonItems(frame, player, state, new ItemSubmission(stack, collector, light));
         stack.popPose();

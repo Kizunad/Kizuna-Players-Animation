@@ -2,6 +2,7 @@ package dev.kizuna.playeranimation.client;
 
 import com.google.gson.JsonObject;
 import com.google.gson.JsonParser;
+import dev.kizuna.playeranimation.model.RigLayout;
 import dev.kizuna.playeranimation.model.Skeleton;
 import dev.kizuna.playeranimation.model.SkinnedMesh;
 import java.nio.charset.StandardCharsets;
@@ -15,7 +16,11 @@ import net.minecraft.world.entity.LivingEntity;
 
 /** PA 内部保存附属注册的实体几何；注册内容只在客户端渲染线程使用。 */
 public final class MobAnimationRegistry {
-    public record Model(PlayerAssets.Model body, SkinnedMesh overlay) { }
+    public record Model(PlayerAssets.Model body, SkinnedMesh overlay) {
+        public RigLayout rig() {
+            return body.skeleton().layout();
+        }
+    }
 
     private static final Map<Identifier, Model> ENTITY_MODELS = new HashMap<>();
     /** 按几何 ID 记住每份注册过的几何，供单个实体绑定。 */
@@ -26,7 +31,12 @@ public final class MobAnimationRegistry {
     private MobAnimationRegistry() { }
 
     public record Registration(String geometryId, byte[] geometryJson, List<String> entityTypes,
-                               String overlayGeometryId) { }
+                               String overlayGeometryId, RigLayout rig) {
+        public Registration(String geometryId, byte[] geometryJson, List<String> entityTypes,
+                            String overlayGeometryId) {
+            this(geometryId, geometryJson, entityTypes, overlayGeometryId, RigLayout.HUMANOID);
+        }
+    }
 
     public static void register(Registration registration) {
         String geometryId = registration.geometryId();
@@ -36,7 +46,7 @@ public final class MobAnimationRegistry {
         }
         String document = new String(geometryJson, StandardCharsets.UTF_8);
         var json = JsonParser.parseString(document).getAsJsonObject();
-        Skeleton skeleton = Skeleton.parseEntity(json, geometryId);
+        Skeleton skeleton = Skeleton.parseEntity(json, geometryId, registration.rig());
         SkinnedMesh mesh = new SkinnedMesh(skeleton);
         SkinnedMesh overlay = overlay(json, skeleton, mesh, registration.overlayGeometryId());
         Model model = new Model(new PlayerAssets.Model(skeleton, mesh), overlay);
@@ -77,10 +87,10 @@ public final class MobAnimationRegistry {
                                        String overlayId) {
         // 外层使用本体同一帧的骨矩阵，绑定枢轴必须一致。
         if (!overlayId.isEmpty()) {
-            Skeleton overlaySkeleton = Skeleton.parseEntity(json, overlayId);
+            Skeleton overlaySkeleton = Skeleton.parseEntity(json, overlayId, skeleton.layout());
             for (var bone : skeleton.bones()) {
                 if (!bone.pivot().equals(overlaySkeleton.bone(bone.id()).pivot())) {
-                    throw new IllegalArgumentException("外层枢轴与本体不同: " + bone.id().key);
+                    throw new IllegalArgumentException("外层枢轴与本体不同: " + bone.id().key());
                 }
             }
             return new SkinnedMesh(overlaySkeleton);

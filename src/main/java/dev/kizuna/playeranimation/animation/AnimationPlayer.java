@@ -1,7 +1,9 @@
 package dev.kizuna.playeranimation.animation;
 
 import dev.kizuna.playeranimation.model.BoneId;
+import dev.kizuna.playeranimation.model.Joint;
 import dev.kizuna.playeranimation.model.Pose;
+import dev.kizuna.playeranimation.model.RigLayout;
 import dev.kizuna.playeranimation.model.Vec3;
 import java.util.ArrayList;
 import java.util.Comparator;
@@ -275,13 +277,13 @@ public final class AnimationPlayer {
             float time = playback.time(now);
             AnimationEntry.Mask mask = effectiveMask(playback, now, crouching);
             for (var trackEntry : entry.clip().tracks().entrySet()) {
-                BoneId source = trackEntry.getKey();
+                Joint source = trackEntry.getKey();
                 if (!mask.includes(source) || skipsTrack(view, entry, source)) {
                     continue;
                 }
-                BoneId target = playback.mirror ? source.mirrored() : source;
+                Joint target = playback.mirror ? source.mirrored() : source;
                 AnimationClip.Track track = trackEntry.getValue();
-                Pose lower = result[target.ordinal()];
+                Pose lower = result[target.index()];
                 Vec3 position = lower.position();
                 Vec3 rotation = lower.rotation();
                 // Bedrock 导出值先恢复到 Blockbench，随后才做解剖左右镜像。
@@ -293,14 +295,16 @@ public final class AnimationPlayer {
                     Vec3 raw = track.rotation().sample(time, playback.loop() == AnimationClip.Loop.REPEAT);
                     rotation = blockbenchRotation(raw, playback.mirror);
                 }
-                result[target.ordinal()] = lower.blend(new Pose(position, rotation), weight);
+                result[target.index()] = lower.blend(new Pose(position, rotation), weight);
             }
-            blendSockets(result, playback, mask, time, weight);
+            if (entry.rig() == RigLayout.HUMANOID) {
+                blendSockets(result, playback, mask, time, weight);
+            }
         }
         return result;
     }
 
-    private static boolean skipsTrack(View view, AnimationEntry entry, BoneId bone) {
+    private static boolean skipsTrack(View view, AnimationEntry entry, Joint bone) {
         // 独立手臂入口只取手臂；全身第一人称按索引去掉躯干前倾，手臂、腿和挂点仍跟剪辑。
         return switch (view) {
             case WORLD -> false;
@@ -450,7 +454,7 @@ public final class AnimationPlayer {
 
         private static boolean drivesArm(AnimationEntry entry, BoneId hand) {
             // 剪辑有没有写这只手臂的任一根骨；起播时算一次，逐帧混合挂点时直接用。
-            for (BoneId bone : entry.clip().tracks().keySet()) {
+            for (Joint bone : entry.clip().tracks().keySet()) {
                 if (bone.skinPart().equals(hand.skinPart())) {
                     return true;
                 }

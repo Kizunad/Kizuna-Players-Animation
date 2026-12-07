@@ -3,6 +3,7 @@ package dev.kizuna.playeranimation.client;
 import com.mojang.blaze3d.vertex.PoseStack;
 import dev.kizuna.playeranimation.model.BoneId;
 import dev.kizuna.playeranimation.model.Rig;
+import dev.kizuna.playeranimation.model.RigLayout;
 import net.minecraft.client.model.EntityModel;
 import net.minecraft.client.model.HeadedModel;
 import net.minecraft.client.model.HumanoidModel;
@@ -57,6 +58,10 @@ public final class MobEquipmentRenderer {
                        SubmitNodeCollector collector) {
         // 物品在原版实体变换之内，再应用同帧手骨变换。
         EntityFrame.MobParts parts = frame.mob();
+        if (frame.pose().model().skeleton().layout() != RigLayout.HUMANOID) {
+            // 非人形骨架没有手和头饰挂法，原版的特征层照常画。
+            return;
+        }
         int light = state.lightCoords;
         for (EntityFrame.HeldItem item : parts.items()) {
             item.submit(matrices, collector, light, OverlayTexture.NO_OVERLAY, state.outlineColor);
@@ -76,6 +81,7 @@ public final class MobEquipmentRenderer {
     public static boolean replaces(RenderLayer<?, ?> feature, EntityFrame frame) {
         // 只跳过已由 PA 绘制的装备层，村民职业服装等材质层仍使用原版入口。
         return frame != null && frame.mob() != null
+                && frame.pose().model().skeleton().layout() == RigLayout.HUMANOID
                 && (feature instanceof ItemInHandLayer<?, ?>
                 || feature instanceof CrossedArmsItemLayer<?, ?>
                 || feature instanceof CustomHeadLayer<?, ?>);

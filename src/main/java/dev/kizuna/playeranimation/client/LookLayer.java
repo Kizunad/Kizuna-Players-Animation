@@ -2,7 +2,7 @@ package dev.kizuna.playeranimation.client;
 
 import dev.kizuna.playeranimation.animation.AnimationClip;
 import dev.kizuna.playeranimation.animation.AnimationEntry;
-import dev.kizuna.playeranimation.model.BoneId;
+import dev.kizuna.playeranimation.model.Joint;
 import dev.kizuna.playeranimation.model.Pose;
 import dev.kizuna.playeranimation.model.Vec3;
 import java.util.Map;
@@ -57,10 +57,10 @@ public final class LookLayer {
             }
             // Bedrock 导出值的 X/Y 反号，恢复为 Blockbench 面板值后再相加。
             Vec3 raw = track.getValue().rotation().sample(time);
-            BoneId bone = track.getKey();
-            Pose lower = pose[bone.ordinal()];
+            Joint bone = track.getKey();
+            Pose lower = pose[bone.index()];
             Vec3 rotation = lower.rotation();
-            pose[bone.ordinal()] = new Pose(lower.position(), new Vec3(rotation.x() - raw.x() * weight,
+            pose[bone.index()] = new Pose(lower.position(), new Vec3(rotation.x() - raw.x() * weight,
                     rotation.y() - raw.y() * weight, rotation.z() + raw.z() * weight));
         }
     }

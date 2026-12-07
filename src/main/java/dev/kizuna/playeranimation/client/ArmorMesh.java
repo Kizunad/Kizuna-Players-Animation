@@ -59,7 +59,8 @@ public final class ArmorMesh {
     public List<SkinnedMesh.Surface> surfaces() { return surfaces; }
 
     public static boolean visible(HumanoidModel<?> armor, SkinnedMesh.Surface surface) {
-        ModelPart part = part(armor, surface.bone(), false);
+        // 盔甲只套在人形玩家骨上。
+        ModelPart part = part(armor, (BoneId) surface.bone(), false);
         if (!part.visible || part.skipDraw) {
             return false;
         }
@@ -90,7 +91,7 @@ public final class ArmorMesh {
             if (bone.id().skinPart().equals(region.skinPart())) {
                 for (Skeleton.Cube cube : bone.cubes()) {
                     if (cube.inflate() == 0) {
-                        bindings.add(new Binding(bone.id(), cube));
+                        bindings.add(new Binding((BoneId) bone.id(), cube));
                     }
                 }
             }

@@ -3,6 +3,8 @@ package dev.kizuna.playeranimation.animation;
 import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
 import dev.kizuna.playeranimation.model.BoneId;
+import dev.kizuna.playeranimation.model.Joint;
+import dev.kizuna.playeranimation.model.RigLayout;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Set;
@@ -31,6 +33,46 @@ public record AnimationEntry(String id, String file, Mask mask, int priority, fl
                 List.of(), null, null, false, null, null, List.of(), List.of());
     }
 
+    /** 人形专用的索引字段：持物、瞄准、第一人称、挥砍窗、看向层；非人形骨架的剪辑不准写。 */
+    private static final Set<String> HUMANOID_ONLY_FIELDS = Set.of("aim_windows", "fpv_torso", "item_rotation",
+            "item_states", "layer", "swings", "upper_while_moving");
+
+    /** 这段剪辑用哪套骨架。 */
+    public RigLayout rig() {
+        return clip.rig();
+    }
+
+    /** 索引条目的骨架：可选字段 rig，不写就是人形。要在读剪辑之前知道，好按这套骨架认骨名。 */
+    public static RigLayout rigOf(JsonObject raw) {
+        if (!raw.has("rig")) {
+            return RigLayout.HUMANOID;
+        }
+        String name = JsonInput.string(raw, "rig");
+        if (name.isEmpty()) {
+            throw new IllegalArgumentException("rig 不能为空串，人形不写这个字段");
+        }
+        return RigLayout.of(name);
+    }
+
+    private static void validateRig(JsonObject raw, String id, AnimationClip clip, Mask mask, Hand hand) {
+        RigLayout rig = rigOf(raw);
+        if (rig != clip.rig()) {
+            throw new IllegalArgumentException("索引骨架 " + rig + " 与剪辑骨架 " + clip.rig() + " 不符: " + id);
+        }
+        if (rig == RigLayout.HUMANOID) {
+            return;
+        }
+        // 四足等第一版只有全身动作：不分层、不持物、不进第一人称。
+        if (mask != Mask.FULL || hand != Hand.NONE || JsonInput.bool(raw, "fpv")) {
+            throw new IllegalArgumentException(rig + " 剪辑只能 mask full、hand none、fpv false: " + id);
+        }
+        for (String field : HUMANOID_ONLY_FIELDS) {
+            if (raw.has(field)) {
+                throw new IllegalArgumentException(rig + " 剪辑不能写人形字段 " + field + ": " + id);
+            }
+        }
+    }
+
     /** 剪辑时间里的一段 [start, end]（秒）。 */
     public record Window(float start, float end) { }
 
@@ -38,10 +80,14 @@ public record AnimationEntry(String id, String file, Mask mask, int priority, fl
     public enum Mask {
         FULL, UPPER, LOWER, R_ARM, L_ARM, R_FINGERS, L_FINGERS;
 
-        public boolean includes(BoneId bone) {
+        public boolean includes(Joint joint) {
             // 掩码按语义列举，避免 pelvis 的子树把上半身一起划入 lower。
-            if (bone.socket()) {
+            if (joint.socket()) {
                 return false;
+            }
+            if (!(joint instanceof BoneId bone)) {
+                // 非人形骨架只有全身遮罩（索引加载时已拒绝别的遮罩）。
+                return this == FULL;
             }
             return switch (this) {
                 case FULL -> true;
@@ -103,6 +149,7 @@ public record AnimationEntry(String id, String file, Mask mask, int priority, fl
         if (raw.has("swings")) {
             swings = SwingWindow.parse(raw.get("swings"), clip.duration());
         }
+        validateRig(raw, id, clip, mask, hand);
         return new AnimationEntry(id, file, mask, priority,
                 JsonInput.nonnegative(raw, "blend_in"), JsonInput.nonnegative(raw, "blend_out"),
                 hand, JsonInput.bool(raw, "fpv"), readFirstPersonTorso(raw), clip, impact,

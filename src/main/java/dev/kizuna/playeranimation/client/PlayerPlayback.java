@@ -1,6 +1,7 @@
 package dev.kizuna.playeranimation.client;
 
 import dev.kizuna.playeranimation.animation.AnimationEntry;
+import dev.kizuna.playeranimation.model.RigLayout;
 import dev.kizuna.playeranimation.animation.AnimationPlayer;
 import dev.kizuna.playeranimation.animation.AnimationClip;
 import dev.kizuna.playeranimation.animation.AutomaticAnimationPlayer;
@@ -108,10 +109,7 @@ public final class PlayerPlayback {
     public void scrub(UUID playerId, String animationId, float normalizedProgress) {
         Minecraft client = Minecraft.getInstance();
         prepareWorld(client);
-        var entry = PlayerAnimationClient.ASSETS.animations().get(animationId);
-        if (entry == null) {
-            throw new IllegalArgumentException("未加载动画: " + animationId);
-        }
+        var entry = humanoidEntry(animationId);
         Player entity = null;
         if (client.level != null) {
             entity = client.level.getPlayerByUUID(playerId);
@@ -147,11 +145,8 @@ public final class PlayerPlayback {
     private void play(UUID playerId, String animationId, PlayerPlay request) {
         Minecraft client = Minecraft.getInstance();
         prepareWorld(client);
-        var entry = PlayerAnimationClient.ASSETS.animations().get(animationId);
         // 公共入口只处理已加载实体与已加载动作，错误直接返回调用方。
-        if (entry == null) {
-            throw new IllegalArgumentException("未加载动画: " + animationId);
-        }
+        var entry = humanoidEntry(animationId);
         Player entity = null;
         if (client.level != null) {
             entity = client.level.getPlayerByUUID(playerId);
@@ -181,6 +176,18 @@ public final class PlayerPlayback {
         restartEquip(player, entry, elapsedSeconds * rate);
     }
 
+    private static AnimationEntry humanoidEntry(String animationId) {
+        // 玩家只有人形骨；四足等剪辑放到玩家身上直接拒绝。
+        AnimationEntry entry = PlayerAnimationClient.ASSETS.animations().get(animationId);
+        if (entry == null) {
+            throw new IllegalArgumentException("未加载动画: " + animationId);
+        }
+        if (entry.rig() != RigLayout.HUMANOID) {
+            throw new IllegalArgumentException("玩家不能放 " + entry.rig() + " 剪辑: " + animationId);
+        }
+        return entry;
+    }
+
     public void scrubEntity(int entityId, String animationId, float normalizedProgress) {
         EntityPlayback target = entityPlayback(entityId, animationId);
         target.playback().scrub(target.entry(), now(0), normalizedProgress,
@@ -203,6 +210,9 @@ public final class PlayerPlayback {
         }
         if (entity == null) {
             throw new IllegalArgumentException("客户端未加载生物: " + entityId);
+        }
+        if (entry.rig() != EntityAnimationApi.rigOf(entity)) {
+            throw new IllegalArgumentException("剪辑骨架 " + entry.rig() + " 与生物几何不同: " + animationId);
         }
         AnimationPlayer playback = entities.computeIfAbsent(entityId, ignored -> new AnimationPlayer());
         return new EntityPlayback(entity, entry, playback);

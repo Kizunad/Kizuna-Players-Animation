@@ -64,7 +64,8 @@ public final class PlayerAssets implements ResourceManagerReloadListener {
                 }
                 AnimationClip clip = AnimationClip.parse(files.get(file),
                         "animation." + PlayerAnimationClient.ID + ".player." + name,
-                        message -> PlayerAnimationClient.LOG.error("{} [{}]: {}", file, name, message));
+                        message -> PlayerAnimationClient.LOG.error("{} [{}]: {}", file, name, message),
+                        AnimationEntry.rigOf(raw));
                 AnimationEntry entry = AnimationEntry.parse(raw, clip);
                 if (entries.put(name, entry) != null) {
                     throw new IllegalArgumentException("动画 id 重复: " + name);

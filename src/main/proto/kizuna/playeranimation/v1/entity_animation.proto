@@ -25,6 +25,8 @@ message RegisterGeometry {
   repeated string entity_types = 3;
   // 可选的独立外层几何，位于同一 JSON 中；共享本体的骨骼枢轴和当前姿态。
   string overlay_geometry_id = 4;
+  // 可选：几何用哪套骨架，"quadruped" 是四足；不写（空串）是人形。只能放同一骨架的剪辑（索引条目的 rig 字段）。
+  string rig = 5;
 }
 
 // 单个实体改用一份已注册的几何，不跟它的实体类型走（剧情里换成人形模型的村民一类）。
@@ -74,6 +76,8 @@ message EntityAnimationResponse {
     ANIMATION_NOT_FOUND = 4;
     ENTITY_NOT_LOADED = 5;
     UNBOUND = 6;
+    // 剪辑的骨架和实体几何的骨架不同（人形实体放四足剪辑，或反过来）；不播放。
+    RIG_MISMATCH = 7;
   }
 
   string request_id = 1;

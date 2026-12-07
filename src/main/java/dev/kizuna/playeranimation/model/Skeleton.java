@@ -9,7 +9,7 @@ import java.util.List;
 import java.util.Map;
 import org.joml.Matrix4f;
 
-public record Skeleton(List<Bone> bones, int textureWidth, int textureHeight) {
+public record Skeleton(RigLayout layout, List<Bone> bones, int textureWidth, int textureHeight) {
     private static final int PLAYER_TEXTURE_SIZE = 64;
     private static final float HEAD_OUTER_INFLATE = 0.5f;
     private static final float BODY_OUTER_INFLATE = 0.25f;
@@ -19,10 +19,14 @@ public record Skeleton(List<Bone> bones, int textureWidth, int textureHeight) {
     private static final float RADIANS_PER_DEGREE = (float) (Math.PI / HALF_TURN_DEGREES);
 
     public Skeleton(List<Bone> bones) {
-        this(bones, PLAYER_TEXTURE_SIZE, PLAYER_TEXTURE_SIZE);
+        this(RigLayout.HUMANOID, bones, PLAYER_TEXTURE_SIZE, PLAYER_TEXTURE_SIZE);
     }
 
-    public record Bone(BoneId id, Vec3 pivot, List<Cube> cubes) { }
+    public Skeleton(List<Bone> bones, int textureWidth, int textureHeight) {
+        this(RigLayout.HUMANOID, bones, textureWidth, textureHeight);
+    }
+
+    public record Bone(Joint id, Vec3 pivot, List<Cube> cubes) { }
     public record Cube(Vec3 min, Vec3 size, float inflate, Map<Face, Uv> faces, Placement placement) {
         public Cube(Vec3 min, Vec3 size, float inflate, Map<Face, Uv> faces) {
             this(min, size, inflate, faces, null);
@@ -34,8 +38,8 @@ public record Skeleton(List<Bone> bones, int textureWidth, int textureHeight) {
     public record Uv(float u, float v, float width, float height, int rotation) { }
     public enum Face { NORTH, SOUTH, EAST, WEST, UP, DOWN }
 
-    public Bone bone(BoneId id) {
-        return bones.get(id.ordinal());
+    public Bone bone(Joint id) {
+        return bones.get(id.index());
     }
 
     public static Skeleton parse(JsonObject document, String identifier) {
@@ -43,10 +47,19 @@ public record Skeleton(List<Bone> bones, int textureWidth, int textureHeight) {
     }
 
     public static Skeleton parseEntity(JsonObject document, String identifier) {
-        return parse(document, identifier, GeometryKind.ENTITY);
+        return parseEntity(document, identifier, RigLayout.HUMANOID);
+    }
+
+    /** 实体几何按指定骨架解析；四足等非人形骨架只能是实体几何。 */
+    public static Skeleton parseEntity(JsonObject document, String identifier, RigLayout layout) {
+        return parse(document, identifier, GeometryKind.ENTITY, layout);
     }
 
     private static Skeleton parse(JsonObject document, String identifier, GeometryKind kind) {
+        return parse(document, identifier, kind, RigLayout.HUMANOID);
+    }
+
+    private static Skeleton parse(JsonObject document, String identifier, GeometryKind kind, RigLayout layout) {
         // 玩家和实体共用固定骨层级，实体纹理尺寸与膨胀厚度由原版模型决定。
         if (!"1.12.0".equals(JsonInput.string(document, "format_version"))) {
             throw new IllegalArgumentException("几何 format_version 必须为 1.12.0");
@@ -62,8 +75,8 @@ public record Skeleton(List<Bone> bones, int textureWidth, int textureHeight) {
                 && (textureWidth != PLAYER_TEXTURE_SIZE || textureHeight != PLAYER_TEXTURE_SIZE)) {
             throw new IllegalArgumentException("玩家皮肤纹理必须为 64×64");
         }
-        List<Bone> ordered = parseBones(selected, description, kind);
-        return new Skeleton(ordered, textureWidth, textureHeight);
+        List<Bone> ordered = parseBones(selected, description, kind, layout);
+        return new Skeleton(layout, ordered, textureWidth, textureHeight);
     }
 
     private static JsonObject selectGeometry(JsonObject document, String identifier) {
@@ -84,39 +97,41 @@ public record Skeleton(List<Bone> bones, int textureWidth, int textureHeight) {
         return selected;
     }
 
-    private static List<Bone> parseBones(JsonObject selected, JsonObject description, GeometryKind kind) {
+    private static List<Bone> parseBones(JsonObject selected, JsonObject description, GeometryKind kind,
+                                         RigLayout layout) {
         // 按公开骨序排列，矩阵与顶点权重都使用相同序号。
-        Map<BoneId, Bone> bones = new EnumMap<>(BoneId.class);
+        Bone[] bones = new Bone[layout.size()];
         for (var element : JsonInput.array(selected, "bones")) {
-            Bone bone = parseBone(element.getAsJsonObject(), description, kind);
-            if (bones.put(bone.id(), bone) != null) {
-                throw new IllegalArgumentException("骨名重复: " + bone.id().key);
+            Bone bone = parseBone(element.getAsJsonObject(), description, kind, layout);
+            if (bones[bone.id().index()] != null) {
+                throw new IllegalArgumentException("骨名重复: " + bone.id().key());
             }
+            bones[bone.id().index()] = bone;
         }
         List<Bone> ordered = new ArrayList<>();
-        for (BoneId id : BoneId.ALL) {
-            if (!bones.containsKey(id)) {
-                throw new IllegalArgumentException("缺少骨骼: " + id.key);
+        for (Joint id : layout.joints()) {
+            if (bones[id.index()] == null) {
+                throw new IllegalArgumentException("缺少骨骼: " + id.key());
             }
-            ordered.add(bones.get(id));
+            ordered.add(bones[id.index()]);
         }
         return List.copyOf(ordered);
     }
 
-    private static Bone parseBone(JsonObject raw, JsonObject description, GeometryKind kind) {
+    private static Bone parseBone(JsonObject raw, JsonObject description, GeometryKind kind, RigLayout layout) {
         // 空挂点不带几何，骨级变换必须预先烘焙。
-        BoneId id = BoneId.named(JsonInput.string(raw, "name"));
-        BoneId parent = null;
+        Joint id = layout.named(JsonInput.string(raw, "name"));
+        Joint parent = null;
         if (raw.has("parent")) {
-            parent = BoneId.named(JsonInput.string(raw, "parent"));
+            parent = layout.named(JsonInput.string(raw, "parent"));
         }
-        if (parent != id.parent) {
-            throw new IllegalArgumentException("父骨不符合接口: " + id.key);
+        if (parent != id.parentJoint()) {
+            throw new IllegalArgumentException("父骨不符合接口: " + id.key());
         }
         requireZeroRotation(raw);
         if (raw.has("mirror") && JsonInput.bool(raw, "mirror")
                 || raw.has("inflate") && JsonInput.number(raw.get("inflate")) != 0) {
-            throw new IllegalArgumentException("骨级 mirror/inflate 必须烘焙到逐面 UV 与方块: " + id.key);
+            throw new IllegalArgumentException("骨级 mirror/inflate 必须烘焙到逐面 UV 与方块: " + id.key());
         }
         Vec3 pivot = JsonInput.vector(raw.get("pivot"));
         List<Cube> cubes = new ArrayList<>();
@@ -125,14 +140,14 @@ public record Skeleton(List<Bone> bones, int textureWidth, int textureHeight) {
                 cubes.add(parseCube(cube.getAsJsonObject(), description, kind));
             }
         }
-        if ((id.socket() || id == BoneId.ROOT) && !cubes.isEmpty()) {
-            throw new IllegalArgumentException("root 与挂点必须为空骨: " + id.key);
+        if ((id.socket() || id.parentJoint() == null) && !cubes.isEmpty()) {
+            throw new IllegalArgumentException("root 与挂点必须为空骨: " + id.key());
         }
         if (kind == GeometryKind.PLAYER && !id.socket() && id != BoneId.ROOT) {
             float outerInflate = id == BoneId.HEAD ? HEAD_OUTER_INFLATE : BODY_OUTER_INFLATE;
             if (cubes.stream().noneMatch(c -> c.inflate() == 0)
                     || cubes.stream().noneMatch(c -> c.inflate() == outerInflate)) {
-                throw new IllegalArgumentException("显示骨缺少内层或指定厚度的外层: " + id.key);
+                throw new IllegalArgumentException("显示骨缺少内层或指定厚度的外层: " + id.key());
             }
         }
         return new Bone(id, new Vec3(-pivot.x(), pivot.y(), pivot.z()), List.copyOf(cubes));

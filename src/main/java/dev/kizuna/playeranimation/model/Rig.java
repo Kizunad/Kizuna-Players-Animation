@@ -12,24 +12,33 @@ public final class Rig {
     private Rig() { }
 
     public static Pose[] zeroPose() {
-        Pose[] pose = new Pose[BoneId.ALL.length];
+        return zeroPose(RigLayout.HUMANOID);
+    }
+
+    public static Pose[] zeroPose(RigLayout layout) {
+        Pose[] pose = new Pose[layout.size()];
         Arrays.fill(pose, Pose.ZERO);
         return pose;
     }
 
     public static Matrix4f[] matrices(Skeleton skeleton, Pose[] pose) {
-        Matrix4f[] matrices = new Matrix4f[BoneId.ALL.length];
+        RigLayout layout = skeleton.layout();
+        if (pose.length != layout.size()) {
+            throw new IllegalArgumentException("姿态骨数 " + pose.length + " 与骨架 " + layout + " 不符");
+        }
+        Matrix4f[] matrices = new Matrix4f[layout.size()];
         // 模型顶点位于全局绑定坐标，因此每节是父变换乘绕自身绝对枢轴的增量。
-        for (BoneId bone : BoneId.ALL) {
+        for (Joint bone : layout.joints()) {
             Vec3 pivot = skeleton.bone(bone).pivot();
-            Pose value = pose[bone.ordinal()];
-            Matrix4f matrix = bone.parent == null ? new Matrix4f() : new Matrix4f(matrices[bone.parent.ordinal()]);
+            Pose value = pose[bone.index()];
+            Joint parent = bone.parentJoint();
+            Matrix4f matrix = parent == null ? new Matrix4f() : new Matrix4f(matrices[parent.index()]);
             matrix.translate(value.position().x(), value.position().y(), value.position().z());
             matrix.translate(pivot.x(), pivot.y(), pivot.z());
             matrix.rotateZYX(value.rotation().z() * RADIANS_PER_DEGREE,
                     value.rotation().y() * RADIANS_PER_DEGREE, value.rotation().x() * RADIANS_PER_DEGREE);
             matrix.translate(-pivot.x(), -pivot.y(), -pivot.z());
-            matrices[bone.ordinal()] = matrix;
+            matrices[bone.index()] = matrix;
         }
         return matrices;
     }

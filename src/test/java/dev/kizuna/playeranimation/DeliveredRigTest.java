@@ -71,7 +71,7 @@ class DeliveredRigTest {
                     float wristY = Float.NEGATIVE_INFINITY;
                     for (SkinnedMesh.Surface surface : mesh.surfaces()) {
                         if (surface.outer() != outer || surface.bone().socket()
-                                || surface.bone() != hand && surface.bone().parent != hand) {
+                                || surface.bone() != hand && surface.bone().parentJoint() != hand) {
                             continue;
                         }
                         var vertices = surface.vertices();
