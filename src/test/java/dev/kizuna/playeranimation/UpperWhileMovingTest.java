@@ -119,7 +119,20 @@ class UpperWhileMovingTest {
                 "taiji_baihu_jiaowei", "taiji_baihu_jiaowei_off",
                 "taiji_yutiao_longmen", "taiji_yutiao_longmen_off",
                 "taiji_wulong_jiaozhu", "taiji_wulong_jiaozhu_off",
-                "taiji_fengsao_meihua", "taiji_fengsao_meihua_off");
+                "taiji_fengsao_meihua", "taiji_fengsao_meihua_off",
+                "taiji_qishi", "taiji_qishi_off",
+                "taiji_shangbu_hejian", "taiji_shangbu_hejian_off",
+                "taiji_xianren_zhilu", "taiji_xianren_zhilu_off",
+                "taiji_da_kuixing", "taiji_da_kuixing_off",
+                "taiji_yanzi_chaoshui_you", "taiji_yanzi_chaoshui_you_off",
+                "taiji_xiao_kuixing", "taiji_xiao_kuixing_off",
+                "taiji_songfeng_rulin", "taiji_songfeng_rulin_off",
+                "taiji_sheyan_chou", "taiji_sheyan_chou_off",
+                "taiji_baihe_zhanchi", "taiji_baihe_zhanchi_off",
+                "taiji_zuoyou_kualan", "taiji_zuoyou_kualan_off",
+                "taiji_xianren_tuojia", "taiji_xianren_tuojia_off",
+                "taiji_shoupeng_yahu", "taiji_shoupeng_yahu_off",
+                "taiji_baojian_guiyuan", "taiji_baojian_guiyuan_off");
 
     private static AnimationClip clip(int thigh, int forearm) {
         JsonObject document = JsonParser.parseString("{\"format_version\":\"1.8.0\",\"animations\":{\"" + KEY
