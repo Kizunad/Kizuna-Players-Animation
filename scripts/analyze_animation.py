@@ -161,8 +161,13 @@ ROBED_SUFFIX = "_robed"
 IDLE_LOOP_IDS = {f"idle_{pose}{suffix}"
                  for pose in ("akimbo", "arms_crossed", "squat", "hands_behind", "lean_counter")
                  for suffix in ("", ROBED_SUFFIX)}
+# 生人平和待机的站姿循环（垂手站和五种站姿）同样两脚着地，换脚、踱步不滑。
+CALM_LOOP_IDS = {f"calm_{pose}{suffix}"
+                 for pose in ("hands_down", "hands_behind", "akimbo", "arms_folded", "belt", "sleeves")
+                 for suffix in ("", ROBED_SUFFIX)}
 # 尸修拜月、掐的保持循环同样两脚锁定。
-STANDING_LOOP_IDS = {"sneak", "stance_idle", "undead_moon_bow_hold", "undead_throttle_hold"} | IDLE_LOOP_IDS
+STANDING_LOOP_IDS = ({"sneak", "stance_idle", "undead_moon_bow_hold", "undead_throttle_hold"} | IDLE_LOOP_IDS
+                     | CALM_LOOP_IDS)
 # 坐地与蹲：凡是最低点贴地的骨都算支撑（臀、袍子、大腿、小腿、撑地的手），重心投影落在这些接地点的
 # 包围盒加支撑余量内；坐着的帧不查脚滑，改查臀在着地期间不滑。
 GROUND_SUPPORT_PREFIXES = ("campfire_", "idle_squat")

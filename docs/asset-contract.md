@@ -33,6 +33,8 @@ classic 的动画不放在一个 `.bbmodel` 里，按模组分在 `models/player
 | `yunxi.bbmodel` | `yunxi_` |
 | `npc_poses.bbmodel` | `campfire_`、`idle_`（NPC 日常姿态与烤火，玩家版和村民骨架版 `_robed` 都在这里） |
 | `taiji.bbmodel` | `taiji_` |
+| `npc_calm.bbmodel` | `calm_`（生人平和待机：垂手站锚点、五种站姿的进入/循环/退出、进出打斗的抬拳放拳；玩家版和 `_robed`） |
+| `npc_gestures.bbmodel` | `gesture_talk_`、`gesture_rumor_`、`gesture_peddler_`、`gesture_grave_friend_`、`gesture_fate_teller_`、`gesture_escort_`、`gesture_ring_patron_`、`gesture_bequest_`、`gesture_frantic_fellow_`、`gesture_guan_bosheng_`、`gesture_jiang_zhaoyan_`、`gesture_ye_tingjiang_`（生人说话、传话、给卷的一次性手势；每个角色自己的剪辑） |
 | `undead.bbmodel` | `undead_` |
 | `piglin_gold.bbmodel` | `swallow_gold`、`gold_cast`（猪灵服金诀两段；ID 不带前缀，和猪灵目录的表现 ID 去掉命名空间后一致） |
 
@@ -346,3 +348,5 @@ Mobs 客户端完成 167 张整帧采集和自然施放检查；截图按上述�
 `meditate` 已检查循环首尾、导出一致性和双体型运行时采样：骨骼矩阵有限，root 与腿部稳定，含外层的网格不穿地；同样使用 Minecraft 预览屏录制三视角动图。前臂去除轴向扭转后的 GIF 视觉预览已获用户确认通过。2026-10-21 完整世界验收确认正式吐纳驱动外世界打坐、开脉光迹附着骨架、转头保持吐纳，以及实际移动先正式结束吐纳再切行走；逐帧盘腿关节和挂点校准仍待完成。
 
 上述 26.2 画面来自 Linux 游戏客户端；Windows 原生第三人称录制及全动作双客户端逐段验收另记。
+
+生人平和待机与手势（2026-12-05 资源接入，见[总览](animation-specs/PROGRESS-npc-calm.md)）：垂手站 `calm_hands_down`（循环 12.0 s，是其余各段的锚点：首末帧都落在它的首帧上，不再接 `stance_idle`）；站姿 `calm_<姿态>_enter`、`calm_<姿态>`（循环 12.0 s）、`calm_<姿态>_exit`，姿态为 `hands_behind`、`akimbo`、`arms_folded`、`belt`、`sleeves`（进入 0.55–0.62 s、退出 0.50–0.57 s，各自的时长以索引为准）；进出打斗 `calm_guard_up`（0.45 s，垂手站 → `stance_idle` 首帧）、`calm_guard_down`（0.70 s，反过来）；手势 `gesture_<名>`（1.0–4.7 s，首末帧都是垂手站首帧，末尾 0.3 s 停稳）。每段都有村民骨架版（`_robed`），只给一种骨架演的角色只出那一种（人物卡角色只出玩家版，鬼市、村钟、给卷的村民只出 `_robed`）。全部 `mask: full`、优先级 6、`hand: main`、`fpv: false`；循环 `loop: true`，其余 `hold_on_last_frame`。站姿循环按站立口径查地面和重心（`analyze_animation.py` 的 `CALM_LOOP_IDS`）。谁在什么时候播由 PA-Mobs `MobIdlePoses` 决定，时长从本索引读。

@@ -30,6 +30,12 @@ GROUPS: tuple[tuple[str, tuple[str, ...]], ...] = (
     ("yunxi", ("yunxi_",)),
     ("piglin_sword", ("piglin_sword_",)),
     ("npc_poses", ("campfire_", "idle_")),
+    # 生人平和待机（垂手站、五种站姿、抬拳放拳）和剧情生人的手势；手势按人物、场景前缀列，别的窗口的手势各进各的组。
+    ("npc_calm", ("calm_",)),
+    ("npc_gestures", ("gesture_talk_", "gesture_rumor_", "gesture_peddler_", "gesture_grave_friend_",
+                      "gesture_fate_teller_", "gesture_escort_", "gesture_ring_patron_", "gesture_bequest_",
+                      "gesture_frantic_fellow_", "gesture_guan_bosheng_", "gesture_jiang_zhaoyan_",
+                      "gesture_ye_tingjiang_")),
     ("villager", ("villager_",)),
     ("quanjiao", ("quanjiao_",)),
     ("witch", ("witch_",)),
