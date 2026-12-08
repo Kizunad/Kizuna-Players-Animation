@@ -24314,6 +24314,692 @@
           "end": 0.42
         }
       ]
+    },
+    {
+      "id": "idle_fame_challenger_enter",
+      "file": "animations/idle_fame_challenger_enter.animation.json",
+      "mask": "full",
+      "priority": 6,
+      "blend_in": 0.15,
+      "blend_out": 0.12,
+      "hand": "main",
+      "fpv": false,
+      "phases": [
+        {
+          "id": "body",
+          "start": 0.16,
+          "end": 0.55,
+          "chain": [
+            "pelvis",
+            "waist",
+            "chest",
+            "head"
+          ]
+        },
+        {
+          "id": "arm",
+          "start": 0.12,
+          "end": 0.55,
+          "chain": [
+            "r_upper_arm",
+            "r_forearm",
+            "r_hand"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "idle_fame_challenger",
+      "file": "animations/idle_fame_challenger.animation.json",
+      "mask": "full",
+      "priority": 6,
+      "blend_in": 0.2,
+      "blend_out": 0.12,
+      "hand": "main",
+      "fpv": false
+    },
+    {
+      "id": "idle_fame_challenger_exit",
+      "file": "animations/idle_fame_challenger_exit.animation.json",
+      "mask": "full",
+      "priority": 6,
+      "blend_in": 0.1,
+      "blend_out": 0.15,
+      "hand": "main",
+      "fpv": false,
+      "phases": [
+        {
+          "id": "body",
+          "start": 0.14,
+          "end": 0.5,
+          "chain": [
+            "pelvis",
+            "waist",
+            "chest",
+            "head"
+          ]
+        },
+        {
+          "id": "arm",
+          "start": 0.1,
+          "end": 0.5,
+          "chain": [
+            "r_upper_arm",
+            "r_forearm",
+            "r_hand"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "gesture_fame_challenger_arrive",
+      "file": "animations/gesture_fame_challenger_arrive.animation.json",
+      "mask": "full",
+      "priority": 6,
+      "blend_in": 0.12,
+      "blend_out": 0.15,
+      "hand": "main",
+      "fpv": false,
+      "phases": [
+        {
+          "id": "body",
+          "chain": [
+            "pelvis",
+            "waist",
+            "chest"
+          ],
+          "start": 1.05,
+          "end": 1.75
+        },
+        {
+          "id": "arm",
+          "chain": [
+            "r_upper_arm",
+            "r_forearm",
+            "r_hand"
+          ],
+          "start": 0.45,
+          "end": 1.0
+        }
+      ]
+    },
+    {
+      "id": "gesture_fame_challenger_talk",
+      "file": "animations/gesture_fame_challenger_talk.animation.json",
+      "mask": "full",
+      "priority": 6,
+      "blend_in": 0.12,
+      "blend_out": 0.15,
+      "hand": "main",
+      "fpv": false,
+      "phases": [
+        {
+          "id": "body",
+          "chain": [
+            "pelvis",
+            "waist",
+            "chest"
+          ],
+          "start": 0.0,
+          "end": 2.0
+        },
+        {
+          "id": "arm",
+          "chain": [
+            "r_upper_arm",
+            "r_forearm",
+            "r_hand"
+          ],
+          "start": 0.05,
+          "end": 0.5
+        }
+      ]
+    },
+    {
+      "id": "gesture_fame_challenger_concede",
+      "file": "animations/gesture_fame_challenger_concede.animation.json",
+      "mask": "full",
+      "priority": 6,
+      "blend_in": 0.12,
+      "blend_out": 0.15,
+      "hand": "main",
+      "fpv": false,
+      "phases": [
+        {
+          "id": "body",
+          "chain": [
+            "pelvis",
+            "waist",
+            "chest"
+          ],
+          "start": 0.0,
+          "end": 4.0
+        },
+        {
+          "id": "arm",
+          "chain": [
+            "r_upper_arm",
+            "r_forearm",
+            "r_hand"
+          ],
+          "start": 0.8,
+          "end": 1.35
+        }
+      ]
+    },
+    {
+      "id": "gesture_fame_challenger_triumph",
+      "file": "animations/gesture_fame_challenger_triumph.animation.json",
+      "mask": "full",
+      "priority": 6,
+      "blend_in": 0.12,
+      "blend_out": 0.15,
+      "hand": "main",
+      "fpv": false,
+      "phases": [
+        {
+          "id": "body",
+          "chain": [
+            "pelvis",
+            "waist",
+            "chest"
+          ],
+          "start": 0.0,
+          "end": 3.4
+        },
+        {
+          "id": "arm",
+          "chain": [
+            "r_upper_arm",
+            "r_forearm",
+            "r_hand"
+          ],
+          "start": 0.6,
+          "end": 1.2
+        }
+      ]
+    },
+    {
+      "id": "gesture_fame_challenger_farewell",
+      "file": "animations/gesture_fame_challenger_farewell.animation.json",
+      "mask": "full",
+      "priority": 6,
+      "blend_in": 0.12,
+      "blend_out": 0.15,
+      "hand": "main",
+      "fpv": false,
+      "phases": [
+        {
+          "id": "body",
+          "chain": [
+            "pelvis",
+            "waist",
+            "chest"
+          ],
+          "start": 0.0,
+          "end": 3.6
+        },
+        {
+          "id": "arm",
+          "chain": [
+            "r_upper_arm",
+            "r_forearm",
+            "r_hand"
+          ],
+          "start": 0.15,
+          "end": 0.65
+        }
+      ]
+    },
+    {
+      "id": "idle_fame_bounty_hunter_enter",
+      "file": "animations/idle_fame_bounty_hunter_enter.animation.json",
+      "mask": "full",
+      "priority": 6,
+      "blend_in": 0.15,
+      "blend_out": 0.12,
+      "hand": "main",
+      "fpv": false,
+      "phases": [
+        {
+          "id": "body",
+          "start": 0.16,
+          "end": 0.55,
+          "chain": [
+            "pelvis",
+            "waist",
+            "chest",
+            "head"
+          ]
+        },
+        {
+          "id": "arm",
+          "start": 0.12,
+          "end": 0.55,
+          "chain": [
+            "r_upper_arm",
+            "r_forearm",
+            "r_hand"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "idle_fame_bounty_hunter",
+      "file": "animations/idle_fame_bounty_hunter.animation.json",
+      "mask": "full",
+      "priority": 6,
+      "blend_in": 0.2,
+      "blend_out": 0.12,
+      "hand": "main",
+      "fpv": false
+    },
+    {
+      "id": "idle_fame_bounty_hunter_exit",
+      "file": "animations/idle_fame_bounty_hunter_exit.animation.json",
+      "mask": "full",
+      "priority": 6,
+      "blend_in": 0.1,
+      "blend_out": 0.15,
+      "hand": "main",
+      "fpv": false,
+      "phases": [
+        {
+          "id": "body",
+          "start": 0.14,
+          "end": 0.5,
+          "chain": [
+            "pelvis",
+            "waist",
+            "chest",
+            "head"
+          ]
+        },
+        {
+          "id": "arm",
+          "start": 0.1,
+          "end": 0.5,
+          "chain": [
+            "r_upper_arm",
+            "r_forearm",
+            "r_hand"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "gesture_fame_bounty_hunter_arrive",
+      "file": "animations/gesture_fame_bounty_hunter_arrive.animation.json",
+      "mask": "full",
+      "priority": 6,
+      "blend_in": 0.12,
+      "blend_out": 0.15,
+      "hand": "main",
+      "fpv": false,
+      "phases": [
+        {
+          "id": "body",
+          "chain": [
+            "pelvis",
+            "waist",
+            "chest"
+          ],
+          "start": 0.0,
+          "end": 4.7
+        },
+        {
+          "id": "arm",
+          "chain": [
+            "r_upper_arm",
+            "r_forearm",
+            "r_hand"
+          ],
+          "start": 0.2,
+          "end": 0.75
+        }
+      ]
+    },
+    {
+      "id": "gesture_fame_bounty_hunter_talk",
+      "file": "animations/gesture_fame_bounty_hunter_talk.animation.json",
+      "mask": "full",
+      "priority": 6,
+      "blend_in": 0.12,
+      "blend_out": 0.15,
+      "hand": "main",
+      "fpv": false,
+      "phases": [
+        {
+          "id": "body",
+          "chain": [
+            "pelvis",
+            "waist",
+            "chest"
+          ],
+          "start": 0.0,
+          "end": 1.8
+        },
+        {
+          "id": "arm",
+          "chain": [
+            "r_upper_arm",
+            "r_forearm",
+            "r_hand"
+          ],
+          "start": 0.05,
+          "end": 0.45
+        }
+      ]
+    },
+    {
+      "id": "gesture_fame_bounty_hunter_pocket",
+      "file": "animations/gesture_fame_bounty_hunter_pocket.animation.json",
+      "mask": "full",
+      "priority": 6,
+      "blend_in": 0.12,
+      "blend_out": 0.15,
+      "hand": "main",
+      "fpv": false,
+      "phases": [
+        {
+          "id": "body",
+          "chain": [
+            "pelvis",
+            "waist",
+            "chest"
+          ],
+          "start": 1.3,
+          "end": 2.1
+        },
+        {
+          "id": "arm",
+          "chain": [
+            "r_upper_arm",
+            "r_forearm",
+            "r_hand"
+          ],
+          "start": 0.15,
+          "end": 0.6
+        }
+      ]
+    },
+    {
+      "id": "gesture_fame_bounty_hunter_yield",
+      "file": "animations/gesture_fame_bounty_hunter_yield.animation.json",
+      "mask": "full",
+      "priority": 6,
+      "blend_in": 0.12,
+      "blend_out": 0.15,
+      "hand": "main",
+      "fpv": false,
+      "phases": [
+        {
+          "id": "body",
+          "chain": [
+            "pelvis",
+            "waist",
+            "chest"
+          ],
+          "start": 1.6,
+          "end": 2.6
+        },
+        {
+          "id": "arm",
+          "chain": [
+            "r_upper_arm",
+            "r_forearm",
+            "r_hand"
+          ],
+          "start": 1.4,
+          "end": 1.9
+        }
+      ]
+    },
+    {
+      "id": "gesture_fame_bounty_hunter_farewell",
+      "file": "animations/gesture_fame_bounty_hunter_farewell.animation.json",
+      "mask": "full",
+      "priority": 6,
+      "blend_in": 0.12,
+      "blend_out": 0.15,
+      "hand": "main",
+      "fpv": false,
+      "phases": [
+        {
+          "id": "body",
+          "chain": [
+            "pelvis",
+            "waist",
+            "chest"
+          ],
+          "start": 0.0,
+          "end": 3.7
+        },
+        {
+          "id": "arm",
+          "chain": [
+            "r_upper_arm",
+            "r_forearm",
+            "r_hand"
+          ],
+          "start": 0.05,
+          "end": 0.65
+        }
+      ]
+    },
+    {
+      "id": "idle_fame_admirer_enter",
+      "file": "animations/idle_fame_admirer_enter.animation.json",
+      "mask": "full",
+      "priority": 6,
+      "blend_in": 0.15,
+      "blend_out": 0.12,
+      "hand": "main",
+      "fpv": false,
+      "phases": [
+        {
+          "id": "body",
+          "start": 0.16,
+          "end": 0.55,
+          "chain": [
+            "pelvis",
+            "waist",
+            "chest",
+            "head"
+          ]
+        },
+        {
+          "id": "arm",
+          "start": 0.12,
+          "end": 0.55,
+          "chain": [
+            "r_upper_arm",
+            "r_forearm",
+            "r_hand"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "idle_fame_admirer",
+      "file": "animations/idle_fame_admirer.animation.json",
+      "mask": "full",
+      "priority": 6,
+      "blend_in": 0.2,
+      "blend_out": 0.12,
+      "hand": "main",
+      "fpv": false
+    },
+    {
+      "id": "idle_fame_admirer_exit",
+      "file": "animations/idle_fame_admirer_exit.animation.json",
+      "mask": "full",
+      "priority": 6,
+      "blend_in": 0.1,
+      "blend_out": 0.15,
+      "hand": "main",
+      "fpv": false,
+      "phases": [
+        {
+          "id": "body",
+          "start": 0.14,
+          "end": 0.5,
+          "chain": [
+            "pelvis",
+            "waist",
+            "chest",
+            "head"
+          ]
+        },
+        {
+          "id": "arm",
+          "start": 0.1,
+          "end": 0.5,
+          "chain": [
+            "r_upper_arm",
+            "r_forearm",
+            "r_hand"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "idle_fame_admirer_carry",
+      "file": "animations/idle_fame_admirer_carry.animation.json",
+      "mask": "r_arm",
+      "priority": 6,
+      "blend_in": 0.2,
+      "blend_out": 0.2,
+      "hand": "main",
+      "fpv": false
+    },
+    {
+      "id": "gesture_fame_admirer_arrive",
+      "file": "animations/gesture_fame_admirer_arrive.animation.json",
+      "mask": "full",
+      "priority": 6,
+      "blend_in": 0.12,
+      "blend_out": 0.15,
+      "hand": "main",
+      "fpv": false,
+      "phases": [
+        {
+          "id": "body",
+          "chain": [
+            "pelvis",
+            "waist",
+            "chest"
+          ],
+          "start": 0.3,
+          "end": 1.5
+        },
+        {
+          "id": "arm",
+          "chain": [
+            "r_upper_arm",
+            "r_forearm",
+            "r_hand"
+          ],
+          "start": 0.3,
+          "end": 1.25
+        }
+      ]
+    },
+    {
+      "id": "gesture_fame_admirer_talk",
+      "file": "animations/gesture_fame_admirer_talk.animation.json",
+      "mask": "full",
+      "priority": 6,
+      "blend_in": 0.12,
+      "blend_out": 0.15,
+      "hand": "main",
+      "fpv": false,
+      "phases": [
+        {
+          "id": "body",
+          "chain": [
+            "pelvis",
+            "waist",
+            "chest"
+          ],
+          "start": 0.0,
+          "end": 2.3
+        },
+        {
+          "id": "arm",
+          "chain": [
+            "r_upper_arm",
+            "r_forearm",
+            "r_hand"
+          ],
+          "start": 0.05,
+          "end": 0.45
+        }
+      ]
+    },
+    {
+      "id": "gesture_fame_admirer_present",
+      "file": "animations/gesture_fame_admirer_present.animation.json",
+      "mask": "full",
+      "priority": 6,
+      "blend_in": 0.12,
+      "blend_out": 0.15,
+      "hand": "main",
+      "fpv": false,
+      "phases": [
+        {
+          "id": "body",
+          "chain": [
+            "pelvis",
+            "waist",
+            "chest"
+          ],
+          "start": 0.0,
+          "end": 5.1
+        },
+        {
+          "id": "arm",
+          "chain": [
+            "r_upper_arm",
+            "r_forearm",
+            "r_hand"
+          ],
+          "start": 0.35,
+          "end": 1.0
+        }
+      ]
+    },
+    {
+      "id": "gesture_fame_admirer_farewell",
+      "file": "animations/gesture_fame_admirer_farewell.animation.json",
+      "mask": "full",
+      "priority": 6,
+      "blend_in": 0.12,
+      "blend_out": 0.15,
+      "hand": "main",
+      "fpv": false,
+      "phases": [
+        {
+          "id": "body",
+          "chain": [
+            "pelvis",
+            "waist",
+            "chest"
+          ],
+          "start": 0.0,
+          "end": 5.5
+        },
+        {
+          "id": "arm",
+          "chain": [
+            "r_upper_arm",
+            "r_forearm",
+            "r_hand"
+          ],
+          "start": 0.3,
+          "end": 1.1
+        }
+      ]
     }
   ]
 }

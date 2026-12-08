@@ -479,7 +479,16 @@ class AnimationSetContractTest {
                 "gesture_rumor_waveoff_robed",
                 "gesture_talk_nod_robed",
                 "gesture_talk_raise_robed",
-                "gesture_talk_wave_robed"), ids);
+                "gesture_talk_wave_robed",
+                "idle_fame_challenger_enter", "idle_fame_challenger", "idle_fame_challenger_exit",
+                "gesture_fame_challenger_arrive", "gesture_fame_challenger_talk", "gesture_fame_challenger_concede",
+                "gesture_fame_challenger_triumph", "gesture_fame_challenger_farewell",
+                "idle_fame_bounty_hunter_enter", "idle_fame_bounty_hunter", "idle_fame_bounty_hunter_exit",
+                "gesture_fame_bounty_hunter_arrive", "gesture_fame_bounty_hunter_talk", "gesture_fame_bounty_hunter_pocket",
+                "gesture_fame_bounty_hunter_yield", "gesture_fame_bounty_hunter_farewell",
+                "idle_fame_admirer_enter", "idle_fame_admirer", "idle_fame_admirer_exit", "idle_fame_admirer_carry",
+                "gesture_fame_admirer_arrive", "gesture_fame_admirer_talk", "gesture_fame_admirer_present",
+                "gesture_fame_admirer_farewell"), ids);
         // 已交付标记必须与打包资源一致：调度只请求已交付动作，未打包的动作不得标为已交付。
         for (PlayerAnimationAction action : PlayerAnimationAction.values()) {
             assertEquals(ids.contains(action.id()), action.delivered(), action.id());

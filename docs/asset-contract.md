@@ -31,6 +31,7 @@ classic 的动画不放在一个 `.bbmodel` 里，按模组分在 `models/player
 | `villager.bbmodel` | `villager_` |
 | `piglin_sword.bbmodel` | `piglin_sword_` |
 | `yunxi.bbmodel` | `yunxi_` |
+| `fame_visitors.bbmodel` | `idle_fame_`、`gesture_fame_`（剧情名声访客三位：挑战者、赏金客、慕名行商的活计和手势，只出玩家骨架版；`GROUPS` 里排在 `npc_poses` 前，不然 `idle_fame_` 归那一组） |
 | `npc_poses.bbmodel` | `campfire_`、`idle_`（NPC 日常姿态与烤火，玩家版和村民骨架版 `_robed` 都在这里） |
 | `taiji.bbmodel` | `taiji_` |
 | `npc_calm.bbmodel` | `calm_`（生人平和待机：垂手站锚点、五种站姿的进入/循环/退出、进出打斗的抬拳放拳；玩家版和 `_robed`） |

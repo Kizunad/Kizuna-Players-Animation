@@ -326,7 +326,7 @@ AIM_WINDOW_MODES = {"pitch", "yaw"}
 ARM_OVERLAY_IDS = {"door_breaker_guard": "l", "door_breaker_guard_off": "r",
                    "spear_charge": "r", "spear_charge_off": "l",
                    "spear_stab": "r", "spear_stab_off": "l",
-                   "witch_brew_feed_off": "l"}
+                   "witch_brew_feed_off": "l", "idle_fame_admirer_carry": "r"}
 MIN_ARM_OVERLAY_BONES = 3
 # 手指覆盖层（遮罩只含一只手的拇指与两组手指，见 docs/animation-specs/evoker_grip.md 第 6 节）：值为覆盖手一侧。
 # 整段保持握拳，不要求运动：三片手指旋转绝对值都不低于有效运动阈值即算参与；躯干、腿、预备跟随、错峰不适用。
