@@ -2,6 +2,7 @@ package dev.kizuna.playeranimation.client;
 
 import java.util.UUID;
 import dev.kizuna.playeranimation.animation.PlayerAnimationAction;
+import net.minecraft.client.player.AbstractClientPlayer;
 import net.fabricmc.fabric.api.event.Event;
 import net.fabricmc.fabric.api.event.EventFactory;
 
@@ -36,6 +37,20 @@ public final class PlayerAnimations {
 
     public static void scrub(UUID player, PlayerAnimationAction action, float normalizedProgress) {
         scrub(player, action.id(), normalizedProgress);
+    }
+
+    /**
+     * 给不在世界里的玩家模型摆姿势，界面里的示范、预览用。每帧取渲染状态之前调；用完要
+     * {@link #releasePuppet}，否则它的播放状态一直留着。
+     *
+     * @param puppet 调用方自己造的客户端玩家，不必加进世界
+     */
+    public static void scrubPuppet(AbstractClientPlayer puppet, String animation, float normalizedProgress) {
+        PlayerAnimationClient.PLAYBACK.scrubPuppet(puppet, animation, normalizedProgress);
+    }
+
+    public static void releasePuppet(AbstractClientPlayer puppet) {
+        PlayerAnimationClient.PLAYBACK.releasePuppet(puppet);
     }
 
     public static void stop(UUID player, String animation) {

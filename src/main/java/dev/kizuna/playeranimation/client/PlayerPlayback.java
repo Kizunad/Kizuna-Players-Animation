@@ -29,6 +29,8 @@ public final class PlayerPlayback {
     private final Map<Integer, AnimationPlayer> entities = new HashMap<>();
     private final Map<Integer, AutomaticAnimationPlayer> automaticEntities = new HashMap<>();
     private final Map<EquipKey, EquipVisual> equipVisuals = new HashMap<>();
+    /** 界面示范用的假人：不在世界里，按对象记着，清理时不按「世界里找不到」删掉。 */
+    private final Map<UUID, AbstractClientPlayer> puppets = new HashMap<>();
     private ClientLevel world;
 
     private static final class EquipVisual {
@@ -120,6 +122,35 @@ public final class PlayerPlayback {
         AnimationPlayer playback = players.computeIfAbsent(playerId, ignored -> new AnimationPlayer());
         beginEquip(player, entry);
         playback.scrub(entry, now(0), normalizedProgress, player.getMainArm() == HumanoidArm.LEFT);
+    }
+
+    public void scrubPuppet(AbstractClientPlayer puppet, String animationId, float normalizedProgress) {
+        // 假人不在世界里，按 UUID 查不到，直接用调用方给的对象；其余和世界里的玩家 scrub 一样。
+        prepareWorld(Minecraft.getInstance());
+        var entry = PlayerAnimationClient.ASSETS.animations().get(animationId);
+        if (entry == null) {
+            throw new IllegalArgumentException("未加载动画: " + animationId);
+        }
+        UUID id = puppet.getUUID();
+        puppets.put(id, puppet);
+        AnimationPlayer playback = players.computeIfAbsent(id, ignored -> new AnimationPlayer());
+        beginEquip(puppet, entry);
+        playback.scrub(entry, now(0), normalizedProgress, puppet.getMainArm() == HumanoidArm.LEFT);
+    }
+
+    public void releasePuppet(AbstractClientPlayer puppet) {
+        puppets.remove(puppet.getUUID());
+        remove(puppet.getUUID());
+    }
+
+    private AbstractClientPlayer loadedPlayer(UUID id) {
+        // 假人优先；世界里的玩家照旧按 UUID 找。
+        AbstractClientPlayer puppet = puppets.get(id);
+        if (puppet != null) {
+            return puppet;
+        }
+        Player entity = world == null ? null : world.getPlayerByUUID(id);
+        return entity instanceof AbstractClientPlayer player ? player : null;
     }
 
     public void play(UUID playerId, String animationId, Long startTick, String playId) {
@@ -265,13 +296,14 @@ public final class PlayerPlayback {
         // 事件回调允许启动新动画，用当前实体快照推进，避免改变本次遍历结构。
         for (var entry : new ArrayList<>(players.entrySet())) {
             UUID id = entry.getKey();
-            if (client.level.getPlayerByUUID(id) == null) {
+            AbstractClientPlayer player = loadedPlayer(id);
+            if (player == null) {
                 players.remove(id);
                 equipVisuals.keySet().removeIf(key -> key.player().equals(id));
                 continue;
             }
             AnimationPlayer playback = entry.getValue();
-            SwingTrails.listen(client.level.getPlayerByUUID(id), playback, time);
+            SwingTrails.listen(player, playback, time);
             playback.advance(time, (animation, event) -> {
                 if (event.equals("equip")) {
                     markEquip(id, animation);
@@ -317,6 +349,7 @@ public final class PlayerPlayback {
     public void clear() {
         // 断线与资源重载必须同时清理动画与穿戴显隐。
         players.clear();
+        puppets.clear();
         entities.clear();
         automaticEntities.clear();
         equipVisuals.clear();
@@ -385,8 +418,8 @@ public final class PlayerPlayback {
         }
         String idValue = visual.animation.endsWith("_off") ? visual.animation.substring(0, visual.animation.length() - 4)
                 : visual.animation;
-        var entity = world == null ? null : world.getPlayerByUUID(id);
-        if (!(entity instanceof AbstractClientPlayer player)) {
+        AbstractClientPlayer player = loadedPlayer(id);
+        if (player == null) {
             return ItemStack.EMPTY;
         }
         HumanoidArm actionArm = visual.animation.endsWith("_off") ? player.getMainArm().getOpposite() : player.getMainArm();
@@ -433,8 +466,8 @@ public final class PlayerPlayback {
         if (!animation.hasTwoHandedAction(now)) {
             return false;
         }
-        var entity = world == null ? null : world.getPlayerByUUID(id);
-        return entity instanceof AbstractClientPlayer client && arm == client.getMainArm();
+        AbstractClientPlayer client = loadedPlayer(id);
+        return client != null && arm == client.getMainArm();
     }
 
     private void beginEquip(AbstractClientPlayer player, AnimationEntry entry) {
