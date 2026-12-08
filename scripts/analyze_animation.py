@@ -1608,6 +1608,9 @@ def main() -> int:
     index_extras: dict[str, dict[str, Any]] = {}
     for raw in index.get("animations", []):
         animation_id = raw.get("id")
+        if "rig" in raw:
+            # 非人形骨架（四足）的条目归 analyze_quadruped.py 查，窗口白名单也在那边。
+            continue
         if "phases" in raw:
             phase_declarations[animation_id] = raw["phases"]
         if "unbalanced_windows" in raw:

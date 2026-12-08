@@ -134,6 +134,10 @@ final class HumanoidSnapshotTest {
         JsonObject index = JsonParser.parseString(Files.readString(INDEX)).getAsJsonObject();
         for (var element : index.getAsJsonArray("animations")) {
             JsonObject raw = element.getAsJsonObject();
+            if (raw.has("rig")) {
+                // 人形快照只管人形剪辑；四足剪辑在 PA-Mobs 的生物几何快照里按自己的骨架量。
+                continue;
+            }
             String id = raw.get("id").getAsString();
             AnimationEntry entry = entry(raw, clipDocument(raw));
             for (AnimationPlayer.Handedness hand : AnimationPlayer.Handedness.values()) {

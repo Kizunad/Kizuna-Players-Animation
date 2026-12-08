@@ -25000,6 +25000,116 @@
           "end": 1.1
         }
       ]
+    },
+    {
+      "id": "ravager_surge",
+      "file": "animations/ravager_surge.animation.json",
+      "mask": "full",
+      "priority": 24,
+      "blend_in": 0.12,
+      "blend_out": 0.25,
+      "hand": "none",
+      "fpv": false,
+      "rig": "quadruped"
+    },
+    {
+      "id": "ravager_charge",
+      "file": "animations/ravager_charge.animation.json",
+      "mask": "full",
+      "priority": 24,
+      "blend_in": 0.08,
+      "blend_out": 0.2,
+      "hand": "none",
+      "fpv": false,
+      "rig": "quadruped",
+      "airborne_windows": [
+        [
+          0.4,
+          0.76
+        ]
+      ],
+      "impact_window": [
+        0.74,
+        0.86
+      ],
+      "burst_windows": [
+        [
+          0.42,
+          0.5
+        ]
+      ]
+    },
+    {
+      "id": "ravager_toss",
+      "file": "animations/ravager_toss.animation.json",
+      "mask": "full",
+      "priority": 24,
+      "blend_in": 0.1,
+      "blend_out": 0.2,
+      "hand": "none",
+      "fpv": false,
+      "rig": "quadruped",
+      "impact_window": [
+        0.4,
+        0.52
+      ]
+    },
+    {
+      "id": "ravager_roar",
+      "file": "animations/ravager_roar.animation.json",
+      "mask": "full",
+      "priority": 24,
+      "blend_in": 0.12,
+      "blend_out": 0.3,
+      "hand": "none",
+      "fpv": false,
+      "rig": "quadruped"
+    },
+    {
+      "id": "ravager_gore",
+      "file": "animations/ravager_gore.animation.json",
+      "mask": "full",
+      "priority": 24,
+      "blend_in": 0.1,
+      "blend_out": 0.25,
+      "hand": "none",
+      "fpv": false,
+      "rig": "quadruped",
+      "impact_window": [
+        0.44,
+        0.56
+      ]
+    },
+    {
+      "id": "ravager_trample",
+      "file": "animations/ravager_trample.animation.json",
+      "mask": "full",
+      "priority": 24,
+      "blend_in": 0.08,
+      "blend_out": 0.25,
+      "hand": "none",
+      "fpv": false,
+      "rig": "quadruped",
+      "unbalanced_windows": [
+        [
+          0.34,
+          0.64
+        ],
+        [
+          0.8,
+          1.02
+        ]
+      ],
+      "impact_window": [
+        0.88,
+        1.08
+      ],
+      "burst_windows": [
+        [
+          0.34,
+          0.42
+        ]
+      ]
     }
   ]
 }

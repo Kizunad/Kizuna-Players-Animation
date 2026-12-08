@@ -2,7 +2,9 @@ package dev.kizuna.playeranimation.client;
 
 import dev.kizuna.playeranimation.animation.AnimationPlayer;
 import dev.kizuna.playeranimation.model.BoneId;
+import dev.kizuna.playeranimation.model.Joint;
 import dev.kizuna.playeranimation.model.Pose;
+import dev.kizuna.playeranimation.model.QuadBoneId;
 import dev.kizuna.playeranimation.model.Rig;
 import dev.kizuna.playeranimation.model.RigLayout;
 import dev.kizuna.playeranimation.model.SkinnedMesh;
@@ -14,6 +16,7 @@ import net.minecraft.client.model.EntityModel;
 import net.minecraft.client.model.HumanoidModel;
 import net.minecraft.client.model.animal.golem.CopperGolemModel;
 import net.minecraft.client.model.animal.golem.IronGolemModel;
+import net.minecraft.client.model.monster.ravager.RavagerModel;
 import net.minecraft.client.model.Model;
 import net.minecraft.client.model.geom.ModelPart;
 import net.minecraft.client.model.monster.illager.IllagerModel;
@@ -51,7 +54,7 @@ public final class MobAnimationRenderer {
         PlayerAssets.Model body = model.body();
         Pose[] sampled = model.rig() == RigLayout.HUMANOID
                 ? samplePose(entity, state, vanilla, tickDelta, body)
-                : sampleOtherRig(entity, tickDelta, model.rig());
+                : sampleOtherRig(entity, state, vanilla, tickDelta, model.rig());
         if (sampled == null) {
             return null;
         }
@@ -113,8 +116,9 @@ public final class MobAnimationRenderer {
         return sampled;
     }
 
-    private static Pose[] sampleOtherRig(LivingEntity entity, float tickDelta, RigLayout rig) {
-        // 非人形骨架：自动层或零姿态打底，显式动作叠在上面；没有瞄准补偿和矛姿。
+    private static Pose[] sampleOtherRig(LivingEntity entity, LivingEntityRenderState state, EntityModel<?> vanilla,
+                                         float tickDelta, RigLayout rig) {
+        // 非人形骨架：自动层或原版本帧姿态打底，显式动作叠在上面；没有瞄准补偿和矛姿。
         int entityId = entity.getId();
         AnimationPlayer animation = PlayerAnimationClient.PLAYBACK.entity(entityId);
         AnimationPlayer automatic = PlayerAnimationClient.PLAYBACK.automaticEntity(entityId);
@@ -122,9 +126,12 @@ public final class MobAnimationRenderer {
             return null;
         }
         double now = PlayerPlayback.now(tickDelta);
-        Pose[] base = Rig.zeroPose(rig);
+        Pose[] base;
         if (automatic != null) {
-            base = automatic.sample(base, now, false /* firstPerson */);
+            base = automatic.sample(Rig.zeroPose(rig), now, false /* firstPerson */);
+        } else {
+            setupAnim(vanilla, state);
+            base = quadrupedBasePose(vanilla, rig);
         }
         if (animation == null) {
             return base;
@@ -326,6 +333,24 @@ public final class MobAnimationRenderer {
         return pose;
     }
 
+    private static Pose[] quadrupedBasePose(EntityModel<?> model, RigLayout rig) {
+        Pose[] pose = Rig.zeroPose(rig);
+        if (rig == RigLayout.QUADRUPED && model instanceof RavagerModel ravager) {
+            // 原版劫掠兽：颈、头、嘴各一块，腿不分段，整条腿的转角给上段。几何的枢轴照原版部件原点放，转角一一对上。
+            ModelPart root = ravager.root();
+            ModelPart neck = root.getChild("neck");
+            ModelPart head = neck.getChild("head");
+            setRotation(pose, QuadBoneId.NECK, neck);
+            setRotation(pose, QuadBoneId.HEAD, head);
+            setRotation(pose, QuadBoneId.JAW, head.getChild("mouth"));
+            setRotation(pose, QuadBoneId.R_FORE_UPPER, root.getChild("right_front_leg"));
+            setRotation(pose, QuadBoneId.L_FORE_UPPER, root.getChild("left_front_leg"));
+            setRotation(pose, QuadBoneId.R_HIND_UPPER, root.getChild("right_hind_leg"));
+            setRotation(pose, QuadBoneId.L_HIND_UPPER, root.getChild("left_hind_leg"));
+        }
+        return pose;
+    }
+
     private static void crossArms(Pose[] pose) {
         // 原版交叉臂由横向前臂连接，展开几何以双肘弯曲提供动画的底层姿态。
         Vec3 shoulder = new Vec3(CROSSED_SHOULDER_DEGREES, 0, 0);
@@ -335,11 +360,11 @@ public final class MobAnimationRenderer {
         pose[BoneId.L_FOREARM.ordinal()] = new Pose(Vec3.ZERO, new Vec3(0, 0, -CROSSED_ELBOW_DEGREES));
     }
 
-    private static void setRotation(Pose[] pose, BoneId bone, ModelPart part) {
+    private static void setRotation(Pose[] pose, Joint bone, ModelPart part) {
         if (part == null) {
             return;
         }
-        pose[bone.ordinal()] = new Pose(Vec3.ZERO,
+        pose[bone.index()] = new Pose(Vec3.ZERO,
                 new Vec3(-part.xRot / RADIANS_PER_DEGREE, part.yRot / RADIANS_PER_DEGREE,
                         -part.zRot / RADIANS_PER_DEGREE));
     }

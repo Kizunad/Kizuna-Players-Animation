@@ -363,7 +363,9 @@ public record AnimationEntry(String id, String file, Mask mask, int priority, fl
                 "changbing_huishen_chema", "changbing_huishen_chema_off",
                 "changbing_sao_tiedi", "changbing_sao_tiedi_off",
                 "changbing_lun", "changbing_lun_off",
-                "undead_corpse_venom").contains(id)) {
+                "undead_corpse_venom",
+                // 劫掠兽四式（四足骨架，见 docs/animation-specs/ravager.md）：挑、顶角、蛮冲落地、践踏砸蹄。
+                "ravager_toss", "ravager_gore", "ravager_charge", "ravager_trample").contains(id)) {
             throw new IllegalArgumentException("此动作不支持 impact_window: " + id);
         }
     }

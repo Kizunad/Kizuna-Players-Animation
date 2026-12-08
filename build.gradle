@@ -263,7 +263,21 @@ tasks.register('checkDryBowAssets', Exec) {
     commandLine 'python3', 'scripts/generate_dry_bow.py', '--check'
 }
 
+// 四足剪辑（索引 rig=quadruped）走自己的门禁：scripts/analyze_quadruped.py 按 models/quadruped/ 的骨架量蹄、重心、关节反折、穿模；
+// 先跑反例（飘蹄、滑蹄、穿地、反折、重心出界、穿模必须被拦，干净对照必须放行）。人形门禁 checkAnimationGates 不动。
+tasks.register('checkQuadrupedGates', Exec) {
+    inputs.files('scripts/analyze_quadruped.py', 'scripts/test_quadruped_gates.py', 'scripts/analyze_animation.py',
+            'scripts/animation_analysis.py', 'src/main/resources/assets/kizuna_players_animation/player_anim_index.json')
+    inputs.dir('models/quadruped')
+    inputs.dir('src/main/resources/assets/kizuna_players_animation/animations')
+    def marker = layout.buildDirectory.file('reports/quadruped-gates.ok')
+    outputs.file(marker)
+    commandLine 'sh', '-c', 'python3 scripts/test_quadruped_gates.py && python3 scripts/analyze_quadruped.py && touch "$0"',
+            marker.get().asFile.absolutePath
+}
+
 tasks.named('check') {
+    dependsOn tasks.named('checkQuadrupedGates')
     dependsOn tasks.named('checkAnimationAssets')
     dependsOn tasks.named('checkAnimationGates')
     dependsOn tasks.named('checkAnimationAntiForgery')

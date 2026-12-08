@@ -227,7 +227,8 @@ class AnimationSetContractTest {
             Path file = INDEX.getParent().resolve(entry.get("file").getAsString());
             JsonObject document = JsonParser.parseString(Files.readString(file)).getAsJsonObject();
             ArrayList<String> errors = new ArrayList<>();
-            AnimationClip clip = AnimationClip.parse(document, KEY_PREFIX + id, errors::add);
+            AnimationClip clip = AnimationClip.parse(document, KEY_PREFIX + id, errors::add,
+                    AnimationEntry.rigOf(entry));
             assertTrue(clip.duration() > 0, id);
             assertTrue(errors.isEmpty(), id + ": " + errors);
             clip.tracks().keySet().forEach(bone -> assertFalse(bone.socket(), id + " 写入挂点"));
@@ -488,7 +489,9 @@ class AnimationSetContractTest {
                 "gesture_fame_bounty_hunter_yield", "gesture_fame_bounty_hunter_farewell",
                 "idle_fame_admirer_enter", "idle_fame_admirer", "idle_fame_admirer_exit", "idle_fame_admirer_carry",
                 "gesture_fame_admirer_arrive", "gesture_fame_admirer_talk", "gesture_fame_admirer_present",
-                "gesture_fame_admirer_farewell"), ids);
+                "gesture_fame_admirer_farewell",
+                "ravager_surge", "ravager_charge", "ravager_toss", "ravager_roar", "ravager_gore",
+                "ravager_trample"), ids);
         // 已交付标记必须与打包资源一致：调度只请求已交付动作，未打包的动作不得标为已交付。
         for (PlayerAnimationAction action : PlayerAnimationAction.values()) {
             assertEquals(ids.contains(action.id()), action.delivered(), action.id());

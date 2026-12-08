@@ -155,6 +155,24 @@ def load_animations(path: Path) -> dict[str, dict[str, Any]]:
     return result
 
 
+# 非人形骨架的剪辑（索引 rig 不是人形）存在各自骨架的 .bbmodel 里，和 classic 分组一起导出、一起核对。
+RIG_SOURCES = (Path("models/quadruped"),)
+
+
+def load_sources(source: Path) -> dict[str, dict[str, Any]]:
+    """读 classic 分组时把各骨架模型里的动画也接上；指定单个 .bbmodel 或别的目录时只读它。"""
+    result = load_animations(source)
+    if source != bbmodel_store.CLASSIC:
+        return result
+    for directory in RIG_SOURCES:
+        for path in sorted(directory.glob("*.bbmodel")):
+            for name, animation in load_animations(path).items():
+                if name in result:
+                    raise ValueError(f"重复动画名: {name}（{path}）")
+                result[name] = animation
+    return result
+
+
 def load_packaged_animations(directory: Path) -> dict[str, dict[str, Any]]:
     result: dict[str, dict[str, Any]] = {}
     for path in sorted(directory.glob("*.animation.json")):
@@ -197,7 +215,7 @@ def compare(expected: Any, actual: Any, path: str = "", tolerance: float = 0.001
 
 
 def check(source_path: Path, packaged_directory: Path) -> int:
-    source = load_animations(source_path)
+    source = load_sources(source_path)
     packaged = load_packaged_animations(packaged_directory)
     errors: list[str] = []
     if source_path.is_dir():
@@ -232,7 +250,7 @@ def main() -> int:
     parser.add_argument("--check", action="store_true", help="检查所有打包 JSON 与 .bbmodel 一致")
     args = parser.parse_args()
 
-    source = load_animations(args.source)
+    source = load_sources(args.source)
     if args.check:
         return check(args.source, args.output)
 
