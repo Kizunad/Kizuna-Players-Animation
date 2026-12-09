@@ -25452,6 +25452,205 @@
       "blend_out": 0.2,
       "hand": "main",
       "fpv": false
+    },
+    {
+      "id": "restraint_hands_bound",
+      "file": "animations/restraint_hands_bound.animation.json",
+      "mask": "upper",
+      "priority": 8,
+      "blend_in": 0.3,
+      "blend_out": 0.2,
+      "hand": "none",
+      "fpv": false
+    },
+    {
+      "id": "restraint_struggle_hands",
+      "file": "animations/restraint_struggle_hands.animation.json",
+      "mask": "upper",
+      "priority": 12,
+      "blend_in": 0.1,
+      "blend_out": 0.2,
+      "hand": "none",
+      "fpv": false,
+      "phases": [
+        {
+          "id": "wrench",
+          "start": 0.25,
+          "end": 0.55,
+          "chain": [
+            "chest",
+            "l_upper_arm",
+            "l_forearm",
+            "l_hand"
+          ]
+        },
+        {
+          "id": "yank",
+          "start": 0.7,
+          "end": 1.05,
+          "chain": [
+            "chest",
+            "r_upper_arm",
+            "r_forearm",
+            "r_hand"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "restraint_tethered",
+      "file": "animations/restraint_tethered.animation.json",
+      "mask": "upper",
+      "priority": 9,
+      "blend_in": 0.3,
+      "blend_out": 0.2,
+      "hand": "none",
+      "fpv": false
+    },
+    {
+      "id": "restraint_struggle_legs",
+      "file": "animations/restraint_struggle_legs.animation.json",
+      "mask": "full",
+      "priority": 12,
+      "blend_in": 0.1,
+      "blend_out": 0.2,
+      "hand": "none",
+      "fpv": false,
+      "phases": [
+        {
+          "id": "kick_r",
+          "start": 1.0,
+          "end": 1.26,
+          "chain": [
+            "pelvis",
+            "r_thigh",
+            "r_shin",
+            "r_foot"
+          ]
+        },
+        {
+          "id": "kick_l",
+          "start": 1.52,
+          "end": 1.78,
+          "chain": [
+            "pelvis",
+            "l_thigh",
+            "l_shin",
+            "l_foot"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "restraint_hands_bound_robed",
+      "file": "animations/restraint_hands_bound_robed.animation.json",
+      "mask": "upper",
+      "priority": 8,
+      "blend_in": 0.3,
+      "blend_out": 0.2,
+      "hand": "none",
+      "fpv": false
+    },
+    {
+      "id": "restraint_struggle_hands_robed",
+      "file": "animations/restraint_struggle_hands_robed.animation.json",
+      "mask": "upper",
+      "priority": 12,
+      "blend_in": 0.1,
+      "blend_out": 0.2,
+      "hand": "none",
+      "fpv": false,
+      "phases": [
+        {
+          "id": "wrench",
+          "start": 0.25,
+          "end": 0.55,
+          "chain": [
+            "chest",
+            "l_upper_arm",
+            "l_forearm",
+            "l_hand"
+          ]
+        },
+        {
+          "id": "yank",
+          "start": 0.7,
+          "end": 1.05,
+          "chain": [
+            "chest",
+            "r_upper_arm",
+            "r_forearm",
+            "r_hand"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "restraint_tethered_robed",
+      "file": "animations/restraint_tethered_robed.animation.json",
+      "mask": "upper",
+      "priority": 9,
+      "blend_in": 0.3,
+      "blend_out": 0.2,
+      "hand": "none",
+      "fpv": false
+    },
+    {
+      "id": "restraint_struggle_legs_robed",
+      "file": "animations/restraint_struggle_legs_robed.animation.json",
+      "mask": "full",
+      "priority": 12,
+      "blend_in": 0.1,
+      "blend_out": 0.2,
+      "hand": "none",
+      "fpv": false,
+      "phases": [
+        {
+          "id": "kick_r",
+          "start": 1.0,
+          "end": 1.26,
+          "chain": [
+            "pelvis",
+            "r_thigh",
+            "r_shin",
+            "r_foot"
+          ]
+        },
+        {
+          "id": "kick_l",
+          "start": 1.52,
+          "end": 1.78,
+          "chain": [
+            "pelvis",
+            "l_thigh",
+            "l_shin",
+            "l_foot"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "restraint_apply_cuffs",
+      "file": "animations/restraint_apply_cuffs.animation.json",
+      "mask": "full",
+      "priority": 20,
+      "blend_in": 0.08,
+      "blend_out": 0.2,
+      "hand": "main",
+      "fpv": false,
+      "phases": [
+        {
+          "id": "reach",
+          "start": 0.2,
+          "end": 0.55,
+          "chain": [
+            "chest",
+            "r_upper_arm",
+            "r_forearm",
+            "r_hand"
+          ]
+        }
+      ]
     }
   ]
 }

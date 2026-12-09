@@ -498,7 +498,12 @@ class AnimationSetContractTest {
                 "gesture_meiwang_pick_teeth", "gesture_meiwang_gourd_tap", "gesture_meiwang_toss_bean",
                 "gesture_meiwang_wipe_hands", "gesture_meiwang_temple_tap", "gesture_meiwang_shrug",
                 "gesture_meiwang_gourd_wave", "gesture_meiwang_size_up", "gesture_meiwang_slink",
-                "qinggong_wall_climb", "qinggong_wall_kick"), ids);
+                "qinggong_wall_climb", "qinggong_wall_kick",
+                "restraint_hands_bound", "restraint_hands_bound_robed",
+                "restraint_struggle_hands", "restraint_struggle_hands_robed",
+                "restraint_tethered", "restraint_tethered_robed",
+                "restraint_struggle_legs", "restraint_struggle_legs_robed",
+                "restraint_apply_cuffs"), ids);
         // 已交付标记必须与打包资源一致：调度只请求已交付动作，未打包的动作不得标为已交付。
         for (PlayerAnimationAction action : PlayerAnimationAction.values()) {
             assertEquals(ids.contains(action.id()), action.delivered(), action.id());

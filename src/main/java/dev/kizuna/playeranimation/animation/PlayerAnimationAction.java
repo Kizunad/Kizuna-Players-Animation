@@ -502,7 +502,12 @@ public enum PlayerAnimationAction {
     UNDEAD_THROTTLE("undead_throttle", 14),
     UNDEAD_THROTTLE_HOLD("undead_throttle_hold"),
     UNDEAD_INHALE("undead_inhale", 28),
-    UNDEAD_CORPSE_VENOM("undead_corpse_venom", 24);
+    UNDEAD_CORPSE_VENOM("undead_corpse_venom", 24),
+    /**
+     * 囚禁（docs/animation-specs/PROGRESS-restraint.md）：玩家给生物上铐，从架势俯身、两手往前下方一递、右手一合（grab 0.72），
+     * 收回架势，1.3 秒一次性，左主手整段镜像。生物身上的被铐、被拴、挣扎几段只给 PA-Mobs 按 id 播，不进本目录。
+     */
+    RESTRAINT_APPLY_CUFFS("restraint_apply_cuffs", 26);
 
     private final String id;
     private final int naturalDurationTicks;
