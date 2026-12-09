@@ -503,7 +503,9 @@ class AnimationSetContractTest {
                 "restraint_struggle_hands", "restraint_struggle_hands_robed",
                 "restraint_tethered", "restraint_tethered_robed",
                 "restraint_struggle_legs", "restraint_struggle_legs_robed",
-                "restraint_apply_cuffs"), ids);
+                "restraint_apply_cuffs",
+                "grave_scabbard_don", "grave_scabbard_doff", "grave_scabbard_draw",
+                "whetstone_grind", "whetstone_slip"), ids);
         // 已交付标记必须与打包资源一致：调度只请求已交付动作，未打包的动作不得标为已交付。
         for (PlayerAnimationAction action : PlayerAnimationAction.values()) {
             assertEquals(ids.contains(action.id()), action.delivered(), action.id());

@@ -53,6 +53,7 @@ GROUPS: tuple[tuple[str, tuple[str, ...]], ...] = (
     ("qinggong", ("qinggong_",)),
     ("peddler", ("peddler_",)),
     ("restraint", ("restraint_",)),
+    ("scabbard", ("grave_scabbard_", "whetstone_")),
     ("combat", ("stance_", "dodge_", "block_one_hand", "block_two_hand", "guard_arms", "guard_weapon",
                 "technique_", "status_")),
 )

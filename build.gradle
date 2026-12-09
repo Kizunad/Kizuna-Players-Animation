@@ -252,6 +252,8 @@ tasks.register('checkAnimationGates', Exec) {
             'idle_squat_enter_robed', 'idle_squat_robed', 'idle_squat_exit_robed', 'idle_hands_behind_enter_robed',
             'idle_hands_behind_robed', 'idle_hands_behind_exit_robed', 'idle_lean_counter_enter_robed',
             'idle_lean_counter_robed', 'idle_lean_counter_exit_robed',
+            // 剑冢守墓人的剑鞘（Story）与磨石（Human）：系鞘、解鞘、拔剑、磨剑、打滑。
+            'grave_scabbard_don', 'grave_scabbard_doff', 'grave_scabbard_draw', 'whetstone_grind', 'whetstone_slip',
             '--robed', 'models/robed_skeleton.bbmodel'])
 }
 

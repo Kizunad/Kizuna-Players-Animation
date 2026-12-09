@@ -25651,6 +25651,119 @@
           ]
         }
       ]
+    },
+    {
+      "id": "grave_scabbard_don",
+      "file": "animations/grave_scabbard_don.animation.json",
+      "mask": "upper",
+      "priority": 14,
+      "blend_in": 0.12,
+      "blend_out": 0.2,
+      "hand": "main",
+      "fpv": false,
+      "phases": [
+        {
+          "id": "cinch",
+          "start": 1.6,
+          "end": 2.0,
+          "chain": [
+            "chest",
+            "r_upper_arm",
+            "r_forearm",
+            "r_hand"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "grave_scabbard_doff",
+      "file": "animations/grave_scabbard_doff.animation.json",
+      "mask": "upper",
+      "priority": 14,
+      "blend_in": 0.12,
+      "blend_out": 0.2,
+      "hand": "main",
+      "fpv": false,
+      "phases": [
+        {
+          "id": "untie",
+          "start": 0.52,
+          "end": 0.78,
+          "chain": [
+            "chest",
+            "r_upper_arm",
+            "r_forearm",
+            "r_hand"
+          ]
+        },
+        {
+          "id": "lift",
+          "start": 1.1,
+          "end": 1.44,
+          "chain": [
+            "chest",
+            "l_upper_arm",
+            "l_forearm",
+            "l_hand"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "grave_scabbard_draw",
+      "file": "animations/grave_scabbard_draw.animation.json",
+      "mask": "upper",
+      "priority": 18,
+      "blend_in": 0.06,
+      "blend_out": 0.15,
+      "hand": "main",
+      "fpv": false,
+      "phases": [
+        {
+          "id": "unsheathe",
+          "start": 0.5,
+          "end": 0.7,
+          "chain": [
+            "chest",
+            "r_upper_arm",
+            "r_forearm",
+            "r_hand"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "whetstone_grind",
+      "file": "animations/whetstone_grind.animation.json",
+      "mask": "upper",
+      "priority": 14,
+      "blend_in": 0.12,
+      "blend_out": 0.2,
+      "hand": "main",
+      "fpv": false
+    },
+    {
+      "id": "whetstone_slip",
+      "file": "animations/whetstone_slip.animation.json",
+      "mask": "upper",
+      "priority": 16,
+      "blend_in": 0.08,
+      "blend_out": 0.2,
+      "hand": "main",
+      "fpv": false,
+      "phases": [
+        {
+          "id": "slip",
+          "start": 0.4,
+          "end": 0.66,
+          "chain": [
+            "chest",
+            "l_upper_arm",
+            "l_forearm",
+            "l_hand"
+          ]
+        }
+      ]
     }
   ]
 }
