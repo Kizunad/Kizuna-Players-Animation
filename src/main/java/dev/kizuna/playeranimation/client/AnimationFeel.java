@@ -13,6 +13,10 @@ public final class AnimationFeel {
 
     public static void slowMotion(long durationTicks, float rate) {
         // 破架慢动作降低本地动画时钟，不改变服务端判定或身体时间。
+        // NaN 夹不住，会把本地时钟一直变成 NaN，在入口直接拒绝。
+        if (Float.isNaN(rate)) {
+            throw new IllegalArgumentException("慢动作倍率不能是 NaN");
+        }
         LocalAnimationClock.slow(durationTicks, rate);
     }
 

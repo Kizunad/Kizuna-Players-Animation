@@ -12,15 +12,26 @@ final class LocalAnimationClock {
     private static long heldTicks;
     private static long slowTicks;
     private static double slowRate = NORMAL_RATE;
+    private static boolean running = true;
 
     private LocalAnimationClock() { }
 
-    static void tick(ClientLevel current) {
+    static void tick(ClientLevel current, boolean paused) {
         prepare(current);
         if (current == null) {
             return;
         }
-        // 这是客户端动画自己的刻数，不读取世界调速器，避免把表现状态带进游戏时钟。
+        // 游戏暂停或 /tick freeze 时服务端不推进招式，本地动画也停在原处，免得暂停期间把招式播完、和服务端对不上。
+        step(!paused && current.tickRateManager().runsNormally());
+    }
+
+    /** 推进一个客户端逻辑 tick；advancing 为假时时钟和顿帧、慢动作的剩余时长都不动。 */
+    static void step(boolean advancing) {
+        running = advancing;
+        if (!advancing) {
+            return;
+        }
+        // 这是客户端动画自己的刻数，世界调速器只用来判停，不把顿帧、慢动作带进游戏时钟。
         if (heldTicks > 0) {
             heldTicks--;
         } else {
@@ -35,6 +46,14 @@ final class LocalAnimationClock {
         prepare(current);
         if (current == null) {
             return 0;
+        }
+        return seconds(partialTick);
+    }
+
+    /** 当前动画时间（秒）。停住时不再叠帧内插值，画面定在最后一个逻辑 tick 上。 */
+    static double seconds(float partialTick) {
+        if (!running) {
+            return ticks / TICKS_PER_SECOND;
         }
         return (ticks + partialTick * activeRate()) / TICKS_PER_SECOND;
     }
@@ -71,6 +90,7 @@ final class LocalAnimationClock {
         if (world != current) {
             world = current;
             ticks = 0;
+            running = true;
             resetFeel();
         }
     }
