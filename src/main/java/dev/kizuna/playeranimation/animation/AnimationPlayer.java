@@ -366,7 +366,7 @@ public final class AnimationPlayer {
         }
         // 潜行时工具动作只接管上身，腿部继续使用原版姿态；底层比工具动作晚开始同样有效。
         boolean climbing = playing.stream().anyMatch(lower -> !lower.finished(now) && lower.weight(now) > 0
-                && lower.entry.id().equals("climb"));
+                && (lower.entry.id().equals("climb") || lower.entry.id().equals("qinggong_wall_climb")));
         if (climbing && singleArmWhileClimbing(playback.entry.id())) {
             // 攀爬中攻击、挖掘、放置只接管动作手臂，另一只手和双脚继续抓梯。
             return playback.entry.id().endsWith("_off") ? AnimationEntry.Mask.L_ARM : AnimationEntry.Mask.R_ARM;

@@ -107,6 +107,13 @@ public enum PlayerAnimationAction {
      */
     TECHNIQUE_LEAP("technique_leap"),
     /**
+     * 轻功蹬墙一跳（docs/animation-specs/qinggong_wall_kick.md）：0.50 s 全身，贴墙蓄力、双脚蹬出、收腿前摆，
+     * 一次性；落地缓冲由下层 {@code jump} 承担。轻功爬墙是 {@code qinggong_wall_climb}。
+     */
+    QINGGONG_WALL_KICK("qinggong_wall_kick"),
+    /** 轻功攀墙（docs/animation-specs/qinggong_wall_climb.md）：1.00 s 循环，由攀爬高度推进相位。 */
+    QINGGONG_WALL_CLIMB("qinggong_wall_climb"),
+    /**
      * 破门斩（docs/animation-specs/door_breaker_knock.md）。宿主起手时按真实时间播放，承接时用 start_tick
      * 前推到承接入口；整段全身，优先级高于服务端每次打击另调的原版挥手。
      */

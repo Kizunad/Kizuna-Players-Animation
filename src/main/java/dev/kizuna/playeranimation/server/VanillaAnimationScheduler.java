@@ -399,7 +399,8 @@ final class VanillaAnimationScheduler {
             return;
         }
         ClimbState state = climbs.computeIfAbsent(player.getUUID(), ignored -> new ClimbState());
-        syncScrub(player, "climb", state.progress(player.getY()), desired);
+        // 别的附属（轻功）可以换成自己的攀爬剪辑；相位仍按攀爬高度推进。
+        syncScrub(player, ClimbAnimationOverrides.clip(player), state.progress(player.getY()), desired);
     }
 
     private void scheduleSwim(ServerPlayer player, Set<String> desired) {

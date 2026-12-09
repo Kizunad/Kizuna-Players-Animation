@@ -84,7 +84,7 @@ FULL_BODY_IDS = {
     "equip_helmet", "equip_helmet_off", "equip_chestplate", "equip_chestplate_off",
     "equip_leggings", "equip_leggings_off", "equip_boots", "equip_boots_off",
     "attack", "attack_main", "attack_off", "mine", "mine_main", "mine_off",
-    "climb", "swim", "ride", "sleep", "elytra",
+    "climb", "swim", "ride", "sleep", "elytra", "qinggong_wall_kick", "qinggong_wall_climb",
     "dodge_forward", "dodge_back", "dodge_left", "dodge_right",
     "technique_dash_forward", "technique_dash_back", "technique_dash_left", "technique_dash_right", "technique_leap",
     "block_two_hand", "block_two_hand_hit",
@@ -162,7 +162,7 @@ GRIP_IDS = {
 }
 
 # 跃步与 jump 同类：整段在空中，着地口径由原型自查的脚底高度代替（docs/animation-specs/technique_leap.md 第 9 节）。
-NON_STANDING_IDS = {"meditate", "jump", "technique_leap", "climb", "swim", "ride", "sleep", "elytra"}
+NON_STANDING_IDS = {"meditate", "jump", "technique_leap", "qinggong_wall_kick", "qinggong_wall_climb", "climb", "swim", "ride", "sleep", "elytra"}
 # 站立循环：静止潜行双脚全程锁定，循环动作也要检查脚底、滑动与重心。
 # 村民骨架版剪辑以这个后缀结尾，只在 --robed 给的几何上量（docs/animation-specs/PROGRESS-npc-poses.md 第 2 节）。
 ROBED_SUFFIX = "_robed"

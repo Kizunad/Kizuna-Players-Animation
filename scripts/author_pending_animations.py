@@ -22,7 +22,9 @@ import bbmodel_store
 PREFIX = "animation.kizuna_players_animation.player."
 NAMESPACE = uuid.UUID("55a8c5f1-6d96-4ee8-a9bf-25d5764a3906")
 
-LENGTHS: dict[str, float] = {}
+LENGTHS: dict[str, float] = {"qinggong_wall_kick": 0.68, "qinggong_wall_climb": 1.0}
+# 循环动作：首尾姿态必须相同，规格表按一个完整周期写。
+LOOP_IDS: set[str] = {"qinggong_wall_climb"}
 MIRRORS: dict[str, str] = {}
 
 SPEC_IDS = tuple(LENGTHS)
@@ -63,13 +65,13 @@ CURVE_SHAPE = {
     "toe": (0.00, -0.08, 0.12, -0.05, 0.00),
 }
 
-FULL_BODY_IDS: set[str] = set()
+FULL_BODY_IDS: set[str] = {"qinggong_wall_kick", "qinggong_wall_climb"}
 
 FAST_IDS: set[str] = set()
 
 GRIP_IDS: set[str] = set()
 
-SECONDARY_AXIS: dict[str, tuple[str, float]] = {}
+SECONDARY_AXIS: dict[str, tuple[str, float]] = {"qinggong_wall_kick": ("Y", 7.0), "qinggong_wall_climb": ("Z", 5.0)}
 
 SECONDARY_BONES = {
     "pelvis": 0.90,
@@ -500,14 +502,14 @@ def bone_values(rows: dict[str, list[tuple[float, str]]], bone: str,
         part = next(part for part in ("thumb", "fingers_a", "fingers_b") if bone.endswith(part))
         scale = {"thumb": 1.0, "fingers_a": 1.25, "fingers_b": 1.45}[part]
         return [value * scale for value in values], axis
-    if bone.endswith("thigh"):
-        return [value for value, _ in rows["双腿-大腿"]], rows["双腿-大腿"][0][1]
-    if bone.endswith("shin"):
-        return [value for value, _ in rows["双腿-小腿"]], rows["双腿-小腿"][0][1]
-    if bone.endswith("foot"):
-        return [value for value, _ in rows["双腿-脚"]], rows["双腿-脚"][0][1]
-    if bone.endswith("toe"):
-        return [value for value, _ in rows["双腿-脚趾"]], rows["双腿-脚趾"][0][1]
+    if bone.endswith(("thigh", "shin", "foot", "toe")):
+        part = next(part for part in ("thigh", "shin", "foot", "toe") if bone.endswith(part))
+        name = {"thigh": "大腿", "shin": "小腿", "foot": "脚", "toe": "脚趾"}[part]
+        # 交替迈步的动作（攀爬）两条腿相位不同，规格表写「主腿-」「副腿-」；其余沿用对称的「双腿-」。
+        label = "双腿-" + name
+        if "主腿-" + name in rows:
+            label = ("副腿-" if side == "l" or bone.startswith("l_") else "主腿-") + name
+        return [value for value, _ in rows[label]], rows[label][0][1]
     raise KeyError(bone)
 
 
@@ -577,7 +579,7 @@ def animator_for(animation_id: str, rows: dict[str, list[tuple[float, str]]], ti
 def animation_for(animation_id: str, rows: dict[str, list[tuple[float, str]]],
                   times: list[float], duration: float, bones: list[str],
                   bone_uuid_by_name: dict[str, str], mirror: bool) -> dict[str, Any]:
-    loop = False
+    loop = animation_id in LOOP_IDS
     animators = {}
     for bone in bones:
         animator = animator_for(animation_id, rows, times, duration, bone, mirror, loop)
