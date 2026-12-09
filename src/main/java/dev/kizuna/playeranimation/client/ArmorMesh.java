@@ -30,6 +30,11 @@ public final class ArmorMesh {
     private static final String HAT_PATH = "/hat";
     private static final float CUT_KEY_SCALE = 1024;
     private static final int AXES = 3;
+    /** 原版玩家皮肤外层的膨胀量；胸甲与它的间距按原版留，躯干外层更宽的生物才把盔甲往外推。 */
+    private static final float SKIN_LAYER = 0.25f;
+    private static final float WIDEN_EPSILON = 1e-4f;
+    /** 只在水平两轴上让：袍子往下长不该把胸甲也拉长。 */
+    private static final int[] HORIZONTAL = {0, 2};
     /** 一个原版面按像素格点烘焙好的顶点，[列][行]；columnAt、rowAt 是各条格线在绑定空间的「轴 + 坐标」键。 */
     private record FaceGrid(SkinnedMesh.Vertex[][] vertices, long[] columnAt, long[] rowAt) { }
     private final List<SkinnedMesh.Surface> surfaces;
@@ -107,6 +112,7 @@ public final class ArmorMesh {
         }
         // 实体几何不强制有内层：这一区只有膨胀方块时按它们找最近的骨；一块都没有时整片跟这一区的骨。
         List<Binding> bindings = found.isEmpty() ? inflated : found;
+        Envelope envelope = region == BoneId.PELVIS ? envelope(player.mesh(), region) : null;
         List<SkinnedMesh.Vertex> vertices = new ArrayList<>();
         part.visit(new PoseStack(), (ignored, path, index, cuboid) -> {
             // head 的自身方块与 hat 子节点分开烘焙；其余部件只有自身方块（皮肤外层子节点在盔甲里为空）。
@@ -125,7 +131,7 @@ public final class ArmorMesh {
             }
             QuadCollector collector = new QuadCollector();
             cuboid.compile(new PoseStack().last(), collector, 0, 0, -1);
-            bakeCuboid(cuboid, collector.corners, bind, region, bindings, player.mesh(), vertices);
+            bakeCuboid(cuboid, collector.corners, bind, region, bindings, player.mesh(), envelope, vertices);
         });
         result.add(new SkinnedMesh.Surface(region, hat, List.copyOf(vertices)));
     }
@@ -149,8 +155,83 @@ public final class ArmorMesh {
         matrix.translate(bind.x(), bind.y(), bind.z()).rotateZYX(bind.zRot(), bind.yRot(), bind.xRot());
     }
 
+    private record Envelope(float[] min, float[] max) { }
+
+    /** 一根轴上把盔甲外壳从 [from, to] 线性放到 [newFrom, newTo]；四个都相等时原样。 */
+    private record Widen(float[] from, float[] to, float[] newFrom, float[] newTo) {
+        Vec3 apply(Vec3 position) {
+            float[] result = {position.x(), position.y(), position.z()};
+            for (int axis : HORIZONTAL) {
+                result[axis] = newFrom[axis] + (result[axis] - from[axis])
+                        * (newTo[axis] - newFrom[axis]) / (to[axis] - from[axis]);
+            }
+            return new Vec3(result[0], result[1], result[2]);
+        }
+    }
+
+    private static Envelope envelope(SkinnedMesh skin, BoneId region) {
+        // 躯干皮肤（含外层、袍子）在绑定姿态下的外包络；顶点已带膨胀和静态旋转。
+        float[] min = {Float.POSITIVE_INFINITY, Float.POSITIVE_INFINITY, Float.POSITIVE_INFINITY};
+        float[] max = {Float.NEGATIVE_INFINITY, Float.NEGATIVE_INFINITY, Float.NEGATIVE_INFINITY};
+        for (SkinnedMesh.Surface surface : skin.surfaces()) {
+            if (!surface.bone().skinPart().equals(region.skinPart())) {
+                continue;
+            }
+            for (SkinnedMesh.Vertex vertex : surface.vertices()) {
+                for (int axis = 0; axis < AXES; axis++) {
+                    min[axis] = Math.min(min[axis], vertex.position().axis(axis));
+                    max[axis] = Math.max(max[axis], vertex.position().axis(axis));
+                }
+            }
+        }
+        return min[0] <= max[0] ? new Envelope(min, max) : null;
+    }
+
+    /**
+     * 躯干外层比原版玩家宽（村民、女巫、灾厄村民的袍子 9×7）时，盔甲外壳按多出的量整体往外推，
+     * 和原版一样留出外层到盔甲的间距；玩家、僵尸、骷髅等 4 深骨架多出的量为零，返回 null，顶点逐位不变。
+     */
+    private static Widen widen(ModelPart.Cube cuboid, List<Corner> corners, Matrix4f bind, Envelope envelope) {
+        if (envelope == null) {
+            return null;
+        }
+        float[] shellMin = {Float.POSITIVE_INFINITY, Float.POSITIVE_INFINITY, Float.POSITIVE_INFINITY};
+        float[] shellMax = {Float.NEGATIVE_INFINITY, Float.NEGATIVE_INFINITY, Float.NEGATIVE_INFINITY};
+        for (Corner corner : corners) {
+            include(modelSpace(transform(bind, corner.position())), shellMin, shellMax);
+        }
+        float[] baseMin = {Float.POSITIVE_INFINITY, Float.POSITIVE_INFINITY, Float.POSITIVE_INFINITY};
+        float[] baseMax = {Float.NEGATIVE_INFINITY, Float.NEGATIVE_INFINITY, Float.NEGATIVE_INFINITY};
+        include(modelSpace(transform(bind, new Vec3(cuboid.minX, cuboid.minY, cuboid.minZ))), baseMin, baseMax);
+        include(modelSpace(transform(bind, new Vec3(cuboid.maxX, cuboid.maxY, cuboid.maxZ))), baseMin, baseMax);
+        float[] newMin = shellMin.clone();
+        float[] newMax = shellMax.clone();
+        boolean widened = false;
+        for (int axis : HORIZONTAL) {
+            float below = baseMin[axis] - SKIN_LAYER - envelope.min()[axis];
+            float above = envelope.max()[axis] - (baseMax[axis] + SKIN_LAYER);
+            if (below > WIDEN_EPSILON) {
+                newMin[axis] -= below;
+                widened = true;
+            }
+            if (above > WIDEN_EPSILON) {
+                newMax[axis] += above;
+                widened = true;
+            }
+        }
+        return widened ? new Widen(shellMin, shellMax, newMin, newMax) : null;
+    }
+
+    private static void include(Vec3 point, float[] min, float[] max) {
+        for (int axis = 0; axis < AXES; axis++) {
+            min[axis] = Math.min(min[axis], point.axis(axis));
+            max[axis] = Math.max(max[axis], point.axis(axis));
+        }
+    }
+
     private static void bakeCuboid(ModelPart.Cube cuboid, List<Corner> corners, Matrix4f bind, BoneId region,
-                                    List<Binding> bindings, SkinnedMesh skin, List<SkinnedMesh.Vertex> result) {
+                                    List<Binding> bindings, SkinnedMesh skin, Envelope envelope,
+                                    List<SkinnedMesh.Vertex> result) {
         Vector3f min = new Vector3f(Float.POSITIVE_INFINITY);
         Vector3f max = new Vector3f(Float.NEGATIVE_INFINITY);
         for (Corner corner : corners) {
@@ -163,7 +244,8 @@ public final class ArmorMesh {
                 .scale((cuboid.maxX - cuboid.minX) / (max.x - min.x),
                         (cuboid.maxY - cuboid.minY) / (max.y - min.y),
                         (cuboid.maxZ - cuboid.minZ) / (max.z - min.z)).translate(-min.x, -min.y, -min.z);
-        Placement placement = new Placement(bind, uninflate, region, bindings, skin);
+        Placement placement = new Placement(bind, uninflate, region, bindings, skin,
+                widen(cuboid, corners, bind, envelope));
         List<FaceGrid> grids = new ArrayList<>();
         for (int face = 0; face < corners.size(); face += 4) {
             grids.add(bakeGrid(corners.subList(face, face + 4), placement));
@@ -180,7 +262,7 @@ public final class ArmorMesh {
     }
 
     private record Placement(Matrix4f bind, Matrix4f uninflate, BoneId region, List<Binding> bindings,
-                             SkinnedMesh skin) { }
+                             SkinnedMesh skin, Widen widen) { }
 
     private static FaceGrid bakeGrid(List<Corner> quad, Placement placement) {
         Vector3f qa = transform(placement.uninflate(), quad.get(0).position());
@@ -332,7 +414,12 @@ public final class ArmorMesh {
         Vector3f normal = bind.transformDirection(a.normal().x(), a.normal().y(), a.normal().z(), new Vector3f());
         float texU = lerp(lerp(a.u(), b.u(), u), lerp(d.u(), c.u(), u), v);
         float texV = lerp(lerp(a.v(), b.v(), u), lerp(d.v(), c.v(), u), v);
-        return new SkinnedMesh.Vertex(modelSpace(transform(bind, point)),
+        // 位置按外推后的外壳放；权重仍按未膨胀的原版位置 q 取，盔甲跟哪根骨不变。
+        Vec3 position = modelSpace(transform(bind, point));
+        if (placement.widen() != null) {
+            position = placement.widen().apply(position);
+        }
+        return new SkinnedMesh.Vertex(position,
                 new Vec3(normal.x, -normal.y, normal.z), texU, texV, skin.weights(selected, q));
     }
 
