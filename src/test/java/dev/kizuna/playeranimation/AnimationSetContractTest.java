@@ -491,7 +491,13 @@ class AnimationSetContractTest {
                 "gesture_fame_admirer_arrive", "gesture_fame_admirer_talk", "gesture_fame_admirer_present",
                 "gesture_fame_admirer_farewell",
                 "ravager_surge", "ravager_charge", "ravager_toss", "ravager_roar", "ravager_gore",
-                "ravager_trample"), ids);
+                "ravager_trample",
+                // 昧妄（贡献者 NPC）：火边坐进入、循环、起身、挨打快起，坐着的七个手势，站着的打量和猫腰溜。
+                "idle_meiwang_fireside_enter", "idle_meiwang_fireside", "idle_meiwang_fireside_exit",
+                "idle_meiwang_fireside_exit_quick",
+                "gesture_meiwang_pick_teeth", "gesture_meiwang_gourd_tap", "gesture_meiwang_toss_bean",
+                "gesture_meiwang_wipe_hands", "gesture_meiwang_temple_tap", "gesture_meiwang_shrug",
+                "gesture_meiwang_gourd_wave", "gesture_meiwang_size_up", "gesture_meiwang_slink"), ids);
         // 已交付标记必须与打包资源一致：调度只请求已交付动作，未打包的动作不得标为已交付。
         for (PlayerAnimationAction action : PlayerAnimationAction.values()) {
             assertEquals(ids.contains(action.id()), action.delivered(), action.id());

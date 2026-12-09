@@ -25110,6 +25110,328 @@
           0.42
         ]
       ]
+    },
+    {
+      "id": "gesture_meiwang_gourd_tap",
+      "file": "animations/gesture_meiwang_gourd_tap.animation.json",
+      "mask": "full",
+      "priority": 8,
+      "blend_in": 0.15,
+      "blend_out": 0.2,
+      "hand": "main",
+      "fpv": false,
+      "phases": [
+        {
+          "id": "arm",
+          "start": 0.1,
+          "end": 0.58,
+          "chain": [
+            "waist",
+            "chest",
+            "r_upper_arm",
+            "r_forearm",
+            "r_hand"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "gesture_meiwang_gourd_wave",
+      "file": "animations/gesture_meiwang_gourd_wave.animation.json",
+      "mask": "full",
+      "priority": 8,
+      "blend_in": 0.15,
+      "blend_out": 0.2,
+      "hand": "main",
+      "fpv": false,
+      "phases": [
+        {
+          "id": "arm",
+          "start": 0.1,
+          "end": 0.66,
+          "chain": [
+            "waist",
+            "chest",
+            "r_upper_arm",
+            "r_forearm",
+            "r_hand"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "gesture_meiwang_pick_teeth",
+      "file": "animations/gesture_meiwang_pick_teeth.animation.json",
+      "mask": "full",
+      "priority": 8,
+      "blend_in": 0.15,
+      "blend_out": 0.2,
+      "hand": "main",
+      "fpv": false,
+      "phases": [
+        {
+          "id": "arm",
+          "start": 0.1,
+          "end": 0.6,
+          "chain": [
+            "waist",
+            "chest",
+            "l_upper_arm",
+            "l_forearm",
+            "l_hand"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "gesture_meiwang_shrug",
+      "file": "animations/gesture_meiwang_shrug.animation.json",
+      "mask": "full",
+      "priority": 8,
+      "blend_in": 0.15,
+      "blend_out": 0.2,
+      "hand": "main",
+      "fpv": false,
+      "phases": [
+        {
+          "id": "arm",
+          "start": 0.1,
+          "end": 0.68,
+          "chain": [
+            "waist",
+            "chest",
+            "r_upper_arm",
+            "r_forearm",
+            "r_hand"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "gesture_meiwang_size_up",
+      "file": "animations/gesture_meiwang_size_up.animation.json",
+      "mask": "full",
+      "priority": 8,
+      "blend_in": 0.15,
+      "blend_out": 0.2,
+      "hand": "main",
+      "fpv": false,
+      "phases": [
+        {
+          "id": "arm",
+          "start": 1.3,
+          "end": 1.92,
+          "chain": [
+            "waist",
+            "chest",
+            "r_upper_arm",
+            "r_forearm",
+            "r_hand"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "gesture_meiwang_slink",
+      "file": "animations/gesture_meiwang_slink.animation.json",
+      "mask": "full",
+      "priority": 8,
+      "blend_in": 0.15,
+      "blend_out": 0.2,
+      "hand": "main",
+      "fpv": false,
+      "phases": [
+        {
+          "id": "arm",
+          "start": 0.1,
+          "end": 0.5,
+          "chain": [
+            "waist",
+            "chest",
+            "r_upper_arm",
+            "r_forearm",
+            "r_hand"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "gesture_meiwang_temple_tap",
+      "file": "animations/gesture_meiwang_temple_tap.animation.json",
+      "mask": "full",
+      "priority": 8,
+      "blend_in": 0.15,
+      "blend_out": 0.2,
+      "hand": "main",
+      "fpv": false,
+      "phases": [
+        {
+          "id": "arm",
+          "start": 0.1,
+          "end": 0.6,
+          "chain": [
+            "waist",
+            "chest",
+            "l_upper_arm",
+            "l_forearm",
+            "l_hand"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "gesture_meiwang_toss_bean",
+      "file": "animations/gesture_meiwang_toss_bean.animation.json",
+      "mask": "full",
+      "priority": 8,
+      "blend_in": 0.15,
+      "blend_out": 0.2,
+      "hand": "main",
+      "fpv": false,
+      "phases": [
+        {
+          "id": "arm",
+          "start": 0.1,
+          "end": 0.58,
+          "chain": [
+            "waist",
+            "chest",
+            "l_upper_arm",
+            "l_forearm",
+            "l_hand"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "gesture_meiwang_wipe_hands",
+      "file": "animations/gesture_meiwang_wipe_hands.animation.json",
+      "mask": "full",
+      "priority": 8,
+      "blend_in": 0.15,
+      "blend_out": 0.2,
+      "hand": "main",
+      "fpv": false,
+      "phases": [
+        {
+          "id": "arm",
+          "start": 0.1,
+          "end": 0.6,
+          "chain": [
+            "waist",
+            "chest",
+            "l_upper_arm",
+            "l_forearm",
+            "l_hand"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "idle_meiwang_fireside",
+      "file": "animations/idle_meiwang_fireside.animation.json",
+      "mask": "full",
+      "priority": 6,
+      "blend_in": 0.2,
+      "blend_out": 0.12,
+      "hand": "main",
+      "fpv": false
+    },
+    {
+      "id": "idle_meiwang_fireside_enter",
+      "file": "animations/idle_meiwang_fireside_enter.animation.json",
+      "mask": "full",
+      "priority": 6,
+      "blend_in": 0.2,
+      "blend_out": 0.2,
+      "hand": "main",
+      "fpv": false,
+      "phases": [
+        {
+          "id": "body",
+          "start": 0.0,
+          "end": 1.3,
+          "chain": [
+            "pelvis",
+            "waist",
+            "chest"
+          ]
+        },
+        {
+          "id": "arm",
+          "start": 0.85,
+          "end": 1.3,
+          "chain": [
+            "r_upper_arm",
+            "r_forearm",
+            "r_hand"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "idle_meiwang_fireside_exit",
+      "file": "animations/idle_meiwang_fireside_exit.animation.json",
+      "mask": "full",
+      "priority": 6,
+      "blend_in": 0.12,
+      "blend_out": 0.25,
+      "hand": "main",
+      "fpv": false,
+      "phases": [
+        {
+          "id": "body",
+          "start": 0.3,
+          "end": 1.1,
+          "chain": [
+            "pelvis",
+            "waist",
+            "chest"
+          ]
+        },
+        {
+          "id": "arm",
+          "start": 0.74,
+          "end": 1.1,
+          "chain": [
+            "r_upper_arm",
+            "r_forearm",
+            "r_hand"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "idle_meiwang_fireside_exit_quick",
+      "file": "animations/idle_meiwang_fireside_exit_quick.animation.json",
+      "mask": "full",
+      "priority": 7,
+      "blend_in": 0.05,
+      "blend_out": 0.15,
+      "hand": "main",
+      "fpv": false,
+      "phases": [
+        {
+          "id": "body",
+          "start": 0.08,
+          "end": 0.96,
+          "chain": [
+            "pelvis",
+            "waist",
+            "chest"
+          ]
+        },
+        {
+          "id": "arm",
+          "start": 0.1,
+          "end": 0.4,
+          "chain": [
+            "r_upper_arm",
+            "r_forearm",
+            "r_hand"
+          ]
+        }
+      ]
     }
   ]
 }

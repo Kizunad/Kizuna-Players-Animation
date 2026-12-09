@@ -117,6 +117,13 @@ FULL_BODY_IDS = {
     "piglin_sword_gold_splash", "piglin_sword_gold_splash_off",
 }
 
+# 昧妄（贡献者 NPC）的专属动作：火边坐三段 + 挨打快起，坐着的七个手势，站着的两个。
+MEIWANG_SEATED_GESTURES = tuple(f"gesture_meiwang_{name}" for name in (
+    "pick_teeth", "gourd_tap", "toss_bean", "wipe_hands", "temple_tap", "shrug", "gourd_wave"))
+MEIWANG_IDS = {"idle_meiwang_fireside_enter", "idle_meiwang_fireside", "idle_meiwang_fireside_exit",
+               "idle_meiwang_fireside_exit_quick", *MEIWANG_SEATED_GESTURES,
+               "gesture_meiwang_size_up", "gesture_meiwang_slink"}
+
 GRIP_IDS = {
     *YUNXI_IDS,
     "attack", "attack_main", "attack_off", "mine", "mine_main", "mine_off", "use_item",
@@ -150,6 +157,8 @@ GRIP_IDS = {
     "piglin_sword_spring_back", "piglin_sword_spring_back_off",
     "piglin_sword_coil", "piglin_sword_coil_off", "piglin_sword_molten", "piglin_sword_molten_off",
     "piglin_sword_gold_splash", "piglin_sword_gold_splash_off",
+    # 昧妄（贡献者 NPC）右手一直拎着黑陶小葫芦。
+    *MEIWANG_IDS,
 }
 
 # 跃步与 jump 同类：整段在空中，着地口径由原型自查的脚底高度代替（docs/animation-specs/technique_leap.md 第 9 节）。
@@ -170,7 +179,7 @@ STANDING_LOOP_IDS = ({"sneak", "stance_idle", "undead_moon_bow_hold", "undead_th
                      | CALM_LOOP_IDS)
 # 坐地与蹲：凡是最低点贴地的骨都算支撑（臀、袍子、大腿、小腿、撑地的手），重心投影落在这些接地点的
 # 包围盒加支撑余量内；坐着的帧不查脚滑，改查臀在着地期间不滑。
-GROUND_SUPPORT_PREFIXES = ("campfire_", "idle_squat")
+GROUND_SUPPORT_PREFIXES = ("campfire_", "idle_squat", "idle_meiwang_fireside", *MEIWANG_SEATED_GESTURES)
 SEAT_BONES = ("pelvis", "r_thigh", "l_thigh")
 SUPPORT_MARGIN_PX = 2.0
 # 原地循环步态：支撑脚相对 root 匀速后移，使用 walk/run 的循环支撑检查。

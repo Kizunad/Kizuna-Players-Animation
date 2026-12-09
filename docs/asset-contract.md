@@ -32,7 +32,7 @@ classic 的动画不放在一个 `.bbmodel` 里，按模组分在 `models/player
 | `piglin_sword.bbmodel` | `piglin_sword_` |
 | `yunxi.bbmodel` | `yunxi_` |
 | `fame_visitors.bbmodel` | `idle_fame_`、`gesture_fame_`（剧情名声访客三位：挑战者、赏金客、慕名行商的活计和手势，只出玩家骨架版；`GROUPS` 里排在 `npc_poses` 前，不然 `idle_fame_` 归那一组） |
-| `npc_poses.bbmodel` | `campfire_`、`idle_`（NPC 日常姿态与烤火，玩家版和村民骨架版 `_robed` 都在这里） |
+| `npc_poses.bbmodel` | `campfire_`、`idle_`、`gesture_meiwang_`（NPC 日常姿态、烤火与昧妄的专属手势，玩家版和村民骨架版 `_robed` 都在这里） |
 | `taiji.bbmodel` | `taiji_` |
 | `npc_calm.bbmodel` | `calm_`（生人平和待机：垂手站锚点、五种站姿的进入/循环/退出、进出打斗的抬拳放拳；玩家版和 `_robed`） |
 | `npc_gestures.bbmodel` | `gesture_talk_`、`gesture_rumor_`、`gesture_peddler_`、`gesture_grave_friend_`、`gesture_fate_teller_`、`gesture_escort_`、`gesture_ring_patron_`、`gesture_bequest_`、`gesture_frantic_fellow_`、`gesture_guan_bosheng_`、`gesture_jiang_zhaoyan_`、`gesture_ye_tingjiang_`（生人说话、传话、给卷的一次性手势；每个角色自己的剪辑） |
