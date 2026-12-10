@@ -505,7 +505,12 @@ class AnimationSetContractTest {
                 "restraint_struggle_legs", "restraint_struggle_legs_robed",
                 "restraint_apply_cuffs",
                 "grave_scabbard_don", "grave_scabbard_doff", "grave_scabbard_draw",
-                "whetstone_grind", "whetstone_slip"), ids);
+                "whetstone_grind", "whetstone_slip",
+                // 外治（医疗附属）：缠腿、缠臂、缠躯干、腿夹板、臂夹板，各有一版穿袍子的村民骨架。
+                "medical_wrap_leg", "medical_wrap_arm", "medical_wrap_torso",
+                "medical_splint_leg", "medical_splint_arm",
+                "medical_wrap_leg_robed", "medical_wrap_arm_robed", "medical_wrap_torso_robed",
+                "medical_splint_leg_robed", "medical_splint_arm_robed"), ids);
         // 已交付标记必须与打包资源一致：调度只请求已交付动作，未打包的动作不得标为已交付。
         for (PlayerAnimationAction action : PlayerAnimationAction.values()) {
             assertEquals(ids.contains(action.id()), action.delivered(), action.id());

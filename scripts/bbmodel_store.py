@@ -43,6 +43,7 @@ GROUPS: tuple[tuple[str, tuple[str, ...]], ...] = (
     ("quanjiao", ("quanjiao_",)),
     ("witch", ("witch_",)),
     ("herb_knife", ("herb_knife_",)),
+    ("medical", ("medical_",)),
     ("evoker", ("evoker_",)),
     ("weijian", ("wj_",)),
     ("inner", ("inner_",)),

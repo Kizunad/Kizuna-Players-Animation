@@ -254,6 +254,10 @@ tasks.register('checkAnimationGates', Exec) {
             'idle_lean_counter_robed', 'idle_lean_counter_exit_robed',
             // 剑冢守墓人的剑鞘（Story）与磨石（Human）：系鞘、解鞘、拔剑、磨剑、打滑。
             'grave_scabbard_don', 'grave_scabbard_doff', 'grave_scabbard_draw', 'whetstone_grind', 'whetstone_slip',
+            // 医疗附属自用动作：缠腿、缠臂、缠躯干、腿夹板、臂夹板。
+            'medical_wrap_leg', 'medical_wrap_arm', 'medical_wrap_torso', 'medical_splint_leg', 'medical_splint_arm',
+            'medical_wrap_leg_robed', 'medical_wrap_arm_robed', 'medical_wrap_torso_robed',
+            'medical_splint_leg_robed', 'medical_splint_arm_robed',
             '--robed', 'models/robed_skeleton.bbmodel'])
 }
 

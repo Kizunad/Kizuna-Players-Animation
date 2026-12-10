@@ -25769,6 +25769,226 @@
           ]
         }
       ]
+    },
+    {
+      "id": "medical_splint_arm",
+      "file": "animations/medical_splint_arm.animation.json",
+      "mask": "full",
+      "priority": 6,
+      "blend_in": 0.2,
+      "blend_out": 0.25,
+      "hand": "main",
+      "fpv": false,
+      "phases": [
+        {
+          "id": "body",
+          "start": 0.0,
+          "end": 0.5,
+          "chain": [
+            "pelvis",
+            "waist",
+            "chest"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "medical_splint_leg",
+      "file": "animations/medical_splint_leg.animation.json",
+      "mask": "full",
+      "priority": 6,
+      "blend_in": 0.2,
+      "blend_out": 0.25,
+      "hand": "main",
+      "fpv": false,
+      "phases": [
+        {
+          "id": "body",
+          "start": 0.0,
+          "end": 0.6,
+          "chain": [
+            "pelvis",
+            "waist",
+            "chest"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "medical_wrap_arm",
+      "file": "animations/medical_wrap_arm.animation.json",
+      "mask": "full",
+      "priority": 6,
+      "blend_in": 0.2,
+      "blend_out": 0.25,
+      "hand": "main",
+      "fpv": false,
+      "phases": [
+        {
+          "id": "body",
+          "start": 0.0,
+          "end": 0.45,
+          "chain": [
+            "pelvis",
+            "waist",
+            "chest"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "medical_wrap_leg",
+      "file": "animations/medical_wrap_leg.animation.json",
+      "mask": "full",
+      "priority": 6,
+      "blend_in": 0.2,
+      "blend_out": 0.25,
+      "hand": "main",
+      "fpv": false,
+      "phases": [
+        {
+          "id": "body",
+          "start": 0.0,
+          "end": 0.6,
+          "chain": [
+            "pelvis",
+            "waist",
+            "chest"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "medical_wrap_torso",
+      "file": "animations/medical_wrap_torso.animation.json",
+      "mask": "full",
+      "priority": 6,
+      "blend_in": 0.2,
+      "blend_out": 0.25,
+      "hand": "main",
+      "fpv": false,
+      "phases": [
+        {
+          "id": "body",
+          "start": 0.0,
+          "end": 0.45,
+          "chain": [
+            "pelvis",
+            "waist",
+            "chest"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "medical_splint_arm_robed",
+      "file": "animations/medical_splint_arm_robed.animation.json",
+      "mask": "full",
+      "priority": 6,
+      "blend_in": 0.2,
+      "blend_out": 0.25,
+      "hand": "main",
+      "fpv": false,
+      "phases": [
+        {
+          "id": "body",
+          "start": 0.0,
+          "end": 0.5,
+          "chain": [
+            "pelvis",
+            "waist",
+            "chest"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "medical_splint_leg_robed",
+      "file": "animations/medical_splint_leg_robed.animation.json",
+      "mask": "full",
+      "priority": 6,
+      "blend_in": 0.2,
+      "blend_out": 0.25,
+      "hand": "main",
+      "fpv": false,
+      "phases": [
+        {
+          "id": "body",
+          "start": 0.0,
+          "end": 0.6,
+          "chain": [
+            "pelvis",
+            "waist",
+            "chest"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "medical_wrap_arm_robed",
+      "file": "animations/medical_wrap_arm_robed.animation.json",
+      "mask": "full",
+      "priority": 6,
+      "blend_in": 0.2,
+      "blend_out": 0.25,
+      "hand": "main",
+      "fpv": false,
+      "phases": [
+        {
+          "id": "body",
+          "start": 0.0,
+          "end": 0.45,
+          "chain": [
+            "pelvis",
+            "waist",
+            "chest"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "medical_wrap_leg_robed",
+      "file": "animations/medical_wrap_leg_robed.animation.json",
+      "mask": "full",
+      "priority": 6,
+      "blend_in": 0.2,
+      "blend_out": 0.25,
+      "hand": "main",
+      "fpv": false,
+      "phases": [
+        {
+          "id": "body",
+          "start": 0.0,
+          "end": 0.6,
+          "chain": [
+            "pelvis",
+            "waist",
+            "chest"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "medical_wrap_torso_robed",
+      "file": "animations/medical_wrap_torso_robed.animation.json",
+      "mask": "full",
+      "priority": 6,
+      "blend_in": 0.2,
+      "blend_out": 0.25,
+      "hand": "main",
+      "fpv": false,
+      "phases": [
+        {
+          "id": "body",
+          "start": 0.0,
+          "end": 0.45,
+          "chain": [
+            "pelvis",
+            "waist",
+            "chest"
+          ]
+        }
+      ]
     }
   ]
 }
