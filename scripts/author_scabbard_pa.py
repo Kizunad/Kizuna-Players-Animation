@@ -182,6 +182,8 @@ class Legs:
         thigh, shin = f"{side}_thigh", f"{side}_shin"
         params = [out.get(thigh, (0.0, 0.0, 0.0))[0], out.get(thigh, (0.0, 0.0, 0.0))[2],
                   out.get(shin, (0.0, 0.0, 0.0))[0]]
+        # 膝从全直起步时 min(0, …) 截断让小腿那一列雅可比为零、永远弯不下去：先给一点屈，解算自己会回到该在的角度。
+        params[2] = min(params[2], -1.0)
 
         def apply(values: list[float]) -> Pose:
             q = dict(out)
@@ -412,13 +414,14 @@ def wind_up(target: Pose, bones: tuple[str, ...] = ("waist", "chest", "r_upper_a
 # ---- 系鞘（2.9 s）：低头，两手把剑鞘横托在胸前；右手提鞘口往右肩后上甩、左手把鞘尖往左腰后送，
 # 背带落到右肩；右手回胸前左侧扣搭扣、往右下勒两下，最后过肩拍一下剑柄。----
 def don() -> Callable[[float], Pose]:
-    look = pose(head=(22.0, 0.0, 0.0), chest=(8.0, 0.0, 0.0), waist=(3.0, 0.0, 0.0))
-    hold = {**pose(head=(20.0, 0.0, 0.0), chest=(8.0, 0.0, 0.0), waist=(3.0, 0.0, 0.0),
+    look = pose(**{PELVIS_POS: (0.0, -0.32, 0.2)}, head=(22.0, 0.0, 0.0), chest=(8.0, 0.0, 0.0), waist=(3.0, 0.0, 0.0))
+    hold = {**pose(**{PELVIS_POS: (0.0, -0.48, 0.3)}, head=(20.0, 0.0, 0.0), chest=(8.0, 0.0, 0.0), waist=(3.0, 0.0, 0.0),
                    r_upper_arm=(-4.0, -14.5, 7.0), r_forearm=(72.6, 0.0, 0.0), r_hand=(0.0, -6.0, 0.0),
                    l_upper_arm=(-4.0, 14.5, -7.0), l_forearm=(72.6, 0.0, 0.0), l_hand=(0.0, 6.0, 0.0)),
             **hand_fist("r", 0.8), **hand_fist("l", 0.8)}
     # 甩上肩：胸往右后拧（右肩让开），右臂过肩，左手到左腰后托鞘尖；头往左让开右手、低头看左腰。
-    swing = {**pose(head=(4.0, -8.0, 0.0), chest=(-4.0, 12.0, 0.0), waist=(-2.0, 6.0, 0.0), pelvis=(0.0, 4.0, 0.0),
+    swing = {**pose(**{PELVIS_POS: (1.2, -0.24, 0.4)}, head=(4.0, -8.0, 0.0), chest=(-4.0, 12.0, 0.0), waist=(-2.0, 6.0, 0.0),
+                    pelvis=(0.0, 4.0, -3.0),
                     r_upper_arm=(90.8, 11.5, 0.2), r_forearm=(128.0, 0.0, 0.0), r_hand=(-10.0, 0.0, 0.0),
                     l_upper_arm=(-30.0, 0.0, 12.0), l_forearm=(8.0, 0.0, 0.0), l_hand=(0.0, 0.0, -6.0)),
              **hand_fist("r"), **hand_fist("l", 0.7)}
@@ -426,27 +429,28 @@ def don() -> Callable[[float], Pose]:
     # 松手：右手先往右外让到头侧 (-9.5, 26, 0.5)，离开后脑。
     settle = {**blend(swing, pose(), 0.15), "r_upper_arm": (34.1, 52.6, -10.1), "r_forearm": (114.5, 0.0, 0.0)}
     # 手从肩后绕回胸前时先到右前方 (-8.5, 22, -6.5)，不从脸前擦过。
-    come_round = {**pose(head=(10.0, 4.0, 0.0), chest=(2.0, 2.0, 0.0), waist=(1.0, 1.0, 0.0),
+    come_round = {**pose(**{PELVIS_POS: (0.4, -0.32, 0.0)}, head=(10.0, 4.0, 0.0), chest=(2.0, 2.0, 0.0), waist=(1.0, 1.0, 0.0),
                          r_upper_arm=(20.6, 15.7, -10.0), r_forearm=(84.9, 0.0, 0.0), r_hand=(0.0, -10.0, 0.0),
                          l_upper_arm=(-20.0, 0.0, 8.0), l_forearm=(30.0, 0.0, 0.0)),
                   **hand_pinch("r"), **hand_fist("l", 0.7)}
     # 扣搭扣：右手到胸前左侧 (1.5, 19, -3.6)，左手按住左腰的背带下端，低头看。
-    buckle = {**pose(head=(24.0, -8.0, 0.0), chest=(6.0, -6.0, 0.0), waist=(2.0, -2.0, 0.0),
+    buckle = {**pose(**{PELVIS_POS: (-0.4, -0.48, 0.2)}, head=(24.0, -8.0, 0.0), chest=(6.0, -6.0, 0.0), waist=(2.0, -2.0, 0.0),
                      r_upper_arm=(35.0, -54.4, -37.7), r_forearm=(91.9, 0.0, 0.0), r_hand=(0.0, -10.0, 0.0),
                      l_upper_arm=(-41.1, -5.0, -5.4), l_forearm=(87.7, 0.0, 0.0), l_hand=(0.0, 6.0, 0.0)),
               **hand_pinch("r"), **hand_fist("l", 0.7)}
     # 勒紧：右手往右下拽到 (-2, 15, -4.8)。
-    cinch = {**pose(head=(16.0, -2.0, 0.0), chest=(8.0, -2.0, 0.0), waist=(4.0, 0.0, 0.0),
+    cinch = {**pose(**{PELVIS_POS: (-1.2, -0.64, 0.3)}, head=(16.0, -2.0, 0.0), chest=(8.0, -2.0, 0.0), waist=(4.0, 0.0, 0.0),
+                    pelvis=(0.0, -3.0, 3.0),
                     r_upper_arm=(25.0, -44.9, -29.3), r_forearm=(47.2, 0.0, 0.0), r_hand=(0.0, -6.0, 0.0),
                     l_upper_arm=(-41.1, -5.0, -5.4), l_forearm=(87.7, 0.0, 0.0), l_hand=(0.0, 6.0, 0.0)),
              **hand_fist("r"), **hand_fist("l", 0.7)}
     cinch_soft = blend(buckle, cinch, 0.55)
     # 过肩拍剑柄 (-6.4, 28.4, 2.4)：抬头，左手放下。
-    pat = {**pose(head=(-6.0, 14.0, 0.0), chest=(-4.0, 10.0, 0.0), waist=(-2.0, 4.0, 0.0),
+    pat = {**pose(**{PELVIS_POS: (0.8, -0.12, 0.2)}, pelvis=(0.0, 3.0, -2.0), head=(-6.0, 14.0, 0.0), chest=(-4.0, 10.0, 0.0), waist=(-2.0, 4.0, 0.0),
                   r_upper_arm=(109.7, 9.9, 10.3), r_forearm=(108.9, 0.0, 0.0), r_hand=(-16.0, 0.0, 0.0),
                   l_upper_arm=(-4.0, 0.0, 0.0), l_forearm=(10.0, 0.0, 0.0))}
     # 拍完收手：手先往前上方带开，再落回体侧。
-    pat_away = pose(head=(0.0, 6.0, 0.0), chest=(-1.0, 4.0, 0.0), waist=(0.0, 2.0, 0.0),
+    pat_away = pose(**{PELVIS_POS: (0.3, -0.16, 0.0)}, head=(0.0, 6.0, 0.0), chest=(-1.0, 4.0, 0.0), waist=(0.0, 2.0, 0.0),
                     r_upper_arm=(52.0, 4.0, 4.0), r_forearm=(48.0, 0.0, 0.0), r_hand=(-6.0, 0.0, 0.0))
     keys = [(0.0, STAND), (0.12, wind_up(hold)), (0.34, look), (0.52, hold), (0.78, raise_), (1.02, swing),
             (1.18, settle), (1.34, come_round), (1.60, buckle), (1.76, cinch), (1.88, cinch_soft),
@@ -458,20 +462,22 @@ def don() -> Callable[[float], Pose]:
 # 两手把剑鞘从背后绕到身前横托着，低头看一眼，放下。----
 def doff() -> Callable[[float], Pose]:
     glance = pose(head=(20.0, -6.0, 0.0), chest=(6.0, -4.0, 0.0))
-    find = {**pose(head=(22.0, -8.0, 0.0), chest=(6.0, -6.0, 0.0), waist=(2.0, -2.0, 0.0),
+    find = {**pose(**{PELVIS_POS: (-0.3, -0.36, 0.2)}, head=(22.0, -8.0, 0.0), chest=(6.0, -6.0, 0.0), waist=(2.0, -2.0, 0.0),
                    r_upper_arm=(35.0, -54.4, -37.7), r_forearm=(91.9, 0.0, 0.0), r_hand=(0.0, -10.0, 0.0)),
             **hand_pinch("r")}
     # 一扯：右手甩到右前外 (-8.5, 16, -5)，胸往右拧。
-    yank = {**pose(head=(10.0, 8.0, 0.0), chest=(4.0, 10.0, 0.0), waist=(2.0, 6.0, 0.0), pelvis=(0.0, 3.0, 0.0),
+    yank = {**pose(**{PELVIS_POS: (-1.3, -0.52, 0.3)}, head=(10.0, 8.0, 0.0), chest=(4.0, 10.0, 0.0), waist=(2.0, 6.0, 0.0),
+                   pelvis=(0.0, 3.0, 3.0),
                    r_upper_arm=(24.9, 1.3, -5.5), r_forearm=(28.5, 0.0, 0.0), r_hand=(0.0, 0.0, -10.0)),
             **hand_fist("r")}
     # 握鞘：右手过肩握鞘口，左手到左腰后托鞘尖。
-    grip = {**pose(head=(-4.0, 16.0, 0.0), chest=(-4.0, 12.0, 0.0), waist=(-2.0, 6.0, 0.0), pelvis=(0.0, 4.0, 0.0),
+    grip = {**pose(**{PELVIS_POS: (1.0, -0.24, 0.4)}, head=(-4.0, 16.0, 0.0), chest=(-4.0, 12.0, 0.0), waist=(-2.0, 6.0, 0.0),
+                   pelvis=(0.0, 4.0, -3.0),
                    r_upper_arm=(90.8, 11.5, 0.2), r_forearm=(126.0, 0.0, 0.0), r_hand=(-10.0, 0.0, 0.0),
                    l_upper_arm=(-30.0, 0.0, 12.0), l_forearm=(8.0, 0.0, 0.0), l_hand=(0.0, 0.0, -6.0)),
             **hand_fist("r"), **hand_fist("l", 0.7)}
     # 绕到身前：右手 (-3, 20, -7)、左手 (4, 15, -6)，低头看。
-    lift = {**pose(head=(20.0, 0.0, 0.0), chest=(6.0, 0.0, 0.0),
+    lift = {**pose(**{PELVIS_POS: (0.0, -0.72, 0.5)}, head=(20.0, 0.0, 0.0), chest=(6.0, 0.0, 0.0),
                    r_upper_arm=(4.3, -20.3, 9.0), r_forearm=(84.9, 0.0, 0.0), r_hand=(0.0, -8.0, 0.0),
                    l_upper_arm=(6.6, 7.2, -9.8), l_forearm=(40.1, 0.0, 0.0), l_hand=(0.0, 8.0, 0.0)),
             **hand_fist("r"), **hand_fist("l")}
@@ -485,17 +491,19 @@ def doff() -> Callable[[float], Pose]:
 # ---- 拔剑（1.0 s，20 tick）：右手过肩握剑柄、左手到左腰后把鞘尖往下压；右臂顺鞘往右上方抽、再往前翻，
 # 剑出鞘落到持剑位。----
 def draw() -> Callable[[float], Pose]:
-    reach = {**pose(head=(-4.0, 14.0, 0.0), chest=(-6.0, 12.0, 0.0), waist=(-2.0, 6.0, 0.0), pelvis=(0.0, 4.0, 0.0),
+    reach = {**pose(**{PELVIS_POS: (1.0, -0.28, 0.5)}, head=(-4.0, 14.0, 0.0), chest=(-6.0, 12.0, 0.0), waist=(-2.0, 6.0, 0.0),
+                    pelvis=(0.0, 4.0, -3.0),
                     r_upper_arm=(92.2, 8.8, 12.2), r_forearm=(128.0, 0.0, 0.0), r_hand=(-10.0, 0.0, 0.0),
                     l_upper_arm=(-30.0, 0.0, 12.0), l_forearm=(8.0, 0.0, 0.0), l_hand=(0.0, 0.0, -6.0)),
              **hand_fist("r"), **hand_fist("l", 0.6)}
     # 抽出：右手到右前上方 (-7, 29, -6)，胸回拧；左手把鞘尖往后下压 (4.8, 12.3, 4.4)。
-    pull = {**pose(head=(-2.0, -4.0, 0.0), chest=(4.0, -8.0, 0.0), waist=(2.0, -4.0, 0.0), pelvis=(0.0, -2.0, 0.0),
+    pull = {**pose(**{PELVIS_POS: (-1.0, -0.56, -0.4)}, head=(-2.0, -4.0, 0.0), chest=(4.0, -8.0, 0.0), waist=(2.0, -4.0, 0.0),
+                   pelvis=(0.0, -2.0, 3.0),
                    r_upper_arm=(64.4, 45.6, -41.4), r_forearm=(74.0, 0.0, 0.0), r_hand=(-10.0, 0.0, 0.0),
                    l_upper_arm=(-24.0, 0.0, 14.0), l_forearm=(6.0, 0.0, 0.0), l_hand=(0.0, 0.0, -4.0)),
             **hand_fist("r"), **hand_fist("l", 0.6)}
     # 持剑位：上臂前抬约 20°（原版持物），前臂微屈。
-    ready = pose(r_upper_arm=(20.0, 0.0, -4.0), r_forearm=(12.0, 0.0, 0.0), **hand_fist("r"))
+    ready = pose(**{PELVIS_POS: (-0.2, -0.28, 0.0)}, r_upper_arm=(20.0, 0.0, -4.0), r_forearm=(12.0, 0.0, 0.0), **hand_fist("r"))
     # 起手先把肘抬起来（前臂还没全折），手再从肩后落到剑柄上，前臂角速度不超门禁。
     lift_elbow = blend(STAND, reach, 0.6)
     keys = [(0.0, STAND), (0.10, wind_up(reach)), (0.34, lift_elbow), (0.50, reach), (0.70, pull), (0.84, blend(pull, ready, 0.6)),
@@ -505,12 +513,33 @@ def draw() -> Callable[[float], Pose]:
 
 # ---- 磨剑（2.4 s，四下）：右手横握剑在胸前、剑身往左平伸，左手捏磨石从剑根推到剑尖、抬起收回再推。----
 def grind_hold() -> Pose:
-    return pose(head=(24.0, 6.0, 0.0), chest=(8.0, 2.0, 0.0), waist=(4.0, 0.0, 0.0), pelvis=(3.0, 3.0, 0.0),
+    # 半蹲：胯往下沉、往后坐，上身前倾压在剑上。
+    return pose(head=(18.0, 6.0, 0.0), chest=(10.0, 2.0, 0.0), waist=(10.0, 0.0, 0.0),
+                pelvis=(6.0, 3.0, 0.0),
                 r_upper_arm=(36.0, -30.0, -8.0), r_forearm=(58.0, 0.0, 0.0), r_hand=(0.0, -60.0, 10.0),
                 **hand_fist("r"))
 
 
 STROKE = 0.6
+SQUAT_DROP = -2.6
+SQUAT_BACK = 2.4
+
+
+def squat(down: tuple[float, float], up: tuple[float, float], drop: float = SQUAT_DROP,
+          back: float = SQUAT_BACK) -> Callable[[float], Pose]:
+    """半蹲层：胯在 down 段里慢慢沉下去、往后坐，在 up 段里起来。两脚钉着，膝由钉脚解算弯下去；
+    沉得太快膝的角速度会过门禁，所以单独成层、比手上的动作慢。"""
+    def at(t: float) -> Pose:
+        if t <= down[0] or t >= up[1]:
+            w = 0.0
+        elif t < down[1]:
+            w = ease((t - down[0]) / (down[1] - down[0]))
+        elif t > up[0]:
+            w = 1.0 - ease((t - up[0]) / (up[1] - up[0]))
+        else:
+            w = 1.0
+        return {PELVIS_POS: (0.0, drop * w, back * w)}
+    return at
 STROKES = 4
 
 
@@ -520,9 +549,9 @@ def grind() -> Callable[[float], Pose]:
     root = pose(l_upper_arm=(34.0, 26.0, 4.0), l_forearm=(64.0, 0.0, 0.0), l_hand=(0.0, -10.0, 0.0),
                 **hand_pinch("l"))
     tip = pose(l_upper_arm=(44.0, -4.0, -18.0), l_forearm=(38.0, 0.0, 0.0), l_hand=(0.0, -16.0, 6.0),
-               chest=(0.0, -4.0, 0.0), pelvis=(0.0, -2.0, 0.0), **hand_pinch("l"))
+               chest=(0.0, -4.0, 0.0), pelvis=(0.0, -2.0, 2.0), **{PELVIS_POS: (0.6, -0.3, -0.2)}, **hand_pinch("l"))
     lifted = add(root, pose(l_upper_arm=(8.0, 0.0, 4.0), l_hand=(-10.0, 0.0, 0.0)))
-    keys = [(0.0, STAND), (0.08, wind_up(hold)), (0.24, add(hold, root))]
+    keys = [(0.0, STAND), (0.08, wind_up(hold)), (0.24, add(hold, root))]  # 下蹲跟着起手一起走
     t = 0.24
     stroke = (2.4 - 0.24 - 0.30) / STROKES
     for index in range(STROKES):
@@ -533,7 +562,8 @@ def grind() -> Callable[[float], Pose]:
         keys.append((t + stroke, add(hold, root)))
         t += stroke
     keys.append((2.4, STAND))
-    return planted(soft_fingers(layered(staggered(keys, 2.4, loop=False), breathing(1.2, 0.8, 2.4)), 2.4), legs())
+    return planted(soft_fingers(layered(staggered(keys, 2.4, loop=False), breathing(1.2, 0.8, 2.4),
+                                        squat((0.0, 0.80), (1.86, 2.4))), 2.4), legs())
 
 
 # ---- 打滑（1.2 s）：起势同磨剑，推到一半磨石从刃口滑出去，左手往外下方一冲、整个人往后一缩，甩甩左手，收势。----
@@ -542,9 +572,10 @@ def slip() -> Callable[[float], Pose]:
     root = pose(l_upper_arm=(40.0, 26.0, 4.0), l_forearm=(64.0, 0.0, 0.0), l_hand=(0.0, -10.0, 0.0),
                 **hand_pinch("l"))
     mid = pose(l_upper_arm=(40.0, 10.0, -6.0), l_forearm=(52.0, 0.0, 0.0), l_hand=(0.0, -12.0, 2.0), **hand_pinch("l"))
-    root = add(root, pose(pelvis=(3.0, 3.0, 0.0)))
+    root = add(root, pose(pelvis=(3.0, 3.0, 0.0)))  # 与磨剑同一半蹲
     # 滑出：左手往左下方冲出去，手指张开；右手一抖往上；胸往后仰、头一缩。
-    skid = pose(head=(-6.0, 10.0, 0.0), chest=(-6.0, -6.0, 0.0), waist=(-2.0, 0.0, 0.0), pelvis=(-4.0, -3.0, 0.0),
+    skid = pose(**{PELVIS_POS: (0.8, 0.0, 1.0)}, head=(-6.0, 10.0, 0.0), chest=(-6.0, -6.0, 0.0), waist=(-2.0, 0.0, 0.0),
+                pelvis=(-4.0, -3.0, 3.0),
                 r_upper_arm=(42.0, -24.0, -4.0), r_forearm=(70.0, 0.0, 0.0), r_hand=(-12.0, -60.0, 10.0),
                 l_upper_arm=(34.0, -10.0, -42.0), l_forearm=(18.0, 0.0, 0.0), l_hand=(18.0, -10.0, 20.0),
                 l_thumb=(6.0, 0.0, -14.0), l_fingers_a=(0.0, 0.0, -16.0), l_fingers_b=(0.0, 0.0, -20.0),
@@ -554,11 +585,14 @@ def slip() -> Callable[[float], Pose]:
     shake_b = add(skid, pose(l_forearm=(8.0, 0.0, 0.0), l_hand=(10.0, 0.0, 0.0), head=(18.0, 0.0, 0.0),
                              chest=(6.0, 0.0, 0.0)))
     settle = add(blend(skid, STAND, 0.45), pose(l_upper_arm=(0.0, 0.0, 10.0), head=(4.0, 0.0, 0.0)))
+    # 胯在收势前就挪回两脚中间，最后 0.16 s 里只剩手臂回位。
+    settle[PELVIS_POS] = (0.1, 0.0, 0.1)
     # 右前臂、手腕在回势这一下就先屈一部分：起手慢些，最快的一下留给打滑后的收回。
     early = add(wind_up(hold), pose(r_forearm=(22.0, 0.0, 0.0), r_hand=(0.0, -22.0, 4.0)))
     keys = [(0.0, STAND), (0.08, early), (0.30, add(hold, root)), (0.40, add(hold, mid)), (0.56, skid),
             (0.70, shake_a), (0.80, shake_b), (0.90, shake_a), (1.04, settle), (1.2, STAND)]
-    return planted(soft_fingers(staggered(keys, 1.2, loop=False), 1.2), legs())
+    return planted(soft_fingers(layered(staggered(keys, 1.2, loop=False),
+                                        squat((0.0, 0.50), (0.56, 1.2), drop=-1.2, back=0.6)), 1.2), legs())
 
 
 CLIPS: dict[str, tuple[float, str, Callable[[float], Pose]]] = {
@@ -588,21 +622,22 @@ ARM_CHAIN_L = ["chest", "l_upper_arm", "l_forearm", "l_hand"]
 
 def index_entries() -> list[dict]:
     """系鞘、解鞘、拔剑、磨剑、打滑都是玩家的使用动作：`hand: main`，左撇子整段镜像（鞘随之从左肩斜到右腰）。
-    走动中也能做，`upper_while_moving` 只有剑类式开（见 asset-contract），这几段用 `upper` 遮罩，腿听底层。"""
+    站着做时全身生效（系鞘、拔剑挪重心，磨剑半蹲）；走动中也能做：`mask: full` 加 `upper_while_moving`，
+    移动底层上只取上身、腿听底层（orch 12-10 要求补腿后由 `upper` 改来）。"""
     entries = [
-        {"id": "grave_scabbard_don", "mask": "upper", "priority": 14, "blend_in": 0.12, "blend_out": 0.2,
+        {"id": "grave_scabbard_don", "mask": "full", "upper_while_moving": True, "priority": 14, "blend_in": 0.12, "blend_out": 0.2,
          "hand": "main", "fpv": False,
          "phases": [{"id": "cinch", "start": 1.60, "end": 2.00, "chain": ARM_CHAIN_R}]},
-        {"id": "grave_scabbard_doff", "mask": "upper", "priority": 14, "blend_in": 0.12, "blend_out": 0.2,
+        {"id": "grave_scabbard_doff", "mask": "full", "upper_while_moving": True, "priority": 14, "blend_in": 0.12, "blend_out": 0.2,
          "hand": "main", "fpv": False,
          "phases": [{"id": "untie", "start": 0.52, "end": 0.78, "chain": ARM_CHAIN_R},
                     {"id": "lift", "start": 1.10, "end": 1.44, "chain": ARM_CHAIN_L}]},
-        {"id": "grave_scabbard_draw", "mask": "upper", "priority": 18, "blend_in": 0.06, "blend_out": 0.15,
+        {"id": "grave_scabbard_draw", "mask": "full", "upper_while_moving": True, "priority": 18, "blend_in": 0.06, "blend_out": 0.15,
          "hand": "main", "fpv": False,
          "phases": [{"id": "unsheathe", "start": 0.50, "end": 0.70, "chain": ARM_CHAIN_R}]},
-        {"id": "whetstone_grind", "mask": "upper", "priority": 14, "blend_in": 0.12, "blend_out": 0.2,
+        {"id": "whetstone_grind", "mask": "full", "upper_while_moving": True, "priority": 14, "blend_in": 0.12, "blend_out": 0.2,
          "hand": "main", "fpv": False},
-        {"id": "whetstone_slip", "mask": "upper", "priority": 16, "blend_in": 0.08, "blend_out": 0.2,
+        {"id": "whetstone_slip", "mask": "full", "upper_while_moving": True, "priority": 16, "blend_in": 0.08, "blend_out": 0.2,
          "hand": "main", "fpv": False,
          "phases": [{"id": "slip", "start": 0.40, "end": 0.66, "chain": ARM_CHAIN_L}]},
     ]

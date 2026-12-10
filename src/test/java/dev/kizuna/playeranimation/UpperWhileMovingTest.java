@@ -30,6 +30,8 @@ class UpperWhileMovingTest {
     private static final int BASE_FOREARM = -10;
     private static final int TECHNIQUE_THIGH = -40;
     private static final int TECHNIQUE_FOREARM = -60;
+    private static final Set<String> SCABBARD_IDS = Set.of("grave_scabbard_don", "grave_scabbard_doff",
+            "grave_scabbard_draw", "whetstone_grind", "whetstone_slip");
     private static final Set<String> SWORD_IDS = Set.of(
             "piglin_sword_wind_around", "piglin_sword_wind_around_off",
             "piglin_sword_quiver", "piglin_sword_quiver_off",
@@ -216,7 +218,7 @@ class UpperWhileMovingTest {
     }
 
     @Test
-    void shippedIndexTurnsTheFieldOnOnlyForTheSwordTechniques() throws Exception {
+    void shippedIndexTurnsTheFieldOnOnlyForSwordTechniquesAndScabbardUses() throws Exception {
         JsonObject index = JsonParser.parseString(Files.readString(SwingProbe.INDEX)).getAsJsonObject();
         Set<String> flagged = new TreeSet<>();
         for (var element : index.getAsJsonArray("animations")) {
@@ -225,8 +227,11 @@ class UpperWhileMovingTest {
                 flagged.add(entry.get("id").getAsString());
             }
         }
-        assertEquals(new TreeSet<>(SWORD_IDS), flagged);
-        for (String id : SWORD_IDS) {
+        // 剑鞘与磨石五段（剑冢守墓人，12-10）：站着整段生效（挪重心、半蹲磨剑），走动中只取上身。
+        var expected = new TreeSet<>(SWORD_IDS);
+        expected.addAll(SCABBARD_IDS);
+        assertEquals(expected, flagged);
+        for (String id : expected) {
             assertTrue(SwingProbe.entry(id).upperWhileMoving(), id);
         }
     }
