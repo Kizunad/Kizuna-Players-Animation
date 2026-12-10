@@ -80,6 +80,12 @@ FULL_BODY_IDS = {
     *YUNXI_IDS,
     *UNDEAD_IDS,
     *PIGLIN_GOLD_IDS,
+    "inner_jishi",
+    "inner_tahui",
+    "inner_bengyan",
+    "inner_tuimo",
+    "inner_dangang",
+    "inner_chenzhuang",
     "jump",
     "equip_helmet", "equip_helmet_off", "equip_chestplate", "equip_chestplate_off",
     "equip_leggings", "equip_leggings_off", "equip_boots", "equip_boots_off",
@@ -194,7 +200,7 @@ LATERAL_GAIT_IDS = {"stance_walk_left", "stance_walk_right"}
 # door_breaker_chain.md、door_breaker_finale.md 第 4 节）。行矢各式的射位换步、转身与跪起同样有单脚支撑期
 # （docs/animation-specs/PROGRESS-wayfarer.md C4、C9、C10）。袖手拳背摔转身、回身时右脚离地垫步，各有一段只有左脚着地
 # （docs/animation-specs/villager_shoulder_throw.md 第 3 节）。
-UNBALANCED_WINDOW_PREFIXES = ("dodge_", "technique_dash_", "changbing_chuo_dianxi", "changbing_tiao_shudun", "changbing_chuo_suohou", "changbing_huishen_chema", "changbing_sao_tiedi", "changbing_lun", "changbing_chuo_huagan", "changbing_chuo_tabu", "changbing_chuo_huidian", "door_breaker_cleave", "door_breaker_ram", "door_breaker_hook",
+UNBALANCED_WINDOW_PREFIXES = ("dodge_", "technique_dash_", "dao_houliao_dicao", "dao_pumo_fanmo", "dao_puliao_tiaohou", "quanjiao_dian_zuanye", "quanjiao_zhiquan_daofu", "quanjiao_zhiquan_chonghe", "quanjiao_baiquan_hengbai", "dao_pumo_beipai", "dao_xiepi_yaza", "dao_tiedi_huansao", "dao_cebai_jiehou", "dao_puliao_kangzhuang", "dao_dinghuan", "changbing_chuo_dianxi", "changbing_tiao_shudun", "changbing_chuo_suohou", "changbing_huishen_chema", "changbing_sao_tiedi", "changbing_lun", "changbing_chuo_huagan", "changbing_chuo_tabu", "changbing_chuo_huidian", "door_breaker_cleave", "door_breaker_ram", "door_breaker_hook",
                               "door_breaker_sweep", "door_breaker_close", "door_breaker_chain", "door_breaker_finale",
                               "peddler_", "wayfarer_", "quanjiao_", "evoker_earth_legs", "evoker_water_return", "wj_", "chui_", "dao_",
                               "villager_shoulder_throw", "yunxi_wind_thrust", "changbing_", "yunxi_twin_pearls", "yunxi_shadow_return", "taiji_")
@@ -217,6 +223,19 @@ LOOK_LAYER_SYMMETRY_TOLERANCE_DEG = 0.05
 # piglin_sword_spring_back.md 第 5 节）；绕不声明。
 # 尸修尸毒的斜抓超过一次性动作上限（docs/animation-specs/undead_corpse_venom.md 第 5 节）。
 IMPACT_WINDOW_IDS = {"undead_corpse_venom",
+                     "dao_houliao_dicao", "dao_houliao_dicao_off",
+                     "dao_pumo_fanmo", "dao_pumo_fanmo_off",
+                     "dao_puliao_tiaohou", "dao_puliao_tiaohou_off",
+                     "quanjiao_dian_zuanye", "quanjiao_dian_zuanye_off",
+                     "quanjiao_zhiquan_daofu", "quanjiao_zhiquan_daofu_off",
+                     "quanjiao_zhiquan_chonghe", "quanjiao_zhiquan_chonghe_off",
+                     "quanjiao_baiquan_hengbai", "quanjiao_baiquan_hengbai_off",
+                     "dao_pumo_beipai", "dao_pumo_beipai_off",
+                     "dao_xiepi_yaza", "dao_xiepi_yaza_off",
+                     "dao_tiedi_huansao", "dao_tiedi_huansao_off",
+                     "dao_cebai_jiehou", "dao_cebai_jiehou_off",
+                     "dao_puliao_kangzhuang", "dao_puliao_kangzhuang_off",
+                     "dao_dinghuan", "dao_dinghuan_off",
                      "changbing_chuo_dianxi", "changbing_chuo_dianxi_off",
                      "changbing_tiao_shudun", "changbing_tiao_shudun_off",
                      "changbing_chuo_suohou", "changbing_chuo_suohou_off",

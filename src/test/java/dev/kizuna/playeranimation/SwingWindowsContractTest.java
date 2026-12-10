@@ -33,6 +33,45 @@ class SwingWindowsContractTest {
     private static final java.util.Map<String, List<String>> BATCH_A_OFF_PARTS = new java.util.LinkedHashMap<>();
     private static final List<String> BATCH_A = new java.util.ArrayList<>();
     static {
+        BATCH_A.add("dao_houliao_dicao");
+        BATCH_A_PARTS.put("dao_houliao_dicao", List.of("main"));
+        BATCH_A_OFF_PARTS.put("dao_houliao_dicao", List.of("off"));
+        BATCH_A.add("dao_pumo_fanmo");
+        BATCH_A_PARTS.put("dao_pumo_fanmo", List.of("main"));
+        BATCH_A_OFF_PARTS.put("dao_pumo_fanmo", List.of("off"));
+        BATCH_A.add("dao_puliao_tiaohou");
+        BATCH_A_PARTS.put("dao_puliao_tiaohou", List.of("main"));
+        BATCH_A_OFF_PARTS.put("dao_puliao_tiaohou", List.of("off"));
+        BATCH_A.add("quanjiao_dian_zuanye");
+        BATCH_A_PARTS.put("quanjiao_dian_zuanye", List.of("r_hand"));
+        BATCH_A_OFF_PARTS.put("quanjiao_dian_zuanye", List.of("l_hand"));
+        BATCH_A.add("quanjiao_zhiquan_daofu");
+        BATCH_A_PARTS.put("quanjiao_zhiquan_daofu", List.of("r_hand"));
+        BATCH_A_OFF_PARTS.put("quanjiao_zhiquan_daofu", List.of("l_hand"));
+        BATCH_A.add("quanjiao_zhiquan_chonghe");
+        BATCH_A_PARTS.put("quanjiao_zhiquan_chonghe", List.of("r_hand"));
+        BATCH_A_OFF_PARTS.put("quanjiao_zhiquan_chonghe", List.of("l_hand"));
+        BATCH_A.add("quanjiao_baiquan_hengbai");
+        BATCH_A_PARTS.put("quanjiao_baiquan_hengbai", List.of("r_hand"));
+        BATCH_A_OFF_PARTS.put("quanjiao_baiquan_hengbai", List.of("l_hand"));
+        BATCH_A.add("dao_pumo_beipai");
+        BATCH_A_PARTS.put("dao_pumo_beipai", List.of("main"));
+        BATCH_A_OFF_PARTS.put("dao_pumo_beipai", List.of("off"));
+        BATCH_A.add("dao_xiepi_yaza");
+        BATCH_A_PARTS.put("dao_xiepi_yaza", List.of("main"));
+        BATCH_A_OFF_PARTS.put("dao_xiepi_yaza", List.of("off"));
+        BATCH_A.add("dao_tiedi_huansao");
+        BATCH_A_PARTS.put("dao_tiedi_huansao", List.of("main"));
+        BATCH_A_OFF_PARTS.put("dao_tiedi_huansao", List.of("off"));
+        BATCH_A.add("dao_cebai_jiehou");
+        BATCH_A_PARTS.put("dao_cebai_jiehou", List.of("main"));
+        BATCH_A_OFF_PARTS.put("dao_cebai_jiehou", List.of("off"));
+        BATCH_A.add("dao_puliao_kangzhuang");
+        BATCH_A_PARTS.put("dao_puliao_kangzhuang", List.of("main"));
+        BATCH_A_OFF_PARTS.put("dao_puliao_kangzhuang", List.of("off"));
+        BATCH_A.add("dao_dinghuan");
+        BATCH_A_PARTS.put("dao_dinghuan", List.of("main"));
+        BATCH_A_OFF_PARTS.put("dao_dinghuan", List.of("off"));
         BATCH_A.add("changbing_chuo_dianxi");
         BATCH_A_PARTS.put("changbing_chuo_dianxi", List.of("main"));
         BATCH_A_OFF_PARTS.put("changbing_chuo_dianxi", List.of("off"));
@@ -69,6 +108,8 @@ class SwingWindowsContractTest {
     private static final double LONG_CLIP_SECONDS = 1;
     /** 一晃而过、不到三个取样步的不记：画不出风痕，也不该有破风声。 */
     private static final double MIN_SECONDS = 0.05;
+    /** 刚好三个取样步（如 20/60 − 17/60）在浮点里会比 0.05 小一点点，也算够长。 */
+    private static final double ROUNDING = 1e-6;
     /** 索引里的秒数写到百分位，和量出来的差一个取样步以内都算一致。 */
     private static final double TOLERANCE = 0.02;
     private static final List<String> DOOR_MOVES =
@@ -122,7 +163,7 @@ class SwingWindowsContractTest {
                 AnimationEntry entry = SwingProbe.entry(hand.getKey());
                 double[] speeds = SwingProbe.speedsFromStance(entry, skeleton, hand.getValue());
                 for (var window : SwingProbe.windows(speeds, EXTENT_SPEED)) {
-                    assertTrue(window.peak() < QUALIFY_SPEED || window.end() - window.start() < MIN_SECONDS,
+                    assertTrue(window.peak() < QUALIFY_SPEED || window.end() - window.start() < MIN_SECONDS - ROUNDING,
                             () -> entry.id() + " 从架势起播出现挥击 " + window);
                 }
             }
@@ -168,7 +209,7 @@ class SwingWindowsContractTest {
             previous = next;
         }
         for (var window : SwingProbe.windows(speeds, EXTENT_SPEED)) {
-            assertTrue(window.peak() < QUALIFY_SPEED || window.end() - window.start() < MIN_SECONDS,
+            assertTrue(window.peak() < QUALIFY_SPEED || window.end() - window.start() < MIN_SECONDS - ROUNDING,
                     () -> recovery.id() + " 连续格剑出现挥击 " + window);
         }
     }
@@ -301,7 +342,7 @@ class SwingWindowsContractTest {
 
     private static boolean recorded(AnimationEntry entry, SwingProbe.Window window) {
         // 太慢或一晃而过的不记；一秒以上的剪辑不记从头开始的那一段（从站姿摆进架势）。
-        if (window.peak() < QUALIFY_SPEED || window.end() - window.start() < MIN_SECONDS) {
+        if (window.peak() < QUALIFY_SPEED || window.end() - window.start() < MIN_SECONDS - ROUNDING) {
             return false;
         }
         boolean longClip = entry.clip().duration() > LONG_CLIP_SECONDS;
