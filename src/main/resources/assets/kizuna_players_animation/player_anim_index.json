@@ -26060,6 +26060,30 @@
       ]
     },
     {
+      "id": "gesture_meiwang_gourd_give",
+      "file": "animations/gesture_meiwang_gourd_give.animation.json",
+      "mask": "full",
+      "priority": 8,
+      "blend_in": 0.15,
+      "blend_out": 0.2,
+      "hand": "main",
+      "fpv": false,
+      "phases": [
+        {
+          "id": "arm",
+          "start": 0.1,
+          "end": 0.64,
+          "chain": [
+            "waist",
+            "chest",
+            "l_upper_arm",
+            "l_forearm",
+            "l_hand"
+          ]
+        }
+      ]
+    },
+    {
       "id": "qinggong_wall_climb",
       "file": "animations/qinggong_wall_climb.animation.json",
       "mask": "full",

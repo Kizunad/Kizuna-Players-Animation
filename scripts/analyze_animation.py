@@ -123,9 +123,10 @@ FULL_BODY_IDS = {
     "piglin_sword_gold_splash", "piglin_sword_gold_splash_off",
 }
 
-# 昧妄（贡献者 NPC）的专属动作：火边坐三段 + 挨打快起，坐着的七个手势，站着的两个。
+# 昧妄（贡献者 NPC）的专属动作：火边坐三段 + 挨打快起，坐着的八个手势，站着的两个。
 MEIWANG_SEATED_GESTURES = tuple(f"gesture_meiwang_{name}" for name in (
-    "pick_teeth", "gourd_tap", "toss_bean", "wipe_hands", "temple_tap", "shrug", "gourd_wave"))
+    "pick_teeth", "gourd_tap", "toss_bean", "wipe_hands", "temple_tap", "shrug", "gourd_wave",
+    "gourd_give"))
 MEIWANG_IDS = {"idle_meiwang_fireside_enter", "idle_meiwang_fireside", "idle_meiwang_fireside_exit",
                "idle_meiwang_fireside_exit_quick", *MEIWANG_SEATED_GESTURES,
                "gesture_meiwang_size_up", "gesture_meiwang_slink"}

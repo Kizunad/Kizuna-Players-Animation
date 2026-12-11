@@ -511,12 +511,12 @@ class AnimationSetContractTest {
                 "gesture_fame_admirer_farewell",
                 "ravager_surge", "ravager_charge", "ravager_toss", "ravager_roar", "ravager_gore",
                 "ravager_trample",
-                // 昧妄（贡献者 NPC）：火边坐进入、循环、起身、挨打快起，坐着的七个手势，站着的打量和猫腰溜。
+                // 昧妄（贡献者 NPC）：火边坐进入、循环、起身、挨打快起，坐着的八个手势，站着的打量和猫腰溜。
                 "idle_meiwang_fireside_enter", "idle_meiwang_fireside", "idle_meiwang_fireside_exit",
                 "idle_meiwang_fireside_exit_quick",
                 "gesture_meiwang_pick_teeth", "gesture_meiwang_gourd_tap", "gesture_meiwang_toss_bean",
                 "gesture_meiwang_wipe_hands", "gesture_meiwang_temple_tap", "gesture_meiwang_shrug",
-                "gesture_meiwang_gourd_wave", "gesture_meiwang_size_up", "gesture_meiwang_slink",
+                "gesture_meiwang_gourd_wave", "gesture_meiwang_gourd_give", "gesture_meiwang_size_up", "gesture_meiwang_slink",
                 "qinggong_wall_climb", "qinggong_wall_kick",
                 "restraint_hands_bound", "restraint_hands_bound_robed",
                 "restraint_struggle_hands", "restraint_struggle_hands_robed",
