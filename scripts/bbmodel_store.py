@@ -22,6 +22,10 @@ PREFIX = "animation.kizuna_players_animation.player."
 # 从上往下第一个对上前缀的算；都对不上的进 BASE。加新模组的动画就在这里加一行。
 GROUPS: tuple[tuple[str, tuple[str, ...]], ...] = (
     ("batch_a", ("changbing_chuo_huagan", "changbing_chuo_huagan_off", "changbing_chuo_tabu", "changbing_chuo_tabu_off", "changbing_chuo_huidian", "changbing_chuo_huidian_off", "changbing_chuo_dianxi", "changbing_chuo_dianxi_off", "changbing_tiao_shudun", "changbing_tiao_shudun_off", "changbing_chuo_suohou", "changbing_chuo_suohou_off", "changbing_huishen_chema", "changbing_huishen_chema_off", "changbing_sao_tiedi", "changbing_sao_tiedi_off", "changbing_lun", "changbing_lun_off", "dao_pumo_beipai", "dao_pumo_beipai_off", "dao_xiepi_yaza", "dao_xiepi_yaza_off", "dao_tiedi_huansao", "dao_tiedi_huansao_off", "dao_cebai_jiehou", "dao_cebai_jiehou_off", "dao_puliao_kangzhuang", "dao_puliao_kangzhuang_off", "dao_dinghuan", "dao_dinghuan_off", "quanjiao_zhiquan_daofu", "quanjiao_zhiquan_daofu_off", "quanjiao_zhiquan_chonghe", "quanjiao_zhiquan_chonghe_off", "quanjiao_baiquan_hengbai", "quanjiao_baiquan_hengbai_off", "inner_tuimo", "inner_dangang", "inner_chenzhuang", "quanjiao_dian_zuanye", "quanjiao_dian_zuanye_off", "inner_jishi", "inner_tahui", "inner_bengyan", "dao_houliao_dicao", "dao_houliao_dicao_off", "dao_pumo_fanmo", "dao_pumo_fanmo_off", "dao_puliao_tiaohou", "dao_puliao_tiaohou_off",)),
+    # 第二批功法（第 30–36 部）的拳掌指爪；batch_a 再往里加会超过 50 MB，合并时过不了大文件那道门。
+    ("batch_b", ("quanjiao_tuizhang_tiexiong", "quanjiao_tuizhang_tiexiong_off", "quanjiao_tuizhang_shuangan", "quanjiao_tuizhang_shuangan_off", "quanjiao_pizhang_pailei", "quanjiao_pizhang_pailei_off", "quanjiao_tuizhang_fanan", "quanjiao_tuizhang_fanan_off", "quanjiao_tuizhang_hezhang", "quanjiao_tuizhang_hezhang_off", "quanjiao_baiquan_sanzhuang", "quanjiao_baiquan_sanzhuang_off", "quanjiao_dian_dianjian", "quanjiao_dian_dianjian_off", "quanjiao_dian_chuoxi", "quanjiao_dian_chuoxi_off", "quanjiao_dian_shuanglian", "quanjiao_dian_shuanglian_off", "quanjiao_dian_jiebei", "quanjiao_dian_jiebei_off", "quanjiao_dian_yuesuo", "quanjiao_dian_yuesuo_off", "quanjiao_zhua_fumian", "quanjiao_zhua_fumian_off", "quanjiao_zhua_yangshou", "quanjiao_zhua_yangshou_off", "quanjiao_zhua_hekou", "quanjiao_zhua_hekou_off", "quanjiao_zhua_raowan", "quanjiao_zhua_raowan_off", "quanjiao_baiquan_luannao", "quanjiao_baiquan_luannao_off", "quanjiao_zhua_chenjian", "quanjiao_zhua_chenjian_off", "quanjiao_zhua_ningwan", "quanjiao_zhua_ningwan_off", "quanjiao_zhua_jiuling", "quanjiao_zhua_jiuling_off", "quanjiao_dian_ningzhi", "quanjiao_dian_ningzhi_off", "quanjiao_dian_tanzhi", "quanjiao_dian_tanzhi_off", "quanjiao_tuizhang_fubing", "quanjiao_tuizhang_fubing_off", "quanjiao_dian_xunbi", "quanjiao_dian_xunbi_off", "quanjiao_dian_ningqi", "quanjiao_dian_ningqi_off", "quanjiao_dian_shanbei", "quanjiao_dian_shanbei_off", "quanjiao_dian_kouding", "quanjiao_dian_kouding_off", "quanjiao_zhua_banzhua", "quanjiao_zhua_banzhua_off", "quanjiao_zhua_guadi", "quanjiao_zhua_guadi_off", "quanjiao_dian_chuxiu", "quanjiao_dian_chuxiu_off")),
+    # 棍族（第 37–40 部）。
+    ("staff", ("gun_",)),
     ("long_weapon", ("changbing_",)),
     ("taiji", ("taiji_",)),
     ("undead", ("undead_",)),
@@ -39,6 +43,8 @@ GROUPS: tuple[tuple[str, tuple[str, ...]], ...] = (
                       "gesture_fate_teller_", "gesture_escort_", "gesture_ring_patron_", "gesture_bequest_",
                       "gesture_frantic_fellow_", "gesture_guan_bosheng_", "gesture_jiang_zhaoyan_",
                       "gesture_ye_tingjiang_")),
+    # 路人窃窃私语：说、听、偷看、散开（玩家版和 _robed）。
+    ("whispers", ("gesture_whisper_",)),
     ("villager", ("villager_",)),
     ("quanjiao", ("quanjiao_",)),
     ("witch", ("witch_",)),
