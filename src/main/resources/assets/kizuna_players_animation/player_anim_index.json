@@ -33851,6 +33851,224 @@
           "end": 1.9
         }
       ]
+    },
+    {
+      "id": "gesture_seer_kindle",
+      "file": "animations/gesture_seer_kindle.animation.json",
+      "mask": "full",
+      "priority": 8,
+      "blend_in": 0.15,
+      "blend_out": 0.2,
+      "hand": "main",
+      "fpv": false,
+      "phases": [
+        {
+          "id": "arm",
+          "start": 1.9,
+          "end": 2.2,
+          "chain": [
+            "waist",
+            "chest",
+            "r_upper_arm",
+            "r_forearm",
+            "r_hand"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "idle_seer_divine",
+      "file": "animations/idle_seer_divine.animation.json",
+      "mask": "full",
+      "priority": 6,
+      "blend_in": 0.2,
+      "blend_out": 0.12,
+      "hand": "main",
+      "fpv": false
+    },
+    {
+      "id": "idle_seer_divine_enter",
+      "file": "animations/idle_seer_divine_enter.animation.json",
+      "mask": "full",
+      "priority": 6,
+      "blend_in": 0.2,
+      "blend_out": 0.2,
+      "hand": "main",
+      "fpv": false,
+      "phases": [
+        {
+          "id": "body",
+          "start": 0.6,
+          "end": 0.95,
+          "chain": [
+            "pelvis",
+            "waist",
+            "chest"
+          ]
+        },
+        {
+          "id": "arm",
+          "start": 0.96,
+          "end": 2.0,
+          "chain": [
+            "r_upper_arm",
+            "r_forearm",
+            "r_hand"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "idle_seer_divine_exit",
+      "file": "animations/idle_seer_divine_exit.animation.json",
+      "mask": "full",
+      "priority": 6,
+      "blend_in": 0.12,
+      "blend_out": 0.25,
+      "hand": "main",
+      "fpv": false,
+      "phases": [
+        {
+          "id": "body",
+          "start": 0.7,
+          "end": 1.7,
+          "chain": [
+            "pelvis",
+            "waist",
+            "chest"
+          ]
+        },
+        {
+          "id": "arm",
+          "start": 0.45,
+          "end": 0.75,
+          "chain": [
+            "r_upper_arm",
+            "r_forearm",
+            "r_hand"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "gesture_seer_feel_collar",
+      "file": "animations/gesture_seer_feel_collar.animation.json",
+      "mask": "full",
+      "priority": 8,
+      "blend_in": 0.15,
+      "blend_out": 0.2,
+      "hand": "main",
+      "fpv": false,
+      "phases": [
+        {
+          "id": "arm",
+          "start": 0.1,
+          "end": 0.6,
+          "chain": [
+            "waist",
+            "chest",
+            "r_upper_arm",
+            "r_forearm",
+            "r_hand"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "gesture_seer_listen",
+      "file": "animations/gesture_seer_listen.animation.json",
+      "mask": "full",
+      "priority": 8,
+      "blend_in": 0.15,
+      "blend_out": 0.2,
+      "hand": "main",
+      "fpv": false,
+      "phases": [
+        {
+          "id": "arm",
+          "start": 0.9,
+          "end": 1.4,
+          "chain": [
+            "waist",
+            "chest",
+            "l_upper_arm",
+            "l_forearm",
+            "l_hand"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "gesture_seer_nudge_bowl",
+      "file": "animations/gesture_seer_nudge_bowl.animation.json",
+      "mask": "full",
+      "priority": 8,
+      "blend_in": 0.15,
+      "blend_out": 0.2,
+      "hand": "main",
+      "fpv": false,
+      "phases": [
+        {
+          "id": "arm",
+          "start": 0.35,
+          "end": 0.75,
+          "chain": [
+            "waist",
+            "chest",
+            "l_upper_arm",
+            "l_forearm",
+            "l_hand"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "gesture_seer_recite",
+      "file": "animations/gesture_seer_recite.animation.json",
+      "mask": "full",
+      "priority": 8,
+      "blend_in": 0.15,
+      "blend_out": 0.2,
+      "hand": "main",
+      "fpv": false,
+      "phases": [
+        {
+          "id": "arm",
+          "start": 0.1,
+          "end": 0.52,
+          "chain": [
+            "waist",
+            "chest",
+            "r_upper_arm",
+            "r_forearm",
+            "r_hand"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "gesture_seer_stoke",
+      "file": "animations/gesture_seer_stoke.animation.json",
+      "mask": "full",
+      "priority": 8,
+      "blend_in": 0.15,
+      "blend_out": 0.2,
+      "hand": "main",
+      "fpv": false,
+      "phases": [
+        {
+          "id": "arm",
+          "start": 0.85,
+          "end": 1.25,
+          "chain": [
+            "waist",
+            "chest",
+            "r_upper_arm",
+            "r_forearm",
+            "r_hand"
+          ]
+        }
+      ]
     }
   ]
 }

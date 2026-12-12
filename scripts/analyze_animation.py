@@ -130,6 +130,11 @@ MEIWANG_SEATED_GESTURES = tuple(f"gesture_meiwang_{name}" for name in (
 MEIWANG_IDS = {"idle_meiwang_fireside_enter", "idle_meiwang_fireside", "idle_meiwang_fireside_exit",
                "idle_meiwang_fireside_exit_quick", *MEIWANG_SEATED_GESTURES,
                "gesture_meiwang_size_up", "gesture_meiwang_slink"}
+# 盲眼算命人（孤星线，玩家骨架）：生火（站起跪下再站起）、摆卦三段，坐着的五个手势。
+SEER_SEATED_GESTURES = tuple(f"gesture_seer_{name}" for name in (
+    "stoke", "listen", "recite", "nudge_bowl", "feel_collar"))
+SEER_IDS = {"gesture_seer_kindle", "idle_seer_divine_enter", "idle_seer_divine", "idle_seer_divine_exit",
+            *SEER_SEATED_GESTURES}
 
 GRIP_IDS = {
     *YUNXI_IDS,
@@ -186,7 +191,9 @@ STANDING_LOOP_IDS = ({"sneak", "stance_idle", "undead_moon_bow_hold", "undead_th
                      | CALM_LOOP_IDS)
 # 坐地与蹲：凡是最低点贴地的骨都算支撑（臀、袍子、大腿、小腿、撑地的手），重心投影落在这些接地点的
 # 包围盒加支撑余量内；坐着的帧不查脚滑，改查臀在着地期间不滑。
-GROUND_SUPPORT_PREFIXES = ("campfire_", "idle_squat", "idle_meiwang_fireside", *MEIWANG_SEATED_GESTURES)
+# 算命人生火是单膝跪地（右膝、小腿着地承重），也按触地即支撑查。
+GROUND_SUPPORT_PREFIXES = ("campfire_", "idle_squat", "idle_meiwang_fireside", *MEIWANG_SEATED_GESTURES,
+                           "idle_seer_divine", *SEER_SEATED_GESTURES, "gesture_seer_kindle")
 SEAT_BONES = ("pelvis", "r_thigh", "l_thigh")
 SUPPORT_MARGIN_PX = 2.0
 # 原地循环步态：支撑脚相对 root 匀速后移，使用 walk/run 的循环支撑检查。

@@ -593,7 +593,11 @@ class AnimationSetContractTest {
                 "gesture_road_scout_block_robed", "gesture_baleful_stray_knuckle_robed",
                 "gesture_fist_master_greet_robed",
                 "gesture_fist_master_hand_outer_robed",
-                "gesture_fist_master_pass_inner_robed"), ids);
+                "gesture_fist_master_pass_inner_robed",
+                // 盲眼算命人（剧情 FateSeer）：生火，坐下摆卦（进入、循环、退出），坐着的五个手势；只出玩家骨架版。
+                "gesture_seer_kindle", "idle_seer_divine", "idle_seer_divine_enter", "idle_seer_divine_exit",
+                "gesture_seer_feel_collar", "gesture_seer_listen", "gesture_seer_nudge_bowl",
+                "gesture_seer_recite", "gesture_seer_stoke"), ids);
         // 已交付标记必须与打包资源一致：调度只请求已交付动作，未打包的动作不得标为已交付。
         for (PlayerAnimationAction action : PlayerAnimationAction.values()) {
             assertEquals(ids.contains(action.id()), action.delivered(), action.id());
