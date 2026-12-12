@@ -33695,6 +33695,162 @@
           "end": 1.5
         }
       ]
+    },
+    {
+      "id": "gesture_road_scout_block_robed",
+      "file": "animations/gesture_road_scout_block_robed.animation.json",
+      "mask": "full",
+      "priority": 8,
+      "blend_in": 0.15,
+      "blend_out": 0.2,
+      "hand": "main",
+      "fpv": false,
+      "phases": [
+        {
+          "id": "bar",
+          "start": 0.1,
+          "end": 0.8,
+          "chain": [
+            "waist",
+            "chest",
+            "r_upper_arm",
+            "r_forearm",
+            "r_hand"
+          ]
+        },
+        {
+          "id": "point",
+          "start": 1.05,
+          "end": 1.5,
+          "chain": [
+            "waist",
+            "chest",
+            "r_upper_arm",
+            "r_forearm",
+            "r_hand"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "gesture_baleful_stray_knuckle_robed",
+      "file": "animations/gesture_baleful_stray_knuckle_robed.animation.json",
+      "mask": "full",
+      "priority": 8,
+      "blend_in": 0.15,
+      "blend_out": 0.2,
+      "hand": "main",
+      "fpv": false,
+      "phases": [
+        {
+          "id": "knock",
+          "start": 1.3,
+          "end": 1.58,
+          "chain": [
+            "waist",
+            "chest",
+            "r_upper_arm",
+            "r_forearm",
+            "r_hand"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "gesture_fist_master_greet_robed",
+      "file": "animations/gesture_fist_master_greet_robed.animation.json",
+      "mask": "full",
+      "priority": 6,
+      "blend_in": 0.12,
+      "blend_out": 0.15,
+      "hand": "main",
+      "fpv": false,
+      "phases": [
+        {
+          "id": "body",
+          "chain": [
+            "pelvis",
+            "waist",
+            "chest"
+          ],
+          "start": 0.0,
+          "end": 2.9
+        },
+        {
+          "id": "arm",
+          "chain": [
+            "r_upper_arm",
+            "r_forearm",
+            "r_hand"
+          ],
+          "start": 0.1,
+          "end": 0.55
+        }
+      ]
+    },
+    {
+      "id": "gesture_fist_master_hand_outer_robed",
+      "file": "animations/gesture_fist_master_hand_outer_robed.animation.json",
+      "mask": "full",
+      "priority": 6,
+      "blend_in": 0.12,
+      "blend_out": 0.15,
+      "hand": "main",
+      "fpv": false,
+      "phases": [
+        {
+          "id": "body",
+          "chain": [
+            "pelvis",
+            "waist",
+            "chest"
+          ],
+          "start": 0.0,
+          "end": 3.9
+        },
+        {
+          "id": "arm",
+          "chain": [
+            "r_upper_arm",
+            "r_forearm",
+            "r_hand"
+          ],
+          "start": 0.2,
+          "end": 0.75
+        }
+      ]
+    },
+    {
+      "id": "gesture_fist_master_pass_inner_robed",
+      "file": "animations/gesture_fist_master_pass_inner_robed.animation.json",
+      "mask": "full",
+      "priority": 6,
+      "blend_in": 0.12,
+      "blend_out": 0.15,
+      "hand": "main",
+      "fpv": false,
+      "phases": [
+        {
+          "id": "body",
+          "chain": [
+            "pelvis",
+            "waist",
+            "chest"
+          ],
+          "start": 0.0,
+          "end": 4.1
+        },
+        {
+          "id": "arm",
+          "chain": [
+            "r_upper_arm",
+            "r_forearm",
+            "r_hand"
+          ],
+          "start": 1.3,
+          "end": 1.9
+        }
+      ]
     }
   ]
 }

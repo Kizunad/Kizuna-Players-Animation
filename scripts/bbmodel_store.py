@@ -43,6 +43,8 @@ GROUPS: tuple[tuple[str, tuple[str, ...]], ...] = (
                       "gesture_fate_teller_", "gesture_escort_", "gesture_ring_patron_", "gesture_bequest_",
                       "gesture_frantic_fellow_", "gesture_guan_bosheng_", "gesture_jiang_zhaoyan_",
                       "gesture_ye_tingjiang_", "gesture_fei_tingchao_")),
+    # 剧情路上的拦路头目（灾厄村民，播 _robed）和 Villager-Fist 拳师的专属手势。
+    ("npc_story", ("gesture_road_scout_", "gesture_baleful_stray_", "gesture_fist_master_")),
     # 路人窃窃私语：说、听、偷看、散开（玩家版和 _robed）。
     ("whispers", ("gesture_whisper_",)),
     ("villager", ("villager_",)),
