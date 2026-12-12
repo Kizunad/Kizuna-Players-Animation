@@ -323,6 +323,8 @@ tasks.register('checkAnimationGates', Exec) {
             'medical_wrap_leg', 'medical_wrap_arm', 'medical_wrap_torso', 'medical_splint_leg', 'medical_splint_arm',
             'medical_wrap_leg_robed', 'medical_wrap_arm_robed', 'medical_wrap_torso_robed',
             'medical_splint_leg_robed', 'medical_splint_arm_robed',
+            // BS3D 快捷栏（Quickbar）六种挂件的取用：剑匣、弓、弩、工具套、食物囊、医药匣。
+            'draw_sword_case', 'draw_bow', 'draw_crossbow', 'draw_tool_roll', 'draw_food_pouch', 'draw_medicine_case',
             '--robed', 'models/robed_skeleton.bbmodel'])
 }
 

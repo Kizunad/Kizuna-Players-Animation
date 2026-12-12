@@ -40,6 +40,7 @@ classic 的动画不放在一个 `.bbmodel` 里，按模组分在 `models/player
 | `whispers.bbmodel` | `gesture_whisper_`（两个路人凑近窃窃私语：夸、闲话、惧怕三组的说和听，偷看玩家两段，散开两段；玩家版和 `_robed`，见[窃窃私语](animation-specs/PROGRESS-whispers.md)） |
 | `undead.bbmodel` | `undead_` |
 | `scabbard.bbmodel` | `grave_scabbard_`、`whetstone_`（剑鞘系、解、拔，磨石磨剑、打滑；关键帧由 `scripts/author_scabbard_pa.py` 生成，见[剑鞘与磨石动作](animation-specs/PROGRESS-scabbard.md)） |
+| `accessory_draw.bbmodel` | `draw_`（BS3D 快捷栏六种挂件的取用；关键帧由 `scripts/author_accessory_draw_pa.py` 生成，见[挂件取用动作](animation-specs/PROGRESS-accessory-draw.md)） |
 | `piglin_gold.bbmodel` | `swallow_gold`、`gold_cast`（猪灵服金诀两段；ID 不带前缀，和猪灵目录的表现 ID 去掉命名空间后一致） |
 
 - 每个文件都带完整的骨架、几何和内嵌贴图，单独用 Blockbench 打开就能播放、编辑那一组。各文件里动画以外的部分必须一模一样；改骨架或几何要同步所有分组。

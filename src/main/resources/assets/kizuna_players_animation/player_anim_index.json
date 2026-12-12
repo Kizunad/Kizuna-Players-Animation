@@ -33519,6 +33519,150 @@
           "end": 0.45
         }
       ]
+    },
+    {
+      "id": "draw_sword_case",
+      "file": "animations/draw_sword_case.animation.json",
+      "mask": "full",
+      "upper_while_moving": true,
+      "priority": 18,
+      "blend_in": 0.06,
+      "blend_out": 0.15,
+      "hand": "main",
+      "fpv": false,
+      "phases": [
+        {
+          "id": "draw",
+          "start": 0.74,
+          "end": 1.04,
+          "chain": [
+            "chest",
+            "r_upper_arm",
+            "r_forearm",
+            "r_hand"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "draw_bow",
+      "file": "animations/draw_bow.animation.json",
+      "mask": "full",
+      "upper_while_moving": true,
+      "priority": 18,
+      "blend_in": 0.06,
+      "blend_out": 0.15,
+      "hand": "main",
+      "fpv": false,
+      "phases": [
+        {
+          "id": "draw",
+          "start": 0.7,
+          "end": 0.96,
+          "chain": [
+            "chest",
+            "r_upper_arm",
+            "r_forearm",
+            "r_hand"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "draw_crossbow",
+      "file": "animations/draw_crossbow.animation.json",
+      "mask": "full",
+      "upper_while_moving": true,
+      "priority": 18,
+      "blend_in": 0.06,
+      "blend_out": 0.15,
+      "hand": "main",
+      "fpv": false,
+      "phases": [
+        {
+          "id": "draw",
+          "start": 0.56,
+          "end": 0.88,
+          "chain": [
+            "chest",
+            "r_upper_arm",
+            "r_forearm",
+            "r_hand"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "draw_tool_roll",
+      "file": "animations/draw_tool_roll.animation.json",
+      "mask": "full",
+      "upper_while_moving": true,
+      "priority": 18,
+      "blend_in": 0.06,
+      "blend_out": 0.15,
+      "hand": "main",
+      "fpv": false,
+      "phases": [
+        {
+          "id": "draw",
+          "start": 0.5,
+          "end": 0.66,
+          "chain": [
+            "chest",
+            "r_upper_arm",
+            "r_forearm",
+            "r_hand"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "draw_food_pouch",
+      "file": "animations/draw_food_pouch.animation.json",
+      "mask": "full",
+      "upper_while_moving": true,
+      "priority": 18,
+      "blend_in": 0.06,
+      "blend_out": 0.15,
+      "hand": "main",
+      "fpv": false,
+      "phases": [
+        {
+          "id": "draw",
+          "start": 0.26,
+          "end": 0.64,
+          "chain": [
+            "chest",
+            "l_upper_arm",
+            "l_forearm",
+            "l_hand"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "draw_medicine_case",
+      "file": "animations/draw_medicine_case.animation.json",
+      "mask": "full",
+      "upper_while_moving": true,
+      "priority": 18,
+      "blend_in": 0.06,
+      "blend_out": 0.15,
+      "hand": "main",
+      "fpv": false,
+      "phases": [
+        {
+          "id": "draw",
+          "start": 0.6,
+          "end": 0.84,
+          "chain": [
+            "chest",
+            "r_upper_arm",
+            "r_forearm",
+            "r_hand"
+          ]
+        }
+      ]
     }
   ]
 }

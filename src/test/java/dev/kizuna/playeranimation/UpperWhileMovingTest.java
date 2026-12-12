@@ -32,6 +32,8 @@ class UpperWhileMovingTest {
     private static final int TECHNIQUE_FOREARM = -60;
     private static final Set<String> SCABBARD_IDS = Set.of("grave_scabbard_don", "grave_scabbard_doff",
             "grave_scabbard_draw", "whetstone_grind", "whetstone_slip");
+    private static final Set<String> ACCESSORY_DRAW_IDS = Set.of("draw_sword_case", "draw_bow", "draw_crossbow",
+            "draw_tool_roll", "draw_food_pouch", "draw_medicine_case");
     private static final Set<String> SWORD_IDS = Set.of(
             "piglin_sword_wind_around", "piglin_sword_wind_around_off",
             "piglin_sword_quiver", "piglin_sword_quiver_off",
@@ -289,6 +291,8 @@ class UpperWhileMovingTest {
         // 剑鞘与磨石五段（剑冢守墓人，12-10）：站着整段生效（挪重心、半蹲磨剑），走动中只取上身。
         var expected = new TreeSet<>(SWORD_IDS);
         expected.addAll(SCABBARD_IDS);
+        // 挂件取用六段（BS3D 快捷栏）：站着整段生效，走动中只取上身。
+        expected.addAll(ACCESSORY_DRAW_IDS);
         assertEquals(expected, flagged);
         for (String id : expected) {
             assertTrue(SwingProbe.entry(id).upperWhileMoving(), id);
