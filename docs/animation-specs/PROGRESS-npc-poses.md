@@ -12,16 +12,16 @@
 
 | 规格 | 段 | 类型与时长 | 首帧 | 末帧 |
 | --- | --- | --- | --- | --- |
-| [campfire_sit_down](campfire_sit_down.md) | 坐下 | 一次性 1.20 s（24 tick） | 战斗站姿 | 烤火基准 |
+| [campfire_sit_down](campfire_sit_down.md) | 坐下 | 一次性 1.20 s（24 tick） | 垂手站（12-11 改，见第 9 节） | 烤火基准 |
 | [campfire_warm_loop](campfire_warm_loop.md) | 烤火循环 | 循环 12.0 s | 烤火基准 | 同首帧 |
 | [campfire_hands_in_sleeves](campfire_hands_in_sleeves.md) | 收手入袖 | 一次性 0.80 s（16 tick） | 烤火基准（循环任意时刻淡入） | 抱袖基准 |
 | 同上 | 抱袖循环 `campfire_sleeves_loop` | 循环 8.0 s | 抱袖基准 | 同首帧 |
-| [campfire_stand_up](campfire_stand_up.md) | 起身 | 一次性 1.00 s（20 tick） | 抱袖基准（从烤火循环淡入也行） | 战斗站姿 |
+| [campfire_stand_up](campfire_stand_up.md) | 起身 | 一次性 1.00 s（20 tick） | 抱袖基准（从烤火循环淡入也行） | 垂手站 |
 | [idle_akimbo](idle_akimbo.md) | 叉腰站 | 进 0.50 s / 循环 12.0 s / 出 0.30 s | 战斗站姿 | 战斗站姿 |
 | [idle_arms_crossed](idle_arms_crossed.md) | 抱臂站 | 进 0.50 s / 循环 12.0 s / 出 0.30 s | 同上 | 同上 |
-| [idle_squat](idle_squat.md) | 蹲坐 | 进 0.60 s / 循环 8.0 s / 出 0.30 s | 同上 | 同上 |
+| [idle_squat](idle_squat.md) | 蹲坐 | 进 0.60 s / 循环 8.0 s / 出 0.30 s | 垂手站 | 垂手站 |
 | [idle_hands_behind](idle_hands_behind.md) | 背手站 | 进 0.50 s / 循环 12.0 s / 出 0.30 s | 同上 | 同上 |
-| [idle_lean_counter](idle_lean_counter.md) | 撑柜台 | 进 0.60 s / 循环 12.0 s / 出 0.30 s | 同上 | 同上 |
+| [idle_lean_counter](idle_lean_counter.md) | 撑柜台 | 进 0.60 s / 循环 12.0 s / 出 0.30 s | 垂手站 | 垂手站 |
 
 日常姿态每个都有三段，id 是 `idle_<姿态>_enter`、`idle_<姿态>`（循环）、`idle_<姿态>_exit`。
 
@@ -69,7 +69,7 @@ PA-Mobs 的村民几何 `geometry.mob.villager` 按 classic 的关节切口切�
 
 ### 3.1 战斗站姿锚点
 
-日常姿态的进入段从这里开始，退出段回到这里；坐下从这里开始，起身回到这里。锚点就是 [stance_idle](stance_idle.md) 首帧，逐骨相同，包括手指和脚趾：
+日常姿态的进入段从这里开始，退出段回到这里；坐下从这里开始，起身回到这里。（2026-12-11 起，坐下、起身、撑柜台、蹲坐改接垂手站，见第 9 节；叉腰、抱臂、背手仍是这里写的锚点。）锚点就是 [stance_idle](stance_idle.md) 首帧，逐骨相同，包括手指和脚趾：
 - 胯下沉 1.8 px、右转 12°；
 - 左脚在前全掌着地，踝在 (2.3, 1, −2.6)；
 - 右脚在后提踵，踝在 (−1.7, 1.72, 3.2)；
@@ -192,3 +192,15 @@ PA 的实体字节入口不支持倍率（[资产契约](../asset-contract.md)�
 | 蹲坐，村民骨架 | 前臂搭膝 | 两掌按在袍面上（大腿上面），划地改成在袍面上顺着腿拂两下 | 袍子逼着胯后仰 64°、腰顶在 −44°，躯干直，肩比膝高约 11 px，手够不到膝前和地面 |
 | 蹲坐划地，玩家 | 右手垂到地上 | 划地时上身再前压 28°、右肩沉 16°，指尖才够到右脚外侧前方的地 | 胯落到 4.6 px 时肩还在地上 13 px，臂够不着 |
 | 火边一次性段阶段声明 | 躯干链胯→腰→胸→头 | 躯干链胯→腰→胸，持主手臂只量伸手那一段；起身的躯干链从 0.30 s 起量 | 头按「视线领先」先转；起身前段的前倾是蓄力，起落从 0.30 s 开始 |
+
+## 9. 进出段改接垂手站（2026-12-11）
+
+这些段前后接的早已不是拳架，而是平和垂手站 `calm_hands_down`（见 [PROGRESS-npc-calm](PROGRESS-npc-calm.md)）。首尾钉在拳架上时，看着是先抬手握拳、再松开垂下，手指差 75°、上臂差 73°、胯差 1.7 px。
+
+- **改了的 14 段**：`campfire_sit_down` 的首帧，`campfire_stand_up`、`campfire_stand_up_quick` 的末帧，`idle_lean_counter`、`idle_squat` 的 `_enter` 首帧和 `_exit` 末帧，各含 `_robed`。都逐骨等于 `calm_hands_down`（村民骨架是 `calm_hands_down_robed`）首帧。时长、淡入淡出、阶段声明不变，索引一字未动；循环段和收手入袖没动。
+- **没改的**：`idle_akimbo`、`idle_arms_crossed`、`idle_hands_behind`。PA-Mobs 把这三个标签都映射到 `calm_*`，没人再播。
+- **跟着变的动作**：
+  - 坐下：两脚原来一前一后，现在并排，玩家骨架先迈左脚（0.20 s）、再挪右脚（0.54 s）。
+  - 起身：拍完衣摆，手从大腿外前侧荡回身侧垂下，不再抬到脸前；玩家先右脚后左脚（0.75 s、0.92 s），村民先左后右（0.75 s、0.93 s）。
+  - 快起身：两手抽出袖口后往两边分开、顺身侧放下；村民骨架的袍子 0.5 s 前还翘在身前，手从袍子上方绕过去。
+- **脚本**：MotionBricks 的 `author_npc_calm_ends_pa.py`、`import_npc_calm_ends_pa.py`。`author_npc_poses_pa.py` 里这几族只剩循环段作数，别再从那里导进出段。
