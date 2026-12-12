@@ -251,22 +251,22 @@ public final class PlayerPlayback {
 
     public void playEntity(int entityId, String animationId, Long startTick, String playId,
                            AnimationClip.Loop loopOverride) {
-        playEntity(entityId, animationId, startTick, playId, loopOverride, 1);
+        playEntity(entityId, animationId, startTick, playId, loopOverride, 1, null /* lane */);
     }
 
     public void playEntity(int entityId, String animationId, Long startTick, String playId,
-                           AnimationClip.Loop loopOverride, float rate) {
+                           AnimationClip.Loop loopOverride, float rate, String lane) {
         EntityPlayback target = entityPlayback(entityId, animationId);
         AnimationPlayer playback = target.playback();
         double time = now(0);
         Handedness handedness = target.entity().getMainArm() == HumanoidArm.LEFT ? Handedness.LEFT : Handedness.RIGHT;
         if (startTick == null) {
-            playback.play(target.entry(), time, new PlaybackRequest(time, handedness, null, loopOverride, rate));
+            playback.play(target.entry(), time, new PlaybackRequest(time, handedness, null, loopOverride, rate, lane));
             return;
         }
         double startSeconds = startTick / TICKS_PER_SECOND;
         double elapsedSeconds = (target.entity().level().getGameTime() - startTick) / TICKS_PER_SECOND;
-        PlaybackRequest request = new PlaybackRequest(startSeconds, handedness, playId, loopOverride, rate);
+        PlaybackRequest request = new PlaybackRequest(startSeconds, handedness, playId, loopOverride, rate, lane);
         playback.synchronize(target.entry(), time, request, elapsedSeconds);
     }
 

@@ -293,12 +293,14 @@ NPC 日常姿态与烤火（2026-11-27 资源接入，见[总览](animation-spec
 | --- | --- |
 | `RegisterGeometry` | `geometry_id`、UTF-8 `geometry_json`、`entity_types`，以及可选的 `overlay_geometry_id`。同一 JSON 中的本体与外层共享骨序和枢轴；完成校验后按实体类型替换绑定。玩家仍使用原有玩家模型。 |
 | `BindGeometry` | `entity_id` 与 `geometry_id`：让单个实体改用一份已注册的几何，优先于按实体类型的几何（剧情里换成人形模型的村民一类）。`geometry_id` 必须注册过，否则回 `GEOMETRY_INVALID`；为空表示解除。绑定按客户端实体 ID 记，实体卸载时由调用方解除，断线时全部清掉。 |
-| `Play` | `entity_id` 是当前客户端世界的运行时实体 ID；`animation_id` 引用已加载索引；`start_tick`、`normalized_progress`、`loop` 均使用 presence。目标须为已加载玩家，或已注册几何的已加载生物。 |
+| `Play` | `entity_id` 是当前客户端世界的运行时实体 ID；`animation_id` 引用已加载索引；`start_tick`、`normalized_progress`、`loop`、`playback_rate`、`lane` 均使用 presence。目标须为已加载玩家，或已注册几何的已加载生物。 |
 | `Stop` | `entity_id` 加 `animation_id` / `all: true` 二选一；缺少目标、空动作名、`all: false` 返回无效请求。停止不存在的状态仍成功，不创建播放器。 |
 | `Clear` | 立即移除指定实体的客户端播放状态；用于卸载清理，不保留停止淡出。 |
 | `Automatic` | 客户端本地选择的 `base_animation_id` 循环与可选 `action_animation_id` / `action_progress`。只适用于已注册生物；进度为有限 `[0,1]`。同名底层不重启，换动作沿用资源淡入淡出。自动层从中立骨姿态取样，显式 `Play` 在其上混合，结束后自然露出自动层；`Stop` 只停止显式动作，`Clear` 同时清理两层。此操作不通过网络发送。 |
 
 `entity_types` 按 Minecraft `ResourceLocation` 规范化；省略命名空间时使用 `minecraft`，例如 `zombie` 与 `minecraft:zombie` 绑定同一实体类型。注册会先校验全部类型，再替换绑定，失败不会留下部分映射。
+
+`lane` 是接力道的名字，只用于生物，不能为空白，也不能与 `normalized_progress` 同时出现。同一实体、同一条道上一次只有一段：新的一段按自己的淡入时长从上一段当时的姿势转过去，盖满以前上一段不退，不用另发 `Stop`；一次性剪辑播完停在末帧等下一段或 `Stop`，最多等 2 秒，再没人接就淡回底层。新的一段已经接上以后，再来停上一段的 `Stop` 不起作用。旧版 PA 不认识这个字段，会当没写处理：两段各自淡入淡出，上一段要靠 `Stop` 停；所以发送方在接力的 `Play` 后面照旧补一条停上一段的 `Stop`，新旧两端混着连都能播，只是旧客户端换段时仍会抽一下。一串首尾相接的片段（坐下 → 坐着 → 手势 → 坐着）走同一条道；不写 `lane` 时各段自己淡入淡出，两段交接的 0.2 s 里会透出底层姿势。接力和淡回底层时旋转走最短的弧，剪辑之间欧拉角差半圈、整圈的等价写法不会甩一圈。自动层换底层循环（走、跑、站）也走接力。
 
 `normalized_progress` 范围为有限的 `[0,1]`，存在时优先使用 scrub，忽略自由时钟的 `start_tick` 和 `loop`。否则 `start_tick` 使用世界总 tick（1/20 秒），调用方提供非负起点；缺省时从当前时刻重播。携带起点时，同一动作、请求 ID、起点的补发不重置现有实例，并跳过过去的时间线事件。`loop` 缺省沿用资源，显式 `true` 为重复，显式 `false` 为一次播放，二者不能与“未设置”混淆。`request_id` 用于关联响应与带起点补发；此入口不沿用玩家网络协议的非空 ID 校验。
 

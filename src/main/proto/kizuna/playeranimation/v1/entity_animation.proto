@@ -44,6 +44,9 @@ message Play {
   optional bool loop = 5;
   // 可选：自由播放倍率，有限值 (0,1]，缺省为 1；与 normalized_progress 互斥。含义同 PlayRequest.playback_rate。
   optional float playback_rate = 6;
+  // 可选：接力道的名字。同一实体、同一条道上一次只有一段：新的一段从上一段当时的姿势淡入，盖满以前上一段不退，不用另发 Stop；
+  // 一次性剪辑播完停在末帧等下一段或 Stop，最多等 2 秒再淡回底层。不写就各淡各的，两段之间会透出底层。只用于生物，与 normalized_progress 互斥。
+  optional string lane = 7;
 }
 
 message Stop {

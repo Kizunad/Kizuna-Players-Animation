@@ -57,6 +57,7 @@ final class EntityProtocolContractTest {
         assertTrue(play.hasLoop());
         assertFalse(play.getLoop());
         assertFalse(play.hasNormalizedProgress());
+        assertFalse(play.hasLane());
     }
 
     @Test

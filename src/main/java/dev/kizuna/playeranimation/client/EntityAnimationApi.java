@@ -121,6 +121,11 @@ public final class EntityAnimationApi {
             return response(request.getRequestId(), EntityAnimationResponse.Code.INVALID_REQUEST,
                     "播放倍率必须在 (0,1]，且不能与动画进度同时设置");
         }
+        if (play.hasLane() && (play.getLane().isBlank() || play.hasNormalizedProgress()
+                || entity instanceof AbstractClientPlayer)) {
+            return response(request.getRequestId(), EntityAnimationResponse.Code.INVALID_REQUEST,
+                    "接力道要有名字，只用于生物，且不能与动画进度同时设置");
+        }
         var entry = PlayerAnimationClient.ASSETS.animations().get(play.getAnimationId());
         if (entry == null) {
             return response(request.getRequestId(), EntityAnimationResponse.Code.ANIMATION_NOT_FOUND,
@@ -158,7 +163,7 @@ public final class EntityAnimationApi {
                     play.getNormalizedProgress());
         } else {
             PlayerAnimationClient.PLAYBACK.playEntity(play.getEntityId(), play.getAnimationId(), startTick,
-                    request.getRequestId(), loop, rate);
+                    request.getRequestId(), loop, rate, play.hasLane() ? play.getLane() : null);
         }
     }
 

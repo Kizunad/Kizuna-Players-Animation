@@ -29,10 +29,18 @@ public final class AnimationPlayer {
     /** 这个播放器第一次收到播放的时刻；还没收到过是 NaN。 */
     private double firstPlayAt = Double.NaN;
 
+    /** 接力道上的一次性剪辑播完以后停在末帧等下一段，最多这么多秒。 */
+    public static final double LANE_HOLD_SECONDS = 2;
+
     public enum Handedness { RIGHT, LEFT }
     private enum PlaybackMode { FREE, SCRUB }
+    /**
+     * lane 是接力道，null 表示不接力。同一条道上一次只有一段：新的一段从上一段当时的姿势淡入，盖满以前上一段不退，
+     * 底层不会从两段之间透出来；一次性剪辑播完停在末帧等下一段或停止，最多等 {@link #LANE_HOLD_SECONDS} 秒，
+     * 再没人接就淡回底层，不会一直僵着。
+     */
     public record PlaybackRequest(double start, Handedness handedness, String playId,
-                                  AnimationClip.Loop loopOverride, double rate) {
+                                  AnimationClip.Loop loopOverride, double rate, String lane) {
         public PlaybackRequest {
             // 本地 API 也可直接创建请求，在进入时钟之前校验倍率。
             validatePlaybackRate(rate);
@@ -41,6 +49,11 @@ public final class AnimationPlayer {
         public PlaybackRequest(double start, Handedness handedness, String playId,
                                AnimationClip.Loop loopOverride) {
             this(start, handedness, playId, loopOverride, 1);
+        }
+
+        public PlaybackRequest(double start, Handedness handedness, String playId,
+                               AnimationClip.Loop loopOverride, double rate) {
+            this(start, handedness, playId, loopOverride, rate, null);
         }
     }
     /** 仍有权重的播放实例：剪辑秒与淡入淡出权重。 */
@@ -115,10 +128,13 @@ public final class AnimationPlayer {
     }
 
     private void start(AnimationEntry entry, double now, PlaybackRequest request, double localStart) {
+        // 接力道上的上一段先取下来垫在新的一段底下，再按同名停止，免得它跟着淡出。
+        Playback from = takeOver(request.lane(), now);
         // 重播同名动画时旧实例从当前时刻淡出，新实例按指定起点取样。
         stop(entry.id(), now);
-        Playback playback = new Playback(entry, request, sequence++, PlaybackMode.FREE, localStart,
-                shownAt(localStart, now));
+        double shown = from == null ? shownAt(localStart, now) : Math.max(localStart, now);
+        Playback playback = new Playback(entry, request, sequence++, PlaybackMode.FREE, localStart, shown);
+        playback.from = from;
         if (request.playId() != null && now > localStart) {
             playback.lastEventTime = (now - localStart) * request.rate();
         }
@@ -128,6 +144,22 @@ public final class AnimationPlayer {
         playing.add(playback);
         playing.sort(Comparator.comparingInt((Playback p) -> p.loop() == AnimationClip.Loop.REPEAT ? 0 : 1)
                 .thenComparingInt(p -> p.entry.priority()).thenComparingLong(p -> p.sequence));
+    }
+
+    /** 取下这条接力道上正在播的一段，冻在此刻；道是 null、或道上没有在播的（已经在淡出的不算），返回 null。 */
+    private Playback takeOver(String lane, double now) {
+        if (lane == null) {
+            return null;
+        }
+        for (Playback playback : playing) {
+            if (lane.equals(playback.lane) && now <= playback.fadeStart()) {
+                playing.remove(playback);
+                playback.stopped = now;
+                playback.handedOver = true;
+                return playback;
+            }
+        }
+        return null;
     }
 
     private double shownAt(double localStart, double now) {
@@ -158,9 +190,11 @@ public final class AnimationPlayer {
 
     public boolean hasActive(String id, double now) {
         // 渲染每帧要问十来次，不走 stream。
-        for (Playback playback : playing) {
-            if (playback.entry.id().equals(id) && !playback.finished(now) && playback.weight(now) > 0) {
-                return true;
+        for (Playback top : playing) {
+            for (Playback playback = top; playback != null; playback = playback.from(now)) {
+                if (playback.entry.id().equals(id) && !playback.finished(now) && playback.weight(now) > 0) {
+                    return true;
+                }
             }
         }
         return false;
@@ -236,7 +270,12 @@ public final class AnimationPlayer {
                 // 客户端世界时钟短暂落后于服务端起点时，不能提前发送零秒事件。
                 continue;
             }
+            for (Playback under = playback.from; under != null; under = under.from) {
+                // 交出去的那段停在交接那刻，补上它到那时为止还没发的事件（例如正好落在末帧的）。
+                under.collectEvents(now, pending);
+            }
             playback.collectEvents(now, pending);
+            playback.from = playback.from(now);
         }
         playing.removeIf(p -> p.finished(now));
         // 回调可能启动或停止动画，遍历结束后再交给外部调用方。
@@ -269,39 +308,62 @@ public final class AnimationPlayer {
         Pose[] result = base.clone();
         // 从低层到高层混合；缺失的骨与通道直接保留下层已有结果。
         for (Playback playback : playing) {
-            AnimationEntry entry = playback.entry;
-            if (view == View.FIRST_PERSON_ARMS && !entry.firstPerson()) {
+            if (view == View.FIRST_PERSON_ARMS && !playback.entry.firstPerson()) {
                 continue;
             }
-            float weight = playback.weight(now);
-            float time = playback.time(now);
-            AnimationEntry.Mask mask = effectiveMask(playback, now, crouching);
-            for (var trackEntry : entry.clip().tracks().entrySet()) {
-                Joint source = trackEntry.getKey();
-                if (!mask.includes(source) || skipsTrack(view, entry, source)) {
-                    continue;
-                }
-                Joint target = playback.mirror ? source.mirrored() : source;
-                AnimationClip.Track track = trackEntry.getValue();
-                Pose lower = result[target.index()];
-                Vec3 position = lower.position();
-                Vec3 rotation = lower.rotation();
-                // Bedrock 导出值先恢复到 Blockbench，随后才做解剖左右镜像。
-                if (track.position() != null) {
-                    Vec3 raw = track.position().sample(time, playback.loop() == AnimationClip.Loop.REPEAT);
-                    position = new Vec3(playback.mirror ? raw.x() : -raw.x(), raw.y(), raw.z());
-                }
-                if (track.rotation() != null) {
-                    Vec3 raw = track.rotation().sample(time, playback.loop() == AnimationClip.Loop.REPEAT);
-                    rotation = blockbenchRotation(raw, playback.mirror);
-                }
-                result[target.index()] = lower.blend(new Pose(position, rotation), weight);
-            }
-            if (entry.rig() == RigLayout.HUMANOID) {
-                blendSockets(result, playback, mask, time, weight);
-            }
+            layer(result, playback, now, view, crouching);
         }
         return result;
+    }
+
+    /** 把一段叠到 result 上。接力道上的先从上一段（没有就从底层）转到这一段，整组再一起淡出。 */
+    private void layer(Pose[] result, Playback playback, double now, View view, boolean crouching) {
+        float fadeIn = (float) playback.fadeIn(now);
+        float fadeOut = (float) playback.fadeOut(now);
+        if (playback.lane == null || fadeIn == 1 && fadeOut == 1) {
+            tracks(result, playback, playback.weight(now), now, view, crouching);
+            return;
+        }
+        Pose[] shown = result.clone();
+        Playback from = playback.from(now);
+        if (from != null) {
+            layer(shown, from, now, view, crouching);
+        }
+        Pose[] next = result.clone();
+        tracks(next, playback, 1, now, view, crouching);
+        for (int joint = 0; joint < result.length; joint++) {
+            result[joint] = result[joint].turn(shown[joint].turn(next[joint], fadeIn), fadeOut);
+        }
+    }
+
+    private void tracks(Pose[] result, Playback playback, float weight, double now, View view, boolean crouching) {
+        AnimationEntry entry = playback.entry;
+        float time = playback.time(now);
+        AnimationEntry.Mask mask = effectiveMask(playback, now, crouching);
+        for (var trackEntry : entry.clip().tracks().entrySet()) {
+            Joint source = trackEntry.getKey();
+            if (!mask.includes(source) || skipsTrack(view, entry, source)) {
+                continue;
+            }
+            Joint target = playback.mirror ? source.mirrored() : source;
+            AnimationClip.Track track = trackEntry.getValue();
+            Pose lower = result[target.index()];
+            Vec3 position = lower.position();
+            Vec3 rotation = lower.rotation();
+            // Bedrock 导出值先恢复到 Blockbench，随后才做解剖左右镜像。
+            if (track.position() != null) {
+                Vec3 raw = track.position().sample(time, playback.loop() == AnimationClip.Loop.REPEAT);
+                position = new Vec3(playback.mirror ? raw.x() : -raw.x(), raw.y(), raw.z());
+            }
+            if (track.rotation() != null) {
+                Vec3 raw = track.rotation().sample(time, playback.loop() == AnimationClip.Loop.REPEAT);
+                rotation = blockbenchRotation(raw, playback.mirror);
+            }
+            result[target.index()] = lower.blend(new Pose(position, rotation), weight);
+        }
+        if (entry.rig() == RigLayout.HUMANOID) {
+            blendSockets(result, playback, mask, time, weight);
+        }
     }
 
     private static boolean skipsTrack(View view, AnimationEntry entry, Joint bone) {
@@ -428,7 +490,13 @@ public final class AnimationPlayer {
         final AnimationClip.Loop loopOverride;
         final boolean drivesRightArm;
         final boolean drivesLeftArm;
+        /** 接力道，见 {@link PlaybackRequest}。 */
+        final String lane;
         double stopped = Double.NaN;
+        /** 接力时垫在底下的上一段，盖满以后放掉。 */
+        Playback from;
+        /** 交给了同一条道上的下一段：冻在交接那刻，不自己淡出。 */
+        boolean handedOver;
         double lastEventTime = -1;
         float scrubFrom;
         float scrubTarget;
@@ -448,6 +516,7 @@ public final class AnimationPlayer {
             this.playId = request.playId();
             this.scrub = mode == PlaybackMode.SCRUB;
             this.loopOverride = request.loopOverride();
+            this.lane = request.lane();
             this.drivesRightArm = drivesArm(entry, BoneId.R_HAND);
             this.drivesLeftArm = drivesArm(entry, BoneId.L_HAND);
         }
@@ -555,10 +624,13 @@ public final class AnimationPlayer {
         }
 
         double fadeStart() {
-            // 一次性动画在长度结束后淡出；循环与保持动作只在显式停止时淡出。
+            // 一次性动画在长度结束后淡出，接力道上的多等一阵下一段；循环与保持动作只在显式停止时淡出。
             double natural = Double.POSITIVE_INFINITY;
             if (!scrub && loop() == AnimationClip.Loop.ONCE) {
                 natural = start + entry.clip().duration() / rate;
+                if (lane != null) {
+                    natural += LANE_HOLD_SECONDS;
+                }
             }
             if (Double.isNaN(stopped)) {
                 return natural;
@@ -567,7 +639,7 @@ public final class AnimationPlayer {
         }
 
         boolean finished(double now) {
-            return now >= fadeStart() + entry.blendOut();
+            return !handedOver && now >= fadeStart() + entry.blendOut();
         }
 
         boolean fadingIn(double now) {
@@ -575,7 +647,16 @@ public final class AnimationPlayer {
             return Double.isNaN(stopped) && now < fadeStart() && now - shownAt < entry.blendIn();
         }
 
+        /** 还垫在底下的上一段；没有、或这一段已经盖满时是 null。 */
+        Playback from(double now) {
+            return from != null && fadeIn(now) < 1 ? from : null;
+        }
+
         float weight(double now) {
+            return (float) (fadeIn(now) * fadeOut(now));
+        }
+
+        double fadeIn(double now) {
             // 提前停止时保留已淡入的权重，避免停止瞬间跳到全权重。
             double elapsed = Math.max(0, Math.min(now, fadeStart()) - shownAt);
             double fadeIn = entry.blendIn() == 0 ? 1 : Math.min(1, elapsed / entry.blendIn());
@@ -583,9 +664,14 @@ public final class AnimationPlayer {
                 fadeIn = Math.min(fadeIn, Math.max(0,
                         (now - scrubRestartAt) / SCRUB_RESTART_BLEND_SECONDS));
             }
-            double fadeOut = now < fadeStart() ? 1 : entry.blendOut() == 0 ? 0
-                    : Math.max(0, 1 - (now - fadeStart()) / entry.blendOut());
-            return (float) (fadeIn * fadeOut);
+            return fadeIn;
+        }
+
+        double fadeOut(double now) {
+            if (handedOver || now < fadeStart()) {
+                return 1;
+            }
+            return entry.blendOut() == 0 ? 0 : Math.max(0, 1 - (now - fadeStart()) / entry.blendOut());
         }
 
         float time(double now) {
