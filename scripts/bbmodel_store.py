@@ -35,6 +35,8 @@ GROUPS: tuple[tuple[str, tuple[str, ...]], ...] = (
     ("piglin_sword", ("piglin_sword_",)),
     # 名声访客三位（挑战者、赏金客、慕名行商）的活计和手势；要排在 npc_poses 前面，不然 idle_fame_ 归到那一组。
     ("fame_visitors", ("idle_fame_", "gesture_fame_")),
+    # 陈恪（守墓人线的剑客）的专属手势和抱剑等人；要排在 npc_poses 前面，不然 idle_chenke_ 归到那一组。
+    ("chenke", ("idle_chenke_", "gesture_chenke_")),
     # 昧妄（贡献者 NPC）的专属手势跟他的火边坐放一起；只认自己的前缀，别抢 npc_gestures 的。
     ("npc_poses", ("campfire_", "idle_", "gesture_meiwang_", "gesture_seer_")),
     # 生人平和待机（垂手站、五种站姿、抬拳放拳）和剧情生人的手势；手势按人物、场景前缀列，别的窗口的手势各进各的组。

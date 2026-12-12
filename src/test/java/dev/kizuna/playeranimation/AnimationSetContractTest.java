@@ -597,7 +597,12 @@ class AnimationSetContractTest {
                 // 盲眼算命人（剧情 FateSeer）：生火，坐下摆卦（进入、循环、退出），坐着的五个手势；只出玩家骨架版。
                 "gesture_seer_kindle", "idle_seer_divine", "idle_seer_divine_enter", "idle_seer_divine_exit",
                 "gesture_seer_feel_collar", "gesture_seer_listen", "gesture_seer_nudge_bowl",
-                "gesture_seer_recite", "gesture_seer_stoke"), ids);
+                "gesture_seer_recite", "gesture_seer_stoke",
+                // 陈恪（守墓人线的剑客）：向碑行礼、认剑、问、约练成再来、约剑、口授、笑骂；抱剑等人的进、循环、出。
+                "gesture_chenke_tomb_bow", "gesture_chenke_recognize", "gesture_chenke_ask",
+                "gesture_chenke_promise", "gesture_chenke_invite", "gesture_chenke_teach",
+                "gesture_chenke_laugh_curse", "idle_chenke_wait_enter", "idle_chenke_wait",
+                "idle_chenke_wait_exit"), ids);
         // 已交付标记必须与打包资源一致：调度只请求已交付动作，未打包的动作不得标为已交付。
         for (PlayerAnimationAction action : PlayerAnimationAction.values()) {
             assertEquals(ids.contains(action.id()), action.delivered(), action.id());

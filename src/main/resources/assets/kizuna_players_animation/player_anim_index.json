@@ -34069,6 +34069,384 @@
           ]
         }
       ]
+    },
+    {
+      "id": "gesture_chenke_tomb_bow",
+      "file": "animations/gesture_chenke_tomb_bow.animation.json",
+      "mask": "full",
+      "priority": 6,
+      "blend_in": 0.12,
+      "blend_out": 0.15,
+      "hand": "main",
+      "fpv": false,
+      "phases": [
+        {
+          "id": "body",
+          "chain": [
+            "pelvis",
+            "waist",
+            "chest"
+          ],
+          "start": 0.98,
+          "end": 1.38
+        },
+        {
+          "id": "arm",
+          "chain": [
+            "r_upper_arm",
+            "r_forearm",
+            "r_hand"
+          ],
+          "start": 0.08,
+          "end": 0.62
+        }
+      ],
+      "item_rotation": [
+        [
+          0.0,
+          [
+            -0.0,
+            0.0,
+            0.0
+          ]
+        ],
+        [
+          0.23,
+          [
+            -0.0,
+            0.0,
+            0.0
+          ]
+        ],
+        [
+          0.71,
+          [
+            180.0,
+            0.0,
+            0.0
+          ]
+        ],
+        [
+          2.73,
+          [
+            180.0,
+            0.0,
+            0.0
+          ]
+        ],
+        [
+          3.11,
+          [
+            -0.0,
+            0.0,
+            0.0
+          ]
+        ],
+        [
+          3.39,
+          [
+            -0.0,
+            0.0,
+            0.0
+          ]
+        ]
+      ]
+    },
+    {
+      "id": "gesture_chenke_recognize",
+      "file": "animations/gesture_chenke_recognize.animation.json",
+      "mask": "full",
+      "priority": 6,
+      "blend_in": 0.12,
+      "blend_out": 0.15,
+      "hand": "main",
+      "fpv": false,
+      "phases": [
+        {
+          "id": "body",
+          "chain": [
+            "pelvis",
+            "waist",
+            "chest"
+          ],
+          "start": 0.0,
+          "end": 3.0
+        },
+        {
+          "id": "arm",
+          "chain": [
+            "r_upper_arm",
+            "r_forearm",
+            "r_hand"
+          ],
+          "start": 0.56,
+          "end": 0.98
+        }
+      ]
+    },
+    {
+      "id": "gesture_chenke_ask",
+      "file": "animations/gesture_chenke_ask.animation.json",
+      "mask": "full",
+      "priority": 6,
+      "blend_in": 0.12,
+      "blend_out": 0.15,
+      "hand": "main",
+      "fpv": false,
+      "phases": [
+        {
+          "id": "body",
+          "chain": [
+            "pelvis",
+            "waist",
+            "chest"
+          ],
+          "start": 0.0,
+          "end": 2.6
+        },
+        {
+          "id": "arm",
+          "chain": [
+            "l_upper_arm",
+            "l_forearm",
+            "l_hand"
+          ],
+          "start": 0.24,
+          "end": 0.62
+        }
+      ]
+    },
+    {
+      "id": "gesture_chenke_promise",
+      "file": "animations/gesture_chenke_promise.animation.json",
+      "mask": "full",
+      "priority": 6,
+      "blend_in": 0.12,
+      "blend_out": 0.15,
+      "hand": "main",
+      "fpv": false,
+      "phases": [
+        {
+          "id": "body",
+          "chain": [
+            "pelvis",
+            "waist",
+            "chest"
+          ],
+          "start": 0.0,
+          "end": 2.92
+        },
+        {
+          "id": "arm",
+          "chain": [
+            "r_upper_arm",
+            "r_forearm",
+            "r_hand"
+          ],
+          "start": 0.06,
+          "end": 0.32
+        },
+        {
+          "id": "arm_2",
+          "chain": [
+            "r_upper_arm",
+            "r_forearm",
+            "r_hand"
+          ],
+          "start": 0.32,
+          "end": 0.58
+        }
+      ]
+    },
+    {
+      "id": "gesture_chenke_invite",
+      "file": "animations/gesture_chenke_invite.animation.json",
+      "mask": "full",
+      "priority": 6,
+      "blend_in": 0.12,
+      "blend_out": 0.15,
+      "hand": "main",
+      "fpv": false,
+      "phases": [
+        {
+          "id": "body",
+          "chain": [
+            "pelvis",
+            "waist",
+            "chest"
+          ],
+          "start": 0.0,
+          "end": 2.7
+        },
+        {
+          "id": "arm",
+          "chain": [
+            "r_upper_arm",
+            "r_forearm",
+            "r_hand"
+          ],
+          "start": 0.12,
+          "end": 0.6
+        }
+      ]
+    },
+    {
+      "id": "gesture_chenke_teach",
+      "file": "animations/gesture_chenke_teach.animation.json",
+      "mask": "full",
+      "priority": 6,
+      "blend_in": 0.12,
+      "blend_out": 0.15,
+      "hand": "main",
+      "fpv": false,
+      "phases": [
+        {
+          "id": "body",
+          "chain": [
+            "pelvis",
+            "waist",
+            "chest"
+          ],
+          "start": 0.0,
+          "end": 3.5
+        },
+        {
+          "id": "arm",
+          "chain": [
+            "r_upper_arm",
+            "r_forearm",
+            "r_hand"
+          ],
+          "start": 0.08,
+          "end": 0.86
+        },
+        {
+          "id": "arm_2",
+          "chain": [
+            "l_upper_arm",
+            "l_forearm",
+            "l_hand"
+          ],
+          "start": 0.7,
+          "end": 1.1
+        }
+      ]
+    },
+    {
+      "id": "gesture_chenke_laugh_curse",
+      "file": "animations/gesture_chenke_laugh_curse.animation.json",
+      "mask": "full",
+      "priority": 6,
+      "blend_in": 0.12,
+      "blend_out": 0.15,
+      "hand": "main",
+      "fpv": false,
+      "phases": [
+        {
+          "id": "body",
+          "chain": [
+            "pelvis",
+            "waist",
+            "chest"
+          ],
+          "start": 0.0,
+          "end": 3.1
+        },
+        {
+          "id": "arm",
+          "chain": [
+            "l_upper_arm",
+            "l_forearm",
+            "l_hand"
+          ],
+          "start": 0.0,
+          "end": 0.4
+        },
+        {
+          "id": "arm_2",
+          "chain": [
+            "l_upper_arm",
+            "l_forearm",
+            "l_hand"
+          ],
+          "start": 0.6,
+          "end": 1.0
+        }
+      ]
+    },
+    {
+      "id": "idle_chenke_wait_enter",
+      "file": "animations/idle_chenke_wait_enter.animation.json",
+      "mask": "full",
+      "priority": 6,
+      "blend_in": 0.15,
+      "blend_out": 0.12,
+      "hand": "main",
+      "fpv": false,
+      "phases": [
+        {
+          "id": "body",
+          "chain": [
+            "pelvis",
+            "waist",
+            "chest"
+          ],
+          "start": 0.0,
+          "end": 1.3
+        },
+        {
+          "id": "arm",
+          "chain": [
+            "r_upper_arm",
+            "r_forearm",
+            "r_hand"
+          ],
+          "start": 0.05,
+          "end": 0.9
+        }
+      ]
+    },
+    {
+      "id": "idle_chenke_wait",
+      "file": "animations/idle_chenke_wait.animation.json",
+      "mask": "full",
+      "priority": 6,
+      "blend_in": 0.2,
+      "blend_out": 0.12,
+      "hand": "main",
+      "fpv": false
+    },
+    {
+      "id": "idle_chenke_wait_exit",
+      "file": "animations/idle_chenke_wait_exit.animation.json",
+      "mask": "full",
+      "priority": 6,
+      "blend_in": 0.15,
+      "blend_out": 0.12,
+      "hand": "main",
+      "fpv": false,
+      "phases": [
+        {
+          "id": "body",
+          "chain": [
+            "pelvis",
+            "waist",
+            "chest"
+          ],
+          "start": 0.0,
+          "end": 1.3
+        },
+        {
+          "id": "arm",
+          "chain": [
+            "r_upper_arm",
+            "r_forearm",
+            "r_hand"
+          ],
+          "start": 0.05,
+          "end": 1.0
+        }
+      ]
     }
   ]
 }
