@@ -42,7 +42,7 @@ GROUPS: tuple[tuple[str, tuple[str, ...]], ...] = (
     ("npc_gestures", ("gesture_talk_", "gesture_rumor_", "gesture_peddler_", "gesture_grave_friend_",
                       "gesture_fate_teller_", "gesture_escort_", "gesture_ring_patron_", "gesture_bequest_",
                       "gesture_frantic_fellow_", "gesture_guan_bosheng_", "gesture_jiang_zhaoyan_",
-                      "gesture_ye_tingjiang_")),
+                      "gesture_ye_tingjiang_", "gesture_fei_tingchao_")),
     # 路人窃窃私语：说、听、偷看、散开（玩家版和 _robed）。
     ("whispers", ("gesture_whisper_",)),
     ("villager", ("villager_",)),

@@ -31,7 +31,7 @@
 | 周前辈 | `gesture_grave_friend_residue`（玩家） | 4.0 s |
 | 盲眼算命人 | `gesture_fate_teller_stitch_robed` | 4.2 s |
 | 给卷（村民） | `gesture_escort_patron/escort_guard/ring_patron/ring_patron_stone/bequest_disciple/frantic_fellow_scroll_robed` | 3.1 / 3.5 / 3.6 / 3.7 / 4.1 / 3.9 s |
-| 给卷（人物卡） | `gesture_guan_bosheng/jiang_zhaoyan/ye_tingjiang_scroll`（玩家） | 4.7 / 3.3 / 4.3 s |
+| 给卷（人物卡） | `gesture_guan_bosheng/jiang_zhaoyan/ye_tingjiang/fei_tingchao_scroll`（玩家） | 4.7 / 3.3 / 4.3 / 4.9 s |
 | 给卷（穿专属皮肤的镖头、镖师、两发赏人、同门） | `gesture_escort_patron/escort_guard/ring_patron/ring_patron_stone/frantic_fellow_scroll`（玩家） | 3.1 / 3.5 / 3.6 / 3.7 / 3.9 s；村民版留给没打 `skeleton.player` 的场合 |
 
 全部 `mask: full`、优先级 6、`hand: main`、`fpv: false`。循环 `loop: true`，其余 `hold_on_last_frame`。手势末尾 0.3 s 停稳在垂手站首帧上。

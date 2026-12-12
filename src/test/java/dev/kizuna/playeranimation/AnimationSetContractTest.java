@@ -588,7 +588,8 @@ class AnimationSetContractTest {
                 "gesture_whisper_peek_robed", "gesture_whisper_peek_tell_robed",
                 "gesture_whisper_part_calm_robed", "gesture_whisper_part_hurry_robed",
                 "draw_sword_case", "draw_bow", "draw_crossbow",
-                "draw_tool_roll", "draw_food_pouch", "draw_medicine_case"), ids);
+                "draw_tool_roll", "draw_food_pouch", "draw_medicine_case",
+                "gesture_fei_tingchao_scroll"), ids);
         // 已交付标记必须与打包资源一致：调度只请求已交付动作，未打包的动作不得标为已交付。
         for (PlayerAnimationAction action : PlayerAnimationAction.values()) {
             assertEquals(ids.contains(action.id()), action.delivered(), action.id());

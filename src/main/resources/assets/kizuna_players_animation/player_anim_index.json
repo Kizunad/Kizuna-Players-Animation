@@ -33663,6 +33663,38 @@
           ]
         }
       ]
+    },
+    {
+      "id": "gesture_fei_tingchao_scroll",
+      "file": "animations/gesture_fei_tingchao_scroll.animation.json",
+      "mask": "full",
+      "priority": 6,
+      "blend_in": 0.12,
+      "blend_out": 0.15,
+      "hand": "main",
+      "fpv": false,
+      "phases": [
+        {
+          "id": "body",
+          "chain": [
+            "pelvis",
+            "waist",
+            "chest"
+          ],
+          "start": 0.0,
+          "end": 4.9
+        },
+        {
+          "id": "arm",
+          "chain": [
+            "r_upper_arm",
+            "r_forearm",
+            "r_hand"
+          ],
+          "start": 0.75,
+          "end": 1.5
+        }
+      ]
     }
   ]
 }
