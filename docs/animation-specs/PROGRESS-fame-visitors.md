@@ -7,6 +7,7 @@
 - `idle_fame_admirer_carry` 是遮罩 `r_arm` 的单臂覆盖层，叠在公共走路上，由宿主自己播；门禁按单臂覆盖层登记（`scripts/analyze_animation.py` 的 `ARM_OVERLAY_IDS`）。
 - 赏金客 `gesture_fame_bounty_hunter_pocket`、`gesture_fame_bounty_hunter_yield` 末帧整个人比基准后退 1.4 px、2.6 px（剪辑无根位移），宿主播完让人走开或把实体后挪同样距离。
 - 时间线事件 `prop_down`、`prop_up`（货担离手、上手）和 `scroll_out`、`scroll_give`（卷轴出手、交出）只作通知，物品由宿主换。
+- 12-12 改捧卷献货 `gesture_fame_admirer_present`：原来双手把卷竖举到脸前，游戏里卷轴挡住整张脸；改成双手托卷在胸前、卷身斜着朝对方递出，脸露在外面。时长、首尾帧、时间线事件不变。客户端实拍改前改后对比在 `handoff/i5-c4-c8-work/fame-visitors/present-fix/mp4/`。
 
 | ID | 名 | 类型与时长 | 遮罩 | 时间线事件 |
 | --- | --- | --- | --- | --- |
