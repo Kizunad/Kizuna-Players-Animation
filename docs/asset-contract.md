@@ -33,7 +33,7 @@ classic 的动画不放在一个 `.bbmodel` 里，按模组分在 `models/player
 | `yunxi.bbmodel` | `yunxi_` |
 | `fame_visitors.bbmodel` | `idle_fame_`、`gesture_fame_`（剧情名声访客三位：挑战者、赏金客、慕名行商的活计和手势，只出玩家骨架版；`GROUPS` 里排在 `npc_poses` 前，不然 `idle_fame_` 归那一组） |
 | `chenke.bbmodel` | `idle_chenke_`、`gesture_chenke_`（守墓人线的剑客陈恪：向碑行礼、约练成再来等专属手势，只出玩家骨架版、右手握剑；`GROUPS` 里排在 `npc_poses` 前，不然 `idle_chenke_` 归那一组） |
-| `npc_poses.bbmodel` | `campfire_`、`idle_`、`gesture_meiwang_`、`gesture_seer_`（NPC 日常姿态、烤火与昧妄、盲眼算命人的专属手势，玩家版和村民骨架版 `_robed` 都在这里） |
+| `npc_poses.bbmodel` | `campfire_`、`idle_`、`gesture_meiwang_`、`gesture_seer_`、`gesture_sleeve_pinch`、`gesture_spine_tap`、`gesture_sigh_count`、`gesture_condition`（NPC 日常姿态、烤火与昧妄、盲眼算命人、子夜鬼市四个摊主的专属手势，玩家版和村民骨架版 `_robed` 都在这里） |
 | `restraint.bbmodel` | `restraint_`（囚禁附属：被铐、挣扎、被拴、上铐；关键帧由 `scripts/author_restraint_pa.py` 生成，见[囚禁动作](animation-specs/PROGRESS-restraint.md)） |
 | `taiji.bbmodel` | `taiji_` |
 | `npc_calm.bbmodel` | `calm_`（生人平和待机：垂手站锚点、五种站姿的进入/循环/退出、进出打斗的抬拳放拳；玩家版和 `_robed`） |

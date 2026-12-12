@@ -169,6 +169,9 @@ GRIP_IDS = {
     "piglin_sword_spring_back", "piglin_sword_spring_back_off",
     "piglin_sword_coil", "piglin_sword_coil_off", "piglin_sword_molten", "piglin_sword_molten_off",
     "piglin_sword_gold_splash", "piglin_sword_gold_splash_off",
+    "idle_lamp_tend_enter", "idle_lamp_tend", "idle_lamp_tend_exit", "gesture_sleeve_pinch",
+    "idle_read_ground_enter", "idle_read_ground", "idle_read_ground_exit", "gesture_spine_tap",
+    "idle_seal_pouch_enter", "idle_seal_pouch", "idle_seal_pouch_exit", "gesture_condition",
     # 昧妄（贡献者 NPC）右手一直拎着黑陶小葫芦。
     *MEIWANG_IDS,
 }
@@ -181,7 +184,9 @@ ROBED_SUFFIX = "_robed"
 # 日常站姿与蹲坐的循环和架势站姿一样查站立地面：换脚、踱步也要不滑、重心在支撑面内。
 IDLE_LOOP_IDS = {f"idle_{pose}{suffix}"
                  for pose in ("akimbo", "arms_crossed", "squat", "hands_behind", "lean_counter")
-                 for suffix in ("", ROBED_SUFFIX)}
+                 for suffix in ("", ROBED_SUFFIX)} | {
+    "idle_lamp_tend", "idle_read_ground", "idle_weigh_herbs", "idle_seal_pouch",
+}
 # 生人平和待机的站姿循环（垂手站和五种站姿）同样两脚着地，换脚、踱步不滑。
 CALM_LOOP_IDS = {f"calm_{pose}{suffix}"
                  for pose in ("hands_down", "hands_behind", "akimbo", "arms_folded", "belt", "sleeves")
@@ -193,7 +198,8 @@ STANDING_LOOP_IDS = ({"sneak", "stance_idle", "undead_moon_bow_hold", "undead_th
 # 包围盒加支撑余量内；坐着的帧不查脚滑，改查臀在着地期间不滑。
 # 算命人生火是单膝跪地（右膝、小腿着地承重），也按触地即支撑查。
 GROUND_SUPPORT_PREFIXES = ("campfire_", "idle_squat", "idle_meiwang_fireside", *MEIWANG_SEATED_GESTURES,
-                           "idle_seer_divine", *SEER_SEATED_GESTURES, "gesture_seer_kindle")
+                           "idle_seer_divine", *SEER_SEATED_GESTURES, "gesture_seer_kindle",
+                           "idle_read_ground", "gesture_spine_tap")
 SEAT_BONES = ("pelvis", "r_thigh", "l_thigh")
 SUPPORT_MARGIN_PX = 2.0
 # 原地循环步态：支撑脚相对 root 匀速后移，使用 walk/run 的循环支撑检查。

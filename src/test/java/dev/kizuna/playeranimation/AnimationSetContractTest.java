@@ -602,7 +602,12 @@ class AnimationSetContractTest {
                 "gesture_chenke_tomb_bow", "gesture_chenke_recognize", "gesture_chenke_ask",
                 "gesture_chenke_promise", "gesture_chenke_invite", "gesture_chenke_teach",
                 "gesture_chenke_laugh_curse", "idle_chenke_wait_enter", "idle_chenke_wait",
-                "idle_chenke_wait_exit"), ids);
+                "idle_chenke_wait_exit",
+                // 子夜鬼市四个摊主：提灯照货、席地看书、称药、摸封银袋，各一段活计（进入、循环、退出）和一个手势。
+                "idle_lamp_tend_enter", "idle_lamp_tend", "idle_lamp_tend_exit", "gesture_sleeve_pinch",
+                "idle_read_ground_enter", "idle_read_ground", "idle_read_ground_exit", "gesture_spine_tap",
+                "idle_weigh_herbs_enter", "idle_weigh_herbs", "idle_weigh_herbs_exit", "gesture_sigh_count",
+                "idle_seal_pouch_enter", "idle_seal_pouch", "idle_seal_pouch_exit", "gesture_condition"), ids);
         // 已交付标记必须与打包资源一致：调度只请求已交付动作，未打包的动作不得标为已交付。
         for (PlayerAnimationAction action : PlayerAnimationAction.values()) {
             assertEquals(ids.contains(action.id()), action.delivered(), action.id());
