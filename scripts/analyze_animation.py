@@ -75,6 +75,12 @@ PIGLIN_GOLD_IDS = {"swallow_gold", "gold_cast"}
 GOLEM_IDS = {"golem_heave", "golem_flood", "golem_chisel_carve", "golem_guard", "golem_guard_hit", "golem_guard_lower",
              "golem_stagger", "golem_copper_heave", "golem_copper_flood", "golem_copper_guard", "golem_copper_guard_hit",
              "golem_copper_guard_lower"}
+# 复用普查修复（REUSE-FIX-TASK.md「一、动作」）：唤魔者、幻术师各法术的施法，卫道士举斧，陈恪守架三段，商人递货。
+# 都借 PA 玩家骨架由 PA-Mobs 播，全身参与；熬药副手三段是左臂覆盖层，登记在 ARM_OVERLAY_IDS。
+REUSE_FIX_IDS = {"illager_evoker_fangs", "illager_evoker_summon", "illager_evoker_wololo", "illager_illusioner_mirror",
+                 "illager_illusioner_blind", "illager_vindicator_axe_ready", "rival_guard", "rival_guard_hit",
+                 "rival_guard_lower", "merchant_hand_over", "suxi_enter",
+                 "xunxi_side_step_left", "xunxi_side_step_right", "xunxi_side_step_left_off", "xunxi_side_step_right_off"}
 FULL_BODY_IDS = {
     *GOLEM_IDS,
     *YUNXI_IDS,
@@ -86,6 +92,7 @@ FULL_BODY_IDS = {
     "inner_tuimo",
     "inner_dangang",
     "inner_chenzhuang",
+    *REUSE_FIX_IDS,
     "jump",
     "equip_helmet", "equip_helmet_off", "equip_chestplate", "equip_chestplate_off",
     "equip_leggings", "equip_leggings_off", "equip_boots", "equip_boots_off",
@@ -214,7 +221,7 @@ LATERAL_GAIT_IDS = {"stance_walk_left", "stance_walk_right"}
 # door_breaker_chain.md、door_breaker_finale.md 第 4 节）。行矢各式的射位换步、转身与跪起同样有单脚支撑期
 # （docs/animation-specs/PROGRESS-wayfarer.md C4、C9、C10）。袖手拳背摔转身、回身时右脚离地垫步，各有一段只有左脚着地
 # （docs/animation-specs/villager_shoulder_throw.md 第 3 节）。
-UNBALANCED_WINDOW_PREFIXES = ("dodge_", "technique_dash_", "gun_pi_tuishao", "gun_sao_zhuankua", "gun_chuo_chouba", "gun_wuhua_suibu", "gun_cheng_chenggao", "gun_wuhua_celun", "gun_wuhua_xuanding", "gun_liao_fenshui", "gun_xuan_dutou", "gun_tui_dengbu", "gun_bo_lizhu", "gun_chu_chenxi", "gun_pi_fengpai", "gun_chuo_tuibu", "gun_chuo_dianxi", "gun_liao_dianjian", "gun_chuo_daoba", "quanjiao_zhua_banzhua", "quanjiao_zhua_guadi", "quanjiao_dian_chuxiu", "quanjiao_zhua_fumian", "quanjiao_zhua_yangshou", "quanjiao_zhua_hekou", "quanjiao_zhua_raowan", "quanjiao_baiquan_luannao", "quanjiao_zhua_chenjian", "quanjiao_zhua_ningwan", "quanjiao_zhua_jiuling", "quanjiao_dian_ningzhi", "quanjiao_dian_tanzhi", "quanjiao_tuizhang_fubing", "quanjiao_dian_xunbi", "quanjiao_dian_ningqi", "quanjiao_dian_shanbei", "quanjiao_dian_kouding", "quanjiao_dian_dianjian", "quanjiao_dian_chuoxi", "quanjiao_dian_shuanglian", "quanjiao_dian_jiebei", "quanjiao_dian_yuesuo", "quanjiao_tuizhang_tiexiong", "quanjiao_tuizhang_shuangan", "quanjiao_pizhang_pailei", "quanjiao_tuizhang_fanan", "quanjiao_tuizhang_hezhang", "quanjiao_baiquan_sanzhuang", "dao_houliao_dicao", "dao_pumo_fanmo", "dao_puliao_tiaohou", "quanjiao_dian_zuanye", "quanjiao_zhiquan_daofu", "quanjiao_zhiquan_chonghe", "quanjiao_baiquan_hengbai", "dao_pumo_beipai", "dao_xiepi_yaza", "dao_tiedi_huansao", "dao_cebai_jiehou", "dao_puliao_kangzhuang", "dao_dinghuan", "changbing_chuo_dianxi", "changbing_tiao_shudun", "changbing_chuo_suohou", "changbing_huishen_chema", "changbing_sao_tiedi", "changbing_lun", "changbing_chuo_huagan", "changbing_chuo_tabu", "changbing_chuo_huidian", "door_breaker_cleave", "door_breaker_ram", "door_breaker_hook",
+UNBALANCED_WINDOW_PREFIXES = ("dodge_", "xunxi_", "technique_dash_", "gun_pi_tuishao", "gun_sao_zhuankua", "gun_chuo_chouba", "gun_wuhua_suibu", "gun_cheng_chenggao", "gun_wuhua_celun", "gun_wuhua_xuanding", "gun_liao_fenshui", "gun_xuan_dutou", "gun_tui_dengbu", "gun_bo_lizhu", "gun_chu_chenxi", "gun_pi_fengpai", "gun_chuo_tuibu", "gun_chuo_dianxi", "gun_liao_dianjian", "gun_chuo_daoba", "quanjiao_zhua_banzhua", "quanjiao_zhua_guadi", "quanjiao_dian_chuxiu", "quanjiao_zhua_fumian", "quanjiao_zhua_yangshou", "quanjiao_zhua_hekou", "quanjiao_zhua_raowan", "quanjiao_baiquan_luannao", "quanjiao_zhua_chenjian", "quanjiao_zhua_ningwan", "quanjiao_zhua_jiuling", "quanjiao_dian_ningzhi", "quanjiao_dian_tanzhi", "quanjiao_tuizhang_fubing", "quanjiao_dian_xunbi", "quanjiao_dian_ningqi", "quanjiao_dian_shanbei", "quanjiao_dian_kouding", "quanjiao_dian_dianjian", "quanjiao_dian_chuoxi", "quanjiao_dian_shuanglian", "quanjiao_dian_jiebei", "quanjiao_dian_yuesuo", "quanjiao_tuizhang_tiexiong", "quanjiao_tuizhang_shuangan", "quanjiao_pizhang_pailei", "quanjiao_tuizhang_fanan", "quanjiao_tuizhang_hezhang", "quanjiao_baiquan_sanzhuang", "dao_houliao_dicao", "dao_pumo_fanmo", "dao_puliao_tiaohou", "quanjiao_dian_zuanye", "quanjiao_zhiquan_daofu", "quanjiao_zhiquan_chonghe", "quanjiao_baiquan_hengbai", "dao_pumo_beipai", "dao_xiepi_yaza", "dao_tiedi_huansao", "dao_cebai_jiehou", "dao_puliao_kangzhuang", "dao_dinghuan", "changbing_chuo_dianxi", "changbing_tiao_shudun", "changbing_chuo_suohou", "changbing_huishen_chema", "changbing_sao_tiedi", "changbing_lun", "changbing_chuo_huagan", "changbing_chuo_tabu", "changbing_chuo_huidian", "door_breaker_cleave", "door_breaker_ram", "door_breaker_hook",
                               "door_breaker_sweep", "door_breaker_close", "door_breaker_chain", "door_breaker_finale",
                               "peddler_", "wayfarer_", "quanjiao_", "evoker_earth_legs", "evoker_water_return", "wj_", "chui_", "dao_",
                               "villager_shoulder_throw", "yunxi_wind_thrust", "changbing_", "yunxi_twin_pearls", "yunxi_shadow_return", "taiji_")
@@ -370,6 +377,8 @@ IMPACT_WINDOW_IDS = {"undead_corpse_venom",
                      "dao_titiao", "dao_titiao_off",
                      "dao_fanpi", "dao_fanpi_off",
                      "dao_beiliao", "dao_beiliao_off",
+                     "xunxi_held_thrust", "xunxi_held_thrust_off",
+                     "xunxi_back_lift", "xunxi_back_lift_off",
                      "yunxi_moon_lift", "yunxi_moon_lift_off", "yunxi_cloud_cleaver", "yunxi_cloud_cleaver_off",
                      "yunxi_shadow_return", "yunxi_shadow_return_off",
                      "yunxi_twin_pearls", "yunxi_twin_pearls_off",
@@ -414,7 +423,9 @@ AIM_WINDOW_MODES = {"pitch", "yaw"}
 ARM_OVERLAY_IDS = {"door_breaker_guard": "l", "door_breaker_guard_off": "r",
                    "spear_charge": "r", "spear_charge_off": "l",
                    "spear_stab": "r", "spear_stab_off": "l",
-                   "witch_brew_feed_off": "l", "idle_fame_admirer_carry": "r"}
+                   "witch_brew_feed_off": "l", "idle_fame_admirer_carry": "r",
+                   "witch_brew_pour_off": "l", "witch_brew_stoke_off": "l",
+                   "witch_brew_rake_off": "l"}
 MIN_ARM_OVERLAY_BONES = 3
 # 手指覆盖层（遮罩只含一只手的拇指与两组手指，见 docs/animation-specs/evoker_grip.md 第 6 节）：值为覆盖手一侧。
 # 整段保持握拳，不要求运动：三片手指旋转绝对值都不低于有效运动阈值即算参与；躯干、腿、预备跟随、错峰不适用。

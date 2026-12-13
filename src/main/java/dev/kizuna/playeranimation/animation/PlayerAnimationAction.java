@@ -321,6 +321,10 @@ public enum PlayerAnimationAction {
     DAO_FANPI_OFF("dao_fanpi_off", 18),
     DAO_BEILIAO("dao_beiliao", 17),
     DAO_BEILIAO_OFF("dao_beiliao_off", 17),
+    XUNXI_HELD_THRUST("xunxi_held_thrust", 19),
+    XUNXI_HELD_THRUST_OFF("xunxi_held_thrust_off", 19),
+    XUNXI_BACK_LIFT("xunxi_back_lift", 17),
+    XUNXI_BACK_LIFT_OFF("xunxi_back_lift_off", 17),
     /**
      * 行药诀（docs/animation-specs/PROGRESS-witch.md）：上卷服药、敷两臂、敷两腿，中卷掷引、泼引、噀催。
      * 都是整段全身、不分主副手，左主手由运行时镜像；宿主起手时播放，迟滞可按倍率放慢，时间线事件只作客户端通知。
@@ -335,6 +339,19 @@ public enum PlayerAnimationAction {
     WITCH_BREW("witch_brew", 640),
     /** 熬药副手下料覆盖层：只接管左臂，0.6 秒，播完淡回熬药当前时刻的左臂。 */
     WITCH_BREW_FEED_OFF("witch_brew_feed_off", 12),
+    /** 熬药副手倒水覆盖层（水桶、水瓶添水或浇火）：左臂抬到釜口上翻腕倒下、晃两下，0.9 秒。 */
+    WITCH_BREW_POUR_OFF("witch_brew_pour_off", 18),
+    /** 熬药副手加炭覆盖层：左臂后扬再往前下一甩把炭丢进釜下的火，0.7 秒。 */
+    WITCH_BREW_STOKE_OFF("witch_brew_stoke_off", 14),
+    /** 熬药副手拨灰覆盖层：左手压锹探到火口往回刮两下，0.9 秒。 */
+    WITCH_BREW_RAKE_OFF("witch_brew_rake_off", 18),
+    /** 溯息诀起式（运功开关）：坐胯沉身、两掌叠到小腹前一提一沉，1.5 秒播完回站姿。 */
+    SUXI_ENTER("suxi_enter", 30),
+    /** 寻隙·错步避锋：前脚横迈一步、侧身让剑，0.65 秒；左右各一段，副手版整段镜像。 */
+    XUNXI_SIDE_STEP_LEFT("xunxi_side_step_left", 13),
+    XUNXI_SIDE_STEP_LEFT_OFF("xunxi_side_step_left_off", 13),
+    XUNXI_SIDE_STEP_RIGHT("xunxi_side_step_right", 13),
+    XUNXI_SIDE_STEP_RIGHT_OFF("xunxi_side_step_right_off", 13),
     /** 僵直（docs/animation-specs/status_stagger.md）：0.8 秒到位后保持，宿主显式停止；移动底层上只取上身。 */
     STATUS_STAGGER("status_stagger"),
     /**

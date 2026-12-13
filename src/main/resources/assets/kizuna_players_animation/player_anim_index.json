@@ -11977,6 +11977,621 @@
       "fpv": false
     },
     {
+      "id": "illager_evoker_fangs",
+      "file": "animations/illager_evoker_fangs.animation.json",
+      "mask": "full",
+      "priority": 17,
+      "blend_in": 0.15,
+      "blend_out": 0.25,
+      "hand": "main",
+      "fpv": false,
+      "loop_region": [
+        0.4,
+        2.4
+      ],
+      "free_loop_region": true,
+      "phases": [
+        [
+          0.0,
+          0.4
+        ]
+      ]
+    },
+    {
+      "id": "illager_evoker_summon",
+      "file": "animations/illager_evoker_summon.animation.json",
+      "mask": "full",
+      "priority": 17,
+      "blend_in": 0.15,
+      "blend_out": 0.25,
+      "hand": "main",
+      "fpv": false,
+      "loop_region": [
+        0.4,
+        2.4
+      ],
+      "free_loop_region": true,
+      "phases": [
+        [
+          0.0,
+          0.4
+        ]
+      ]
+    },
+    {
+      "id": "illager_evoker_wololo",
+      "file": "animations/illager_evoker_wololo.animation.json",
+      "mask": "full",
+      "priority": 17,
+      "blend_in": 0.15,
+      "blend_out": 0.25,
+      "hand": "main",
+      "fpv": false,
+      "loop_region": [
+        0.4,
+        2.4
+      ],
+      "free_loop_region": true,
+      "phases": [
+        [
+          0.0,
+          0.4
+        ]
+      ]
+    },
+    {
+      "id": "illager_illusioner_mirror",
+      "file": "animations/illager_illusioner_mirror.animation.json",
+      "mask": "full",
+      "priority": 17,
+      "blend_in": 0.15,
+      "blend_out": 0.25,
+      "hand": "main",
+      "fpv": false,
+      "loop_region": [
+        0.55,
+        2.55
+      ],
+      "free_loop_region": true,
+      "phases": [
+        [
+          0.0,
+          0.55
+        ]
+      ]
+    },
+    {
+      "id": "illager_illusioner_blind",
+      "file": "animations/illager_illusioner_blind.animation.json",
+      "mask": "full",
+      "priority": 17,
+      "blend_in": 0.15,
+      "blend_out": 0.25,
+      "hand": "main",
+      "fpv": false,
+      "loop_region": [
+        0.4,
+        2.4
+      ],
+      "free_loop_region": true,
+      "phases": [
+        [
+          0.0,
+          0.4
+        ]
+      ]
+    },
+    {
+      "id": "illager_vindicator_axe_ready",
+      "file": "animations/illager_vindicator_axe_ready.animation.json",
+      "mask": "full",
+      "priority": 15,
+      "blend_in": 0.1,
+      "blend_out": 0.2,
+      "hand": "main",
+      "fpv": false,
+      "loop_region": [
+        0.6,
+        2.6
+      ],
+      "free_loop_region": true,
+      "phases": [
+        [
+          0.0,
+          0.6
+        ]
+      ]
+    },
+    {
+      "id": "rival_guard",
+      "file": "animations/rival_guard.animation.json",
+      "mask": "full",
+      "priority": 15,
+      "blend_in": 0.05,
+      "blend_out": 0.08,
+      "hand": "main",
+      "fpv": false,
+      "loop_region": [
+        0.5,
+        2.1
+      ],
+      "free_loop_region": true,
+      "phases": [
+        [
+          0.0,
+          0.5
+        ]
+      ]
+    },
+    {
+      "id": "merchant_hand_over",
+      "file": "animations/merchant_hand_over.animation.json",
+      "mask": "full",
+      "priority": 15,
+      "blend_in": 0.1,
+      "blend_out": 0.2,
+      "hand": "main",
+      "fpv": false,
+      "loop_region": [
+        0.4,
+        2.8
+      ],
+      "free_loop_region": true,
+      "phases": [
+        [
+          0.0,
+          0.4
+        ]
+      ]
+    },
+    {
+      "id": "rival_guard_hit",
+      "file": "animations/rival_guard_hit.animation.json",
+      "mask": "full",
+      "priority": 16,
+      "blend_in": 0.03,
+      "blend_out": 0.05,
+      "hand": "main",
+      "fpv": false,
+      "phases": [
+        [
+          0.0,
+          0.1
+        ]
+      ],
+      "reaction": "hit"
+    },
+    {
+      "id": "rival_guard_lower",
+      "file": "animations/rival_guard_lower.animation.json",
+      "mask": "full",
+      "priority": 16,
+      "blend_in": 0.05,
+      "blend_out": 0.05,
+      "hand": "main",
+      "fpv": false,
+      "phases": [
+        [
+          0.0,
+          0.3
+        ]
+      ]
+    },
+    {
+      "id": "witch_brew_pour_off",
+      "file": "animations/witch_brew_pour_off.animation.json",
+      "mask": "l_arm",
+      "priority": 25,
+      "blend_in": 0.1,
+      "blend_out": 0.25,
+      "hand": "main",
+      "fpv": false
+    },
+    {
+      "id": "witch_brew_stoke_off",
+      "file": "animations/witch_brew_stoke_off.animation.json",
+      "mask": "l_arm",
+      "priority": 25,
+      "blend_in": 0.1,
+      "blend_out": 0.25,
+      "hand": "main",
+      "fpv": false
+    },
+    {
+      "id": "witch_brew_rake_off",
+      "file": "animations/witch_brew_rake_off.animation.json",
+      "mask": "l_arm",
+      "priority": 25,
+      "blend_in": 0.1,
+      "blend_out": 0.25,
+      "hand": "main",
+      "fpv": false
+    },
+    {
+      "id": "suxi_enter",
+      "file": "animations/suxi_enter.animation.json",
+      "mask": "full",
+      "priority": 24,
+      "blend_in": 0.15,
+      "blend_out": 0.25,
+      "hand": "main",
+      "fpv": false,
+      "phases": [
+        [
+          0.0,
+          0.4
+        ]
+      ]
+    },
+    {
+      "id": "xunxi_side_step_left",
+      "file": "animations/xunxi_side_step_left.animation.json",
+      "mask": "full",
+      "priority": 24,
+      "blend_in": 0.05,
+      "blend_out": 0.15,
+      "hand": "main",
+      "fpv": false,
+      "phases": [
+        [
+          0.0,
+          0.3
+        ]
+      ],
+      "unbalanced_windows": [
+        [
+          0.04,
+          0.28
+        ],
+        [
+          0.34,
+          0.62
+        ]
+      ]
+    },
+    {
+      "id": "xunxi_side_step_right",
+      "file": "animations/xunxi_side_step_right.animation.json",
+      "mask": "full",
+      "priority": 24,
+      "blend_in": 0.05,
+      "blend_out": 0.15,
+      "hand": "main",
+      "fpv": false,
+      "phases": [
+        [
+          0.0,
+          0.3
+        ]
+      ],
+      "unbalanced_windows": [
+        [
+          0.04,
+          0.28
+        ],
+        [
+          0.34,
+          0.62
+        ]
+      ]
+    },
+    {
+      "id": "xunxi_side_step_left_off",
+      "file": "animations/xunxi_side_step_left_off.animation.json",
+      "mask": "full",
+      "priority": 24,
+      "blend_in": 0.05,
+      "blend_out": 0.15,
+      "hand": "off",
+      "fpv": false,
+      "phases": [
+        [
+          0.0,
+          0.3
+        ]
+      ],
+      "unbalanced_windows": [
+        [
+          0.04,
+          0.28
+        ],
+        [
+          0.34,
+          0.62
+        ]
+      ]
+    },
+    {
+      "id": "xunxi_side_step_right_off",
+      "file": "animations/xunxi_side_step_right_off.animation.json",
+      "mask": "full",
+      "priority": 24,
+      "blend_in": 0.05,
+      "blend_out": 0.15,
+      "hand": "off",
+      "fpv": false,
+      "phases": [
+        [
+          0.0,
+          0.3
+        ]
+      ],
+      "unbalanced_windows": [
+        [
+          0.04,
+          0.28
+        ],
+        [
+          0.34,
+          0.62
+        ]
+      ]
+    },
+    {
+      "id": "xunxi_held_thrust",
+      "file": "animations/xunxi_held_thrust.animation.json",
+      "mask": "full",
+      "priority": 24,
+      "blend_in": 0.1,
+      "blend_out": 0.25,
+      "fpv": false,
+      "upper_while_moving": true,
+      "hand": "main",
+      "phases": [
+        {
+          "id": "thrust",
+          "start": 0.35,
+          "end": 0.5,
+          "chain": [
+            "pelvis",
+            "waist",
+            "chest",
+            "r_upper_arm",
+            "r_forearm",
+            "r_hand"
+          ]
+        }
+      ],
+      "item_rotation": [
+        [
+          0,
+          [
+            0,
+            0,
+            0
+          ]
+        ],
+        [
+          0.95,
+          [
+            0,
+            0,
+            0
+          ]
+        ]
+      ],
+      "unbalanced_windows": [
+        [
+          0.025,
+          0.41
+        ],
+        [
+          0.535,
+          0.95
+        ]
+      ],
+      "impact_window": [
+        0.35,
+        0.5
+      ],
+      "swings": [
+        {
+          "start": 0.38,
+          "end": 0.48,
+          "part": "main",
+          "weight": "heavy"
+        }
+      ]
+    },
+    {
+      "id": "xunxi_held_thrust_off",
+      "file": "animations/xunxi_held_thrust_off.animation.json",
+      "mask": "full",
+      "priority": 24,
+      "blend_in": 0.1,
+      "blend_out": 0.25,
+      "fpv": false,
+      "upper_while_moving": true,
+      "hand": "off",
+      "phases": [
+        {
+          "id": "thrust",
+          "start": 0.35,
+          "end": 0.5,
+          "chain": [
+            "pelvis",
+            "waist",
+            "chest",
+            "l_upper_arm",
+            "l_forearm",
+            "l_hand"
+          ]
+        }
+      ],
+      "item_rotation": [
+        [
+          0,
+          [
+            0,
+            0,
+            0
+          ]
+        ],
+        [
+          0.95,
+          [
+            0,
+            0,
+            0
+          ]
+        ]
+      ],
+      "unbalanced_windows": [
+        [
+          0.025,
+          0.41
+        ],
+        [
+          0.535,
+          0.95
+        ]
+      ],
+      "impact_window": [
+        0.35,
+        0.5
+      ],
+      "swings": [
+        {
+          "start": 0.38,
+          "end": 0.48,
+          "part": "off",
+          "weight": "heavy"
+        }
+      ]
+    },
+    {
+      "id": "xunxi_back_lift",
+      "file": "animations/xunxi_back_lift.animation.json",
+      "mask": "full",
+      "priority": 24,
+      "blend_in": 0.1,
+      "blend_out": 0.25,
+      "fpv": false,
+      "upper_while_moving": true,
+      "hand": "main",
+      "phases": [
+        {
+          "id": "thrust",
+          "start": 0.2667,
+          "end": 0.45,
+          "chain": [
+            "pelvis",
+            "waist",
+            "chest",
+            "r_upper_arm",
+            "r_forearm",
+            "r_hand"
+          ]
+        }
+      ],
+      "item_rotation": [
+        [
+          0,
+          [
+            0,
+            0,
+            0
+          ]
+        ],
+        [
+          0.85,
+          [
+            0,
+            0,
+            0
+          ]
+        ]
+      ],
+      "unbalanced_windows": [
+        [
+          0.025,
+          0.34
+        ],
+        [
+          0.485,
+          0.85
+        ]
+      ],
+      "impact_window": [
+        0.2667,
+        0.45
+      ],
+      "swings": [
+        {
+          "start": 0.32,
+          "end": 0.43,
+          "part": "main",
+          "weight": "heavy"
+        }
+      ]
+    },
+    {
+      "id": "xunxi_back_lift_off",
+      "file": "animations/xunxi_back_lift_off.animation.json",
+      "mask": "full",
+      "priority": 24,
+      "blend_in": 0.1,
+      "blend_out": 0.25,
+      "fpv": false,
+      "upper_while_moving": true,
+      "hand": "off",
+      "phases": [
+        {
+          "id": "thrust",
+          "start": 0.2667,
+          "end": 0.45,
+          "chain": [
+            "pelvis",
+            "waist",
+            "chest",
+            "l_upper_arm",
+            "l_forearm",
+            "l_hand"
+          ]
+        }
+      ],
+      "item_rotation": [
+        [
+          0,
+          [
+            0,
+            0,
+            0
+          ]
+        ],
+        [
+          0.85,
+          [
+            0,
+            0,
+            0
+          ]
+        ]
+      ],
+      "unbalanced_windows": [
+        [
+          0.025,
+          0.34
+        ],
+        [
+          0.485,
+          0.85
+        ]
+      ],
+      "impact_window": [
+        0.2667,
+        0.45
+      ],
+      "swings": [
+        {
+          "start": 0.32,
+          "end": 0.43,
+          "part": "off",
+          "weight": "heavy"
+        }
+      ]
+    },
+    {
       "id": "status_stagger",
       "file": "animations/status_stagger.animation.json",
       "mask": "full",

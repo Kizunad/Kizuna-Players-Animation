@@ -61,6 +61,7 @@ GROUPS: tuple[tuple[str, tuple[str, ...]], ...] = (
     ("inner", ("inner_",)),
     ("heavy", ("chui_",)),
     ("blade", ("dao_",)),
+    ("xunxi", ("xunxi_",)),
     ("wayfarer", ("wayfarer_",)),
     ("door_breaker", ("door_breaker_",)),
     ("qinggong", ("qinggong_",)),
@@ -68,6 +69,12 @@ GROUPS: tuple[tuple[str, tuple[str, ...]], ...] = (
     ("restraint", ("restraint_",)),
     ("scabbard", ("grave_scabbard_", "whetstone_")),
     ("accessory_draw", ("draw_",)),
+    # 复用普查修复：唤魔者、幻术师施法与卫道士举斧，陈恪守架三段，商人递货（各自一组）。
+    ("illager", ("illager_",)),
+    ("rival", ("rival_",)),
+    ("merchant", ("merchant_",)),
+    # 溯息诀起式（运功开关），不进 combat 的 technique_ 前缀组。
+    ("suxi", ("suxi_",)),
     ("combat", ("stance_", "dodge_", "block_one_hand", "block_two_hand", "guard_arms", "guard_weapon",
                 "technique_", "status_")),
 )

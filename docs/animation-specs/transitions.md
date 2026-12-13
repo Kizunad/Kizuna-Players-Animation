@@ -443,3 +443,19 @@
 | stand → golem_copper_guard | 0.08 / 0.12 | 铜傀儡起守 | 首帧零姿态；[0.5, 2.5] s 回绕 |
 | golem_copper_guard → golem_copper_guard_lower | 0.05 / 0.05 | 收势通知 | 卸闸首帧等于铜的硬挡基准 |
 | golem_copper_guard / golem_copper_guard_lower → stand | 0.12 / 0.05 | 被打断；卸闸播完 | 卸闸末帧零姿态 |
+## 复用普查修复（2026-12-04 资源接入）
+
+见 [规格](reuse-fix.md)。施法五段、举斧、递货由 PA-Mobs 自动层按原版状态播（施法按 `DATA_SPELL_CASTING_ID` 选段），陈恪守架三段由 Humanoid 守式播，熬药副手三段由 Brewing 叠在 `witch_brew` 上。保持段都是 `hold_on_last_frame`、`free_loop_region`，自动层进入段播一遍后在 `loop_region` 里回绕。下面十行加 40 条边。
+
+| 来源 → 目标 | 淡入 / 淡出 | 触发 | 约束 |
+| --- | ---: | --- | --- |
+| stance_idle / walk → illager_evoker_fangs / illager_evoker_summon / illager_evoker_wololo / illager_illusioner_mirror / illager_illusioner_blind | 0.15 / 0.25 | 原版施法开始（法术编号非 0） | 进入 0.40 s（分身 0.55 s）、循环 2.00 s；首帧等于 `stance_idle` 首帧 |
+| illager_evoker_fangs / illager_evoker_summon / illager_evoker_wololo / illager_illusioner_mirror / illager_illusioner_blind → stance_idle / walk | 0.25 / 0.25 | 施法结束（编号回 0） | 从循环当前时刻淡回底层 |
+| stance_idle / walk → illager_vindicator_axe_ready / merchant_hand_over | 0.10 / 0.20 | 卫道士举斧（原版 ATTACKING 手势）；交易界面打开 | 举斧进入 0.60 s、递货进入 0.40 s；首帧等于 `stance_idle` 首帧 |
+| illager_vindicator_axe_ready / merchant_hand_over → stance_idle / walk | 0.20 / 0.20 | 不再举斧；交易界面关闭 | 从循环当前时刻淡回底层 |
+| stance_idle → rival_guard | 0.05 / 0.08 | 陈恪守架施放开始 | 进入 0.50 s 到横剑架，循环 1.60 s；脚下不挪 |
+| rival_guard → rival_guard_hit / rival_guard_lower | 0.03 / 0.05 | 守架中被正面击中；收势 | 两段首帧都等于守架循环首帧 |
+| rival_guard_hit → rival_guard / rival_guard_lower | 0.05 / 0.05 | 受击播完；受击中收势 | 受击末帧等于守架循环首帧 |
+| rival_guard_lower → stance_idle | 0.05 / 0.05 | 播完 | 末帧等于 `stance_idle` 首帧 |
+| witch_brew → witch_brew_pour_off / witch_brew_stoke_off / witch_brew_rake_off | 0.10 / 0.25 | 熬药中副手用水桶或水瓶、燃料、锹成功一次 | 只接管左臂；首末帧等于下料覆盖层的左臂架势 |
+| witch_brew_pour_off / witch_brew_stoke_off / witch_brew_rake_off → witch_brew | 0.25 / 0.25 | 播完 | 左臂淡回主剪辑当前时刻 |

@@ -165,6 +165,8 @@ tasks.register('checkAnimationGates', Exec) {
             'dao_titiao', 'dao_titiao_off',
             'dao_fanpi', 'dao_fanpi_off',
             'dao_beiliao', 'dao_beiliao_off',
+            'xunxi_held_thrust', 'xunxi_held_thrust_off',
+            'xunxi_back_lift', 'xunxi_back_lift_off',
             'witch_imbibe', 'witch_anoint_arms', 'witch_anoint_legs', 'witch_lob_seed', 'witch_fling_seed',
             'witch_spray_trigger', 'witch_brew', 'witch_brew_feed_off', 'status_stagger',
             'herb_knife_draw', 'herb_knife_cut',
@@ -304,6 +306,14 @@ tasks.register('checkAnimationGates', Exec) {
             'golem_heave', 'golem_flood', 'golem_chisel_carve', 'golem_guard', 'golem_guard_hit', 'golem_guard_lower',
             'golem_stagger', 'golem_copper_heave', 'golem_copper_flood', 'golem_copper_guard', 'golem_copper_guard_hit',
             'golem_copper_guard_lower',
+            // 复用普查修复：施法五段、举斧、陈恪守架三段、商人递货，熬药副手倒水、加炭、拨灰。
+            'illager_evoker_fangs', 'illager_evoker_summon', 'illager_evoker_wololo', 'illager_illusioner_mirror',
+            'illager_illusioner_blind', 'illager_vindicator_axe_ready', 'rival_guard', 'rival_guard_hit',
+            'rival_guard_lower', 'merchant_hand_over', 'witch_brew_pour_off', 'witch_brew_stoke_off',
+            'witch_brew_rake_off',
+            // orch 12-04 追加：溯息诀起式；寻隙·错步避锋左右（主副手）。寻隙打击两式另在上面的打击名单里。
+            'suxi_enter', 'xunxi_side_step_left', 'xunxi_side_step_right', 'xunxi_side_step_left_off',
+            'xunxi_side_step_right_off',
             // NPC 日常姿态与烤火：玩家版量粗臂、细臂，_robed（村民骨架版）只量 --robed 给的村民几何。
             'campfire_sit_down', 'campfire_warm_loop', 'campfire_hands_in_sleeves', 'campfire_sleeves_loop',
             'campfire_stand_up', 'campfire_stand_up_quick', 'idle_akimbo_enter', 'idle_akimbo', 'idle_akimbo_exit',

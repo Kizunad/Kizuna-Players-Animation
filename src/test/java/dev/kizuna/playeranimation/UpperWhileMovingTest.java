@@ -153,6 +153,8 @@ class UpperWhileMovingTest {
             "dao_titiao", "dao_titiao_off",
             "dao_fanpi", "dao_fanpi_off",
             "dao_beiliao", "dao_beiliao_off",
+            "xunxi_held_thrust", "xunxi_held_thrust_off",
+            "xunxi_back_lift", "xunxi_back_lift_off",
             "piglin_sword_gold_splash", "piglin_sword_gold_splash_off",
             "changbing_chuo", "changbing_chuo_off",
             "changbing_sao", "changbing_sao_off",

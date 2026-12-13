@@ -43,6 +43,9 @@ classic 的动画不放在一个 `.bbmodel` 里，按模组分在 `models/player
 | `scabbard.bbmodel` | `grave_scabbard_`、`whetstone_`（剑鞘系、解、拔，磨石磨剑、打滑；关键帧由 `scripts/author_scabbard_pa.py` 生成，见[剑鞘与磨石动作](animation-specs/PROGRESS-scabbard.md)） |
 | `accessory_draw.bbmodel` | `draw_`（BS3D 快捷栏六种挂件的取用；关键帧由 `scripts/author_accessory_draw_pa.py` 生成，见[挂件取用动作](animation-specs/PROGRESS-accessory-draw.md)） |
 | `piglin_gold.bbmodel` | `swallow_gold`、`gold_cast`（猪灵服金诀两段；ID 不带前缀，和猪灵目录的表现 ID 去掉命名空间后一致） |
+| `illager.bbmodel` | `illager_`（唤魔者、幻术师按法术的施法五段，卫道士举斧；PA-Mobs 播，见[规格](animation-specs/reuse-fix.md)） |
+| `rival.bbmodel` | `rival_`（陈恪守架保持、受击、收势；Humanoid 守式播） |
+| `merchant.bbmodel` | `merchant_`（商人递货；PA-Mobs `MerchantAnimations`） |
 
 - 每个文件都带完整的骨架、几何和内嵌贴图，单独用 Blockbench 打开就能播放、编辑那一组。各文件里动画以外的部分必须一模一样；改骨架或几何要同步所有分组。
 - 动画进哪个文件只看名字，规则在 `scripts/bbmodel_store.py` 的 `GROUPS`。加新模组的动画，在那里加一行前缀，文件会在第一次写入时生成。

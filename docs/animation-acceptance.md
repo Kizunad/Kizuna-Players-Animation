@@ -519,3 +519,14 @@ Gradle `checkAnimationGates` 同时覆盖这 22 段。状态切换回归的有�
 3. 跑自动门禁（第 3、4 节），不通过就回到第 2 步。
 4. 生成接触表并自查，进游戏录制（第 6 节）。
 5. 审阅方检查门禁结果、接触表和 GIF，合格后交用户看 GIF 做最终验收。
+
+#### 复用普查修复十三段（2026-12-04）
+
+换掉借用剪辑的十三段，规格见 [复用普查修复](animation-specs/reuse-fix.md)：施法五段、举斧、陈恪守架三段、商人递货是全身保持或一次性剪辑，
+熬药副手倒水、加炭、拨灰是左臂覆盖层。
+
+- 十段全身剪辑加入 `FULL_BODY_IDS`（`REUSE_FIX_IDS`），三段覆盖层加入 `ARM_OVERLAY_IDS`（`"l"`）；十三段都进 Gradle `checkAnimationGates`；
+- 保持段首帧逐骨等于 `stance_idle` 首帧，`loop_region` 首尾逐骨相同（循环残差按七次平滑阶跃摊进循环段）；守架受击首末帧、收势首帧等于守架循环首帧，收势末帧等于 `stance_idle` 首帧；
+- 覆盖层首末帧等于 `witch_brew_feed_off` 的左臂架势，只写左上臂、前臂、手三条轨道，一帧宽高斯平滑；
+- 关键帧由 MotionBricks 原型逐帧解算：手要落到的位置（斧柄两手、剑脊剑指、钱袋）先按当时的躯干反解成臂角，带朝向的手目标在「肩 → 腕」轴上搜肘的指向，让腕角留在 120° 以内；
+- 粗臂、细臂都过 `analyze_animation.py`；GIF（两种臂各原速、慢放）在 `handoff/i5-c4-c8-work/reuse-anim/gif/`。

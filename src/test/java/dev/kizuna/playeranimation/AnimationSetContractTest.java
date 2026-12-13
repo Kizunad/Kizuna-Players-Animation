@@ -320,6 +320,8 @@ class AnimationSetContractTest {
                 "dao_titiao", "dao_titiao_off",
                 "dao_fanpi", "dao_fanpi_off",
                 "dao_beiliao", "dao_beiliao_off",
+                "xunxi_held_thrust", "xunxi_held_thrust_off",
+                "xunxi_back_lift", "xunxi_back_lift_off",
                 "witch_imbibe", "witch_anoint_arms", "witch_anoint_legs", "witch_lob_seed", "witch_fling_seed",
                 "witch_spray_trigger", "witch_brew", "witch_brew_feed_off", "status_stagger",
                 "herb_knife_draw", "herb_knife_cut",
@@ -607,7 +609,12 @@ class AnimationSetContractTest {
                 "idle_lamp_tend_enter", "idle_lamp_tend", "idle_lamp_tend_exit", "gesture_sleeve_pinch",
                 "idle_read_ground_enter", "idle_read_ground", "idle_read_ground_exit", "gesture_spine_tap",
                 "idle_weigh_herbs_enter", "idle_weigh_herbs", "idle_weigh_herbs_exit", "gesture_sigh_count",
-                "idle_seal_pouch_enter", "idle_seal_pouch", "idle_seal_pouch_exit", "gesture_condition"), ids);
+                "idle_seal_pouch_enter", "idle_seal_pouch", "idle_seal_pouch_exit", "gesture_condition",
+                "illager_evoker_fangs", "illager_evoker_summon", "illager_evoker_wololo", "illager_illusioner_mirror",
+                "illager_illusioner_blind", "illager_vindicator_axe_ready", "rival_guard", "rival_guard_hit",
+                "rival_guard_lower", "merchant_hand_over", "witch_brew_pour_off", "witch_brew_stoke_off",
+                "witch_brew_rake_off", "suxi_enter", "xunxi_side_step_left", "xunxi_side_step_right",
+                "xunxi_side_step_left_off", "xunxi_side_step_right_off"), ids);
         // 已交付标记必须与打包资源一致：调度只请求已交付动作，未打包的动作不得标为已交付。
         for (PlayerAnimationAction action : PlayerAnimationAction.values()) {
             assertEquals(ids.contains(action.id()), action.delivered(), action.id());

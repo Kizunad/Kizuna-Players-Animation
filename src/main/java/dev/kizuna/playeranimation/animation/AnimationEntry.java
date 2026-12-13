@@ -303,6 +303,8 @@ public record AnimationEntry(String id, String file, Mask mask, int priority, fl
                 "dao_titiao", "dao_titiao_off",
                 "dao_fanpi", "dao_fanpi_off",
                 "dao_beiliao", "dao_beiliao_off",
+                "xunxi_held_thrust", "xunxi_held_thrust_off",
+                "xunxi_back_lift", "xunxi_back_lift_off",
                 "peddler_snap_kick", "peddler_push_kick", "peddler_roundhouse", "peddler_triple_kick",
                 "peddler_mule_kick", "peddler_flying_kick", "peddler_axe_kick", "peddler_whirlwind",
                 "villager_crushing_fist",

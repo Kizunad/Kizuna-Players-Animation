@@ -423,6 +423,10 @@ class SwingWindowsContractTest {
             clips.put("dao_" + move, List.of("main"));
             clips.put("dao_" + move + "_off", List.of("off"));
         }
+        for (String move : List.of("held_thrust", "back_lift")) {
+            clips.put("xunxi_" + move, List.of("main"));
+            clips.put("xunxi_" + move + "_off", List.of("off"));
+        }
         for (String move : List.of("wind_thrust", "moon_lift", "cloud_cleaver", "flash_parry",
                 "flash_parry_lower", "flash_parry_hit", "shadow_return", "twin_pearls")) {
             clips.put("yunxi_" + move, List.of("main"));
@@ -462,6 +466,9 @@ class SwingWindowsContractTest {
                 keepStrikePhases(speeds, strikePhases(id), entry.blendIn());
             }
             if (id.startsWith("quanjiao_")) {
+                keepStrikePhases(speeds, strikePhases(id), entry.blendIn());
+            }
+            if (id.startsWith("xunxi_")) {
                 keepStrikePhases(speeds, strikePhases(id), entry.blendIn());
             }
             for (SwingProbe.Window window : SwingProbe.windows(speeds, EXTENT_SPEED)) {

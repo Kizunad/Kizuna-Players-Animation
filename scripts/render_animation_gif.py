@@ -233,6 +233,11 @@ PROPS = {
     "piglin_sword_coil": ({"kind": "sword", "bone": "r_item"},),
     "piglin_sword_molten": ({"kind": "sword", "bone": "r_item"},),
     "piglin_sword_gold_splash": ({"kind": "sword", "bone": "r_item", "until": .60},),
+    # 复用普查修复：卫道士双手举斧（左手握在柄上），陈恪横剑架三段。
+    "illager_vindicator_axe_ready": ({"kind": "axe", "bone": "r_item"},),
+    "rival_guard": ({"kind": "sword", "bone": "r_item"},),
+    "rival_guard_hit": ({"kind": "sword", "bone": "r_item"},),
+    "rival_guard_lower": ({"kind": "sword", "bone": "r_item"},),
     # 下列道具的端点由原版物品模型的 thirdperson_righthand display 经游戏内挂点变换
     # （Rig.itemTransform：rotX(−90°)·rotY(180°)，再做 toVanilla 的 Y 反射）换算到 r_item 局部像素。
     "spyglass": ({"kind": "segments", "bone": "r_item", "parts": (
