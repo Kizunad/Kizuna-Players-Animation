@@ -42,7 +42,7 @@ final class PlaybackClockClientTest {
             playback.playEntity(ENTITY_ID, ANIMATION, startTick, "pillager-clock", null);
             assertEquals(playerBefore, progress(playback.player(client.player.getUUID()), before), EPSILON);
             assertEquals(mobBefore, progress(playback.entity(ENTITY_ID), before), EPSILON);
-            client.level.tick(() -> true);
+            ClientPlaybackTestTime.advance(1);
             double next = PlayerPlayback.now(PARTIAL_TICK);
             assertEquals(before + TICK_SECONDS, next, EPSILON);
             assertTrue(progress(playback.player(client.player.getUUID()), next) > playerBefore);
