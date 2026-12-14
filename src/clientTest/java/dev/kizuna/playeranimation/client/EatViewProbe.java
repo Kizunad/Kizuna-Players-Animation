@@ -60,6 +60,9 @@ final class EatViewProbe {
     private static final int SETTLE_TICKS = 60;
     private static final int MAX_USE_TICKS = 60;
     private static final int AFTER_TICKS = 10;
+    // 机器忙时服务端会落后几秒，使用被同步打断后按住键又从头吃起；这样的一轮作废重来。
+    private static final int MAX_ATTEMPTS = 4;
+    private static final int RESTART_BELOW = 16;
     // 每个颜色通道差值之和超过它才算被盖住，避开抗锯齿和雾的细小抖动。
     private static final int PIXEL_THRESHOLD = 60;
     // 界面缩放取 1，快捷栏和物品名都在底部这么多像素内。
@@ -78,6 +81,9 @@ final class EatViewProbe {
     private int oldScale;
     private ChatVisiblity oldChat;
     private boolean done;
+    private int attempts;
+    private int lastUsed;
+    private volatile boolean serverCaughtUp;
 
     boolean tick(Minecraft client) {
         if (done) {
@@ -99,6 +105,11 @@ final class EatViewProbe {
         Case current = Case.values()[caseIndex];
         tick++;
         var player = client.player;
+        if (tick == 0 && pending > 0) {
+            // 作废那一轮还有帧在写，等它们落地再清样本。
+            tick = -1;
+            return false;
+        }
         if (tick == 0) {
             client.options.keyUse.setDown(false);
             player.stopUsingItem();
@@ -115,6 +126,16 @@ final class EatViewProbe {
             baseline = null;
             started = false;
             released = false;
+            lastUsed = 0;
+            serverCaughtUp = false;
+            return false;
+        }
+        if (tick == SETTLE_TICKS - 20) {
+            client.getSingleplayerServer().execute(() -> serverCaughtUp = true);
+        }
+        if (tick == SETTLE_TICKS && !serverCaughtUp) {
+            // 等服务端把换手持物那一刻处理完再按键，不然它的同步会打断这一口。
+            tick--;
             return false;
         }
         if (tick < SETTLE_TICKS) {
@@ -130,6 +151,24 @@ final class EatViewProbe {
             if (player.isUsingItem()) {
                 started = true;
             }
+            int used = player.isUsingItem() ? player.getTicksUsingItem() : 0;
+            if (started && used < lastUsed && lastUsed < RESTART_BELOW && attempts + 1 < MAX_ATTEMPTS) {
+                client.options.keyUse.setDown(false);
+                player.stopUsingItem();
+                attempts++;
+                tick = -1;
+                return false;
+            }
+            if (started && used < lastUsed && lastUsed >= RESTART_BELOW) {
+                // 这一口已过半，服务端先吃完、客户端没看见停下就按着键又开了一口；
+                // 新一口头几刻满屏是上一口收尾的碎屑，不属于这一口，到此为止。
+                client.options.keyUse.setDown(false);
+                player.stopUsingItem();
+                released = true;
+                afterStart = tick;
+                return false;
+            }
+            lastUsed = used;
             capture(client, current, frame);
             if (started && !player.isUsingItem() || frame >= MAX_USE_TICKS) {
                 // 用完立刻松键，原版按住会再吃一口。
@@ -148,6 +187,7 @@ final class EatViewProbe {
         RESULTS.put(current, new Result(List.copyOf(samples), started,
                 FirstPersonBody.vanillaHands(player)));
         caseIndex++;
+        attempts = 0;
         tick = -1;
         return false;
     }

@@ -25,7 +25,6 @@ import net.minecraft.client.renderer.entity.HumanoidMobRenderer;
 import net.minecraft.client.renderer.entity.state.HumanoidRenderState;
 import net.minecraft.client.renderer.entity.state.ArmedEntityRenderState;
 import net.minecraft.client.renderer.entity.state.LivingEntityRenderState;
-import net.minecraft.client.renderer.entity.state.VillagerRenderState;
 import net.minecraft.client.renderer.item.ItemModelResolver;
 import net.minecraft.client.renderer.item.ItemStackRenderState;
 import net.minecraft.world.entity.HumanoidArm;
@@ -43,8 +42,8 @@ public final class MobAnimationRenderer {
 
     public static EntityFrame extract(LivingEntity entity, LivingEntityRenderState state, EntityModel<?> vanilla,
                                       float tickDelta) {
-        // 幼年村民有独立层级和 UV；渲染器到 submit 才切模型，必须按当前帧年龄保留原版绘制。
-        if (state instanceof VillagerRenderState && state.isBaby) {
+        // 所有幼年生物都有独立模型层级和缩放；必须按当前帧年龄保留原版绘制。
+        if (state.isBaby) {
             return null;
         }
         MobAnimationRegistry.Model model = MobAnimationRegistry.model(entity);
