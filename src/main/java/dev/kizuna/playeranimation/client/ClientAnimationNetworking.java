@@ -34,9 +34,12 @@ public final class ClientAnimationNetworking {
             channels = new RequiredAnimationChannels(ticks);
         });
         ClientPlayConnectionEvents.DISCONNECT.register((handler, client) -> {
-            channels = null;
-            REPLIES.clear();
-            MISSING_SCRUBS.clear();
+            // 断线事件可能在 Netty 线程上发；回执队列和通道状态都由主线程的 tick 读写，转回主线程再清。
+            client.execute(() -> {
+                channels = null;
+                REPLIES.clear();
+                MISSING_SCRUBS.clear();
+            });
         });
         ClientTickEvents.END_CLIENT_TICK.register(ClientAnimationNetworking::tick);
         // 26.2 的收包回调已在客户端主线程、且属于当前连接，解码后直接处理，不再排队。

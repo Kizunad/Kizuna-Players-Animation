@@ -10,6 +10,7 @@ import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
 import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientEntityEvents;
 import net.fabricmc.fabric.api.client.networking.v1.ClientPlayConnectionEvents;
 import net.fabricmc.fabric.api.resource.v1.ResourceLoader;
+import net.minecraft.client.Minecraft;
 import net.minecraft.commands.SharedSuggestionProvider;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.packs.PackType;
@@ -34,10 +35,7 @@ public final class PlayerAnimationClient implements ClientModInitializer {
         LevelRenderEvents.COLLECT_SUBMITS.register(FirstPersonBody::render);
         ResourceLoader.get(PackType.CLIENT_RESOURCES).registerReloadListener(PlayerAssets.id("player_assets"), ASSETS);
         ClientTickEvents.END_CLIENT_TICK.register(PLAYBACK::tick);
-        ClientPlayConnectionEvents.DISCONNECT.register((handler, client) -> {
-            PLAYBACK.clear();
-            MobAnimationRegistry.clearBindings();
-        });
+        ClientPlayConnectionEvents.DISCONNECT.register((handler, client) -> onDisconnect(client));
         ClientEntityEvents.ENTITY_UNLOAD.register((entity, world) -> {
             PLAYBACK.remove(entity.getUUID());
             PLAYBACK.remove(entity.getId());
@@ -79,5 +77,14 @@ public final class PlayerAnimationClient implements ClientModInitializer {
                             return 1;
                         }))));
         LOG.info("玩家多关节动画运行时已初始化");
+    }
+
+    /** 断线时清掉本次连接的播放状态和单实体绑定。 */
+    static void onDisconnect(Minecraft client) {
+        // Fabric 会在 Netty 线程上（连接 channelInactive 时）发断线事件；播放表只许主线程动，转回主线程再清。
+        client.execute(() -> {
+            PLAYBACK.clear();
+            MobAnimationRegistry.clearBindings();
+        });
     }
 }

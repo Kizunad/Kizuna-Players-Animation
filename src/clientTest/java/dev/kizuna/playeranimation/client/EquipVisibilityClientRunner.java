@@ -50,7 +50,9 @@ public final class EquipVisibilityClientRunner implements ClientModInitializer {
                         DiscoverySelectors.selectClass(WayfarerItemModelsClientTest.class),
                         DiscoverySelectors.selectClass(SpearClientTest.class),
                         DiscoverySelectors.selectClass(ItemStatePropertyClientTest.class),
-                        DiscoverySelectors.selectClass(EatViewClientTest.class))
+                        DiscoverySelectors.selectClass(EatViewClientTest.class),
+                        // 断线越线程的压力复现可能把共享播放表改坏，排在最后，不连累别的测试。
+                        DiscoverySelectors.selectClass(DisconnectThreadClientTest.class))
                 .build();
         var listener = new SummaryGeneratingListener();
         LauncherFactory.create().execute(request, listener);

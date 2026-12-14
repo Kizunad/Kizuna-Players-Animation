@@ -12,6 +12,8 @@ import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.Map;
 import java.util.UUID;
+import java.util.concurrent.atomic.AtomicBoolean;
+import net.fabricmc.loader.api.FabricLoader;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.multiplayer.ClientLevel;
 import net.minecraft.client.player.AbstractClientPlayer;
@@ -25,6 +27,8 @@ import net.minecraft.world.item.ItemStack;
 
 public final class PlayerPlayback {
     private static final double TICKS_PER_SECOND = 20;
+    /** 正式环境里越线程调用只警告一次，免得刷屏。 */
+    private static final AtomicBoolean WARNED_OFF_THREAD = new AtomicBoolean();
     private final Map<UUID, AnimationPlayer> players = new HashMap<>();
     private final Map<Integer, AnimationPlayer> entities = new HashMap<>();
     private final Map<Integer, AutomaticAnimationPlayer> automaticEntities = new HashMap<>();
@@ -94,6 +98,9 @@ public final class PlayerPlayback {
     }
 
     public void automaticEntity(LivingEntity entity, Automatic request) {
+        if (!onClientThread("automaticEntity", () -> automaticEntity(entity, request))) {
+            return;
+        }
         // 入口已经校验资源与进度，重复请求只推进动作游标。
         prepareWorld(Minecraft.getInstance());
         var animations = PlayerAnimationClient.ASSETS.animations();
@@ -109,6 +116,9 @@ public final class PlayerPlayback {
     }
 
     public void scrub(UUID playerId, String animationId, float normalizedProgress) {
+        if (!onClientThread("scrub", () -> scrub(playerId, animationId, normalizedProgress))) {
+            return;
+        }
         Minecraft client = Minecraft.getInstance();
         prepareWorld(client);
         var entry = humanoidEntry(animationId);
@@ -125,6 +135,9 @@ public final class PlayerPlayback {
     }
 
     public void scrubPuppet(AbstractClientPlayer puppet, String animationId, float normalizedProgress) {
+        if (!onClientThread("scrubPuppet", () -> scrubPuppet(puppet, animationId, normalizedProgress))) {
+            return;
+        }
         // 假人不在世界里，按 UUID 查不到，直接用调用方给的对象；其余和世界里的玩家 scrub 一样。
         prepareWorld(Minecraft.getInstance());
         var entry = PlayerAnimationClient.ASSETS.animations().get(animationId);
@@ -139,6 +152,9 @@ public final class PlayerPlayback {
     }
 
     public void releasePuppet(AbstractClientPlayer puppet) {
+        if (!onClientThread("releasePuppet", () -> releasePuppet(puppet))) {
+            return;
+        }
         puppets.remove(puppet.getUUID());
         remove(puppet.getUUID());
     }
@@ -174,6 +190,9 @@ public final class PlayerPlayback {
     private record PlayerPlay(Long startTick, String playId, AnimationClip.Loop loopOverride, double rate) { }
 
     private void play(UUID playerId, String animationId, PlayerPlay request) {
+        if (!onClientThread("play", () -> play(playerId, animationId, request))) {
+            return;
+        }
         Minecraft client = Minecraft.getInstance();
         prepareWorld(client);
         // 公共入口只处理已加载实体与已加载动作，错误直接返回调用方。
@@ -220,6 +239,9 @@ public final class PlayerPlayback {
     }
 
     public void scrubEntity(int entityId, String animationId, float normalizedProgress) {
+        if (!onClientThread("scrubEntity", () -> scrubEntity(entityId, animationId, normalizedProgress))) {
+            return;
+        }
         EntityPlayback target = entityPlayback(entityId, animationId);
         target.playback().scrub(target.entry(), now(0), normalizedProgress,
                 target.entity().getMainArm() == HumanoidArm.LEFT);
@@ -256,6 +278,9 @@ public final class PlayerPlayback {
 
     public void playEntity(int entityId, String animationId, Long startTick, String playId,
                            AnimationClip.Loop loopOverride, float rate, String lane) {
+        if (!onClientThread("playEntity", () -> playEntity(entityId, animationId, startTick, playId, loopOverride, rate, lane))) {
+            return;
+        }
         EntityPlayback target = entityPlayback(entityId, animationId);
         AnimationPlayer playback = target.playback();
         double time = now(0);
@@ -271,6 +296,9 @@ public final class PlayerPlayback {
     }
 
     public void stop(UUID playerId, String animationId) {
+        if (!onClientThread("stop", () -> stop(playerId, animationId))) {
+            return;
+        }
         AnimationPlayer player = players.get(playerId);
         // 未播放的实体无需创建空控制器。
         if (player != null) {
@@ -279,6 +307,9 @@ public final class PlayerPlayback {
     }
 
     public void stopEntity(int entityId, String animationId) {
+        if (!onClientThread("stopEntity", () -> stopEntity(entityId, animationId))) {
+            return;
+        }
         AnimationPlayer animation = entities.get(entityId);
         if (animation != null) {
             animation.stop(animationId, now(0));
@@ -347,6 +378,9 @@ public final class PlayerPlayback {
     }
 
     public void clear() {
+        if (!onClientThread("clear", () -> clear())) {
+            return;
+        }
         // 断线与资源重载必须同时清理动画与穿戴显隐。
         players.clear();
         puppets.clear();
@@ -357,15 +391,46 @@ public final class PlayerPlayback {
     }
 
     public void remove(UUID player) {
+        if (!onClientThread("remove", () -> remove(player))) {
+            return;
+        }
         // 实体卸载立即清理，防止同一 tick 重入视野时继承旧实例。
         players.remove(player);
         equipVisuals.keySet().removeIf(key -> key.player().equals(player));
     }
 
     public void remove(int entityId) {
+        if (!onClientThread("remove", () -> remove(entityId))) {
+            return;
+        }
         // 实体移除后 ID 可能被复用，不能把旧动作带给新实体。
         entities.remove(entityId);
         automaticEntities.remove(entityId);
+    }
+
+    /**
+     * 播放表只许在客户端主线程读写：tick 每刻都复制 players，别的线程同时增删会把 HashMap 的计数改坏，
+     * 之后每次复制都崩（12-15 断线时在 Netty 线程清表就是这样）。不换并发容器，而是让越线程的调用当场暴露。
+     * 返回 true 表示就在主线程，照常往下做；返回 false 表示已把 retry 转投主线程，调用方直接返回。
+     */
+    private static boolean onClientThread(String operation, Runnable retry) {
+        Minecraft client = Minecraft.getInstance();
+        // 没有客户端实例时也就没有主线程可比，照常执行。
+        if (client == null || client.isSameThread()) {
+            return true;
+        }
+        String thread = Thread.currentThread().getName();
+        // 开发和测试环境直接抛错，让调用方在第一次越线程时就被发现。
+        if (FabricLoader.getInstance().isDevelopmentEnvironment()) {
+            throw new IllegalStateException("PlayerPlayback." + operation + " 必须在客户端主线程调用，当前线程：" + thread);
+        }
+        // 正式环境不能因为别的模组用错线程而让玩家崩溃：记一次带调用栈的警告，再转回主线程照做。
+        if (WARNED_OFF_THREAD.compareAndSet(false, true)) {
+            PlayerAnimationClient.LOG.warn("PlayerPlayback.{} 在 {} 线程被调用，已转回客户端主线程；同类情况只提示这一次",
+                    operation, thread, new IllegalStateException("越线程调用 PlayerPlayback"));
+        }
+        client.execute(retry);
+        return false;
     }
 
     private void prepareWorld(Minecraft client) {

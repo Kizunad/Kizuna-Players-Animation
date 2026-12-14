@@ -52,7 +52,9 @@ Vanilla 盔甲已接入身体同一帧的多关节蒙皮，袖子、胸腰、护
 
 在 Blockbench 打开 [`models/player_skeleton_classic/base.bbmodel`](models/player_skeleton_classic/base.bbmodel)，进入 Animate 面板即可播放和编辑 `animation.kizuna_players_animation.player.walk` / `run` / `meditate`。classic 的动画按模组分在 `models/player_skeleton_classic/` 下的几个 `.bbmodel` 里（破门斩、千里腿、袖手拳等各一个），每个都带完整骨架，分法和脚本入口见 [资产契约](docs/asset-contract.md#classic-模型按组分成几个文件)。这些文件内嵌原版 Steve 皮肤；运行时继续使用玩家自己的皮肤。Steve 贴图来自 Minecraft 1.20.1 客户端，版权归 Mojang / Microsoft，不属于本项目 MIT 授权。
 
-客户端主线程可以调用 `dev.kizuna.playeranimation.client.PlayerAnimations`：
+客户端主线程可以调用 `dev.kizuna.playeranimation.client.PlayerAnimations`。这些入口只许在客户端主线程调用：开发和测试环境里从别的线程（例如 Netty 收包或断线回调、测试线程）调用会直接抛 `IllegalStateException`；正式环境记一次警告，并把调用转回主线程执行。
+
+示例：
 
 ```java
 PlayerAnimations.play(playerUuid, "calib_axes");
