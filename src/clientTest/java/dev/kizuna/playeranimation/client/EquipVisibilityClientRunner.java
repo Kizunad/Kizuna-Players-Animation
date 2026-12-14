@@ -15,6 +15,7 @@ public final class EquipVisibilityClientRunner implements ClientModInitializer {
     private boolean finished;
     private final GuardReviewRecording recording = GuardReviewRecording.requested();
     private final FamilyReviewRecording family = FamilyReviewRecording.requested();
+    private final EatViewProbe eatView = new EatViewProbe();
 
     @Override
     public void onInitializeClient() {
@@ -27,6 +28,10 @@ public final class EquipVisibilityClientRunner implements ClientModInitializer {
                 return;
             }
             if (family != null && !family.tick(client)) {
+                return;
+            }
+            // 吃喝挡屏要真实逐帧渲染，先取样，再在测试里断言。
+            if (!eatView.tick(client)) {
                 return;
             }
             finished = true;
@@ -44,7 +49,8 @@ public final class EquipVisibilityClientRunner implements ClientModInitializer {
                         DiscoverySelectors.selectClass(PlaybackClockClientTest.class),
                         DiscoverySelectors.selectClass(WayfarerItemModelsClientTest.class),
                         DiscoverySelectors.selectClass(SpearClientTest.class),
-                        DiscoverySelectors.selectClass(ItemStatePropertyClientTest.class))
+                        DiscoverySelectors.selectClass(ItemStatePropertyClientTest.class),
+                        DiscoverySelectors.selectClass(EatViewClientTest.class))
                 .build();
         var listener = new SummaryGeneratingListener();
         LauncherFactory.create().execute(request, listener);

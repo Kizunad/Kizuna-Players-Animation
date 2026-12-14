@@ -46,7 +46,17 @@ public final class FirstPersonBody {
     public static boolean vanillaHands(AbstractClientPlayer player) {
         // 地图、镜片、矛回弹和收纳袋倒出反馈沿用原版双手，身体仍采用同帧全身姿态。
         return player.isScoping() || vanillaHandItem(player.getMainHandItem())
-                || vanillaHandItem(player.getOffhandItem());
+                || vanillaHandItem(player.getOffhandItem()) || eatingOrDrinking(player);
+    }
+
+    private static boolean eatingOrDrinking(AbstractClientPlayer player) {
+        // 吃喝剪辑把手持物送到嘴边，全身通道里正好贴在相机上盖住画面；
+        // 使用期间第一人称改由原版画手和物品，用完即恢复，第三人称照旧播剪辑。
+        if (!player.isUsingItem()) {
+            return false;
+        }
+        ItemUseAnimation use = player.getUseItem().getUseAnimation();
+        return use == ItemUseAnimation.EAT || use == ItemUseAnimation.DRINK;
     }
 
     private static boolean vanillaHandItem(ItemStack stack) {
