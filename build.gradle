@@ -108,6 +108,8 @@ tasks.register('checkAnimationGates', Exec) {
             'changbing_tiao', 'changbing_tiao_off',
             'changbing_huishen', 'changbing_huishen_off',
             'door_breaker_guard', 'door_breaker_guard_off', 'technique_leap', 'qinggong_wall_kick', 'qinggong_wall_climb',
+            'qinggong_air_step', 'qinggong_water_run', 'qinggong_water_sink', 'qinggong_wall_run_right',
+            'qinggong_wall_run_left', 'qinggong_wall_climb_fast', 'qinggong_glide_open', 'qinggong_glide', 'qinggong_glide_land',
             'peddler_snap_kick', 'peddler_push_kick', 'peddler_roundhouse', 'peddler_ground_sweep',
             'peddler_triple_kick', 'peddler_mule_kick', 'peddler_flying_kick',
             'peddler_axe_kick', 'peddler_whirlwind', 'peddler_horse_stance',
@@ -338,6 +340,10 @@ tasks.register('checkAnimationGates', Exec) {
             // 剧情路上拦路头目（灾厄村民）和拳师的专属手势，都是村民骨架版。
             'gesture_road_scout_block_robed', 'gesture_baleful_stray_knuckle_robed',
             'gesture_fist_master_greet_robed', 'gesture_fist_master_hand_outer_robed', 'gesture_fist_master_pass_inner_robed',
+            // 剧情 NPC 和路人挨打的反应：惊慌、求饶、求饶起身、护物求饶、拔兵器、空手还手，玩家版和村民骨架版。
+            'gesture_react_panic', 'gesture_react_plead', 'gesture_react_guard_plead', 'gesture_react_draw', 'gesture_react_draw_bare', 'gesture_react_plead_rise',
+            'gesture_react_panic_robed', 'gesture_react_plead_robed', 'gesture_react_guard_plead_robed',
+            'gesture_react_draw_robed', 'gesture_react_draw_bare_robed', 'gesture_react_plead_rise_robed',
             '--robed', 'models/robed_skeleton.bbmodel'])
 }
 

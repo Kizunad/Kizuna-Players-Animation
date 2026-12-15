@@ -98,6 +98,7 @@ FULL_BODY_IDS = {
     "equip_leggings", "equip_leggings_off", "equip_boots", "equip_boots_off",
     "attack", "attack_main", "attack_off", "mine", "mine_main", "mine_off",
     "climb", "swim", "ride", "sleep", "elytra", "qinggong_wall_kick", "qinggong_wall_climb",
+    "qinggong_air_step", "qinggong_water_run", "qinggong_water_sink", "qinggong_wall_run_right", "qinggong_wall_run_left", "qinggong_wall_climb_fast", "qinggong_glide_open", "qinggong_glide", "qinggong_glide_land",
     "dodge_forward", "dodge_back", "dodge_left", "dodge_right",
     "technique_dash_forward", "technique_dash_back", "technique_dash_left", "technique_dash_right", "technique_leap",
     "block_two_hand", "block_two_hand_hit",
@@ -184,7 +185,8 @@ GRIP_IDS = {
 }
 
 # 跃步与 jump 同类：整段在空中，着地口径由原型自查的脚底高度代替（docs/animation-specs/technique_leap.md 第 9 节）。
-NON_STANDING_IDS = {"meditate", "jump", "technique_leap", "qinggong_wall_kick", "qinggong_wall_climb", "climb", "swim", "ride", "sleep", "elytra"}
+# 二段跳整段在空中；失速下沉是脚下一空往水里沉（0.1.2 轻功，docs/animation-specs/qinggong_air_step.md、qinggong_water_sink.md）。
+NON_STANDING_IDS = {"meditate", "jump", "technique_leap", "qinggong_wall_kick", "qinggong_wall_climb", "qinggong_air_step", "qinggong_water_sink", "qinggong_wall_run_right", "qinggong_wall_run_left", "qinggong_wall_climb_fast", "qinggong_glide_open", "qinggong_glide", "climb", "swim", "ride", "sleep", "elytra"}
 # 站立循环：静止潜行双脚全程锁定，循环动作也要检查脚底、滑动与重心。
 # 村民骨架版剪辑以这个后缀结尾，只在 --robed 给的几何上量（docs/animation-specs/PROGRESS-npc-poses.md 第 2 节）。
 ROBED_SUFFIX = "_robed"
@@ -204,14 +206,17 @@ STANDING_LOOP_IDS = ({"sneak", "stance_idle", "undead_moon_bow_hold", "undead_th
 # 坐地与蹲：凡是最低点贴地的骨都算支撑（臀、袍子、大腿、小腿、撑地的手），重心投影落在这些接地点的
 # 包围盒加支撑余量内；坐着的帧不查脚滑，改查臀在着地期间不滑。
 # 算命人生火是单膝跪地（右膝、小腿着地承重），也按触地即支撑查。
-GROUND_SUPPORT_PREFIXES = ("campfire_", "idle_squat", "idle_meiwang_fireside", *MEIWANG_SEATED_GESTURES,
+# 求饶是右膝跪地（膝、小腿着地承重），同算命人生火按触地即支撑查；护物求饶站着，不在这里。
+GROUND_SUPPORT_PREFIXES = ("gesture_react_plead", "campfire_", "idle_squat", "idle_meiwang_fireside", *MEIWANG_SEATED_GESTURES,
                            "idle_seer_divine", *SEER_SEATED_GESTURES, "gesture_seer_kindle",
                            "idle_read_ground", "gesture_spine_tap")
 SEAT_BONES = ("pelvis", "r_thigh", "l_thigh")
 SUPPORT_MARGIN_PX = 2.0
 # 原地循环步态：支撑脚相对 root 匀速后移，使用 walk/run 的循环支撑检查。
 GAIT_IDS = {"walk", "run", "sneak_walk", "stance_walk_forward", "stance_walk_back", "stance_walk_left",
-            "stance_walk_right", "stance_run"}
+            "stance_walk_right", "stance_run",
+            # 水上漂：水面当地面，原地循环碎步（docs/animation-specs/qinggong_water_run.md）。
+            "qinggong_water_run"}
 # 侧滑步的支撑脚沿 X 后移，循环支撑检查改查 X 向速度。
 LATERAL_GAIT_IDS = {"stance_walk_left", "stance_walk_right"}
 # 失衡窗口（索引字段 unbalanced_windows）：验收规则允许闪避类写明失衡，窗口内不查重心投影。
@@ -221,7 +226,8 @@ LATERAL_GAIT_IDS = {"stance_walk_left", "stance_walk_right"}
 # door_breaker_chain.md、door_breaker_finale.md 第 4 节）。行矢各式的射位换步、转身与跪起同样有单脚支撑期
 # （docs/animation-specs/PROGRESS-wayfarer.md C4、C9、C10）。袖手拳背摔转身、回身时右脚离地垫步，各有一段只有左脚着地
 # （docs/animation-specs/villager_shoulder_throw.md 第 3 节）。
-UNBALANCED_WINDOW_PREFIXES = ("dodge_", "xunxi_", "technique_dash_", "gun_pi_tuishao", "gun_sao_zhuankua", "gun_chuo_chouba", "gun_wuhua_suibu", "gun_cheng_chenggao", "gun_wuhua_celun", "gun_wuhua_xuanding", "gun_liao_fenshui", "gun_xuan_dutou", "gun_tui_dengbu", "gun_bo_lizhu", "gun_chu_chenxi", "gun_pi_fengpai", "gun_chuo_tuibu", "gun_chuo_dianxi", "gun_liao_dianjian", "gun_chuo_daoba", "quanjiao_zhua_banzhua", "quanjiao_zhua_guadi", "quanjiao_dian_chuxiu", "quanjiao_zhua_fumian", "quanjiao_zhua_yangshou", "quanjiao_zhua_hekou", "quanjiao_zhua_raowan", "quanjiao_baiquan_luannao", "quanjiao_zhua_chenjian", "quanjiao_zhua_ningwan", "quanjiao_zhua_jiuling", "quanjiao_dian_ningzhi", "quanjiao_dian_tanzhi", "quanjiao_tuizhang_fubing", "quanjiao_dian_xunbi", "quanjiao_dian_ningqi", "quanjiao_dian_shanbei", "quanjiao_dian_kouding", "quanjiao_dian_dianjian", "quanjiao_dian_chuoxi", "quanjiao_dian_shuanglian", "quanjiao_dian_jiebei", "quanjiao_dian_yuesuo", "quanjiao_tuizhang_tiexiong", "quanjiao_tuizhang_shuangan", "quanjiao_pizhang_pailei", "quanjiao_tuizhang_fanan", "quanjiao_tuizhang_hezhang", "quanjiao_baiquan_sanzhuang", "dao_houliao_dicao", "dao_pumo_fanmo", "dao_puliao_tiaohou", "quanjiao_dian_zuanye", "quanjiao_zhiquan_daofu", "quanjiao_zhiquan_chonghe", "quanjiao_baiquan_hengbai", "dao_pumo_beipai", "dao_xiepi_yaza", "dao_tiedi_huansao", "dao_cebai_jiehou", "dao_puliao_kangzhuang", "dao_dinghuan", "changbing_chuo_dianxi", "changbing_tiao_shudun", "changbing_chuo_suohou", "changbing_huishen_chema", "changbing_sao_tiedi", "changbing_lun", "changbing_chuo_huagan", "changbing_chuo_tabu", "changbing_chuo_huidian", "door_breaker_cleave", "door_breaker_ram", "door_breaker_hook",
+# 挨打反应（惊慌撤步、拔兵器撤步、空手上步）是挨打后的踉跄，迈步那一段单脚撑、重心往迈出的脚上倒（docs/animation-specs/PROGRESS-npc-react.md）。
+UNBALANCED_WINDOW_PREFIXES = ("gesture_react_", "dodge_", "xunxi_", "technique_dash_", "gun_pi_tuishao", "gun_sao_zhuankua", "gun_chuo_chouba", "gun_wuhua_suibu", "gun_cheng_chenggao", "gun_wuhua_celun", "gun_wuhua_xuanding", "gun_liao_fenshui", "gun_xuan_dutou", "gun_tui_dengbu", "gun_bo_lizhu", "gun_chu_chenxi", "gun_pi_fengpai", "gun_chuo_tuibu", "gun_chuo_dianxi", "gun_liao_dianjian", "gun_chuo_daoba", "quanjiao_zhua_banzhua", "quanjiao_zhua_guadi", "quanjiao_dian_chuxiu", "quanjiao_zhua_fumian", "quanjiao_zhua_yangshou", "quanjiao_zhua_hekou", "quanjiao_zhua_raowan", "quanjiao_baiquan_luannao", "quanjiao_zhua_chenjian", "quanjiao_zhua_ningwan", "quanjiao_zhua_jiuling", "quanjiao_dian_ningzhi", "quanjiao_dian_tanzhi", "quanjiao_tuizhang_fubing", "quanjiao_dian_xunbi", "quanjiao_dian_ningqi", "quanjiao_dian_shanbei", "quanjiao_dian_kouding", "quanjiao_dian_dianjian", "quanjiao_dian_chuoxi", "quanjiao_dian_shuanglian", "quanjiao_dian_jiebei", "quanjiao_dian_yuesuo", "quanjiao_tuizhang_tiexiong", "quanjiao_tuizhang_shuangan", "quanjiao_pizhang_pailei", "quanjiao_tuizhang_fanan", "quanjiao_tuizhang_hezhang", "quanjiao_baiquan_sanzhuang", "dao_houliao_dicao", "dao_pumo_fanmo", "dao_puliao_tiaohou", "quanjiao_dian_zuanye", "quanjiao_zhiquan_daofu", "quanjiao_zhiquan_chonghe", "quanjiao_baiquan_hengbai", "dao_pumo_beipai", "dao_xiepi_yaza", "dao_tiedi_huansao", "dao_cebai_jiehou", "dao_puliao_kangzhuang", "dao_dinghuan", "changbing_chuo_dianxi", "changbing_tiao_shudun", "changbing_chuo_suohou", "changbing_huishen_chema", "changbing_sao_tiedi", "changbing_lun", "changbing_chuo_huagan", "changbing_chuo_tabu", "changbing_chuo_huidian", "door_breaker_cleave", "door_breaker_ram", "door_breaker_hook",
                               "door_breaker_sweep", "door_breaker_close", "door_breaker_chain", "door_breaker_finale",
                               "peddler_", "wayfarer_", "quanjiao_", "evoker_earth_legs", "evoker_water_return", "wj_", "chui_", "dao_",
                               "villager_shoulder_throw", "yunxi_wind_thrust", "changbing_", "yunxi_twin_pearls", "yunxi_shadow_return", "taiji_")

@@ -566,6 +566,10 @@ class AnimationSetContractTest {
                 "gesture_meiwang_wipe_hands", "gesture_meiwang_temple_tap", "gesture_meiwang_shrug",
                 "gesture_meiwang_gourd_wave", "gesture_meiwang_gourd_give", "gesture_meiwang_size_up", "gesture_meiwang_slink",
                 "qinggong_wall_climb", "qinggong_wall_kick",
+                // 0.1.2 真炁轻功：踏空二段跳、水上漂、失速下沉；飞檐走壁左右、快速爬墙、滑翔展身/滑/落地。
+                "qinggong_air_step", "qinggong_water_run", "qinggong_water_sink",
+                "qinggong_wall_run_right", "qinggong_wall_run_left", "qinggong_wall_climb_fast",
+                "qinggong_glide_open", "qinggong_glide", "qinggong_glide_land",
                 "restraint_hands_bound", "restraint_hands_bound_robed",
                 "restraint_struggle_hands", "restraint_struggle_hands_robed",
                 "restraint_tethered", "restraint_tethered_robed",
@@ -589,6 +593,9 @@ class AnimationSetContractTest {
                 "gesture_whisper_dread_tell_robed", "gesture_whisper_dread_hear_robed",
                 "gesture_whisper_peek_robed", "gesture_whisper_peek_tell_robed",
                 "gesture_whisper_part_calm_robed", "gesture_whisper_part_hurry_robed",
+                // 剧情 NPC 和路人挨打的反应（0.1.2 G 线）：惊慌、求饶、求饶起身、护物求饶、拔兵器、空手还手，玩家版和 _robed。
+                "gesture_react_panic", "gesture_react_plead", "gesture_react_guard_plead", "gesture_react_draw", "gesture_react_draw_bare", "gesture_react_plead_rise",
+                "gesture_react_panic_robed", "gesture_react_plead_robed", "gesture_react_guard_plead_robed", "gesture_react_draw_robed", "gesture_react_draw_bare_robed", "gesture_react_plead_rise_robed",
                 "draw_sword_case", "draw_bow", "draw_crossbow",
                 "draw_tool_roll", "draw_food_pouch", "draw_medicine_case",
                 "gesture_fei_tingchao_scroll",

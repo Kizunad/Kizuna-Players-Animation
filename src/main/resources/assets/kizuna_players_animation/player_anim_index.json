@@ -26719,6 +26719,152 @@
       "fpv": false
     },
     {
+      "id": "qinggong_air_step",
+      "file": "animations/qinggong_air_step.animation.json",
+      "mask": "full",
+      "priority": 18,
+      "blend_in": 0.05,
+      "blend_out": 0.15,
+      "hand": "none",
+      "fpv": false,
+      "phases": [
+        {
+          "id": "step",
+          "start": 0.11,
+          "end": 0.37,
+          "chain": [
+            "waist",
+            "chest",
+            "r_upper_arm",
+            "r_forearm",
+            "r_hand"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "qinggong_water_run",
+      "file": "animations/qinggong_water_run.animation.json",
+      "mask": "full",
+      "priority": 4,
+      "blend_in": 0.12,
+      "blend_out": 0.12,
+      "hand": "none",
+      "fpv": false
+    },
+    {
+      "id": "qinggong_water_sink",
+      "file": "animations/qinggong_water_sink.animation.json",
+      "mask": "full",
+      "priority": 18,
+      "blend_in": 0.06,
+      "blend_out": 0.2,
+      "hand": "none",
+      "fpv": false,
+      "phases": [
+        {
+          "id": "fling",
+          "start": 0.08,
+          "end": 0.31,
+          "chain": [
+            "waist",
+            "chest",
+            "r_upper_arm",
+            "r_forearm",
+            "r_hand"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "qinggong_wall_run_right",
+      "file": "animations/qinggong_wall_run_right.animation.json",
+      "mask": "full",
+      "priority": 4,
+      "blend_in": 0.12,
+      "blend_out": 0.12,
+      "hand": "none",
+      "fpv": false
+    },
+    {
+      "id": "qinggong_wall_run_left",
+      "file": "animations/qinggong_wall_run_left.animation.json",
+      "mask": "full",
+      "priority": 4,
+      "blend_in": 0.12,
+      "blend_out": 0.12,
+      "hand": "none",
+      "fpv": false
+    },
+    {
+      "id": "qinggong_wall_climb_fast",
+      "file": "animations/qinggong_wall_climb_fast.animation.json",
+      "mask": "full",
+      "priority": 4,
+      "blend_in": 0.1,
+      "blend_out": 0.12,
+      "hand": "none",
+      "fpv": false
+    },
+    {
+      "id": "qinggong_glide_open",
+      "file": "animations/qinggong_glide_open.animation.json",
+      "mask": "full",
+      "priority": 18,
+      "blend_in": 0.06,
+      "blend_out": 0.1,
+      "hand": "none",
+      "fpv": false,
+      "phases": [
+        {
+          "id": "spread",
+          "start": 0.14,
+          "end": 0.34,
+          "chain": [
+            "waist",
+            "chest",
+            "r_upper_arm",
+            "r_forearm",
+            "r_hand"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "qinggong_glide",
+      "file": "animations/qinggong_glide.animation.json",
+      "mask": "full",
+      "priority": 4,
+      "blend_in": 0.1,
+      "blend_out": 0.12,
+      "hand": "none",
+      "fpv": false
+    },
+    {
+      "id": "qinggong_glide_land",
+      "file": "animations/qinggong_glide_land.animation.json",
+      "mask": "full",
+      "priority": 18,
+      "blend_in": 0.06,
+      "blend_out": 0.2,
+      "hand": "none",
+      "fpv": false,
+      "phases": [
+        {
+          "id": "absorb",
+          "start": 0.2,
+          "end": 0.45,
+          "chain": [
+            "waist",
+            "chest",
+            "r_upper_arm",
+            "r_forearm",
+            "r_hand"
+          ]
+        }
+      ]
+    },
+    {
       "id": "restraint_hands_bound",
       "file": "animations/restraint_hands_bound.animation.json",
       "mask": "upper",
@@ -35459,6 +35605,454 @@
             "l_hand"
           ]
         }
+      ]
+    },
+    {
+      "id": "gesture_react_panic",
+      "file": "animations/gesture_react_panic.animation.json",
+      "mask": "full",
+      "priority": 10,
+      "blend_in": 0.06,
+      "blend_out": 0.15,
+      "hand": "main",
+      "fpv": false,
+      "phases": [
+        {
+          "id": "body",
+          "start": 0.3,
+          "end": 0.7,
+          "chain": [
+            "pelvis",
+            "waist",
+            "chest"
+          ]
+        },
+        {
+          "id": "arm",
+          "start": 0.0,
+          "end": 0.28,
+          "chain": [
+            "r_upper_arm",
+            "r_forearm",
+            "r_hand"
+          ]
+        }
+      ],
+      "unbalanced_windows": [
+        [
+          0.22,
+          0.54
+        ]
+      ]
+    },
+    {
+      "id": "gesture_react_plead",
+      "file": "animations/gesture_react_plead.animation.json",
+      "mask": "full",
+      "priority": 10,
+      "blend_in": 0.1,
+      "blend_out": 0.2,
+      "hand": "main",
+      "fpv": false,
+      "phases": [
+        {
+          "id": "body",
+          "start": 0.0,
+          "end": 1.65,
+          "chain": [
+            "pelvis",
+            "waist",
+            "chest"
+          ]
+        },
+        {
+          "id": "arm",
+          "start": 0.2,
+          "end": 0.7,
+          "chain": [
+            "r_upper_arm",
+            "r_forearm",
+            "r_hand"
+          ]
+        }
+      ],
+      "loop_region": [
+        1.25,
+        1.65
+      ]
+    },
+    {
+      "id": "gesture_react_plead_rise",
+      "file": "animations/gesture_react_plead_rise.animation.json",
+      "mask": "full",
+      "priority": 10,
+      "blend_in": 0.12,
+      "blend_out": 0.15,
+      "hand": "main",
+      "fpv": false,
+      "phases": [
+        {
+          "id": "body",
+          "start": 0.3,
+          "end": 0.7,
+          "chain": [
+            "pelvis",
+            "waist",
+            "chest"
+          ]
+        },
+        {
+          "id": "arm",
+          "start": 0.0,
+          "end": 0.3,
+          "chain": [
+            "r_upper_arm",
+            "r_forearm",
+            "r_hand"
+          ]
+        }
+      ],
+      "unbalanced_windows": [
+        [
+          0.14,
+          0.64
+        ]
+      ]
+    },
+    {
+      "id": "gesture_react_guard_plead",
+      "file": "animations/gesture_react_guard_plead.animation.json",
+      "mask": "full",
+      "priority": 10,
+      "blend_in": 0.1,
+      "blend_out": 0.2,
+      "hand": "main",
+      "fpv": false,
+      "phases": [
+        {
+          "id": "body",
+          "start": 0.0,
+          "end": 1.65,
+          "chain": [
+            "pelvis",
+            "waist",
+            "chest"
+          ]
+        },
+        {
+          "id": "arm",
+          "start": 0.7,
+          "end": 1.1,
+          "chain": [
+            "r_upper_arm",
+            "r_forearm",
+            "r_hand"
+          ]
+        }
+      ],
+      "loop_region": [
+        1.25,
+        1.65
+      ]
+    },
+    {
+      "id": "gesture_react_draw",
+      "file": "animations/gesture_react_draw.animation.json",
+      "mask": "full",
+      "priority": 10,
+      "blend_in": 0.06,
+      "blend_out": 0.15,
+      "hand": "main",
+      "fpv": false,
+      "phases": [
+        {
+          "id": "body",
+          "start": 0.0,
+          "end": 0.7,
+          "chain": [
+            "pelvis",
+            "waist",
+            "chest"
+          ]
+        },
+        {
+          "id": "arm",
+          "start": 0.3,
+          "end": 0.52,
+          "chain": [
+            "r_upper_arm",
+            "r_forearm",
+            "r_hand"
+          ]
+        }
+      ],
+      "unbalanced_windows": [
+        [
+          0.02,
+          0.28
+        ]
+      ]
+    },
+    {
+      "id": "gesture_react_draw_bare",
+      "file": "animations/gesture_react_draw_bare.animation.json",
+      "mask": "full",
+      "priority": 10,
+      "blend_in": 0.06,
+      "blend_out": 0.15,
+      "hand": "main",
+      "fpv": false,
+      "phases": [
+        {
+          "id": "body",
+          "start": 0.0,
+          "end": 0.9,
+          "chain": [
+            "pelvis",
+            "waist",
+            "chest"
+          ]
+        },
+        {
+          "id": "arm",
+          "start": 0.62,
+          "end": 0.9,
+          "chain": [
+            "r_upper_arm",
+            "r_forearm",
+            "r_hand"
+          ]
+        }
+      ],
+      "unbalanced_windows": [
+        [
+          0.02,
+          0.3
+        ]
+      ]
+    },
+    {
+      "id": "gesture_react_panic_robed",
+      "file": "animations/gesture_react_panic_robed.animation.json",
+      "mask": "full",
+      "priority": 10,
+      "blend_in": 0.06,
+      "blend_out": 0.15,
+      "hand": "main",
+      "fpv": false,
+      "phases": [
+        {
+          "id": "body",
+          "start": 0.3,
+          "end": 0.7,
+          "chain": [
+            "pelvis",
+            "waist",
+            "chest"
+          ]
+        },
+        {
+          "id": "arm",
+          "start": 0.0,
+          "end": 0.28,
+          "chain": [
+            "r_upper_arm",
+            "r_forearm",
+            "r_hand"
+          ]
+        }
+      ],
+      "unbalanced_windows": [
+        [
+          0.22,
+          0.54
+        ]
+      ]
+    },
+    {
+      "id": "gesture_react_plead_robed",
+      "file": "animations/gesture_react_plead_robed.animation.json",
+      "mask": "full",
+      "priority": 10,
+      "blend_in": 0.1,
+      "blend_out": 0.2,
+      "hand": "main",
+      "fpv": false,
+      "phases": [
+        {
+          "id": "body",
+          "start": 0.0,
+          "end": 1.65,
+          "chain": [
+            "pelvis",
+            "waist",
+            "chest"
+          ]
+        },
+        {
+          "id": "arm",
+          "start": 0.2,
+          "end": 0.7,
+          "chain": [
+            "r_upper_arm",
+            "r_forearm",
+            "r_hand"
+          ]
+        }
+      ],
+      "loop_region": [
+        1.25,
+        1.65
+      ]
+    },
+    {
+      "id": "gesture_react_plead_rise_robed",
+      "file": "animations/gesture_react_plead_rise_robed.animation.json",
+      "mask": "full",
+      "priority": 10,
+      "blend_in": 0.12,
+      "blend_out": 0.15,
+      "hand": "main",
+      "fpv": false,
+      "phases": [
+        {
+          "id": "body",
+          "start": 0.3,
+          "end": 0.7,
+          "chain": [
+            "pelvis",
+            "waist",
+            "chest"
+          ]
+        },
+        {
+          "id": "arm",
+          "start": 0.0,
+          "end": 0.3,
+          "chain": [
+            "r_upper_arm",
+            "r_forearm",
+            "r_hand"
+          ]
+        }
+      ],
+      "unbalanced_windows": [
+        [
+          0.14,
+          0.64
+        ]
+      ]
+    },
+    {
+      "id": "gesture_react_guard_plead_robed",
+      "file": "animations/gesture_react_guard_plead_robed.animation.json",
+      "mask": "full",
+      "priority": 10,
+      "blend_in": 0.1,
+      "blend_out": 0.2,
+      "hand": "main",
+      "fpv": false,
+      "phases": [
+        {
+          "id": "body",
+          "start": 0.0,
+          "end": 1.65,
+          "chain": [
+            "pelvis",
+            "waist",
+            "chest"
+          ]
+        },
+        {
+          "id": "arm",
+          "start": 0.7,
+          "end": 1.1,
+          "chain": [
+            "r_upper_arm",
+            "r_forearm",
+            "r_hand"
+          ]
+        }
+      ],
+      "loop_region": [
+        1.25,
+        1.65
+      ]
+    },
+    {
+      "id": "gesture_react_draw_robed",
+      "file": "animations/gesture_react_draw_robed.animation.json",
+      "mask": "full",
+      "priority": 10,
+      "blend_in": 0.06,
+      "blend_out": 0.15,
+      "hand": "main",
+      "fpv": false,
+      "phases": [
+        {
+          "id": "body",
+          "start": 0.0,
+          "end": 0.7,
+          "chain": [
+            "pelvis",
+            "waist",
+            "chest"
+          ]
+        },
+        {
+          "id": "arm",
+          "start": 0.3,
+          "end": 0.52,
+          "chain": [
+            "r_upper_arm",
+            "r_forearm",
+            "r_hand"
+          ]
+        }
+      ],
+      "unbalanced_windows": [
+        [
+          0.02,
+          0.28
+        ]
+      ]
+    },
+    {
+      "id": "gesture_react_draw_bare_robed",
+      "file": "animations/gesture_react_draw_bare_robed.animation.json",
+      "mask": "full",
+      "priority": 10,
+      "blend_in": 0.06,
+      "blend_out": 0.15,
+      "hand": "main",
+      "fpv": false,
+      "phases": [
+        {
+          "id": "body",
+          "start": 0.0,
+          "end": 0.9,
+          "chain": [
+            "pelvis",
+            "waist",
+            "chest"
+          ]
+        },
+        {
+          "id": "arm",
+          "start": 0.62,
+          "end": 0.9,
+          "chain": [
+            "r_upper_arm",
+            "r_forearm",
+            "r_hand"
+          ]
+        }
+      ],
+      "unbalanced_windows": [
+        [
+          0.02,
+          0.3
+        ]
       ]
     }
   ]

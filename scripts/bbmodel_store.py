@@ -38,6 +38,8 @@ GROUPS: tuple[tuple[str, tuple[str, ...]], ...] = (
     # 陈恪（守墓人线的剑客）的专属手势和抱剑等人；要排在 npc_poses 前面，不然 idle_chenke_ 归到那一组。
     ("chenke", ("idle_chenke_", "gesture_chenke_")),
     # 昧妄（贡献者 NPC）的专属手势跟他的火边坐放一起；只认自己的前缀，别抢 npc_gestures 的。
+    # 剧情 NPC 和路人挨打的反应（惊慌、求饶、护物求饶、拔兵器、空手还手；0.1.2 G 线）。
+    ("npc_react", ("gesture_react_",)),
     ("npc_poses", ("campfire_", "idle_", "gesture_meiwang_", "gesture_seer_",
                    # 子夜鬼市四个摊主的手势，跟各自的活计放一起。
                    "gesture_sleeve_pinch", "gesture_spine_tap", "gesture_sigh_count", "gesture_condition")),
