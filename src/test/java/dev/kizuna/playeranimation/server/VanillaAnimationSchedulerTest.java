@@ -169,6 +169,34 @@ class VanillaAnimationSchedulerTest {
     }
 
     @Test
+    void climbPhaseStaysInRangeWhenCoordinatesAreNotFinite() {
+        // 原版会先踢掉坐标非有限的玩家；这里兜底：那一 tick 相位不动，回到有限坐标后照常累计，始终在 [0,1]。
+        var state = new VanillaAnimationScheduler.ClimbState();
+        assertEquals(0, state.progress(Double.NaN), 0.0001f);
+        assertEquals(0, state.progress(64.0), 0.0001f);
+        assertEquals(0.25f, state.progress(64.25), 0.0001f);
+        assertEquals(0.25f, state.progress(Double.POSITIVE_INFINITY), 0.0001f);
+        assertEquals(0.25f, state.progress(Double.NaN), 0.0001f);
+        assertEquals(0.50f, state.progress(64.50), 0.0001f);
+        // 双精度小数部分 0.99999999 转单精度会舍入成 1，仍在范围内。
+        var near = new VanillaAnimationScheduler.ClimbState();
+        near.progress(0);
+        float top = near.progress(0.99999999);
+        assertTrue(top >= 0 && top <= 1, "进度 " + top);
+    }
+
+    @Test
+    void swimStrokeStaysInRangeWhenCoordinatesAreNotFinite() {
+        var state = new VanillaAnimationScheduler.SwimState();
+        assertEquals(0, state.progress(new Vec3(Double.NaN, 0, 0)), 0.0001f);
+        assertEquals(0, state.progress(new Vec3(0, 0, 0)), 0.0001f);
+        assertEquals(1 / 26f, state.progress(new Vec3(0.3, 0, 0)), 0.0001f);
+        assertEquals(1 / 26f, state.progress(new Vec3(Double.POSITIVE_INFINITY, 0, 0)), 0.0001f);
+        assertEquals(1 / 26f, state.progress(new Vec3(0, Double.NaN, 0)), 0.0001f);
+        assertEquals(2 / 26f, state.progress(new Vec3(0.6, 0, 0)), 0.0001f);
+    }
+
+    @Test
     void jumpOnlyStartsAndStopsAtGroundEdges() {
         var state = new VanillaAnimationScheduler.JumpState();
         assertNull(state.progress(true, true, 0, 0));

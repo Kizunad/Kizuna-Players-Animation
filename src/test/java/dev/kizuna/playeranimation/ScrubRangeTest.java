@@ -45,7 +45,7 @@ final class ScrubRangeTest {
             assertEquals(List.of("range=" + progress), seen);
             assertEquals(100 * expected, angle(player, 1), EPSILON);
         } finally {
-            AnimationPlayer.outOfRangeProgress(AnimationPlayer.REJECT_OUT_OF_RANGE);
+            AnimationPlayer.outOfRangeProgress(AnimationPlayer.DEFAULT_OUT_OF_RANGE);
         }
     }
 
@@ -60,7 +60,7 @@ final class ScrubRangeTest {
                 player.scrub(entry(), progress, progress, false /* leftHanded */);
             }
         } finally {
-            AnimationPlayer.outOfRangeProgress(AnimationPlayer.REJECT_OUT_OF_RANGE);
+            AnimationPlayer.outOfRangeProgress(AnimationPlayer.DEFAULT_OUT_OF_RANGE);
         }
     }
 

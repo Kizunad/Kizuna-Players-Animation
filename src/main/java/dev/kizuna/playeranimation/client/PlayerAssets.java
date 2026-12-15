@@ -36,6 +36,8 @@ public final class PlayerAssets implements ResourceManagerReloadListener {
         // 热重载原子替换资源；失败时清空旧播放，避免跨版本骨架数据混用。
         PlayerAnimationClient.PLAYBACK.clear();
         ArmorMesh.clearCache();
+        // 网格和骨架要重建了，提交段出过错而黏在原版上的实体重新试一次 PA。
+        RenderGuard.releaseStuck();
         classic = null;
         slim = null;
         animations = Map.of();

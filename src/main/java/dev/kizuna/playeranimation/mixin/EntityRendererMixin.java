@@ -28,9 +28,14 @@ public abstract class EntityRendererMixin {
     private void kpa$extract(Entity entity, float delta, CallbackInfoReturnable<EntityRenderState> callback) {
         // 在 RETURN 取样，子类 extract（人形持物、蹲伏等）都已写入状态。
         EntityRenderState state = callback.getReturnValue();
+        // 提交段出过错的实体黏在原版上，整只按原版画，不在 PA 和原版之间来回跳（见 RenderGuard）。
+        if (RenderGuard.stuckToVanilla(entity.getId())) {
+            return;
+        }
         // 总兜底：取样抛出时正式包里这个实体这一帧不挂帧数据，提交阶段全走原版。
         EntityFrame frame = RenderGuard.sample("extract", entity.getId(), () -> kpa$frame(entity, state, delta), null);
         if (frame != null) {
+            frame.entityId(entity.getId());
             state.setData(EntityFrame.KEY, frame);
         }
     }

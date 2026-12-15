@@ -269,11 +269,19 @@ public final class PlayerMeshRenderer {
         return base.visible && part(model, bone, true).visible;
     }
 
+    /** 每个顶点在暂存里占的格数：位置 3、法线 3、UV 2。 */
+    private static final int STRIDE = 8;
+    private static final ThreadLocal<float[]> STAGED = ThreadLocal.withInitial(() -> new float[STRIDE * 1024]);
+
     public static void draw(Frame frame, List<SkinnedMesh.Surface> surfaces, PoseStack.Pose entry,
                             VertexConsumer buffer, int light, int overlay, int color,
                             Predicate<SkinnedMesh.Surface> visible) {
         Vector3f position = new Vector3f();
         Vector3f normal = new Vector3f();
+        // 先把这一层的蒙皮顶点全部算进暂存，再整批写入缓冲：算的途中出错（渲染兜底接住）时缓冲里没有半截的面，
+        // 原版几何接着写进同一个缓冲也不会错位。
+        float[] staged = STAGED.get();
+        int count = 0;
         // 皮肤和盔甲复用同一帧骨骼与顶点提交路径，各自保留原始 UV。
         for (SkinnedMesh.Surface surface : surfaces) {
             if (!visible.test(surface)) {
@@ -287,10 +295,27 @@ public final class PlayerMeshRenderer {
                 entry.pose().transformPosition(position);
                 normal.y = -normal.y;
                 entry.normal().transform(normal);
-                // 完整顶点交给原包装器；纹饰的单属性调用返回底层缓冲，链式调用会丢失图集 UV 转换。
-                buffer.addVertex(position.x, position.y, position.z, color, vertex.u(), vertex.v(), overlay, light,
-                        normal.x, normal.y, normal.z);
+                int at = count * STRIDE;
+                if (at + STRIDE > staged.length) {
+                    staged = java.util.Arrays.copyOf(staged, staged.length * 2);
+                    STAGED.set(staged);
+                }
+                staged[at] = position.x;
+                staged[at + 1] = position.y;
+                staged[at + 2] = position.z;
+                staged[at + 3] = normal.x;
+                staged[at + 4] = normal.y;
+                staged[at + 5] = normal.z;
+                staged[at + 6] = vertex.u();
+                staged[at + 7] = vertex.v();
+                count++;
             }
+        }
+        for (int index = 0; index < count; index++) {
+            int at = index * STRIDE;
+            // 完整顶点交给原包装器；纹饰的单属性调用返回底层缓冲，链式调用会丢失图集 UV 转换。
+            buffer.addVertex(staged[at], staged[at + 1], staged[at + 2], color, staged[at + 6], staged[at + 7],
+                    overlay, light, staged[at + 3], staged[at + 4], staged[at + 5]);
         }
     }
 

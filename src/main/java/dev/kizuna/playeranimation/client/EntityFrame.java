@@ -69,6 +69,8 @@ public final class EntityFrame {
     private final Map<Submitted, Layer> submits = new HashMap<>();
     /** 本帧要画的挥击风痕，取帧时由 {@link SwingTrails} 给出。 */
     private List<SwingTrails.Ribbon> trails = List.of();
+    /** 帧所属实体，提交段兜底按它记「已警告」和「黏在原版上」。 */
+    private int entityId = -1;
 
     private EntityFrame(PlayerMeshRenderer.Frame pose, PlayerParts player, MobParts mob) {
         this.pose = pose;
@@ -93,6 +95,8 @@ public final class EntityFrame {
     }
 
     public PlayerMeshRenderer.Frame pose() { return pose; }
+    public int entityId() { return entityId; }
+    public void entityId(int id) { entityId = id; }
     public List<SwingTrails.Ribbon> trails() { return trails; }
     public void trails(List<SwingTrails.Ribbon> ribbons) { trails = ribbons; }
 

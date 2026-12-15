@@ -23,6 +23,7 @@ final class RenderGuardClientTest {
     @AfterEach
     void restore() {
         RenderGuard.faultForTest(null);
+        RenderGuard.submitFaultForTest(null);
         RenderGuard.strictOverride(null);
         RenderGuard.resetForTest();
     }
@@ -93,5 +94,53 @@ final class RenderGuardClientTest {
         assertTrue(RenderGuardProbe.VISIBLE.getOrDefault("fallback", 0d) > MIN_VISIBLE, "兜底后玩家从画面上消失了");
         assertTrue(RenderGuardProbe.fellBack, "实拍时没有走兜底");
         assertEquals(1, RenderGuardProbe.warnedKinds, "实拍期间连续出错应只警告一类");
+    }
+
+    @Test
+    void submitStageFailureSticksToVanillaWithoutFlicker() {
+        // RenderGuardProbe 第二段：提交段出一次错后，玩家整只按原版画，不在 PA 和原版之间来回跳。
+        System.out.println("[render-guard-probe] 提交段：黏住用了 " + RenderGuardProbe.stuckAfterTicks
+                + " tick，之后挂回 PA 帧 " + RenderGuardProbe.attachedWhileStuck + " 次，警告类数 "
+                + RenderGuardProbe.submitWarnedKinds + "，放开后恢复 " + RenderGuardProbe.recovered);
+        assertTrue(RenderGuardProbe.stuckAfterTicks >= 0, "提交段故障没有让玩家退回原版");
+        assertEquals(0, RenderGuardProbe.attachedWhileStuck, "退回原版后又挂回了 PA 帧（会闪）");
+        assertEquals(1, RenderGuardProbe.submitWarnedKinds, "提交段连续出错应只警告一类");
+        assertTrue(RenderGuardProbe.recovered, "资源重载放开后应恢复 PA");
+        assertTrue(RenderGuardProbe.VISIBLE.getOrDefault("submit-fallback", 0d) > MIN_VISIBLE,
+                "提交段兜底后玩家从画面上消失了");
+        assertTrue(RenderGuardProbe.VISIBLE.getOrDefault("submit-fallback-later", 0d) > MIN_VISIBLE,
+                "提交段兜底一秒后玩家从画面上消失了");
+    }
+
+    @Test
+    void submitFrameStaysStrictInDevelopment() {
+        RenderGuard.strictOverride(true);
+        RenderGuard.submitFaultForTest(() -> new IllegalStateException("测试注入的提交段故障"));
+        PoseStack stack = new PoseStack();
+        assertThrows(IllegalStateException.class, () -> RenderGuard.submitFrame("test", -1, stack, () -> true));
+        assertFalse(RenderGuard.stuckToVanilla(-1), "开发环境抛出，不黏住");
+    }
+
+    @Test
+    void mobSubmitStageFailuresStickToVanillaWithoutFlicker() {
+        // MobRenderGuardProbe：四只生物各在自己的提交入口出一次错，各自黏在原版上、不闪、仍在画面上。
+        System.out.println("[render-guard-probe] 生物：挂帧 " + MobRenderGuardProbe.ATTACHED_BEFORE
+                + "，黏住用时 " + MobRenderGuardProbe.STUCK_AFTER + "，之后挂回 PA " + MobRenderGuardProbe.ATTACHED_WHILE_STUCK
+                + "，打到 " + MobRenderGuardProbe.faulted + "，警告类数 " + MobRenderGuardProbe.warnedKinds
+                + "，画面比例 " + MobRenderGuardProbe.VISIBLE + "，玩家被连累 " + MobRenderGuardProbe.playerStuck);
+        assertTrue(MobRenderGuardProbe.done, "生物兜底实拍没有跑完");
+        for (MobRenderGuardProbe.Target target : MobRenderGuardProbe.TARGETS) {
+            String type = target.type();
+            assertEquals(Boolean.TRUE, MobRenderGuardProbe.ATTACHED_BEFORE.get(type), type + " 注入前没挂 PA 帧，测不到提交段");
+            assertTrue(MobRenderGuardProbe.faulted.contains(target.entry() + "#" + target.id()),
+                    type + " 的 " + target.entry() + " 入口没被打到");
+            assertTrue(MobRenderGuardProbe.STUCK_AFTER.get(type) >= 0, type + " 提交段出错后没有退回原版");
+            assertEquals(0, MobRenderGuardProbe.ATTACHED_WHILE_STUCK.get(type), type + " 退回原版后又挂回了 PA 帧（会闪）");
+            assertTrue(MobRenderGuardProbe.VISIBLE.getOrDefault("mob-" + target.entry() + "-fallback", 0d) > MIN_VISIBLE,
+                    type + " 兜底后生物从画面上消失了");
+        }
+        assertTrue(MobRenderGuardProbe.VISIBLE.getOrDefault("mob-later", 0d) > MIN_VISIBLE, "兜底一秒后生物从画面上消失了");
+        assertFalse(MobRenderGuardProbe.playerStuck, "生物的故障不该连累玩家");
+        assertEquals(1, MobRenderGuardProbe.warnedKinds, "同一类注入故障应只警告一次");
     }
 }

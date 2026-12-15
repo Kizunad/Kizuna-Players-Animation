@@ -6,6 +6,7 @@ import com.llamalad7.mixinextras.sugar.Local;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
 import dev.kizuna.playeranimation.client.EntityFrame;
+import dev.kizuna.playeranimation.client.RenderGuard;
 import net.minecraft.client.model.Model;
 import net.minecraft.client.renderer.feature.ModelFeatureRenderer;
 import org.spongepowered.asm.mixin.Mixin;
@@ -20,8 +21,11 @@ public abstract class ModelFeatureRendererMixin {
                           int color, Operation<Void> original,
                           @Local(argsOnly = true) ModelFeatureRenderer.Submit<?> submit) {
         // 原版刚对这次提交的状态执行过 setupAnim，部件显隐在这里读取才与原版一致。
-        EntityFrame frame = EntityFrame.of(submit.state());
-        if (frame != null && frame.draw(model, submit.renderType(), matrices, vertices, light, overlay, color)) {
+        EntityFrame frame = RenderGuard.liveFrame(submit.state());
+        // 兜底：正式包里蒙皮出错时这一个模型画原版几何；蒙皮顶点先算完再整批写入缓冲，出错时缓冲里没有半截顶点。
+        // 实体从下一帧起整只按原版画（RenderGuard 类说明）。
+        if (frame != null && RenderGuard.submitFrame("draw", frame.entityId(), matrices,
+                () -> frame.draw(model, submit.renderType(), matrices, vertices, light, overlay, color))) {
             return;
         }
         original.call(model, matrices, vertices, light, overlay, color);

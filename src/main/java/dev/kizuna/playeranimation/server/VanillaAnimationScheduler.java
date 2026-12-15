@@ -188,11 +188,15 @@ final class VanillaAnimationScheduler {
         private double blocks;
 
         float progress(double y) {
-            if (!Double.isNaN(previousY)) {
-                blocks += y - previousY;
+            // 非有限坐标那一 tick 不前进也不记作上一次位置，免得累计值被 NaN 永久污染。
+            if (Double.isFinite(y)) {
+                if (!Double.isNaN(previousY)) {
+                    blocks += y - previousY;
+                }
+                previousY = y;
             }
-            previousY = y;
-            return (float) (blocks - Math.floor(blocks));
+            // 坐标非有限时 x − floor(x) 是 NaN；双精度取小数再转单精度也可能舍入到 1。和别的进度一样过 clampProgress。
+            return clampProgress((float) (blocks - Math.floor(blocks)));
         }
     }
 
@@ -205,12 +209,16 @@ final class VanillaAnimationScheduler {
         private double phase;
 
         float progress(Vec3 position) {
-            if (previous != null) {
-                double limbSpeed = Math.min(position.distanceTo(previous) * SWIM_LIMB_SCALE, 1.0);
-                phase += limbSpeed / SWIM_STROKE_LIMB_UNITS;
+            // 同攀爬：非有限坐标那一 tick 不前进、不记位置。
+            if (Double.isFinite(position.x) && Double.isFinite(position.y) && Double.isFinite(position.z)) {
+                if (previous != null) {
+                    double limbSpeed = Math.min(position.distanceTo(previous) * SWIM_LIMB_SCALE, 1.0);
+                    phase += limbSpeed / SWIM_STROKE_LIMB_UNITS;
+                }
+                previous = position;
             }
-            previous = position;
-            return (float) (phase - Math.floor(phase));
+            // 同攀爬：非有限坐标会把相位变成 NaN，过 clampProgress 当作起点。
+            return clampProgress((float) (phase - Math.floor(phase)));
         }
     }
 

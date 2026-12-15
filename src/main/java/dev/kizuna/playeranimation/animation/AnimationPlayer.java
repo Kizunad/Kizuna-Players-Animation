@@ -10,7 +10,11 @@ import java.util.Comparator;
 import java.util.EnumSet;
 import java.util.List;
 import java.util.Set;
+import java.util.concurrent.atomic.AtomicBoolean;
 import java.util.function.BiConsumer;
+import net.fabricmc.loader.api.FabricLoader;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 public final class AnimationPlayer {
     private static final double SCRUB_RESTART_BLEND_SECONDS = 0.05;
@@ -65,15 +69,71 @@ public final class AnimationPlayer {
         float accept(String animationId, float progress);
     }
 
-    /** 开发和测试里越界直接抛，好当场看到是谁算错了；正式包由客户端入口换成夹住并提示。 */
+    private static final Logger LOG = LoggerFactory.getLogger("kizuna_players_animation");
+    private static final AtomicBoolean WARNED_OUT_OF_RANGE = new AtomicBoolean();
+
+    /** 越界直接抛，崩溃报告里带动作 ID 和收到的值。 */
     public static final OutOfRangeProgress REJECT_OUT_OF_RANGE = (animationId, progress) -> {
         throw new IllegalArgumentException("动画 scrub 进度必须在 [0,1]：" + animationId + " 收到 " + progress);
     };
 
-    private static volatile OutOfRangeProgress outOfRange = REJECT_OUT_OF_RANGE;
+    /**
+     * 默认处理：开发和测试里抛，好当场看到是谁算错了；正式包（客户端和专用服务器一样）夹进 [0,1] 照播，
+     * 只带栈警告一次。不靠各入口自己装，新的入口默认就不会因为越界崩游戏。
+     */
+    public static final OutOfRangeProgress DEFAULT_OUT_OF_RANGE = (animationId, progress) -> {
+        if (strict()) {
+            return REJECT_OUT_OF_RANGE.accept(animationId, progress);
+        }
+        if (WARNED_OUT_OF_RANGE.compareAndSet(false, true)) {
+            LOG.warn("动画 {} 的取样进度 {} 不在 [0,1]，已夹到范围内照常播放；同类情况只提示这一次", animationId, progress,
+                    new IllegalArgumentException("scrub 进度越界"));
+        }
+        return clampProgress(progress);
+    };
+
+    private static volatile OutOfRangeProgress outOfRange = DEFAULT_OUT_OF_RANGE;
+    private static volatile Boolean strictOverride;
+    private static volatile Boolean developmentEnvironment;
 
     public static void outOfRangeProgress(OutOfRangeProgress handler) {
         outOfRange = java.util.Objects.requireNonNull(handler);
+    }
+
+    /**
+     * 开发和测试环境照旧抛、正式包兜住的总开关；客户端渲染兜底 RenderGuard 用的也是这一个。
+     * 没有 Fabric 加载器的纯单测当作开发环境。
+     */
+    public static boolean strict() {
+        Boolean override = strictOverride;
+        if (override != null) {
+            return override;
+        }
+        Boolean development = developmentEnvironment;
+        if (development == null) {
+            development = detectDevelopmentEnvironment();
+            developmentEnvironment = development;
+        }
+        return development;
+    }
+
+    /** 只给测试用：true/false 强制开发或正式行为，null 恢复按运行环境判断；同时重置「已警告」。 */
+    public static void strictOverride(Boolean strict) {
+        strictOverride = strict;
+        WARNED_OUT_OF_RANGE.set(false);
+    }
+
+    /** 只给测试用：正式行为下是否已经警告过越界。 */
+    static boolean outOfRangeWarned() {
+        return WARNED_OUT_OF_RANGE.get();
+    }
+
+    private static boolean detectDevelopmentEnvironment() {
+        try {
+            return FabricLoader.getInstance().isDevelopmentEnvironment();
+        } catch (RuntimeException | LinkageError noLoader) {
+            return true;
+        }
     }
 
     /** 夹进 [0,1]；NaN 当作起点。 */

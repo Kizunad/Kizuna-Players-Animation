@@ -18,6 +18,7 @@ public final class EquipVisibilityClientRunner implements ClientModInitializer {
     private final EatViewProbe eatView = new EatViewProbe();
     private final SpearClickProbe spearClicks = new SpearClickProbe();
     private final RenderGuardProbe renderGuard = new RenderGuardProbe();
+    private final MobRenderGuardProbe mobRenderGuard = new MobRenderGuardProbe();
 
     @Override
     public void onInitializeClient() {
@@ -38,6 +39,10 @@ public final class EquipVisibilityClientRunner implements ClientModInitializer {
             }
             // 总兜底实拍：注入取样故障后玩家仍在画面上。
             if (!renderGuard.tick(client)) {
+                return;
+            }
+            // 生物提交段兜底实拍：覆盖层、发光层、盔甲、图层判断各注入一次故障。
+            if (!mobRenderGuard.tick(client)) {
                 return;
             }
             // 吃喝挡屏要真实逐帧渲染，先取样，再在测试里断言。

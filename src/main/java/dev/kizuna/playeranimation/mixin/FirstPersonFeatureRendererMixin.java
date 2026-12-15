@@ -5,6 +5,7 @@ import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
 import com.mojang.blaze3d.vertex.PoseStack;
 import dev.kizuna.playeranimation.client.EntityFrame;
 import dev.kizuna.playeranimation.client.MobEquipmentRenderer;
+import dev.kizuna.playeranimation.client.RenderGuard;
 import net.minecraft.client.renderer.SubmitNodeCollector;
 import net.minecraft.client.renderer.entity.LivingEntityRenderer;
 import net.minecraft.client.renderer.entity.layers.CustomHeadLayer;
@@ -28,11 +29,13 @@ public abstract class FirstPersonFeatureRendererMixin {
                                     int light, EntityRenderState state, float yRot, float xRot,
                                     Operation<Void> original) {
         // 已由 PA 统一挂点的生物装备层不再走原版入口。
-        EntityFrame frame = EntityFrame.of(state);
-        if (MobEquipmentRenderer.replaces(feature, frame)) {
-            return;
-        }
-        if (kpa$nearCamera(feature, frame)) {
+        EntityFrame frame = RenderGuard.liveFrame(state);
+        // 兜底：判断出错时这一层按原版提交，实体从下一帧起整只按原版画（RenderGuard 类说明）。
+        boolean[] skip = {false};
+        if (frame != null && RenderGuard.submitFrame("layer", frame.entityId(), matrices, () -> {
+            skip[0] = MobEquipmentRenderer.replaces(feature, frame) || kpa$nearCamera(feature, frame);
+            return true;
+        }) && skip[0]) {
             return;
         }
         original.call(feature, matrices, collector, light, state, yRot, xRot);
