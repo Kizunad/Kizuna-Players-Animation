@@ -3,6 +3,7 @@ package dev.kizuna.playeranimation.server;
 import java.util.EnumMap;
 import java.util.Map;
 import org.junit.jupiter.api.Test;
+import dev.kizuna.playeranimation.animation.AnimationPlayer;
 import dev.kizuna.playeranimation.animation.PlayerAnimationAction;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.item.ItemUseAnimation;
@@ -10,6 +11,8 @@ import net.minecraft.world.item.SwingAnimationType;
 import net.minecraft.world.phys.Vec3;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertFalse;
+import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
 import static org.junit.jupiter.api.Assertions.assertNull;
 import static org.junit.jupiter.api.Assertions.assertTrue;
@@ -270,5 +273,21 @@ class VanillaAnimationSchedulerTest {
         assertEquals(51, PlayerAnimationAction.EQUIP_BOOTS.naturalDurationTicks());
         assertEquals(47, PlayerAnimationAction.SPYGLASS.naturalDurationTicks());
         assertEquals(25, PlayerAnimationAction.CROSSBOW_CHARGE.naturalDurationTicks());
+    }
+
+    @Test
+    void unknownScheduledActionThrowsInDevelopmentAndIsSkippedInRelease() {
+        // 覆盖口给了动作目录里没有的剪辑（12-16 轻功快爬崩服）：开发里抛，正式包跳过不播、不崩服务器。
+        try {
+            AnimationPlayer.strictOverride(true);
+            assertThrows(IllegalStateException.class, () -> VanillaAnimationScheduler.playable("not_a_catalog_action"));
+            AnimationPlayer.strictOverride(false);
+            assertFalse(VanillaAnimationScheduler.playable("not_a_catalog_action"));
+            assertFalse(VanillaAnimationScheduler.playable("not_a_catalog_action"));
+            assertTrue(VanillaAnimationScheduler.playable("qinggong_wall_climb_fast"));
+            assertTrue(VanillaAnimationScheduler.playable("climb"));
+        } finally {
+            AnimationPlayer.strictOverride(null);
+        }
     }
 }

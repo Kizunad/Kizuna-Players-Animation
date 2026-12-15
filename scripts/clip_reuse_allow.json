@@ -1,0 +1,57 @@
+{
+  "variant_suffixes": [
+    "_off",
+    "_main",
+    "_robed",
+    "_left",
+    "_right"
+  ],
+  "common_pool": [
+    "walk",
+    "run",
+    "jump",
+    "swim",
+    "climb",
+    "sneak",
+    "sleep",
+    "sit",
+    "eat",
+    "drink",
+    "status_stagger",
+    "golem_stagger"
+  ],
+  "pairs": [
+    {
+      "ids": [
+        "golem_flood",
+        "golem_copper_flood"
+      ],
+      "reason": "铜傀儡按自己骨架比例另出的同一式（同 _robed），docs/animation-specs/golem_copper.md"
+    },
+    {
+      "ids": [
+        "golem_heave",
+        "golem_copper_heave"
+      ],
+      "reason": "同上"
+    },
+    {
+      "ids": [
+        "golem_guard_lower",
+        "golem_copper_guard_lower"
+      ],
+      "reason": "同上；格挡收势属挨打类"
+    }
+  ],
+  "ignore": [
+    "calib_"
+  ],
+  "pending": [
+    {
+      "ids": [
+        "quanjiao_tuizhang"
+      ],
+      "reason": "12-16 查出：推掌是直拳 quanjiao_zhiquan 放慢的拷贝（手还是攥拳），已报 orch 待重做"
+    }
+  ]
+}

@@ -1,5 +1,6 @@
 package dev.kizuna.playeranimation.server;
 
+import dev.kizuna.playeranimation.animation.AnimationPlayer;
 import dev.kizuna.playeranimation.animation.PlayerAnimationAction;
 
 import dev.kizuna.playeranimation.mixin.LivingEntityAccessor;
@@ -21,6 +22,8 @@ import net.minecraft.world.item.ItemUseAnimation;
 import net.minecraft.world.item.SwingAnimationType;
 import net.minecraft.world.item.enchantment.EnchantmentHelper;
 import net.minecraft.world.phys.Vec3;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 /**
  * 把原版实体状态转换成动作 ID 和归一化 scrub 进度。进度每 tick 从实体真实字段计算，
@@ -656,12 +659,34 @@ final class VanillaAnimationScheduler {
     }
 
     private static void syncScrub(ServerPlayer player, String action, float progress, Set<String> desired) {
-        // 尚未交付资源的动作不发请求，避免接收端逐 tick 报 ANIMATION_NOT_FOUND；该状态保留原版姿态。
-        if (!PlayerAnimationAction.find(action).delivered()) {
+        if (!playable(action)) {
             return;
         }
         desired.add(action);
         ServerPlayerAnimations.scrub(player, action, progress);
+    }
+
+    private static final Logger LOG = LoggerFactory.getLogger("kizuna_players_animation");
+    private static final Set<String> WARNED_UNKNOWN = java.util.concurrent.ConcurrentHashMap.newKeySet();
+
+    /**
+     * 调度要请求的动作能不能发：尚未交付资源的不发（避免接收端逐 tick 报 ANIMATION_NOT_FOUND，该状态保留原版姿态）；
+     * 动作目录里查不到的 ID（例如别的附属经覆盖口给了一个没登记的剪辑）开发和测试里照抛，正式包（专用服务器同样）
+     * 不播、每个 ID 只带栈警告一次，不让一段动画弄崩服务器。
+     */
+    static boolean playable(String action) {
+        PlayerAnimationAction known = PlayerAnimationAction.find(action);
+        if (known == null) {
+            IllegalStateException failure = new IllegalStateException("动作目录 PlayerAnimationAction 里没有 " + action);
+            if (AnimationPlayer.strict()) {
+                throw failure;
+            }
+            if (WARNED_UNKNOWN.add(action)) {
+                LOG.warn("调度请求的动作 {} 不在动作目录里，已跳过、保留原版姿态；同一个动作只提示这一次", action, failure);
+            }
+            return false;
+        }
+        return known.delivered();
     }
 
     private static void playArmorEquip(ServerPlayer player, ArmorSnapshot previous) {

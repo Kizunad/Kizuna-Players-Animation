@@ -26852,8 +26852,8 @@
       "phases": [
         {
           "id": "absorb",
-          "start": 0.2,
-          "end": 0.45,
+          "start": 0.14,
+          "end": 0.28,
           "chain": [
             "waist",
             "chest",
@@ -35603,6 +35603,442 @@
             "l_upper_arm",
             "l_forearm",
             "l_hand"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "idle_passer_scrap_carry",
+      "file": "animations/idle_passer_scrap_carry.animation.json",
+      "mask": "full",
+      "priority": 6,
+      "blend_in": 0.2,
+      "blend_out": 0.2,
+      "hand": "none",
+      "fpv": false
+    },
+    {
+      "id": "gesture_passer_scrap_set_down",
+      "file": "animations/gesture_passer_scrap_set_down.animation.json",
+      "mask": "full",
+      "priority": 10,
+      "blend_in": 0.15,
+      "blend_out": 0.15,
+      "hand": "none",
+      "fpv": false,
+      "unbalanced_windows": [
+        [
+          0.0,
+          0.8
+        ]
+      ],
+      "phases": [
+        {
+          "id": "lower",
+          "start": 0.3,
+          "end": 1.2,
+          "chain": [
+            "waist",
+            "chest",
+            "r_upper_arm",
+            "r_forearm",
+            "r_hand"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "idle_passer_scrap",
+      "file": "animations/idle_passer_scrap.animation.json",
+      "mask": "full",
+      "priority": 6,
+      "blend_in": 0.2,
+      "blend_out": 0.2,
+      "hand": "none",
+      "fpv": false
+    },
+    {
+      "id": "gesture_passer_scrap_shoulder",
+      "file": "animations/gesture_passer_scrap_shoulder.animation.json",
+      "mask": "full",
+      "priority": 10,
+      "blend_in": 0.15,
+      "blend_out": 0.15,
+      "hand": "none",
+      "fpv": false,
+      "unbalanced_windows": [
+        [
+          1.05,
+          2.0
+        ]
+      ],
+      "phases": [
+        {
+          "id": "lid",
+          "start": 0.1,
+          "end": 0.54,
+          "chain": [
+            "waist",
+            "chest",
+            "r_upper_arm",
+            "r_forearm",
+            "r_hand"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "gesture_passer_scrap_appraise",
+      "file": "animations/gesture_passer_scrap_appraise.animation.json",
+      "mask": "full",
+      "priority": 10,
+      "blend_in": 0.12,
+      "blend_out": 0.15,
+      "hand": "none",
+      "fpv": false,
+      "phases": [
+        {
+          "id": "lift",
+          "start": 1.3,
+          "end": 1.75,
+          "chain": [
+            "waist",
+            "chest",
+            "r_upper_arm",
+            "r_forearm",
+            "r_hand"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "idle_passer_wounded_limp",
+      "file": "animations/idle_passer_wounded_limp.animation.json",
+      "mask": "full",
+      "priority": 6,
+      "blend_in": 0.2,
+      "blend_out": 0.2,
+      "hand": "none",
+      "fpv": false
+    },
+    {
+      "id": "idle_passer_wounded_brace",
+      "file": "animations/idle_passer_wounded_brace.animation.json",
+      "mask": "full",
+      "priority": 6,
+      "blend_in": 0.25,
+      "blend_out": 0.25,
+      "hand": "none",
+      "fpv": false
+    },
+    {
+      "id": "gesture_passer_wounded_reach",
+      "file": "animations/gesture_passer_wounded_reach.animation.json",
+      "mask": "full",
+      "priority": 10,
+      "blend_in": 0.12,
+      "blend_out": 0.15,
+      "hand": "none",
+      "fpv": false,
+      "phases": [
+        {
+          "id": "reach",
+          "start": 0.2,
+          "end": 0.85,
+          "chain": [
+            "waist",
+            "chest",
+            "r_upper_arm",
+            "r_forearm",
+            "r_hand"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "gesture_passer_wounded_dress",
+      "file": "animations/gesture_passer_wounded_dress.animation.json",
+      "mask": "full",
+      "priority": 10,
+      "blend_in": 0.15,
+      "blend_out": 0.2,
+      "hand": "none",
+      "fpv": false,
+      "unbalanced_windows": [
+        [
+          0.0,
+          1.6
+        ],
+        [
+          2.9,
+          3.9
+        ]
+      ],
+      "phases": [
+        {
+          "id": "tighten",
+          "start": 2.4,
+          "end": 2.85,
+          "chain": [
+            "waist",
+            "chest",
+            "r_upper_arm",
+            "r_forearm",
+            "r_hand"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "gesture_passer_wounded_thanks",
+      "file": "animations/gesture_passer_wounded_thanks.animation.json",
+      "mask": "full",
+      "priority": 10,
+      "blend_in": 0.15,
+      "blend_out": 0.2,
+      "hand": "none",
+      "fpv": false
+    },
+    {
+      "id": "gesture_passer_robber_block",
+      "file": "animations/gesture_passer_robber_block.animation.json",
+      "mask": "full",
+      "priority": 10,
+      "blend_in": 0.15,
+      "blend_out": 0.2,
+      "hand": "main",
+      "fpv": false,
+      "unbalanced_windows": [
+        [
+          0.1,
+          0.5
+        ],
+        [
+          1.25,
+          1.65
+        ]
+      ],
+      "phases": [
+        {
+          "id": "block",
+          "start": 0.35,
+          "end": 0.66,
+          "chain": [
+            "waist",
+            "chest",
+            "r_upper_arm",
+            "r_forearm",
+            "r_hand"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "idle_passer_robber",
+      "file": "animations/idle_passer_robber.animation.json",
+      "mask": "full",
+      "priority": 6,
+      "blend_in": 0.25,
+      "blend_out": 0.25,
+      "hand": "main",
+      "fpv": false
+    },
+    {
+      "id": "gesture_passer_robber_weigh",
+      "file": "animations/gesture_passer_robber_weigh.animation.json",
+      "mask": "full",
+      "priority": 10,
+      "blend_in": 0.12,
+      "blend_out": 0.15,
+      "hand": "main",
+      "fpv": false
+    },
+    {
+      "id": "gesture_passer_robber_wave",
+      "file": "animations/gesture_passer_robber_wave.animation.json",
+      "mask": "full",
+      "priority": 10,
+      "blend_in": 0.12,
+      "blend_out": 0.2,
+      "hand": "main",
+      "fpv": false,
+      "unbalanced_windows": [
+        [
+          0.1,
+          0.45
+        ],
+        [
+          1.0,
+          1.35
+        ]
+      ]
+    },
+    {
+      "id": "idle_passer_lackey",
+      "file": "animations/idle_passer_lackey.animation.json",
+      "mask": "full",
+      "priority": 6,
+      "blend_in": 0.25,
+      "blend_out": 0.25,
+      "hand": "main",
+      "fpv": false
+    },
+    {
+      "id": "gesture_passer_lackey_jeer",
+      "file": "animations/gesture_passer_lackey_jeer.animation.json",
+      "mask": "full",
+      "priority": 10,
+      "blend_in": 0.12,
+      "blend_out": 0.15,
+      "hand": "main",
+      "fpv": false,
+      "phases": [
+        {
+          "id": "taps",
+          "start": 0.2,
+          "end": 0.6,
+          "chain": [
+            "waist",
+            "chest",
+            "r_upper_arm",
+            "r_forearm",
+            "r_hand"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "gesture_passer_lackey_limp_off",
+      "file": "animations/gesture_passer_lackey_limp_off.animation.json",
+      "mask": "full",
+      "priority": 10,
+      "blend_in": 0.15,
+      "blend_out": 0.2,
+      "hand": "main",
+      "fpv": false,
+      "unbalanced_windows": [
+        [
+          0.15,
+          1.8
+        ]
+      ]
+    },
+    {
+      "id": "idle_passer_runaway",
+      "file": "animations/idle_passer_runaway.animation.json",
+      "mask": "full",
+      "priority": 6,
+      "blend_in": 0.15,
+      "blend_out": 0.2,
+      "hand": "none",
+      "fpv": false
+    },
+    {
+      "id": "gesture_passer_runaway_clutch",
+      "file": "animations/gesture_passer_runaway_clutch.animation.json",
+      "mask": "full",
+      "priority": 10,
+      "blend_in": 0.12,
+      "blend_out": 0.2,
+      "hand": "none",
+      "fpv": false,
+      "unbalanced_windows": [
+        [
+          0.0,
+          0.75
+        ]
+      ],
+      "phases": [
+        {
+          "id": "look_back",
+          "start": 0.85,
+          "end": 1.4,
+          "chain": [
+            "waist",
+            "chest",
+            "r_upper_arm",
+            "r_forearm",
+            "r_hand"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "idle_passer_runaway_hide",
+      "file": "animations/idle_passer_runaway_hide.animation.json",
+      "mask": "full",
+      "priority": 6,
+      "blend_in": 0.3,
+      "blend_out": 0.3,
+      "hand": "none",
+      "fpv": false
+    },
+    {
+      "id": "gesture_passer_chaser_demand",
+      "file": "animations/gesture_passer_chaser_demand.animation.json",
+      "mask": "full",
+      "priority": 10,
+      "blend_in": 0.12,
+      "blend_out": 0.2,
+      "hand": "main",
+      "fpv": false,
+      "unbalanced_windows": [
+        [
+          0.0,
+          0.62
+        ]
+      ],
+      "phases": [
+        {
+          "id": "scan_point",
+          "start": 0.5,
+          "end": 1.1,
+          "chain": [
+            "waist",
+            "chest",
+            "r_upper_arm",
+            "r_forearm",
+            "r_hand"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "gesture_passer_chaser_stand_down",
+      "file": "animations/gesture_passer_chaser_stand_down.animation.json",
+      "mask": "full",
+      "priority": 10,
+      "blend_in": 0.15,
+      "blend_out": 0.2,
+      "hand": "main",
+      "fpv": false,
+      "unbalanced_windows": [
+        [
+          1.4,
+          1.85
+        ]
+      ]
+    },
+    {
+      "id": "gesture_passer_scrap_haggle",
+      "file": "animations/gesture_passer_scrap_haggle.animation.json",
+      "mask": "full",
+      "priority": 10,
+      "blend_in": 0.12,
+      "blend_out": 0.15,
+      "hand": "none",
+      "fpv": false,
+      "phases": [
+        {
+          "id": "fingers",
+          "start": 1.0,
+          "end": 1.7,
+          "chain": [
+            "waist",
+            "chest",
+            "r_upper_arm",
+            "r_forearm",
+            "r_hand"
           ]
         }
       ]

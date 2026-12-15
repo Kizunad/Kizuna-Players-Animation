@@ -113,6 +113,24 @@ public enum PlayerAnimationAction {
     QINGGONG_WALL_KICK("qinggong_wall_kick"),
     /** 轻功攀墙（docs/animation-specs/qinggong_wall_climb.md）：1.00 s 循环，由攀爬高度推进相位。 */
     QINGGONG_WALL_CLIMB("qinggong_wall_climb"),
+    /** 轻功快爬（docs/animation-specs/qinggong_wall_climb_fast.md）：0.40 s 循环，攀爬覆盖口给出，相位按攀爬高度推进。 */
+    QINGGONG_WALL_CLIMB_FAST("qinggong_wall_climb_fast"),
+    /** 轻功踏空二段跳（docs/animation-specs/qinggong_air_step.md）：0.50 s 一次性，下落交还原版。 */
+    QINGGONG_AIR_STEP("qinggong_air_step", 10),
+    /** 水上漂（docs/animation-specs/qinggong_water_run.md）：0.60 s 原地循环碎步，宿主在离水或落水时停止。 */
+    QINGGONG_WATER_RUN("qinggong_water_run"),
+    /** 水上漂力竭落水（docs/animation-specs/qinggong_water_sink.md）：0.40 s 一次性，之后接原版游泳。 */
+    QINGGONG_WATER_SINK("qinggong_water_sink", 8),
+    /** 飞檐走壁·左侧墙（docs/animation-specs/qinggong_wall_run_left.md）：0.50 s 循环，宿主离墙时停止。 */
+    QINGGONG_WALL_RUN_LEFT("qinggong_wall_run_left"),
+    /** 飞檐走壁·右侧墙（docs/animation-specs/qinggong_wall_run_right.md）：0.50 s 循环，宿主离墙时停止。 */
+    QINGGONG_WALL_RUN_RIGHT("qinggong_wall_run_right"),
+    /** 滑翔展身（docs/animation-specs/qinggong_glide.md）：0.40 s 后停在末帧，由宿主接滑翔循环。 */
+    QINGGONG_GLIDE_OPEN("qinggong_glide_open"),
+    /** 滑翔循环（docs/animation-specs/qinggong_glide.md）：1.20 s，宿主落地或收势时停止。 */
+    QINGGONG_GLIDE("qinggong_glide"),
+    /** 滑翔落地卸力（docs/animation-specs/qinggong_glide.md）：0.50 s 一次性。 */
+    QINGGONG_GLIDE_LAND("qinggong_glide_land", 10),
     /**
      * 破门斩（docs/animation-specs/door_breaker_knock.md）。宿主起手时按真实时间播放，承接时用 start_tick
      * 前推到承接入口；整段全身，优先级高于服务端每次打击另调的原版挥手。

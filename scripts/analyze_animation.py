@@ -209,14 +209,18 @@ STANDING_LOOP_IDS = ({"sneak", "stance_idle", "undead_moon_bow_hold", "undead_th
 # 求饶是右膝跪地（膝、小腿着地承重），同算命人生火按触地即支撑查；护物求饶站着，不在这里。
 GROUND_SUPPORT_PREFIXES = ("gesture_react_plead", "campfire_", "idle_squat", "idle_meiwang_fireside", *MEIWANG_SEATED_GESTURES,
                            "idle_seer_divine", *SEER_SEATED_GESTURES, "gesture_seer_kindle",
-                           "idle_read_ground", "gesture_spine_tap")
+                           "idle_read_ground", "gesture_spine_tap",
+                           # 0.1.2 带伤赶路的坐地裹伤：坐着那段靠胯和大腿着地。
+                           "gesture_passer_wounded_dress")
 SEAT_BONES = ("pelvis", "r_thigh", "l_thigh")
 SUPPORT_MARGIN_PX = 2.0
 # 原地循环步态：支撑脚相对 root 匀速后移，使用 walk/run 的循环支撑检查。
 GAIT_IDS = {"walk", "run", "sneak_walk", "stance_walk_forward", "stance_walk_back", "stance_walk_left",
             "stance_walk_right", "stance_run",
             # 水上漂：水面当地面，原地循环碎步（docs/animation-specs/qinggong_water_run.md）。
-            "qinggong_water_run"}
+            "qinggong_water_run",
+            # 0.1.2 路过的江湖人：挑担走、跛行、回头跑（代替公共走路/跑步，脚着地段匀速后移）。
+            "idle_passer_scrap_carry", "idle_passer_wounded_limp", "idle_passer_runaway"}
 # 侧滑步的支撑脚沿 X 后移，循环支撑检查改查 X 向速度。
 LATERAL_GAIT_IDS = {"stance_walk_left", "stance_walk_right"}
 # 失衡窗口（索引字段 unbalanced_windows）：验收规则允许闪避类写明失衡，窗口内不查重心投影。
@@ -230,7 +234,9 @@ LATERAL_GAIT_IDS = {"stance_walk_left", "stance_walk_right"}
 UNBALANCED_WINDOW_PREFIXES = ("gesture_react_", "dodge_", "xunxi_", "technique_dash_", "gun_pi_tuishao", "gun_sao_zhuankua", "gun_chuo_chouba", "gun_wuhua_suibu", "gun_cheng_chenggao", "gun_wuhua_celun", "gun_wuhua_xuanding", "gun_liao_fenshui", "gun_xuan_dutou", "gun_tui_dengbu", "gun_bo_lizhu", "gun_chu_chenxi", "gun_pi_fengpai", "gun_chuo_tuibu", "gun_chuo_dianxi", "gun_liao_dianjian", "gun_chuo_daoba", "quanjiao_zhua_banzhua", "quanjiao_zhua_guadi", "quanjiao_dian_chuxiu", "quanjiao_zhua_fumian", "quanjiao_zhua_yangshou", "quanjiao_zhua_hekou", "quanjiao_zhua_raowan", "quanjiao_baiquan_luannao", "quanjiao_zhua_chenjian", "quanjiao_zhua_ningwan", "quanjiao_zhua_jiuling", "quanjiao_dian_ningzhi", "quanjiao_dian_tanzhi", "quanjiao_tuizhang_fubing", "quanjiao_dian_xunbi", "quanjiao_dian_ningqi", "quanjiao_dian_shanbei", "quanjiao_dian_kouding", "quanjiao_dian_dianjian", "quanjiao_dian_chuoxi", "quanjiao_dian_shuanglian", "quanjiao_dian_jiebei", "quanjiao_dian_yuesuo", "quanjiao_tuizhang_tiexiong", "quanjiao_tuizhang_shuangan", "quanjiao_pizhang_pailei", "quanjiao_tuizhang_fanan", "quanjiao_tuizhang_hezhang", "quanjiao_baiquan_sanzhuang", "dao_houliao_dicao", "dao_pumo_fanmo", "dao_puliao_tiaohou", "quanjiao_dian_zuanye", "quanjiao_zhiquan_daofu", "quanjiao_zhiquan_chonghe", "quanjiao_baiquan_hengbai", "dao_pumo_beipai", "dao_xiepi_yaza", "dao_tiedi_huansao", "dao_cebai_jiehou", "dao_puliao_kangzhuang", "dao_dinghuan", "changbing_chuo_dianxi", "changbing_tiao_shudun", "changbing_chuo_suohou", "changbing_huishen_chema", "changbing_sao_tiedi", "changbing_lun", "changbing_chuo_huagan", "changbing_chuo_tabu", "changbing_chuo_huidian", "door_breaker_cleave", "door_breaker_ram", "door_breaker_hook",
                               "door_breaker_sweep", "door_breaker_close", "door_breaker_chain", "door_breaker_finale",
                               "peddler_", "wayfarer_", "quanjiao_", "evoker_earth_legs", "evoker_water_return", "wj_", "chui_", "dao_",
-                              "villager_shoulder_throw", "yunxi_wind_thrust", "changbing_", "yunxi_twin_pearls", "yunxi_shadow_return", "taiji_")
+                              "villager_shoulder_throw", "yunxi_wind_thrust", "changbing_", "yunxi_twin_pearls", "yunxi_shadow_return", "taiji_",
+                              # 0.1.2 路过的江湖人：落担、坐地、退步这类挪脚的手势，挪脚那一段重心出脚。
+                              "gesture_passer_")
 # 爆发窗口（索引字段 burst_windows）开放给闪避、轻步与撞门的后脚蹬伸、弓梢的前脚蹬地后撤
 # （每段至多一段、≤ 0.08 s）。
 BURST_WINDOW_PREFIXES = ("dodge_", "technique_dash_", "door_breaker_ram", "wayfarer_bow_strike")

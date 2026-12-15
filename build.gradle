@@ -344,11 +344,34 @@ tasks.register('checkAnimationGates', Exec) {
             'gesture_react_panic', 'gesture_react_plead', 'gesture_react_guard_plead', 'gesture_react_draw', 'gesture_react_draw_bare', 'gesture_react_plead_rise',
             'gesture_react_panic_robed', 'gesture_react_plead_robed', 'gesture_react_guard_plead_robed',
             'gesture_react_draw_robed', 'gesture_react_draw_bare_robed', 'gesture_react_plead_rise_robed',
+            // 路人（0.1.2 路过的江湖人）：收旧货的、带伤赶路的、劫道头目和喽啰、被追杀的、追的人，玩家骨架。
+            'idle_passer_scrap_carry', 'gesture_passer_scrap_set_down', 'idle_passer_scrap',
+            'gesture_passer_scrap_shoulder', 'gesture_passer_scrap_appraise', 'idle_passer_wounded_limp',
+            'idle_passer_wounded_brace', 'gesture_passer_wounded_reach', 'gesture_passer_wounded_dress',
+            'gesture_passer_wounded_thanks', 'gesture_passer_robber_block', 'idle_passer_robber',
+            'gesture_passer_robber_weigh', 'gesture_passer_robber_wave', 'idle_passer_lackey',
+            'gesture_passer_lackey_jeer', 'gesture_passer_lackey_limp_off', 'idle_passer_runaway',
+            'gesture_passer_runaway_clutch', 'idle_passer_runaway_hide', 'gesture_passer_chaser_demand',
+            'gesture_passer_chaser_stand_down', 'gesture_passer_scrap_haggle',
             '--robed', 'models/robed_skeleton.bbmodel'])
 }
 
 tasks.register('checkAnimationAntiForgery', Exec) {
     commandLine 'python3', 'scripts/test_animation_antiforgery.py'
+}
+
+// 剪辑借用检查（orch 12-16）：同一份动作换名字、变速、镜像、错相位冒充新剪辑一律拦；允许的变体、公共日常池、待换见
+// scripts/clip_reuse_allow.json。-PclipReuseBooks=<目录:目录…> 时再按各书的 presentation id 查多书共用（合书时用）。
+tasks.register('checkClipReuse', Exec) {
+    inputs.files('scripts/check_clip_reuse.py', 'scripts/test_clip_reuse.py', 'scripts/clip_reuse_allow.json',
+            'src/main/resources/assets/kizuna_players_animation/player_anim_index.json')
+    inputs.dir('src/main/resources/assets/kizuna_players_animation/animations')
+    def books = providers.gradleProperty('clipReuseBooks').map { it.split(':') as List }.getOrElse([])
+    def marker = layout.buildDirectory.file('reports/clip-reuse.ok')
+    outputs.file(marker)
+    def bookArgs = books ? (['--books'] + books).join(' ') : ''
+    commandLine 'sh', '-c', "python3 scripts/test_clip_reuse.py && python3 scripts/check_clip_reuse.py ${bookArgs} && touch \"\$0\"",
+            marker.get().asFile.absolutePath
 }
 
 tasks.register('checkDryBowAssets', Exec) {
@@ -374,6 +397,7 @@ tasks.named('check') {
     dependsOn tasks.named('checkAnimationGates')
     dependsOn tasks.named('checkAnimationAntiForgery')
     dependsOn tasks.named('checkDryBowAssets')
+    dependsOn tasks.named('checkClipReuse')
 }
 
 // 开发运行默认装入完整装配；-PkpaStandalone 只装本仓与 Fabric API，供其他仓的安装 JAR 与本仓版本不一致时单独验证。

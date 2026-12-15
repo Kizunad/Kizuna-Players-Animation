@@ -46,6 +46,35 @@ class AnimationSetContractTest {
     private static final double AFTER_HIT = 0.32;
 
     @Test
+    void everyIndexedClipIsInTheActionCatalogOrRegisteredOutsideIt() throws Exception {
+        // 12-16：轻功 9 段进了索引却没进动作目录，覆盖口一请求就在服务端 find 出 null 崩服。
+        // 索引里每一段要么在 PlayerAnimationAction 里，要么登记在 clips-outside-action-catalog.txt（由附属按 ID 直接播）。
+        Path registry = Path.of("src/test/resources/clips-outside-action-catalog.txt");
+        Set<String> outside = new java.util.TreeSet<>();
+        for (String line : Files.readAllLines(registry)) {
+            String id = line.strip();
+            if (!id.isEmpty() && !id.startsWith("#")) {
+                outside.add(id);
+            }
+        }
+        JsonObject index = JsonParser.parseString(Files.readString(INDEX)).getAsJsonObject();
+        Set<String> indexed = new java.util.TreeSet<>();
+        java.util.List<String> missing = new java.util.ArrayList<>();
+        for (var element : index.getAsJsonArray("animations")) {
+            String id = element.getAsJsonObject().get("id").getAsString();
+            indexed.add(id);
+            if (PlayerAnimationAction.find(id) == null && !outside.contains(id)) {
+                missing.add(id);
+            }
+        }
+        assertTrue(missing.isEmpty(), "这些剪辑既不在动作目录里，也没登记为目录外：" + missing);
+        for (String id : outside) {
+            assertTrue(indexed.contains(id), "目录外登记了索引里没有的剪辑：" + id);
+            assertNull(PlayerAnimationAction.find(id), "已在动作目录里的剪辑不要再登记为目录外：" + id);
+        }
+    }
+
+    @Test
     void naturalDurationTicksCoverTheClipThroughItsLastFrame() throws Exception {
         // 受击和放下必须自行播完，即使误删了时长登记，也要用剪辑核对这四段。
         var guardReactions = Set.of(PlayerAnimationAction.GUARD_ARMS_HIT, PlayerAnimationAction.GUARD_ARMS_LOWER,
@@ -596,6 +625,15 @@ class AnimationSetContractTest {
                 // 剧情 NPC 和路人挨打的反应（0.1.2 G 线）：惊慌、求饶、求饶起身、护物求饶、拔兵器、空手还手，玩家版和 _robed。
                 "gesture_react_panic", "gesture_react_plead", "gesture_react_guard_plead", "gesture_react_draw", "gesture_react_draw_bare", "gesture_react_plead_rise",
                 "gesture_react_panic_robed", "gesture_react_plead_robed", "gesture_react_guard_plead_robed", "gesture_react_draw_robed", "gesture_react_draw_bare_robed", "gesture_react_plead_rise_robed",
+                // 路人（0.1.2 路过的江湖人）：收旧货的、带伤赶路的、劫道头目和喽啰、被追杀的、追的人。
+                "idle_passer_scrap_carry", "gesture_passer_scrap_set_down", "idle_passer_scrap",
+                "gesture_passer_scrap_shoulder", "gesture_passer_scrap_appraise", "idle_passer_wounded_limp",
+                "idle_passer_wounded_brace", "gesture_passer_wounded_reach", "gesture_passer_wounded_dress",
+                "gesture_passer_wounded_thanks", "gesture_passer_robber_block", "idle_passer_robber",
+                "gesture_passer_robber_weigh", "gesture_passer_robber_wave", "idle_passer_lackey",
+                "gesture_passer_lackey_jeer", "gesture_passer_lackey_limp_off", "idle_passer_runaway",
+                "gesture_passer_runaway_clutch", "idle_passer_runaway_hide", "gesture_passer_chaser_demand",
+                "gesture_passer_chaser_stand_down", "gesture_passer_scrap_haggle",
                 "draw_sword_case", "draw_bow", "draw_crossbow",
                 "draw_tool_roll", "draw_food_pouch", "draw_medicine_case",
                 "gesture_fei_tingchao_scroll",

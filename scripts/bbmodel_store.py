@@ -33,6 +33,8 @@ GROUPS: tuple[tuple[str, tuple[str, ...]], ...] = (
     ("piglin_gold", ("swallow_gold", "gold_cast")),
     ("yunxi", ("yunxi_",)),
     ("piglin_sword", ("piglin_sword_",)),
+    # 0.1.2 路过的江湖人（收旧货的、带伤赶路的、劫道的、逃的追的）的活计和手势；要排在 npc_poses 前面，不然 idle_passer_ 归到那一组。
+    ("passer", ("idle_passer_", "gesture_passer_")),
     # 名声访客三位（挑战者、赏金客、慕名行商）的活计和手势；要排在 npc_poses 前面，不然 idle_fame_ 归到那一组。
     ("fame_visitors", ("idle_fame_", "gesture_fame_")),
     # 陈恪（守墓人线的剑客）的专属手势和抱剑等人；要排在 npc_poses 前面，不然 idle_chenke_ 归到那一组。
