@@ -3,6 +3,8 @@ package dev.kizuna.playeranimation.client;
 import com.mojang.brigadier.arguments.StringArgumentType;
 import com.mojang.brigadier.arguments.BoolArgumentType;
 import dev.kizuna.playeranimation.api.PlayerAnimationHostImpl;
+import dev.kizuna.playeranimation.animation.AnimationPlayer;
+import java.util.concurrent.atomic.AtomicBoolean;
 import net.fabricmc.api.ClientModInitializer;
 import net.fabricmc.fabric.api.client.command.v2.ClientCommandRegistrationCallback;
 import net.fabricmc.fabric.api.client.command.v2.ClientCommands;
@@ -21,6 +23,7 @@ import org.slf4j.LoggerFactory;
 public final class PlayerAnimationClient implements ClientModInitializer {
     public static final String ID = "kizuna_players_animation";
     public static final Logger LOG = LoggerFactory.getLogger(ID);
+    private static final AtomicBoolean WARNED_SCRUB_RANGE = new AtomicBoolean();
     public static final PlayerPlayback PLAYBACK = new PlayerPlayback();
     public static final PlayerAssets ASSETS = new PlayerAssets();
 
@@ -28,17 +31,27 @@ public final class PlayerAnimationClient implements ClientModInitializer {
     public void onInitializeClient() {
         // 资源和时钟使用 Fabric 生命周期，渲染入口只负责取样与提交顶点。
         PlayerAnimationHostImpl.bind(EntityAnimationApi::exchange);
+        // 正式包里取样进度越界不能在渲染线程崩游戏：夹进 [0,1] 照画，只提示一次；开发和测试照旧抛（同 RenderGuard 的开关）。
+        AnimationPlayer.outOfRangeProgress((animationId, progress) -> RenderGuard.strict()
+                ? AnimationPlayer.REJECT_OUT_OF_RANGE.accept(animationId, progress)
+                : clampOutOfRange(animationId, progress));
         ClientTickEvents.END_CLIENT_TICK.register(client -> LocalAnimationClock.tick(client.level, client.isPaused()));
         ClientAnimationNetworking.register();
         AnimationArrowProperty.register();
         AnimationItemStateProperty.register();
-        LevelRenderEvents.COLLECT_SUBMITS.register(FirstPersonBody::render);
+        // 全身第一人称这一趟出错时这一帧不画身体，手臂入口随之放出原版手臂。
+        LevelRenderEvents.COLLECT_SUBMITS.register(context -> RenderGuard.submit("first_person_body",
+                FirstPersonBody.cameraEntityId(), context.poseStack(), () -> {
+                    FirstPersonBody.render(context);
+                    return true;
+                }));
         ResourceLoader.get(PackType.CLIENT_RESOURCES).registerReloadListener(PlayerAssets.id("player_assets"), ASSETS);
         ClientTickEvents.END_CLIENT_TICK.register(PLAYBACK::tick);
         ClientPlayConnectionEvents.DISCONNECT.register((handler, client) -> onDisconnect(client));
         ClientEntityEvents.ENTITY_UNLOAD.register((entity, world) -> {
             PLAYBACK.remove(entity.getUUID());
             PLAYBACK.remove(entity.getId());
+            RenderGuard.forget(entity.getId());
         });
         ClientCommandRegistrationCallback.EVENT.register((dispatcher, registry) -> dispatcher.register(
                 ClientCommands.literal("kpa")
@@ -86,5 +99,13 @@ public final class PlayerAnimationClient implements ClientModInitializer {
             PLAYBACK.clear();
             MobAnimationRegistry.clearBindings();
         });
+    }
+
+    static float clampOutOfRange(String animationId, float progress) {
+        if (WARNED_SCRUB_RANGE.compareAndSet(false, true)) {
+            LOG.warn("动画 {} 的取样进度 {} 不在 [0,1]，已夹到范围内照常播放；同类情况只提示这一次", animationId, progress,
+                    new IllegalArgumentException("scrub 进度越界"));
+        }
+        return AnimationPlayer.clampProgress(progress);
     }
 }

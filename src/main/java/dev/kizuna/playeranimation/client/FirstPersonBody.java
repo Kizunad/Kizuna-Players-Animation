@@ -77,6 +77,12 @@ public final class FirstPersonBody {
         return new Vec3(Math.sin(radians) * distance, 0, -Math.cos(radians) * distance);
     }
 
+    /** 当前镜头实体的 id；没有时 -1。 */
+    static int cameraEntityId() {
+        var entity = Minecraft.getInstance().gameRenderer.mainCamera().entity();
+        return entity == null ? -1 : entity.getId();
+    }
+
     public static void render(LevelRenderContext context) {
         Minecraft client = Minecraft.getInstance();
         Camera camera = client.gameRenderer.mainCamera();
@@ -92,6 +98,10 @@ public final class FirstPersonBody {
         try {
             // 状态在本趟标记下提取，帧数据据此隐藏头部与近裁面附近的装饰。
             AvatarRenderState state = renderer.createRenderState(player, delta);
+            if (EntityFrame.of(state) == null && RenderGuard.fellBackRecently(player.getId())) {
+                // 取样刚被兜底退回原版：原版整身模型会糊在镜头上，这一帧不画身体，手臂入口放原版手臂。
+                return;
+            }
             Vec3 position = player.getPosition(delta).subtract(cameraState.pos)
                     .add(renderer.getRenderOffset(state))
                     .add(bodyOffset(Mth.rotLerp(delta, player.yBodyRotO, player.yBodyRot),

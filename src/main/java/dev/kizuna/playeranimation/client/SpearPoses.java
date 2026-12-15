@@ -64,7 +64,9 @@ final class SpearPoses {
             }
             String stab = "spear_stab" + suffix;
             if (state.swingAnimationType == SwingAnimationType.STAB && state.attackArm == arm && state.attackTime > 0) {
-                sample(playback, stab, state.attackTime, state.mainArm, now);
+                // 原版 getAttackAnim 在上一挥未完又重挥、挥手时长中途变长时会插值到 1 以上；
+                // 原版矛姿态各段都先 Mth.clamp 到 [0,1]，越过 1 就停在戳到底的那一帧，这里同样夹到 1。
+                sample(playback, stab, Math.min(state.attackTime, 1), state.mainArm, now);
             } else {
                 playback.stop(stab, now);
             }

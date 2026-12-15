@@ -213,6 +213,19 @@ class VanillaAnimationSchedulerTest {
     }
 
     @Test
+    void jumpProgressFromBrokenVelocityStaysInRange() {
+        // 速度坏成 NaN/无穷时服务端 scrub 会抛进服务端 tick；进度必须仍在 [0,1]。
+        for (double velocity : new double[]{Double.NaN, Double.POSITIVE_INFINITY, Double.NEGATIVE_INFINITY}) {
+            for (double initial : new double[]{0.42, Double.NaN, Double.POSITIVE_INFINITY}) {
+                float progress = VanillaAnimationScheduler.jumpVelocityProgress(velocity, initial);
+                assertTrue(Float.isFinite(progress) && progress >= 0 && progress <= 1,
+                        velocity + "/" + initial + " -> " + progress);
+            }
+        }
+        assertEquals(0.0f, VanillaAnimationScheduler.jumpVelocityProgress(Double.NaN, 0.42), 0.0001f);
+    }
+
+    @Test
     void continuousStatesUseStablePhaseAndHandMirror() {
         assertEquals(0.0f, VanillaAnimationScheduler.phase(40, 20), 0.0001f);
         assertEquals(0.5f, VanillaAnimationScheduler.phase(10, 20), 0.0001f);

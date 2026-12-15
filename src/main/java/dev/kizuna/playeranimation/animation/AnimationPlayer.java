@@ -59,6 +59,31 @@ public final class AnimationPlayer {
     /** 仍有权重的播放实例：剪辑秒与淡入淡出权重。 */
     public record ActivePlayback(AnimationEntry entry, float time, float weight, boolean mirrored) { }
 
+    /** scrub 收到 [0,1] 以外的进度时怎么办：返回夹好的进度，或者抛。 */
+    @FunctionalInterface
+    public interface OutOfRangeProgress {
+        float accept(String animationId, float progress);
+    }
+
+    /** 开发和测试里越界直接抛，好当场看到是谁算错了；正式包由客户端入口换成夹住并提示。 */
+    public static final OutOfRangeProgress REJECT_OUT_OF_RANGE = (animationId, progress) -> {
+        throw new IllegalArgumentException("动画 scrub 进度必须在 [0,1]：" + animationId + " 收到 " + progress);
+    };
+
+    private static volatile OutOfRangeProgress outOfRange = REJECT_OUT_OF_RANGE;
+
+    public static void outOfRangeProgress(OutOfRangeProgress handler) {
+        outOfRange = java.util.Objects.requireNonNull(handler);
+    }
+
+    /** 夹进 [0,1]；NaN 当作起点。 */
+    public static float clampProgress(float progress) {
+        if (Float.isNaN(progress)) {
+            return 0;
+        }
+        return Math.clamp(progress, 0f, 1f);
+    }
+
     public static void validatePlaybackRate(double rate) {
         // 自由播放只允许放慢；所有入口共用这条时钟约束。
         if (!Double.isFinite(rate) || rate <= 0 || rate > 1) {
@@ -77,7 +102,7 @@ public final class AnimationPlayer {
      */
     public void scrub(AnimationEntry entry, double now, float normalizedProgress, boolean leftHanded) {
         if (!Float.isFinite(normalizedProgress) || normalizedProgress < 0 || normalizedProgress > 1) {
-            throw new IllegalArgumentException("动画 scrub 进度必须在 [0,1]");
+            normalizedProgress = outOfRange.accept(entry.id(), normalizedProgress);
         }
         boolean mirror = leftHanded && entry.hand() != AnimationEntry.Hand.NONE;
         for (Playback playback : playing) {

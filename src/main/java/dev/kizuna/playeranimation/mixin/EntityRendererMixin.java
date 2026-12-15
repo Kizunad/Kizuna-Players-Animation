@@ -3,6 +3,7 @@ package dev.kizuna.playeranimation.mixin;
 import dev.kizuna.playeranimation.client.EntityFrame;
 import dev.kizuna.playeranimation.client.MobAnimationRenderer;
 import dev.kizuna.playeranimation.client.PlayerMeshRenderer;
+import dev.kizuna.playeranimation.client.RenderGuard;
 import net.minecraft.client.model.player.PlayerModel;
 import net.minecraft.client.player.AbstractClientPlayer;
 import net.minecraft.client.renderer.entity.EntityRenderer;
@@ -27,7 +28,8 @@ public abstract class EntityRendererMixin {
     private void kpa$extract(Entity entity, float delta, CallbackInfoReturnable<EntityRenderState> callback) {
         // 在 RETURN 取样，子类 extract（人形持物、蹲伏等）都已写入状态。
         EntityRenderState state = callback.getReturnValue();
-        EntityFrame frame = kpa$frame(entity, state, delta);
+        // 总兜底：取样抛出时正式包里这个实体这一帧不挂帧数据，提交阶段全走原版。
+        EntityFrame frame = RenderGuard.sample("extract", entity.getId(), () -> kpa$frame(entity, state, delta), null);
         if (frame != null) {
             state.setData(EntityFrame.KEY, frame);
         }

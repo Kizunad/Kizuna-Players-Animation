@@ -16,6 +16,8 @@ public final class EquipVisibilityClientRunner implements ClientModInitializer {
     private final GuardReviewRecording recording = GuardReviewRecording.requested();
     private final FamilyReviewRecording family = FamilyReviewRecording.requested();
     private final EatViewProbe eatView = new EatViewProbe();
+    private final SpearClickProbe spearClicks = new SpearClickProbe();
+    private final RenderGuardProbe renderGuard = new RenderGuardProbe();
 
     @Override
     public void onInitializeClient() {
@@ -28,6 +30,14 @@ public final class EquipVisibilityClientRunner implements ClientModInitializer {
                 return;
             }
             if (family != null && !family.tick(client)) {
+                return;
+            }
+            // 拿矛连点要真实逐帧渲染：戳刺进度越界会在渲染线程直接崩。
+            if (!spearClicks.tick(client)) {
+                return;
+            }
+            // 总兜底实拍：注入取样故障后玩家仍在画面上。
+            if (!renderGuard.tick(client)) {
                 return;
             }
             // 吃喝挡屏要真实逐帧渲染，先取样，再在测试里断言。
@@ -49,6 +59,7 @@ public final class EquipVisibilityClientRunner implements ClientModInitializer {
                         DiscoverySelectors.selectClass(PlaybackClockClientTest.class),
                         DiscoverySelectors.selectClass(WayfarerItemModelsClientTest.class),
                         DiscoverySelectors.selectClass(SpearClientTest.class),
+                        DiscoverySelectors.selectClass(RenderGuardClientTest.class),
                         DiscoverySelectors.selectClass(ItemStatePropertyClientTest.class),
                         DiscoverySelectors.selectClass(EatViewClientTest.class),
                         // 断线越线程的压力复现可能把共享播放表改坏，排在最后，不连累别的测试。

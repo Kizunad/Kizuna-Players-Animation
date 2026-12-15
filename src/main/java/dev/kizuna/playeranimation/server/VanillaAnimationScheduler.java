@@ -314,7 +314,8 @@ final class VanillaAnimationScheduler {
     static float jumpVelocityProgress(double verticalVelocity, double initialVelocity) {
         double vy0 = initialVelocity > 0.2 ? initialVelocity : 0.42;
         double t = Math.max(0, Math.min(0.60, 0.30 * (1.0 - verticalVelocity / vy0)));
-        return (float) (t / 0.90);
+        // 速度是 NaN 时 min/max 都传 NaN，服务端 scrub 会抛；夹成起点。
+        return clampProgress((float) (t / 0.90));
     }
 
     static float jumpLandingProgress(long elapsedTicks) {

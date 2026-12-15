@@ -22,6 +22,7 @@ import org.junit.jupiter.api.Test;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.CsvSource;
 
+import static org.junit.jupiter.api.Assertions.assertDoesNotThrow;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertNotEquals;
@@ -173,6 +174,42 @@ final class SpearClientTest {
         SpearPoses.update(playback, state, SETTLED + SETTLED);
         playback.advance(SETTLED + SETTLED + SETTLED, (action, event) -> { });
         assertTrue(playback.empty(), "换下矛后不得残留本地覆盖层");
+    }
+
+    @ParameterizedTest
+    @CsvSource({"1.0761", "1.5", "1.0000001", "-0.01", "NaN", "Infinity"})
+    void stabProgressOutsideTheUnitRangeNeverThrowsOnTheRenderThread(float attackTime) {
+        // 原版上一挥未完又重挥、挥手时长中途变长时，getAttackAnim 插值会越过 1（用户 12-15 崩溃）。
+        HumanoidRenderState state = state(HumanoidArm.RIGHT, HumanoidArm.RIGHT);
+        state.isUsingItem = false;
+        state.ticksUsingItem = 0;
+        state.swingAnimationType = net.minecraft.world.item.SwingAnimationType.STAB;
+        state.attackArm = HumanoidArm.RIGHT;
+        state.attackTime = attackTime;
+        AnimationPlayer playback = new AnimationPlayer();
+        assertDoesNotThrow(() -> SpearPoses.update(playback, state, 0));
+        assertDoesNotThrow(() -> playback.sample(Rig.zeroPose(), SETTLED, false /* firstPerson */));
+    }
+
+    @Test
+    void realClientSpearClicksStayRenderable() {
+        // 真实客户端连点、按住、换兵器、急迫消失时记下的原版进度，逐刻重放给矛姿态。
+        String table = SpearClickProbe.MAX_BY_PHASE.entrySet().stream()
+                .map(entry -> entry.getKey() + "=" + entry.getValue())
+                .collect(java.util.stream.Collectors.joining(", "));
+        System.out.println("[spear-click-probe] 各段最大戳刺进度：" + table);
+        assertFalse(SpearClickProbe.SAMPLES.isEmpty(), "矛连点取样没有跑");
+        for (var sample : SpearClickProbe.SAMPLES) {
+            HumanoidRenderState state = state(HumanoidArm.RIGHT, HumanoidArm.RIGHT);
+            state.isUsingItem = false;
+            state.ticksUsingItem = 0;
+            state.swingAnimationType = net.minecraft.world.item.SwingAnimationType.STAB;
+            for (float progress : new float[]{sample.atCrashDelta(), sample.upperBound()}) {
+                state.attackTime = progress;
+                AnimationPlayer playback = new AnimationPlayer();
+                assertDoesNotThrow(() -> SpearPoses.update(playback, state, 0), sample.toString());
+            }
+        }
     }
 
     private static AnimationPlayer base(String action, HumanoidArm mainArm) {
