@@ -14913,8 +14913,8 @@
       ],
       "swings": [
         {
-          "start": 0.27,
-          "end": 0.35,
+          "start": 0.18,
+          "end": 0.27,
           "part": "r_hand",
           "weight": "light"
         }
@@ -14961,8 +14961,8 @@
       ],
       "swings": [
         {
-          "start": 0.27,
-          "end": 0.35,
+          "start": 0.18,
+          "end": 0.27,
           "part": "l_hand",
           "weight": "light"
         }
@@ -28478,28 +28478,6 @@
       ]
     },
     {
-      "id": "medical_splint_leg_robed",
-      "file": "animations/medical_splint_leg_robed.animation.json",
-      "mask": "full",
-      "priority": 6,
-      "blend_in": 0.2,
-      "blend_out": 0.25,
-      "hand": "main",
-      "fpv": false,
-      "phases": [
-        {
-          "id": "body",
-          "start": 0.0,
-          "end": 0.6,
-          "chain": [
-            "pelvis",
-            "waist",
-            "chest"
-          ]
-        }
-      ]
-    },
-    {
       "id": "medical_wrap_arm_robed",
       "file": "animations/medical_wrap_arm_robed.animation.json",
       "mask": "full",
@@ -28513,28 +28491,6 @@
           "id": "body",
           "start": 0.0,
           "end": 0.45,
-          "chain": [
-            "pelvis",
-            "waist",
-            "chest"
-          ]
-        }
-      ]
-    },
-    {
-      "id": "medical_wrap_leg_robed",
-      "file": "animations/medical_wrap_leg_robed.animation.json",
-      "mask": "full",
-      "priority": 6,
-      "blend_in": 0.2,
-      "blend_out": 0.25,
-      "hand": "main",
-      "fpv": false,
-      "phases": [
-        {
-          "id": "body",
-          "start": 0.0,
-          "end": 0.6,
           "chain": [
             "pelvis",
             "waist",

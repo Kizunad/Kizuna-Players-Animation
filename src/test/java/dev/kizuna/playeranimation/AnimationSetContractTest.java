@@ -609,8 +609,8 @@ class AnimationSetContractTest {
                 // 外治（医疗附属）：缠腿、缠臂、缠躯干、腿夹板、臂夹板，各有一版穿袍子的村民骨架。
                 "medical_wrap_leg", "medical_wrap_arm", "medical_wrap_torso",
                 "medical_splint_leg", "medical_splint_arm",
-                "medical_wrap_leg_robed", "medical_wrap_arm_robed", "medical_wrap_torso_robed",
-                "medical_splint_leg_robed", "medical_splint_arm_robed",
+                "medical_wrap_arm_robed", "medical_wrap_torso_robed",
+                "medical_splint_arm_robed",
                 // 路人窃窃私语：夸、闲话、惧怕三组的说和听，偷看两段，散开两段；玩家版和村民骨架版。
                 "gesture_whisper_praise_tell", "gesture_whisper_praise_hear",
                 "gesture_whisper_plain_tell", "gesture_whisper_plain_hear",

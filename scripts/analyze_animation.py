@@ -211,7 +211,9 @@ GROUND_SUPPORT_PREFIXES = ("gesture_react_plead", "campfire_", "idle_squat", "id
                            "idle_seer_divine", *SEER_SEATED_GESTURES, "gesture_seer_kindle",
                            "idle_read_ground", "gesture_spine_tap",
                            # 0.1.2 带伤赶路的坐地裹伤：坐着那段靠胯和大腿着地。
-                           "gesture_passer_wounded_dress")
+                           "gesture_passer_wounded_dress",
+                           # 0.1.2 重做的腿上包扎、上夹板：右膝跪地，膝和小腿也是支撑面。
+                           "medical_wrap_leg", "medical_splint_leg")
 SEAT_BONES = ("pelvis", "r_thigh", "l_thigh")
 SUPPORT_MARGIN_PX = 2.0
 # 原地循环步态：支撑脚相对 root 匀速后移，使用 walk/run 的循环支撑检查。
