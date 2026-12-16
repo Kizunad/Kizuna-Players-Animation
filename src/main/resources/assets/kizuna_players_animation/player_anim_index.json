@@ -13102,30 +13102,72 @@
       "hand": "main",
       "fpv": false,
       "phases": [
-        [
-          1.24,
-          1.46
-        ],
-        [
-          1.585,
-          1.79
-        ],
-        [
-          1.9,
-          2.09
-        ],
-        [
-          2.19,
-          2.37
-        ],
-        [
-          2.46,
-          2.63
-        ],
-        [
-          2.72,
-          2.89
-        ]
+        {
+          "id": "stamp_1",
+          "start": 1.24,
+          "end": 1.46,
+          "chain": [
+            "pelvis",
+            "l_thigh",
+            "l_shin",
+            "l_foot"
+          ]
+        },
+        {
+          "id": "stamp_2",
+          "start": 1.585,
+          "end": 1.79,
+          "chain": [
+            "pelvis",
+            "r_thigh",
+            "r_shin",
+            "r_foot"
+          ]
+        },
+        {
+          "id": "stamp_3",
+          "start": 1.9,
+          "end": 2.09,
+          "chain": [
+            "pelvis",
+            "l_thigh",
+            "l_shin",
+            "l_foot"
+          ]
+        },
+        {
+          "id": "stamp_4",
+          "start": 2.19,
+          "end": 2.37,
+          "chain": [
+            "pelvis",
+            "r_thigh",
+            "r_shin",
+            "r_foot"
+          ]
+        },
+        {
+          "id": "stamp_5",
+          "start": 2.46,
+          "end": 2.63,
+          "chain": [
+            "pelvis",
+            "l_thigh",
+            "l_shin",
+            "l_foot"
+          ]
+        },
+        {
+          "id": "stamp_6",
+          "start": 2.72,
+          "end": 2.89,
+          "chain": [
+            "pelvis",
+            "r_thigh",
+            "r_shin",
+            "r_foot"
+          ]
+        }
       ]
     },
     {
@@ -15268,13 +15310,10 @@
       "hand": "main",
       "phases": [
         {
-          "id": "thrust",
+          "id": "point",
           "start": 0.1333,
           "end": 0.3,
           "chain": [
-            "pelvis",
-            "waist",
-            "chest",
             "r_upper_arm",
             "r_forearm",
             "r_hand"
@@ -15297,8 +15336,8 @@
       ],
       "swings": [
         {
-          "start": 0.2,
-          "end": 0.25,
+          "start": 0.15,
+          "end": 0.23,
           "part": "r_hand",
           "weight": "light"
         }
@@ -15316,13 +15355,10 @@
       "hand": "off",
       "phases": [
         {
-          "id": "thrust",
+          "id": "point",
           "start": 0.1333,
           "end": 0.3,
           "chain": [
-            "pelvis",
-            "waist",
-            "chest",
             "l_upper_arm",
             "l_forearm",
             "l_hand"
@@ -15345,8 +15381,8 @@
       ],
       "swings": [
         {
-          "start": 0.2,
-          "end": 0.25,
+          "start": 0.15,
+          "end": 0.23,
           "part": "l_hand",
           "weight": "light"
         }

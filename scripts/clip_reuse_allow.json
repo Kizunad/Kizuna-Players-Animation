@@ -41,6 +41,76 @@
         "golem_copper_guard_lower"
       ],
       "reason": "同上；格挡收势属挨打类"
+    },
+    {
+      "ids": [
+        "stance_enter",
+        "calm_guard_up"
+      ],
+      "reason": "同一动作、两个宿主（orch 12-16 17:09）：进入打斗架势是玩家和 NPC 共有的一个动作，不是甲式借乙式；NPC 戒备时抬拳就是玩家的进架势，各自宿主的入口不同（玩家按键进架势，NPC 由 PA-Mobs 的平和→戒备切换播），不重做。"
+    },
+    {
+      "ids": [
+        "stance_exit",
+        "calm_guard_down"
+      ],
+      "reason": "同上：收架势（玩家收势、NPC 脱战放拳）。"
+    },
+    {
+      "ids": [
+        "campfire_stand_up",
+        "idle_read_ground_exit"
+      ],
+      "reason": "日常公共池：从地上起身（坐卧起身属用户允许共用的日常动作，orch 12-16 17:09 放行）。"
+    },
+    {
+      "ids": [
+        "stance_enter",
+        "calm_guard_up_robed"
+      ],
+      "reason": "同 stance_enter / calm_guard_up：同一动作、两个宿主（袍装 NPC 版）。"
+    },
+    {
+      "ids": [
+        "stance_exit",
+        "calm_guard_down_robed"
+      ],
+      "reason": "同 stance_exit / calm_guard_down：同一动作、两个宿主（袍装 NPC 版）。"
+    },
+    {
+      "ids": [
+        "wj_yuebo",
+        "wj_cigen"
+      ],
+      "reason": "两式，orch 12-16 17:09 判保留：下盘同一苇间站架，剑手腕路线不同（刺根腕 Y 到 -70、Z 到 55），刺根有前探下沉，时长 0.9 / 1.25 s。苇间 17 式重排时再看。"
+    },
+    {
+      "ids": [
+        "wj_yuebo",
+        "wj_cigen_off"
+      ],
+      "reason": "同 wj_yuebo / wj_cigen。"
+    },
+    {
+      "ids": [
+        "wj_yuebo_off",
+        "wj_cigen"
+      ],
+      "reason": "同 wj_yuebo / wj_cigen。"
+    },
+    {
+      "ids": [
+        "wj_yuebo_off",
+        "wj_cigen_off"
+      ],
+      "reason": "同 wj_yuebo / wj_cigen。"
+    },
+    {
+      "ids": [
+        "gesture_fame_challenger_arrive",
+        "gesture_fame_challenger_concede"
+      ],
+      "reason": "orch 12-16 17:09 判保留：开头都抱拳是剧情设计（报名、认栽同一人前后呼应），认栽有深鞠躬（胸、腰 12–17°、低头），收尾不同。"
     }
   ],
   "ignore": [
