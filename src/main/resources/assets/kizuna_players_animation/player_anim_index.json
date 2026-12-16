@@ -36482,6 +36482,116 @@
           0.3
         ]
       ]
+    },
+    {
+      "id": "stone_lock_lift",
+      "file": "animations/stone_lock_lift.animation.json",
+      "mask": "full",
+      "priority": 24,
+      "blend_in": 0.1,
+      "blend_out": 0.25,
+      "hand": "main",
+      "fpv": false,
+      "loop_region": [
+        0.5,
+        2.9
+      ],
+      "free_loop_region": true,
+      "hand_contact_windows": [
+        [
+          0.4,
+          2.9
+        ]
+      ],
+      "phases": [
+        {
+          "id": "squat",
+          "start": 0.0,
+          "end": 0.5,
+          "chain": [
+            "pelvis",
+            "waist",
+            "chest"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "stone_lock_lift_exit",
+      "file": "animations/stone_lock_lift_exit.animation.json",
+      "mask": "full",
+      "priority": 24,
+      "blend_in": 0.1,
+      "blend_out": 0.25,
+      "hand": "main",
+      "fpv": false,
+      "hand_contact_windows": [
+        [
+          0.0,
+          0.12
+        ]
+      ],
+      "phases": [
+        {
+          "id": "stand",
+          "start": 0.0,
+          "end": 0.5,
+          "chain": [
+            "pelvis",
+            "waist",
+            "chest"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "sand_palm_strike",
+      "file": "animations/sand_palm_strike.animation.json",
+      "mask": "full",
+      "priority": 24,
+      "blend_in": 0.1,
+      "blend_out": 0.25,
+      "hand": "main",
+      "fpv": false,
+      "loop_region": [
+        0.5,
+        2.3
+      ],
+      "free_loop_region": true,
+      "phases": [
+        {
+          "id": "horse",
+          "start": 0.0,
+          "end": 0.5,
+          "chain": [
+            "pelvis",
+            "waist",
+            "chest"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "sand_palm_strike_exit",
+      "file": "animations/sand_palm_strike_exit.animation.json",
+      "mask": "full",
+      "priority": 24,
+      "blend_in": 0.1,
+      "blend_out": 0.25,
+      "hand": "main",
+      "fpv": false,
+      "phases": [
+        {
+          "id": "stand",
+          "start": 0.0,
+          "end": 0.6,
+          "chain": [
+            "pelvis",
+            "waist",
+            "chest"
+          ]
+        }
+      ]
     }
   ]
 }

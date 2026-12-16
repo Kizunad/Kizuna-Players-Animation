@@ -604,6 +604,8 @@ class AnimationSetContractTest {
                 "restraint_tethered", "restraint_tethered_robed",
                 "restraint_struggle_legs", "restraint_struggle_legs_robed",
                 "restraint_apply_cuffs",
+                // 练身卷：举石锁、铁砂掌（起势+循环、收势）。
+                "stone_lock_lift", "stone_lock_lift_exit", "sand_palm_strike", "sand_palm_strike_exit",
                 "grave_scabbard_don", "grave_scabbard_doff", "grave_scabbard_draw",
                 "whetstone_grind", "whetstone_slip",
                 // 外治（医疗附属）：缠腿、缠臂、缠躯干、腿夹板、臂夹板，各有一版穿袍子的村民骨架。

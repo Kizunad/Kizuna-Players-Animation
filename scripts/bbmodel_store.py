@@ -77,6 +77,8 @@ GROUPS: tuple[tuple[str, tuple[str, ...]], ...] = (
     ("illager", ("illager_",)),
     ("rival", ("rival_",)),
     ("merchant", ("merchant_",)),
+    # 练身卷两门（举石锁、铁砂掌）的起势循环和收势。
+    ("training", ("stone_lock_", "sand_palm_")),
     # 溯息诀起式（运功开关），不进 combat 的 technique_ 前缀组。
     ("suxi", ("suxi_",)),
     ("combat", ("stance_", "dodge_", "block_one_hand", "block_two_hand", "guard_arms", "guard_weapon",
