@@ -37288,6 +37288,30 @@
           1.26
         ]
       ]
+    },
+    {
+      "id": "draw_spear_strap",
+      "file": "animations/draw_spear_strap.animation.json",
+      "mask": "full",
+      "upper_while_moving": true,
+      "priority": 18,
+      "blend_in": 0.06,
+      "blend_out": 0.15,
+      "hand": "main",
+      "fpv": false,
+      "phases": [
+        {
+          "id": "draw",
+          "start": 1.14,
+          "end": 1.65,
+          "chain": [
+            "chest",
+            "r_upper_arm",
+            "r_forearm",
+            "r_hand"
+          ]
+        }
+      ]
     }
   ]
 }

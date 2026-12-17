@@ -642,7 +642,7 @@ class AnimationSetContractTest {
                 "gesture_passer_runaway_clutch", "idle_passer_runaway_hide", "gesture_passer_chaser_demand",
                 "gesture_passer_chaser_stand_down", "gesture_passer_scrap_haggle",
                 "draw_sword_case", "draw_bow", "draw_crossbow",
-                "draw_tool_roll", "draw_food_pouch", "draw_medicine_case",
+                "draw_tool_roll", "draw_food_pouch", "draw_medicine_case", "draw_spear_strap",
                 "gesture_fei_tingchao_scroll",
                 "gesture_road_scout_block_robed", "gesture_baleful_stray_knuckle_robed",
                 "gesture_fist_master_greet_robed",
