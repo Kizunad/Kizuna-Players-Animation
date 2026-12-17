@@ -425,6 +425,9 @@ public record AnimationEntry(String id, String file, Mask mask, int priority, fl
                 "gun_liao_dianjian", "gun_liao_dianjian_off",
                 "gun_chuo_daoba", "gun_chuo_daoba_off",
                 "undead_corpse_venom",
+                // 真炁功法两条连招（苇间五剑、重脊四刀），每击一段窗口。
+                "weijian_zhenqi_chain", "weijian_zhenqi_chain_off",
+                "saber_zhenqi_chain", "saber_zhenqi_chain_off",
                 // 劫掠兽四式（四足骨架，见 docs/animation-specs/ravager.md）：挑、顶角、蛮冲落地、践踏砸蹄。
                 "ravager_toss", "ravager_gore", "ravager_charge", "ravager_trample").contains(id)) {
             throw new IllegalArgumentException("此动作不支持 impact_window: " + id);

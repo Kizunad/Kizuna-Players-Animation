@@ -238,7 +238,9 @@ UNBALANCED_WINDOW_PREFIXES = ("gesture_react_", "dodge_", "xunxi_", "technique_d
                               "peddler_", "wayfarer_", "quanjiao_", "evoker_earth_legs", "evoker_water_return", "wj_", "chui_", "dao_",
                               "villager_shoulder_throw", "yunxi_wind_thrust", "changbing_", "yunxi_twin_pearls", "yunxi_shadow_return", "taiji_",
                               # 0.1.2 路过的江湖人：落担、坐地、退步这类挪脚的手势，挪脚那一段重心出脚。
-                              "gesture_passer_")
+                              "gesture_passer_",
+                              # 0.1.2 真炁功法：苇间五剑的上步、跟步和转身一圈，重脊四刀的伏步、跟步和周斩一圈，转身时右脚离地绕左脚走。
+                              "weijian_zhenqi_", "saber_zhenqi_")
 # 爆发窗口（索引字段 burst_windows）开放给闪避、轻步与撞门的后脚蹬伸、弓梢的前脚蹬地后撤
 # （每段至多一段、≤ 0.08 s）。
 BURST_WINDOW_PREFIXES = ("dodge_", "technique_dash_", "door_breaker_ram", "wayfarer_bow_strike")
@@ -258,6 +260,8 @@ LOOK_LAYER_SYMMETRY_TOLERANCE_DEG = 0.05
 # piglin_sword_spring_back.md 第 5 节）；绕不声明。
 # 尸修尸毒的斜抓超过一次性动作上限（docs/animation-specs/undead_corpse_venom.md 第 5 节）。
 IMPACT_WINDOW_IDS = {"undead_corpse_venom",
+                     # 0.1.2 真炁功法：一条剪辑连着五剑（四刀），每一剑的出剑段各一窗（≤ 0.35 s）。
+                     "weijian_zhenqi_chain", "weijian_zhenqi_chain_off", "saber_zhenqi_chain", "saber_zhenqi_chain_off",
                      "gun_pi_tuishao", "gun_pi_tuishao_off",
                      "gun_sao_zhuankua", "gun_sao_zhuankua_off",
                      "gun_chuo_chouba", "gun_chuo_chouba_off",

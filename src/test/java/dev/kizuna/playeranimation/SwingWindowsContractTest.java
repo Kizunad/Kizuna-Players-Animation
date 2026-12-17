@@ -237,6 +237,12 @@ class SwingWindowsContractTest {
         BATCH_A.add("changbing_chuo_huidian");
         BATCH_A_PARTS.put("changbing_chuo_huidian", List.of("main"));
         BATCH_A_OFF_PARTS.put("changbing_chuo_huidian", List.of("off"));
+        // 真炁功法两条连招（苇间五剑、重脊四刀）：一条剪辑里多击，按 phases 各量一段。
+        for (String id : List.of("weijian_zhenqi_chain", "saber_zhenqi_chain")) {
+            BATCH_A.add(id);
+            BATCH_A_PARTS.put(id, List.of("main"));
+            BATCH_A_OFF_PARTS.put(id, List.of("off"));
+        }
     }
     private static final double EXTENT_SPEED = 4;
     private static final double QUALIFY_SPEED = 6;

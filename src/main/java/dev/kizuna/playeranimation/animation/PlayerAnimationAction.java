@@ -671,7 +671,16 @@ public enum PlayerAnimationAction {
     STONE_LOCK_LIFT("stone_lock_lift"),
     STONE_LOCK_LIFT_EXIT("stone_lock_lift_exit", 10),
     SAND_PALM_STRIKE("sand_palm_strike"),
-    SAND_PALM_STRIKE_EXIT("sand_palm_strike_exit", 12);
+    SAND_PALM_STRIKE_EXIT("sand_palm_strike_exit", 12),
+    /**
+     * 真炁功法（Story）：一套几式连成一条剪辑，中间不回架势。苇间五剑 3.9 秒（刺 0.6、劈 1.35、撩 1.95、扫 2.65、
+     * 截 3.3，扫完转身、截在身后，root 左转满一圈回正）；重脊四刀 3.45 秒（斜斩 0.5、举刀过顶停住后竖劈 1.35、
+     * 伏步刈胫 2.0、抱刀周斩 2.85，root 右转满一圈）。左手持兵器播 _off。
+     */
+    WEIJIAN_ZHENQI_CHAIN("weijian_zhenqi_chain", 78),
+    WEIJIAN_ZHENQI_CHAIN_OFF("weijian_zhenqi_chain_off", 78),
+    SABER_ZHENQI_CHAIN("saber_zhenqi_chain", 69),
+    SABER_ZHENQI_CHAIN_OFF("saber_zhenqi_chain_off", 69);
 
     private final String id;
     private final int naturalDurationTicks;
