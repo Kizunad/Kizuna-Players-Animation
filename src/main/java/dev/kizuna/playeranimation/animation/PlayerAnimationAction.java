@@ -682,6 +682,12 @@ public enum PlayerAnimationAction {
     SABER_ZHENQI_CHAIN("saber_zhenqi_chain", 69),
     SABER_ZHENQI_CHAIN_OFF("saber_zhenqi_chain_off", 69),
     /**
+     * 渡舷枪诀「真炁篇」渡舷五枪 4.3 秒，双手持矛（矛挂主手，前手贴杆）：低身点膝 0.45、挑盾起锋 1.15、拔身锁喉 1.85、
+     * 拧胯回刺 2.55（前手松开，后手单手从腋下往身后戳）、竖杆绕劈 3.5（root 左转满一圈后落在身前），收势点地提回。左手持矛播 _off。
+     */
+    FERRY_ZHENQI_CHAIN("ferry_zhenqi_chain", 86),
+    FERRY_ZHENQI_CHAIN_OFF("ferry_zhenqi_chain_off", 86),
+    /**
      * 炼丹工序（Brewing 一阶丹炉，人站在火盆前 0.8 格）：掀炉盖 30 刻（第 17 刻盖离炉口）、投药 24 刻（第 14 刻药落炉，
      * 首尾站姿，连投接自己）、掐诀控火文火/武火各 40 刻（火档切换时播一次；推到点：文火第 27 刻、武火第 21 刻）、
      * 封炉 30 刻（第 20 刻按盖封印）、开炉取丹 36 刻（第 10 刻掀盖、第 17 刻拈起丹）、出丹渣 30 刻（第 10 刻被烟呛到）。

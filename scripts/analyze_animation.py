@@ -241,6 +241,8 @@ UNBALANCED_WINDOW_PREFIXES = ("gesture_react_", "dodge_", "xunxi_", "technique_d
                               "gesture_passer_",
                               # 0.1.2 真炁功法：苇间五剑的上步、跟步和转身一圈，重脊四刀的伏步、跟步和周斩一圈，转身时右脚离地绕左脚走。
                               "weijian_zhenqi_", "saber_zhenqi_",
+                              # 渡舷五枪：上步、拔身上步、回刺退步和转身一圈。
+                              "ferry_zhenqi_",
                               # 0.1.2 炼丹工序：掀盖后右脚撤半步、出丹渣退一步、武火开马步和收脚，挪脚那一段重心出脚。
                               "alchemy_")
 # 爆发窗口（索引字段 burst_windows）开放给闪避、轻步与撞门的后脚蹬伸、弓梢的前脚蹬地后撤
@@ -264,6 +266,7 @@ LOOK_LAYER_SYMMETRY_TOLERANCE_DEG = 0.05
 IMPACT_WINDOW_IDS = {"undead_corpse_venom",
                      # 0.1.2 真炁功法：一条剪辑连着五剑（四刀），每一剑的出剑段各一窗（≤ 0.35 s）。
                      "weijian_zhenqi_chain", "weijian_zhenqi_chain_off", "saber_zhenqi_chain", "saber_zhenqi_chain_off",
+                     "ferry_zhenqi_chain", "ferry_zhenqi_chain_off",
                      "gun_pi_tuishao", "gun_pi_tuishao_off",
                      "gun_sao_zhuankua", "gun_sao_zhuankua_off",
                      "gun_chuo_chouba", "gun_chuo_chouba_off",

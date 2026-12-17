@@ -608,6 +608,7 @@ class AnimationSetContractTest {
                 "stone_lock_lift", "stone_lock_lift_exit", "sand_palm_strike", "sand_palm_strike_exit",
                 // 真炁功法：苇间五剑、重脊四刀（整套一条，含副手）。
                 "weijian_zhenqi_chain", "weijian_zhenqi_chain_off", "saber_zhenqi_chain", "saber_zhenqi_chain_off",
+                "ferry_zhenqi_chain", "ferry_zhenqi_chain_off",
                 // 炼丹工序：掀盖、投药、掐诀控火（文、武）、封炉、开炉取丹、出丹渣。
                 "alchemy_lid_open", "alchemy_feed", "alchemy_fire_seal_wen", "alchemy_fire_seal_wu",
                 "alchemy_lid_close", "alchemy_pill_take", "alchemy_fail",

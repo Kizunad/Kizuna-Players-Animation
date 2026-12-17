@@ -82,7 +82,7 @@ GROUPS: tuple[tuple[str, tuple[str, ...]], ...] = (
     # 溯息诀起式（运功开关），不进 combat 的 technique_ 前缀组。
     ("suxi", ("suxi_",)),
     # 真炁功法：一套几式连成一条剪辑（苇间五剑、重脊四刀），整套转身动 root。
-    ("zhenqi", ("weijian_zhenqi_", "saber_zhenqi_")),
+    ("zhenqi", ("weijian_zhenqi_", "saber_zhenqi_", "ferry_zhenqi_")),
     # 炼丹工序（掀盖、投药、掐诀控火、封炉、开炉取丹、出丹渣），玩家站在火盆上的一阶丹炉前。
     ("alchemy", ("alchemy_",)),
     ("combat", ("stance_", "dodge_", "block_one_hand", "block_two_hand", "guard_arms", "guard_weapon",

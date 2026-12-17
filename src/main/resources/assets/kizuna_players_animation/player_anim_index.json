@@ -37312,6 +37312,288 @@
           ]
         }
       ]
+    },
+    {
+      "id": "ferry_zhenqi_chain",
+      "file": "animations/ferry_zhenqi_chain.animation.json",
+      "mask": "full",
+      "priority": 24,
+      "blend_in": 0.1,
+      "blend_out": 0.25,
+      "fpv": false,
+      "hand": "main",
+      "phases": [
+        {
+          "id": "knee_point",
+          "start": 0.3,
+          "end": 0.45,
+          "chain": [
+            "pelvis",
+            "waist",
+            "chest",
+            "r_upper_arm",
+            "r_forearm",
+            "r_hand"
+          ]
+        },
+        {
+          "id": "shield_lift",
+          "start": 0.95,
+          "end": 1.15,
+          "chain": [
+            "pelvis",
+            "waist",
+            "chest",
+            "r_upper_arm",
+            "r_forearm",
+            "r_hand"
+          ]
+        },
+        {
+          "id": "throat_thrust",
+          "start": 1.65,
+          "end": 1.85,
+          "chain": [
+            "pelvis",
+            "waist",
+            "chest",
+            "r_upper_arm",
+            "r_forearm",
+            "r_hand"
+          ]
+        },
+        {
+          "id": "return_thrust",
+          "start": 2.35,
+          "end": 2.55,
+          "chain": [
+            "pelvis",
+            "waist",
+            "chest",
+            "r_upper_arm",
+            "r_forearm",
+            "r_hand"
+          ]
+        },
+        {
+          "id": "mast_cleave",
+          "start": 3.4,
+          "end": 3.5,
+          "chain": [
+            "pelvis",
+            "waist",
+            "chest",
+            "r_upper_arm",
+            "r_forearm",
+            "r_hand"
+          ]
+        }
+      ],
+      "impact_window": [
+        [
+          0.1,
+          0.55
+        ],
+        [
+          0.9,
+          1.42
+        ],
+        [
+          1.62,
+          1.95
+        ],
+        [
+          2.0,
+          2.75
+        ],
+        [
+          2.75,
+          3.6
+        ]
+      ],
+      "unbalanced_windows": [
+        [
+          0.3,
+          0.46
+        ],
+        [
+          1.6,
+          1.86
+        ],
+        [
+          2.25,
+          2.5
+        ],
+        [
+          2.75,
+          3.52
+        ],
+        [
+          4.05,
+          4.3
+        ]
+      ],
+      "swings": [
+        {
+          "start": 0.3,
+          "end": 0.45,
+          "part": "main",
+          "weight": "light"
+        },
+        {
+          "start": 1.65,
+          "end": 1.85,
+          "part": "main",
+          "weight": "heavy"
+        },
+        {
+          "start": 3.4,
+          "end": 3.5,
+          "part": "main",
+          "weight": "heavy"
+        }
+      ]
+    },
+    {
+      "id": "ferry_zhenqi_chain_off",
+      "file": "animations/ferry_zhenqi_chain_off.animation.json",
+      "mask": "full",
+      "priority": 24,
+      "blend_in": 0.1,
+      "blend_out": 0.25,
+      "fpv": false,
+      "hand": "off",
+      "phases": [
+        {
+          "id": "knee_point",
+          "start": 0.3,
+          "end": 0.45,
+          "chain": [
+            "pelvis",
+            "waist",
+            "chest",
+            "r_upper_arm",
+            "r_forearm",
+            "r_hand"
+          ]
+        },
+        {
+          "id": "shield_lift",
+          "start": 0.95,
+          "end": 1.15,
+          "chain": [
+            "pelvis",
+            "waist",
+            "chest",
+            "r_upper_arm",
+            "r_forearm",
+            "r_hand"
+          ]
+        },
+        {
+          "id": "throat_thrust",
+          "start": 1.65,
+          "end": 1.85,
+          "chain": [
+            "pelvis",
+            "waist",
+            "chest",
+            "r_upper_arm",
+            "r_forearm",
+            "r_hand"
+          ]
+        },
+        {
+          "id": "return_thrust",
+          "start": 2.35,
+          "end": 2.55,
+          "chain": [
+            "pelvis",
+            "waist",
+            "chest",
+            "r_upper_arm",
+            "r_forearm",
+            "r_hand"
+          ]
+        },
+        {
+          "id": "mast_cleave",
+          "start": 3.4,
+          "end": 3.5,
+          "chain": [
+            "pelvis",
+            "waist",
+            "chest",
+            "r_upper_arm",
+            "r_forearm",
+            "r_hand"
+          ]
+        }
+      ],
+      "impact_window": [
+        [
+          0.1,
+          0.55
+        ],
+        [
+          0.9,
+          1.42
+        ],
+        [
+          1.62,
+          1.95
+        ],
+        [
+          2.0,
+          2.75
+        ],
+        [
+          2.75,
+          3.6
+        ]
+      ],
+      "unbalanced_windows": [
+        [
+          0.3,
+          0.46
+        ],
+        [
+          1.6,
+          1.86
+        ],
+        [
+          2.25,
+          2.5
+        ],
+        [
+          2.75,
+          3.52
+        ],
+        [
+          4.05,
+          4.3
+        ]
+      ],
+      "swings": [
+        {
+          "start": 0.3,
+          "end": 0.45,
+          "part": "off",
+          "weight": "light"
+        },
+        {
+          "start": 1.65,
+          "end": 1.83,
+          "part": "off",
+          "weight": "light"
+        },
+        {
+          "start": 3.4,
+          "end": 3.5,
+          "part": "off",
+          "weight": "heavy"
+        }
+      ]
     }
   ]
 }
