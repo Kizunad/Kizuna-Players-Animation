@@ -680,7 +680,19 @@ public enum PlayerAnimationAction {
     WEIJIAN_ZHENQI_CHAIN("weijian_zhenqi_chain", 78),
     WEIJIAN_ZHENQI_CHAIN_OFF("weijian_zhenqi_chain_off", 78),
     SABER_ZHENQI_CHAIN("saber_zhenqi_chain", 69),
-    SABER_ZHENQI_CHAIN_OFF("saber_zhenqi_chain_off", 69);
+    SABER_ZHENQI_CHAIN_OFF("saber_zhenqi_chain_off", 69),
+    /**
+     * 炼丹工序（Brewing 一阶丹炉，人站在火盆前 0.8 格）：掀炉盖 30 刻（第 17 刻盖离炉口）、投药 24 刻（第 14 刻药落炉，
+     * 首尾站姿，连投接自己）、掐诀控火文火/武火各 40 刻（火档切换时播一次；推到点：文火第 27 刻、武火第 21 刻）、
+     * 封炉 30 刻（第 20 刻按盖封印）、开炉取丹 36 刻（第 10 刻掀盖、第 17 刻拈起丹）、出丹渣 30 刻（第 10 刻被烟呛到）。
+     */
+    ALCHEMY_LID_OPEN("alchemy_lid_open", 30),
+    ALCHEMY_FEED("alchemy_feed", 24),
+    ALCHEMY_FIRE_SEAL_WEN("alchemy_fire_seal_wen", 40),
+    ALCHEMY_FIRE_SEAL_WU("alchemy_fire_seal_wu", 40),
+    ALCHEMY_LID_CLOSE("alchemy_lid_close", 30),
+    ALCHEMY_PILL_TAKE("alchemy_pill_take", 36),
+    ALCHEMY_FAIL("alchemy_fail", 30);
 
     private final String id;
     private final int naturalDurationTicks;

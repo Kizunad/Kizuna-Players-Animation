@@ -240,7 +240,9 @@ UNBALANCED_WINDOW_PREFIXES = ("gesture_react_", "dodge_", "xunxi_", "technique_d
                               # 0.1.2 路过的江湖人：落担、坐地、退步这类挪脚的手势，挪脚那一段重心出脚。
                               "gesture_passer_",
                               # 0.1.2 真炁功法：苇间五剑的上步、跟步和转身一圈，重脊四刀的伏步、跟步和周斩一圈，转身时右脚离地绕左脚走。
-                              "weijian_zhenqi_", "saber_zhenqi_")
+                              "weijian_zhenqi_", "saber_zhenqi_",
+                              # 0.1.2 炼丹工序：掀盖后右脚撤半步、出丹渣退一步、武火开马步和收脚，挪脚那一段重心出脚。
+                              "alchemy_")
 # 爆发窗口（索引字段 burst_windows）开放给闪避、轻步与撞门的后脚蹬伸、弓梢的前脚蹬地后撤
 # （每段至多一段、≤ 0.08 s）。
 BURST_WINDOW_PREFIXES = ("dodge_", "technique_dash_", "door_breaker_ram", "wayfarer_bow_strike")

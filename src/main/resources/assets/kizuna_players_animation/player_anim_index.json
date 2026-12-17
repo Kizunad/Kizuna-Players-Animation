@@ -37112,6 +37112,182 @@
           "weight": "heavy"
         }
       ]
+    },
+    {
+      "id": "alchemy_feed",
+      "file": "animations/alchemy_feed.animation.json",
+      "mask": "full",
+      "priority": 24,
+      "blend_in": 0.1,
+      "blend_out": 0.25,
+      "hand": "main",
+      "fpv": false,
+      "phases": [
+        {
+          "id": "lean",
+          "start": 0.3,
+          "end": 0.78,
+          "chain": [
+            "pelvis",
+            "waist",
+            "chest"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "alchemy_lid_open",
+      "file": "animations/alchemy_lid_open.animation.json",
+      "mask": "full",
+      "priority": 24,
+      "blend_in": 0.1,
+      "blend_out": 0.25,
+      "hand": "main",
+      "fpv": false,
+      "phases": [
+        {
+          "id": "lift",
+          "start": 0.52,
+          "end": 1.12,
+          "chain": [
+            "pelvis",
+            "waist",
+            "chest"
+          ]
+        }
+      ],
+      "unbalanced_windows": [
+        [
+          1.06,
+          1.42
+        ]
+      ]
+    },
+    {
+      "id": "alchemy_fire_seal_wen",
+      "file": "animations/alchemy_fire_seal_wen.animation.json",
+      "mask": "full",
+      "priority": 24,
+      "blend_in": 0.1,
+      "blend_out": 0.25,
+      "hand": "main",
+      "fpv": false,
+      "phases": [
+        {
+          "id": "send",
+          "start": 0.9,
+          "end": 1.34,
+          "chain": [
+            "pelvis",
+            "waist",
+            "chest"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "alchemy_fire_seal_wu",
+      "file": "animations/alchemy_fire_seal_wu.animation.json",
+      "mask": "full",
+      "priority": 24,
+      "blend_in": 0.1,
+      "blend_out": 0.25,
+      "hand": "main",
+      "fpv": false,
+      "phases": [
+        {
+          "id": "drive",
+          "start": 0.88,
+          "end": 1.06,
+          "chain": [
+            "pelvis",
+            "waist",
+            "chest"
+          ]
+        }
+      ],
+      "unbalanced_windows": [
+        [
+          0.0,
+          0.48
+        ],
+        [
+          1.5,
+          2.0
+        ]
+      ]
+    },
+    {
+      "id": "alchemy_lid_close",
+      "file": "animations/alchemy_lid_close.animation.json",
+      "mask": "full",
+      "priority": 24,
+      "blend_in": 0.1,
+      "blend_out": 0.25,
+      "hand": "main",
+      "fpv": false,
+      "phases": [
+        {
+          "id": "press",
+          "start": 0.86,
+          "end": 1.0,
+          "chain": [
+            "pelvis",
+            "waist",
+            "chest"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "alchemy_pill_take",
+      "file": "animations/alchemy_pill_take.animation.json",
+      "mask": "full",
+      "priority": 24,
+      "blend_in": 0.1,
+      "blend_out": 0.25,
+      "hand": "main",
+      "fpv": false,
+      "phases": [
+        {
+          "id": "dip",
+          "start": 0.5,
+          "end": 0.8,
+          "chain": [
+            "pelvis",
+            "waist",
+            "chest"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "alchemy_fail",
+      "file": "animations/alchemy_fail.animation.json",
+      "mask": "full",
+      "priority": 24,
+      "blend_in": 0.1,
+      "blend_out": 0.25,
+      "hand": "main",
+      "fpv": false,
+      "phases": [
+        {
+          "id": "flinch",
+          "start": 0.42,
+          "end": 0.66,
+          "chain": [
+            "pelvis",
+            "waist",
+            "chest"
+          ]
+        }
+      ],
+      "unbalanced_windows": [
+        [
+          0.88,
+          1.26
+        ]
+      ]
     }
   ]
 }
