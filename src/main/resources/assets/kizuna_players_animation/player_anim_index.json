@@ -37594,6 +37594,142 @@
           "weight": "heavy"
         }
       ]
+    },
+    {
+      "id": "water_bucket_hold",
+      "file": "animations/water_bucket_hold.animation.json",
+      "mask": "full",
+      "priority": 24,
+      "blend_in": 0.1,
+      "blend_out": 0.25,
+      "hand": "main",
+      "fpv": false,
+      "loop_region": [
+        0.6,
+        2.6
+      ],
+      "free_loop_region": true,
+      "hand_contact_windows": [
+        [
+          0.56,
+          2.6
+        ]
+      ],
+      "phases": [
+        {
+          "id": "raise",
+          "start": 0.0,
+          "end": 0.6,
+          "chain": [
+            "pelvis",
+            "waist",
+            "chest"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "water_bucket_hold_exit",
+      "file": "animations/water_bucket_hold_exit.animation.json",
+      "mask": "full",
+      "priority": 24,
+      "blend_in": 0.1,
+      "blend_out": 0.25,
+      "hand": "main",
+      "fpv": false,
+      "hand_contact_windows": [
+        [
+          0.0,
+          0.1
+        ]
+      ],
+      "phases": [
+        {
+          "id": "lower",
+          "start": 0.0,
+          "end": 0.6,
+          "chain": [
+            "pelvis",
+            "waist",
+            "chest"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "frog_jump",
+      "file": "animations/frog_jump.animation.json",
+      "mask": "full",
+      "priority": 24,
+      "blend_in": 0.1,
+      "blend_out": 0.25,
+      "hand": "main",
+      "fpv": false,
+      "loop_region": [
+        0.5,
+        3.5
+      ],
+      "free_loop_region": true,
+      "impact_window": [
+        [
+          1.2,
+          1.6
+        ],
+        [
+          1.95,
+          2.5
+        ]
+      ],
+      "unbalanced_windows": [
+        [
+          0.0,
+          0.4
+        ],
+        [
+          1.3,
+          2.5
+        ]
+      ],
+      "phases": [
+        {
+          "id": "jump",
+          "start": 1.1,
+          "end": 1.5,
+          "chain": [
+            "pelvis",
+            "waist",
+            "chest"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "frog_jump_exit",
+      "file": "animations/frog_jump_exit.animation.json",
+      "mask": "full",
+      "priority": 24,
+      "blend_in": 0.1,
+      "blend_out": 0.25,
+      "hand": "main",
+      "fpv": false,
+      "unbalanced_windows": [
+        [
+          0.06,
+          0.5
+        ]
+      ],
+      "phases": [
+        {
+          "id": "stand",
+          "start": 0.0,
+          "end": 0.5,
+          "chain": [
+            "pelvis",
+            "waist",
+            "chest"
+          ]
+        }
+      ]
     }
   ]
 }

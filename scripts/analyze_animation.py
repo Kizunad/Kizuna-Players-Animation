@@ -244,7 +244,9 @@ UNBALANCED_WINDOW_PREFIXES = ("gesture_react_", "dodge_", "xunxi_", "technique_d
                               # 渡舷五枪：上步、拔身上步、回刺退步和转身一圈。
                               "ferry_zhenqi_",
                               # 0.1.2 炼丹工序：掀盖后右脚撤半步、出丹渣退一步、武火开马步和收脚，挪脚那一段重心出脚。
-                              "alchemy_")
+                              "alchemy_",
+                              # 练身卷蛙跳：起势开脚、蹬地腾空落地那一段重心不在两脚上；收势收脚。
+                              "frog_jump")
 # 爆发窗口（索引字段 burst_windows）开放给闪避、轻步与撞门的后脚蹬伸、弓梢的前脚蹬地后撤
 # （每段至多一段、≤ 0.08 s）。
 BURST_WINDOW_PREFIXES = ("dodge_", "technique_dash_", "door_breaker_ram", "wayfarer_bow_strike")
@@ -267,6 +269,8 @@ IMPACT_WINDOW_IDS = {"undead_corpse_venom",
                      # 0.1.2 真炁功法：一条剪辑连着五剑（四刀），每一剑的出剑段各一窗（≤ 0.35 s）。
                      "weijian_zhenqi_chain", "weijian_zhenqi_chain_off", "saber_zhenqi_chain", "saber_zhenqi_chain_off",
                      "ferry_zhenqi_chain", "ferry_zhenqi_chain_off",
+                     # 练身卷蛙跳：蹬地起跳（两臂前上甩）、落地压下各一窗。
+                     "frog_jump",
                      "gun_pi_tuishao", "gun_pi_tuishao_off",
                      "gun_sao_zhuankua", "gun_sao_zhuankua_off",
                      "gun_chuo_chouba", "gun_chuo_chouba_off",

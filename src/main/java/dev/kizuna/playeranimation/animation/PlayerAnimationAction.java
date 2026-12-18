@@ -672,6 +672,11 @@ public enum PlayerAnimationAction {
     STONE_LOCK_LIFT_EXIT("stone_lock_lift_exit", 10),
     SAND_PALM_STRIKE("sand_palm_strike"),
     SAND_PALM_STRIKE_EXIT("sand_palm_strike_exit", 12),
+    /** 练身卷第二批：平举水桶、蛙跳。同举石锁的接法：起势后在 loop_region 里循环，宿主停循环时接放收势（平举水桶 12 刻、蛙跳 10 刻）。 */
+    WATER_BUCKET_HOLD("water_bucket_hold"),
+    WATER_BUCKET_HOLD_EXIT("water_bucket_hold_exit", 12),
+    FROG_JUMP("frog_jump"),
+    FROG_JUMP_EXIT("frog_jump_exit", 10),
     /**
      * 真炁功法（Story）：一套几式连成一条剪辑，中间不回架势。苇间五剑 3.9 秒（刺 0.6、劈 1.35、撩 1.95、扫 2.65、
      * 截 3.3，扫完转身、截在身后，root 左转满一圈回正）；重脊四刀 3.45 秒（斜斩 0.5、举刀过顶停住后竖劈 1.35、

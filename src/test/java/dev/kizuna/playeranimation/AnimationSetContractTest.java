@@ -606,6 +606,8 @@ class AnimationSetContractTest {
                 "restraint_apply_cuffs",
                 // 练身卷：举石锁、铁砂掌（起势+循环、收势）。
                 "stone_lock_lift", "stone_lock_lift_exit", "sand_palm_strike", "sand_palm_strike_exit",
+                // 练身卷第二批：平举水桶、蛙跳（起势+循环、收势）。
+                "water_bucket_hold", "water_bucket_hold_exit", "frog_jump", "frog_jump_exit",
                 // 真炁功法：苇间五剑、重脊四刀（整套一条，含副手）。
                 "weijian_zhenqi_chain", "weijian_zhenqi_chain_off", "saber_zhenqi_chain", "saber_zhenqi_chain_off",
                 "ferry_zhenqi_chain", "ferry_zhenqi_chain_off",

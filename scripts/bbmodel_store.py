@@ -78,7 +78,7 @@ GROUPS: tuple[tuple[str, tuple[str, ...]], ...] = (
     ("rival", ("rival_",)),
     ("merchant", ("merchant_",)),
     # 练身卷两门（举石锁、铁砂掌）的起势循环和收势。
-    ("training", ("stone_lock_", "sand_palm_")),
+    ("training", ("stone_lock_", "sand_palm_", "water_bucket_", "frog_jump")),
     # 溯息诀起式（运功开关），不进 combat 的 technique_ 前缀组。
     ("suxi", ("suxi_",)),
     # 真炁功法：一套几式连成一条剪辑（苇间五剑、重脊四刀），整套转身动 root。
