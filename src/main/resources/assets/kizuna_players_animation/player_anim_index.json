@@ -6060,12 +6060,12 @@
       "blend_in": 0.1,
       "blend_out": 0.25,
       "fpv": false,
-      "upper_while_moving": true,
       "hand": "main",
+      "upper_while_moving": true,
       "phases": [
         {
           "id": "thrust",
-          "start": 0.4333,
+          "start": 0.43,
           "end": 0.6,
           "chain": [
             "pelvis",
@@ -6077,42 +6077,24 @@
           ]
         }
       ],
-      "item_rotation": [
-        [
-          0,
-          [
-            0,
-            0,
-            0
-          ]
-        ],
-        [
-          0.9,
-          [
-            0,
-            0,
-            0
-          ]
-        ]
+      "impact_window": [
+        0.38,
+        0.75
       ],
       "unbalanced_windows": [
         [
-          0.025,
-          0.4999
+          0.38,
+          0.6
         ],
         [
-          0.635,
-          0.9
+          0.79,
+          1.15
         ]
-      ],
-      "impact_window": [
-        0.4333,
-        0.6
       ],
       "swings": [
         {
-          "start": 0.47,
-          "end": 0.57,
+          "start": 0.43,
+          "end": 0.6,
           "part": "main",
           "weight": "heavy"
         }
@@ -6126,12 +6108,12 @@
       "blend_in": 0.1,
       "blend_out": 0.25,
       "fpv": false,
-      "upper_while_moving": true,
       "hand": "off",
+      "upper_while_moving": true,
       "phases": [
         {
           "id": "thrust",
-          "start": 0.4333,
+          "start": 0.43,
           "end": 0.6,
           "chain": [
             "pelvis",
@@ -6143,42 +6125,24 @@
           ]
         }
       ],
-      "item_rotation": [
-        [
-          0,
-          [
-            0,
-            0,
-            0
-          ]
-        ],
-        [
-          0.9,
-          [
-            0,
-            0,
-            0
-          ]
-        ]
+      "impact_window": [
+        0.38,
+        0.75
       ],
       "unbalanced_windows": [
         [
-          0.025,
-          0.4999
+          0.38,
+          0.6
         ],
         [
-          0.635,
-          0.9
+          0.79,
+          1.15
         ]
-      ],
-      "impact_window": [
-        0.4333,
-        0.6
       ],
       "swings": [
         {
-          "start": 0.47,
-          "end": 0.57,
+          "start": 0.43,
+          "end": 0.6,
           "part": "off",
           "weight": "heavy"
         }
@@ -6192,12 +6156,12 @@
       "blend_in": 0.1,
       "blend_out": 0.25,
       "fpv": false,
-      "upper_while_moving": true,
       "hand": "main",
+      "upper_while_moving": true,
       "phases": [
         {
           "id": "thrust",
-          "start": 0.4333,
+          "start": 0.4,
           "end": 0.6,
           "chain": [
             "pelvis",
@@ -6209,44 +6173,26 @@
           ]
         }
       ],
-      "item_rotation": [
-        [
-          0,
-          [
-            0,
-            0,
-            0
-          ]
-        ],
-        [
-          0.9,
-          [
-            0,
-            0,
-            0
-          ]
-        ]
+      "impact_window": [
+        0.4,
+        0.82
       ],
       "unbalanced_windows": [
         [
-          0.025,
-          0.4999
+          0.3,
+          0.6
         ],
         [
-          0.635,
-          0.9
+          0.745,
+          1.15
         ]
-      ],
-      "impact_window": [
-        0.4333,
-        0.6
       ],
       "swings": [
         {
-          "start": 0.48,
-          "end": 0.58,
+          "start": 0.4,
+          "end": 0.47,
           "part": "main",
-          "weight": "heavy"
+          "weight": "light"
         }
       ]
     },
@@ -6258,12 +6204,12 @@
       "blend_in": 0.1,
       "blend_out": 0.25,
       "fpv": false,
-      "upper_while_moving": true,
       "hand": "off",
+      "upper_while_moving": true,
       "phases": [
         {
           "id": "thrust",
-          "start": 0.4333,
+          "start": 0.4,
           "end": 0.6,
           "chain": [
             "pelvis",
@@ -6275,44 +6221,26 @@
           ]
         }
       ],
-      "item_rotation": [
-        [
-          0,
-          [
-            0,
-            0,
-            0
-          ]
-        ],
-        [
-          0.9,
-          [
-            0,
-            0,
-            0
-          ]
-        ]
+      "impact_window": [
+        0.4,
+        0.82
       ],
       "unbalanced_windows": [
         [
-          0.025,
-          0.4999
+          0.3,
+          0.6
         ],
         [
-          0.635,
-          0.9
+          0.745,
+          1.15
         ]
-      ],
-      "impact_window": [
-        0.4333,
-        0.6
       ],
       "swings": [
         {
-          "start": 0.48,
-          "end": 0.58,
+          "start": 0.4,
+          "end": 0.45,
           "part": "off",
-          "weight": "heavy"
+          "weight": "light"
         }
       ]
     },
@@ -6324,12 +6252,12 @@
       "blend_in": 0.1,
       "blend_out": 0.25,
       "fpv": false,
-      "upper_while_moving": true,
       "hand": "main",
+      "upper_while_moving": true,
       "phases": [
         {
           "id": "thrust",
-          "start": 0.7333,
+          "start": 0.55,
           "end": 0.85,
           "chain": [
             "pelvis",
@@ -6341,44 +6269,22 @@
           ]
         }
       ],
-      "item_rotation": [
-        [
-          0,
-          [
-            0,
-            0,
-            0
-          ]
-        ],
-        [
-          1.3,
-          [
-            0,
-            0,
-            0
-          ]
-        ]
+      "impact_window": [
+        0.55,
+        1.0
       ],
       "unbalanced_windows": [
         [
-          0.025,
-          0.7799
-        ],
-        [
-          0.885,
-          1.3
+          0.55,
+          0.85
         ]
-      ],
-      "impact_window": [
-        0.7333,
-        0.85
       ],
       "swings": [
         {
-          "start": 0.77,
-          "end": 0.83,
+          "start": 0.58,
+          "end": 0.82,
           "part": "main",
-          "weight": "heavy"
+          "weight": "light"
         }
       ]
     },
@@ -6390,12 +6296,12 @@
       "blend_in": 0.1,
       "blend_out": 0.25,
       "fpv": false,
-      "upper_while_moving": true,
       "hand": "off",
+      "upper_while_moving": true,
       "phases": [
         {
           "id": "thrust",
-          "start": 0.7333,
+          "start": 0.55,
           "end": 0.85,
           "chain": [
             "pelvis",
@@ -6407,44 +6313,22 @@
           ]
         }
       ],
-      "item_rotation": [
-        [
-          0,
-          [
-            0,
-            0,
-            0
-          ]
-        ],
-        [
-          1.3,
-          [
-            0,
-            0,
-            0
-          ]
-        ]
+      "impact_window": [
+        0.55,
+        1.0
       ],
       "unbalanced_windows": [
         [
-          0.025,
-          0.7799
-        ],
-        [
-          0.885,
-          1.3
+          0.55,
+          0.85
         ]
-      ],
-      "impact_window": [
-        0.7333,
-        0.85
       ],
       "swings": [
         {
-          "start": 0.77,
-          "end": 0.83,
+          "start": 0.6,
+          "end": 0.82,
           "part": "off",
-          "weight": "heavy"
+          "weight": "light"
         }
       ]
     },
@@ -6456,12 +6340,12 @@
       "blend_in": 0.1,
       "blend_out": 0.25,
       "fpv": false,
-      "upper_while_moving": true,
       "hand": "main",
+      "upper_while_moving": true,
       "phases": [
         {
           "id": "thrust",
-          "start": 0.6333,
+          "start": 0.58,
           "end": 0.8,
           "chain": [
             "pelvis",
@@ -6473,44 +6357,26 @@
           ]
         }
       ],
-      "item_rotation": [
-        [
-          0,
-          [
-            0,
-            0,
-            0
-          ]
-        ],
-        [
-          1.25,
-          [
-            0,
-            0,
-            0
-          ]
-        ]
+      "impact_window": [
+        0.58,
+        0.95
       ],
       "unbalanced_windows": [
         [
-          0.025,
-          0.6999
+          0.55,
+          0.8
         ],
         [
-          0.835,
+          1.04,
           1.25
         ]
       ],
-      "impact_window": [
-        0.6333,
-        0.8
-      ],
       "swings": [
         {
-          "start": 0.67,
-          "end": 0.75,
+          "start": 0.58,
+          "end": 0.7,
           "part": "main",
-          "weight": "heavy"
+          "weight": "light"
         }
       ]
     },
@@ -6522,12 +6388,12 @@
       "blend_in": 0.1,
       "blend_out": 0.25,
       "fpv": false,
-      "upper_while_moving": true,
       "hand": "off",
+      "upper_while_moving": true,
       "phases": [
         {
           "id": "thrust",
-          "start": 0.6333,
+          "start": 0.58,
           "end": 0.8,
           "chain": [
             "pelvis",
@@ -6539,44 +6405,26 @@
           ]
         }
       ],
-      "item_rotation": [
-        [
-          0,
-          [
-            0,
-            0,
-            0
-          ]
-        ],
-        [
-          1.25,
-          [
-            0,
-            0,
-            0
-          ]
-        ]
+      "impact_window": [
+        0.58,
+        0.95
       ],
       "unbalanced_windows": [
         [
-          0.025,
-          0.6999
+          0.55,
+          0.8
         ],
         [
-          0.835,
+          1.04,
           1.25
         ]
       ],
-      "impact_window": [
-        0.6333,
-        0.8
-      ],
       "swings": [
         {
-          "start": 0.67,
-          "end": 0.75,
+          "start": 0.58,
+          "end": 0.68,
           "part": "off",
-          "weight": "heavy"
+          "weight": "light"
         }
       ]
     },
@@ -6588,12 +6436,12 @@
       "blend_in": 0.1,
       "blend_out": 0.25,
       "fpv": false,
-      "upper_while_moving": true,
       "hand": "main",
+      "upper_while_moving": true,
       "phases": [
         {
           "id": "thrust",
-          "start": 0.6833,
+          "start": 0.6,
           "end": 0.85,
           "chain": [
             "pelvis",
@@ -6605,45 +6453,19 @@
           ]
         }
       ],
-      "item_rotation": [
-        [
-          0,
-          [
-            0,
-            0,
-            0
-          ]
-        ],
-        [
-          1.25,
-          [
-            0,
-            0,
-            0
-          ]
-        ]
+      "impact_window": [
+        0.55,
+        1.0
       ],
       "unbalanced_windows": [
         [
-          0.025,
-          0.7499
+          0.5,
+          0.85
         ],
         [
-          0.885,
-          1.25
+          1.0167,
+          1.35
         ]
-      ],
-      "impact_window": [
-        0.6833,
-        0.85
-      ],
-      "swings": [
-        {
-          "start": 0.73,
-          "end": 0.83,
-          "part": "main",
-          "weight": "heavy"
-        }
       ]
     },
     {
@@ -6654,12 +6476,12 @@
       "blend_in": 0.1,
       "blend_out": 0.25,
       "fpv": false,
-      "upper_while_moving": true,
       "hand": "off",
+      "upper_while_moving": true,
       "phases": [
         {
           "id": "thrust",
-          "start": 0.6833,
+          "start": 0.6,
           "end": 0.85,
           "chain": [
             "pelvis",
@@ -6671,44 +6493,26 @@
           ]
         }
       ],
-      "item_rotation": [
-        [
-          0,
-          [
-            0,
-            0,
-            0
-          ]
-        ],
-        [
-          1.25,
-          [
-            0,
-            0,
-            0
-          ]
-        ]
+      "impact_window": [
+        0.55,
+        1.0
       ],
       "unbalanced_windows": [
         [
-          0.025,
-          0.7499
+          0.5,
+          0.85
         ],
         [
-          0.885,
-          1.25
+          1.0167,
+          1.35
         ]
-      ],
-      "impact_window": [
-        0.6833,
-        0.85
       ],
       "swings": [
         {
-          "start": 0.73,
+          "start": 0.6,
           "end": 0.83,
           "part": "off",
-          "weight": "heavy"
+          "weight": "light"
         }
       ]
     },
@@ -6720,12 +6524,12 @@
       "blend_in": 0.1,
       "blend_out": 0.25,
       "fpv": false,
-      "upper_while_moving": true,
       "hand": "main",
+      "upper_while_moving": true,
       "phases": [
         {
           "id": "thrust",
-          "start": 0.5333,
+          "start": 0.53,
           "end": 0.75,
           "chain": [
             "pelvis",
@@ -6737,45 +6541,19 @@
           ]
         }
       ],
-      "item_rotation": [
-        [
-          0,
-          [
-            0,
-            0,
-            0
-          ]
-        ],
-        [
-          1.15,
-          [
-            0,
-            0,
-            0
-          ]
-        ]
+      "impact_window": [
+        0.53,
+        0.9
       ],
       "unbalanced_windows": [
         [
-          0.025,
-          0.6199
+          0.45,
+          0.75
         ],
         [
-          0.785,
+          0.94,
           1.15
         ]
-      ],
-      "impact_window": [
-        0.5333,
-        0.75
-      ],
-      "swings": [
-        {
-          "start": 0.6,
-          "end": 0.68,
-          "part": "main",
-          "weight": "heavy"
-        }
       ]
     },
     {
@@ -6786,12 +6564,12 @@
       "blend_in": 0.1,
       "blend_out": 0.25,
       "fpv": false,
-      "upper_while_moving": true,
       "hand": "off",
+      "upper_while_moving": true,
       "phases": [
         {
           "id": "thrust",
-          "start": 0.5333,
+          "start": 0.53,
           "end": 0.75,
           "chain": [
             "pelvis",
@@ -6803,45 +6581,19 @@
           ]
         }
       ],
-      "item_rotation": [
-        [
-          0,
-          [
-            0,
-            0,
-            0
-          ]
-        ],
-        [
-          1.15,
-          [
-            0,
-            0,
-            0
-          ]
-        ]
+      "impact_window": [
+        0.53,
+        0.9
       ],
       "unbalanced_windows": [
         [
-          0.025,
-          0.6199
+          0.45,
+          0.75
         ],
         [
-          0.785,
+          0.94,
           1.15
         ]
-      ],
-      "impact_window": [
-        0.5333,
-        0.75
-      ],
-      "swings": [
-        {
-          "start": 0.6,
-          "end": 0.68,
-          "part": "off",
-          "weight": "heavy"
-        }
       ]
     },
     {
@@ -6852,12 +6604,12 @@
       "blend_in": 0.1,
       "blend_out": 0.25,
       "fpv": false,
-      "upper_while_moving": true,
       "hand": "main",
+      "upper_while_moving": true,
       "phases": [
         {
           "id": "thrust",
-          "start": 0.6,
+          "start": 0.45,
           "end": 0.75,
           "chain": [
             "pelvis",
@@ -6869,42 +6621,20 @@
           ]
         }
       ],
-      "item_rotation": [
-        [
-          0,
-          [
-            0,
-            0,
-            0
-          ]
-        ],
-        [
-          1.15,
-          [
-            0,
-            0,
-            0
-          ]
-        ]
+      "impact_window": [
+        0.45,
+        0.9
       ],
       "unbalanced_windows": [
         [
-          0.025,
-          0.66
-        ],
-        [
-          0.785,
-          1.15
+          0.55,
+          0.75
         ]
-      ],
-      "impact_window": [
-        0.6,
-        0.75
       ],
       "swings": [
         {
-          "start": 0.63,
-          "end": 0.73,
+          "start": 0.55,
+          "end": 0.75,
           "part": "main",
           "weight": "heavy"
         }
@@ -6918,12 +6648,12 @@
       "blend_in": 0.1,
       "blend_out": 0.25,
       "fpv": false,
-      "upper_while_moving": true,
       "hand": "off",
+      "upper_while_moving": true,
       "phases": [
         {
           "id": "thrust",
-          "start": 0.6,
+          "start": 0.45,
           "end": 0.75,
           "chain": [
             "pelvis",
@@ -6935,42 +6665,20 @@
           ]
         }
       ],
-      "item_rotation": [
-        [
-          0,
-          [
-            0,
-            0,
-            0
-          ]
-        ],
-        [
-          1.15,
-          [
-            0,
-            0,
-            0
-          ]
-        ]
+      "impact_window": [
+        0.45,
+        0.9
       ],
       "unbalanced_windows": [
         [
-          0.025,
-          0.66
-        ],
-        [
-          0.785,
-          1.15
+          0.55,
+          0.75
         ]
-      ],
-      "impact_window": [
-        0.6,
-        0.75
       ],
       "swings": [
         {
-          "start": 0.63,
-          "end": 0.73,
+          "start": 0.48,
+          "end": 0.75,
           "part": "off",
           "weight": "heavy"
         }
@@ -6984,12 +6692,12 @@
       "blend_in": 0.1,
       "blend_out": 0.25,
       "fpv": false,
-      "upper_while_moving": true,
       "hand": "main",
+      "upper_while_moving": true,
       "phases": [
         {
           "id": "thrust",
-          "start": 0.5333,
+          "start": 0.5,
           "end": 0.7,
           "chain": [
             "pelvis",
@@ -7001,42 +6709,20 @@
           ]
         }
       ],
-      "item_rotation": [
-        [
-          0,
-          [
-            0,
-            0,
-            0
-          ]
-        ],
-        [
-          1.1,
-          [
-            0,
-            0,
-            0
-          ]
-        ]
+      "impact_window": [
+        0.5,
+        0.85
       ],
       "unbalanced_windows": [
         [
-          0.025,
-          0.5999
-        ],
-        [
-          0.735,
-          1.1
+          0.36,
+          0.7
         ]
-      ],
-      "impact_window": [
-        0.5333,
-        0.7
       ],
       "swings": [
         {
-          "start": 0.58,
-          "end": 0.68,
+          "start": 0.5,
+          "end": 0.67,
           "part": "main",
           "weight": "heavy"
         }
@@ -7050,12 +6736,12 @@
       "blend_in": 0.1,
       "blend_out": 0.25,
       "fpv": false,
-      "upper_while_moving": true,
       "hand": "off",
+      "upper_while_moving": true,
       "phases": [
         {
           "id": "thrust",
-          "start": 0.5333,
+          "start": 0.5,
           "end": 0.7,
           "chain": [
             "pelvis",
@@ -7067,42 +6753,20 @@
           ]
         }
       ],
-      "item_rotation": [
-        [
-          0,
-          [
-            0,
-            0,
-            0
-          ]
-        ],
-        [
-          1.1,
-          [
-            0,
-            0,
-            0
-          ]
-        ]
+      "impact_window": [
+        0.5,
+        0.85
       ],
       "unbalanced_windows": [
         [
-          0.025,
-          0.5999
-        ],
-        [
-          0.735,
-          1.1
+          0.36,
+          0.7
         ]
-      ],
-      "impact_window": [
-        0.5333,
-        0.7
       ],
       "swings": [
         {
-          "start": 0.58,
-          "end": 0.68,
+          "start": 0.5,
+          "end": 0.67,
           "part": "off",
           "weight": "heavy"
         }
@@ -7116,12 +6780,12 @@
       "blend_in": 0.1,
       "blend_out": 0.25,
       "fpv": false,
-      "upper_while_moving": true,
       "hand": "main",
+      "upper_while_moving": true,
       "phases": [
         {
           "id": "thrust",
-          "start": 0.6,
+          "start": 0.53,
           "end": 0.75,
           "chain": [
             "pelvis",
@@ -7133,42 +6797,20 @@
           ]
         }
       ],
-      "item_rotation": [
-        [
-          0,
-          [
-            0,
-            0,
-            0
-          ]
-        ],
-        [
-          1.15,
-          [
-            0,
-            0,
-            0
-          ]
-        ]
+      "impact_window": [
+        0.53,
+        0.9
       ],
       "unbalanced_windows": [
         [
-          0.025,
-          0.66
-        ],
-        [
-          0.785,
-          1.15
+          0.3,
+          0.75
         ]
-      ],
-      "impact_window": [
-        0.6,
-        0.75
       ],
       "swings": [
         {
-          "start": 0.63,
-          "end": 0.73,
+          "start": 0.53,
+          "end": 0.7,
           "part": "main",
           "weight": "heavy"
         }
@@ -7182,12 +6824,12 @@
       "blend_in": 0.1,
       "blend_out": 0.25,
       "fpv": false,
-      "upper_while_moving": true,
       "hand": "off",
+      "upper_while_moving": true,
       "phases": [
         {
           "id": "thrust",
-          "start": 0.6,
+          "start": 0.53,
           "end": 0.75,
           "chain": [
             "pelvis",
@@ -7199,42 +6841,20 @@
           ]
         }
       ],
-      "item_rotation": [
-        [
-          0,
-          [
-            0,
-            0,
-            0
-          ]
-        ],
-        [
-          1.15,
-          [
-            0,
-            0,
-            0
-          ]
-        ]
+      "impact_window": [
+        0.53,
+        0.9
       ],
       "unbalanced_windows": [
         [
-          0.025,
-          0.66
-        ],
-        [
-          0.785,
-          1.15
+          0.3,
+          0.75
         ]
-      ],
-      "impact_window": [
-        0.6,
-        0.75
       ],
       "swings": [
         {
-          "start": 0.63,
-          "end": 0.73,
+          "start": 0.53,
+          "end": 0.7,
           "part": "off",
           "weight": "heavy"
         }
@@ -7248,12 +6868,12 @@
       "blend_in": 0.1,
       "blend_out": 0.25,
       "fpv": false,
-      "upper_while_moving": true,
       "hand": "main",
+      "upper_while_moving": true,
       "phases": [
         {
           "id": "thrust",
-          "start": 0.5667,
+          "start": 0.5,
           "end": 0.75,
           "chain": [
             "pelvis",
@@ -7265,42 +6885,20 @@
           ]
         }
       ],
-      "item_rotation": [
-        [
-          0,
-          [
-            0,
-            0,
-            0
-          ]
-        ],
-        [
-          1.2,
-          [
-            0,
-            0,
-            0
-          ]
-        ]
+      "impact_window": [
+        0.5,
+        0.9
       ],
       "unbalanced_windows": [
         [
-          0.025,
-          0.64
-        ],
-        [
-          0.785,
-          1.2
+          0.45,
+          0.75
         ]
-      ],
-      "impact_window": [
-        0.5667,
-        0.75
       ],
       "swings": [
         {
-          "start": 0.6,
-          "end": 0.72,
+          "start": 0.5,
+          "end": 0.75,
           "part": "main",
           "weight": "heavy"
         }
@@ -7314,12 +6912,12 @@
       "blend_in": 0.1,
       "blend_out": 0.25,
       "fpv": false,
-      "upper_while_moving": true,
       "hand": "off",
+      "upper_while_moving": true,
       "phases": [
         {
           "id": "thrust",
-          "start": 0.5667,
+          "start": 0.5,
           "end": 0.75,
           "chain": [
             "pelvis",
@@ -7331,42 +6929,20 @@
           ]
         }
       ],
-      "item_rotation": [
-        [
-          0,
-          [
-            0,
-            0,
-            0
-          ]
-        ],
-        [
-          1.2,
-          [
-            0,
-            0,
-            0
-          ]
-        ]
+      "impact_window": [
+        0.5,
+        0.9
       ],
       "unbalanced_windows": [
         [
-          0.025,
-          0.64
-        ],
-        [
-          0.785,
-          1.2
+          0.45,
+          0.75
         ]
-      ],
-      "impact_window": [
-        0.5667,
-        0.75
       ],
       "swings": [
         {
-          "start": 0.6,
-          "end": 0.72,
+          "start": 0.5,
+          "end": 0.75,
           "part": "off",
           "weight": "heavy"
         }
@@ -7380,12 +6956,12 @@
       "blend_in": 0.1,
       "blend_out": 0.25,
       "fpv": false,
-      "upper_while_moving": true,
       "hand": "main",
+      "upper_while_moving": true,
       "phases": [
         {
           "id": "thrust",
-          "start": 0.4333,
+          "start": 0.48,
           "end": 0.6,
           "chain": [
             "pelvis",
@@ -7397,42 +6973,24 @@
           ]
         }
       ],
-      "item_rotation": [
-        [
-          0,
-          [
-            0,
-            0,
-            0
-          ]
-        ],
-        [
-          1.0,
-          [
-            0,
-            0,
-            0
-          ]
-        ]
+      "impact_window": [
+        0.43,
+        0.75
       ],
       "unbalanced_windows": [
         [
-          0.025,
-          0.4999
+          0.35,
+          0.6
         ],
         [
-          0.635,
+          0.8,
           1.0
         ]
-      ],
-      "impact_window": [
-        0.4333,
-        0.6
       ],
       "swings": [
         {
           "start": 0.48,
-          "end": 0.58,
+          "end": 0.6,
           "part": "main",
           "weight": "heavy"
         }
@@ -7446,12 +7004,12 @@
       "blend_in": 0.1,
       "blend_out": 0.25,
       "fpv": false,
-      "upper_while_moving": true,
       "hand": "off",
+      "upper_while_moving": true,
       "phases": [
         {
           "id": "thrust",
-          "start": 0.4333,
+          "start": 0.48,
           "end": 0.6,
           "chain": [
             "pelvis",
@@ -7463,42 +7021,24 @@
           ]
         }
       ],
-      "item_rotation": [
-        [
-          0,
-          [
-            0,
-            0,
-            0
-          ]
-        ],
-        [
-          1.0,
-          [
-            0,
-            0,
-            0
-          ]
-        ]
+      "impact_window": [
+        0.43,
+        0.75
       ],
       "unbalanced_windows": [
         [
-          0.025,
-          0.4999
+          0.35,
+          0.6
         ],
         [
-          0.635,
+          0.8,
           1.0
         ]
-      ],
-      "impact_window": [
-        0.4333,
-        0.6
       ],
       "swings": [
         {
           "start": 0.48,
-          "end": 0.58,
+          "end": 0.6,
           "part": "off",
           "weight": "heavy"
         }
@@ -7512,12 +7052,12 @@
       "blend_in": 0.1,
       "blend_out": 0.25,
       "fpv": false,
-      "upper_while_moving": true,
       "hand": "main",
+      "upper_while_moving": true,
       "phases": [
         {
           "id": "thrust",
-          "start": 0.5333,
+          "start": 0.5,
           "end": 0.7,
           "chain": [
             "pelvis",
@@ -7529,42 +7069,24 @@
           ]
         }
       ],
-      "item_rotation": [
-        [
-          0,
-          [
-            0,
-            0,
-            0
-          ]
-        ],
-        [
-          1.1,
-          [
-            0,
-            0,
-            0
-          ]
-        ]
+      "impact_window": [
+        0.45,
+        0.9
       ],
       "unbalanced_windows": [
         [
-          0.025,
-          0.5999
+          0.45,
+          0.7
         ],
         [
-          0.735,
-          1.1
+          0.95,
+          1.25
         ]
-      ],
-      "impact_window": [
-        0.5333,
-        0.7
       ],
       "swings": [
         {
-          "start": 0.58,
-          "end": 0.68,
+          "start": 0.5,
+          "end": 0.7,
           "part": "main",
           "weight": "heavy"
         }
@@ -7578,12 +7100,12 @@
       "blend_in": 0.1,
       "blend_out": 0.25,
       "fpv": false,
-      "upper_while_moving": true,
       "hand": "off",
+      "upper_while_moving": true,
       "phases": [
         {
           "id": "thrust",
-          "start": 0.5333,
+          "start": 0.5,
           "end": 0.7,
           "chain": [
             "pelvis",
@@ -7595,42 +7117,24 @@
           ]
         }
       ],
-      "item_rotation": [
-        [
-          0,
-          [
-            0,
-            0,
-            0
-          ]
-        ],
-        [
-          1.1,
-          [
-            0,
-            0,
-            0
-          ]
-        ]
+      "impact_window": [
+        0.45,
+        0.9
       ],
       "unbalanced_windows": [
         [
-          0.025,
-          0.5999
+          0.45,
+          0.7
         ],
         [
-          0.735,
-          1.1
+          0.95,
+          1.25
         ]
-      ],
-      "impact_window": [
-        0.5333,
-        0.7
       ],
       "swings": [
         {
-          "start": 0.58,
-          "end": 0.68,
+          "start": 0.5,
+          "end": 0.7,
           "part": "off",
           "weight": "heavy"
         }
@@ -7644,13 +7148,26 @@
       "blend_in": 0.1,
       "blend_out": 0.25,
       "fpv": false,
-      "upper_while_moving": true,
       "hand": "main",
+      "upper_while_moving": true,
       "phases": [
         {
           "id": "thrust",
-          "start": 0.2833,
+          "start": 0.2,
           "end": 0.4,
+          "chain": [
+            "pelvis",
+            "waist",
+            "chest",
+            "r_upper_arm",
+            "r_forearm",
+            "r_hand"
+          ]
+        },
+        {
+          "id": "push",
+          "start": 0.62,
+          "end": 0.72,
           "chain": [
             "pelvis",
             "waist",
@@ -7661,44 +7178,34 @@
           ]
         }
       ],
-      "item_rotation": [
+      "impact_window": [
         [
-          0,
-          [
-            0,
-            0,
-            0
-          ]
+          0.2,
+          0.46
         ],
         [
-          0.7,
-          [
-            0,
-            0,
-            0
-          ]
+          0.6,
+          0.8
         ]
       ],
       "unbalanced_windows": [
         [
-          0.025,
-          0.3299
-        ],
-        [
-          0.435,
-          0.7
+          0.62,
+          0.94
         ]
-      ],
-      "impact_window": [
-        0.2833,
-        0.4
       ],
       "swings": [
         {
-          "start": 0.32,
-          "end": 0.38,
+          "start": 0.23,
+          "end": 0.4,
           "part": "main",
-          "weight": "heavy"
+          "weight": "light"
+        },
+        {
+          "start": 0.65,
+          "end": 0.73,
+          "part": "main",
+          "weight": "light"
         }
       ]
     },
@@ -7710,13 +7217,26 @@
       "blend_in": 0.1,
       "blend_out": 0.25,
       "fpv": false,
-      "upper_while_moving": true,
       "hand": "off",
+      "upper_while_moving": true,
       "phases": [
         {
           "id": "thrust",
-          "start": 0.2833,
+          "start": 0.2,
           "end": 0.4,
+          "chain": [
+            "pelvis",
+            "waist",
+            "chest",
+            "l_upper_arm",
+            "l_forearm",
+            "l_hand"
+          ]
+        },
+        {
+          "id": "push",
+          "start": 0.62,
+          "end": 0.72,
           "chain": [
             "pelvis",
             "waist",
@@ -7727,44 +7247,34 @@
           ]
         }
       ],
-      "item_rotation": [
+      "impact_window": [
         [
-          0,
-          [
-            0,
-            0,
-            0
-          ]
+          0.2,
+          0.46
         ],
         [
-          0.7,
-          [
-            0,
-            0,
-            0
-          ]
+          0.6,
+          0.8
         ]
       ],
       "unbalanced_windows": [
         [
-          0.025,
-          0.3299
-        ],
-        [
-          0.435,
-          0.7
+          0.62,
+          0.94
         ]
-      ],
-      "impact_window": [
-        0.2833,
-        0.4
       ],
       "swings": [
         {
-          "start": 0.32,
-          "end": 0.38,
+          "start": 0.2,
+          "end": 0.4,
           "part": "off",
-          "weight": "heavy"
+          "weight": "light"
+        },
+        {
+          "start": 0.65,
+          "end": 0.73,
+          "part": "off",
+          "weight": "light"
         }
       ]
     },
@@ -7776,12 +7286,12 @@
       "blend_in": 0.1,
       "blend_out": 0.25,
       "fpv": false,
-      "upper_while_moving": true,
       "hand": "main",
+      "upper_while_moving": true,
       "phases": [
         {
           "id": "thrust",
-          "start": 0.4333,
+          "start": 0.4,
           "end": 0.55,
           "chain": [
             "pelvis",
@@ -7793,44 +7303,22 @@
           ]
         }
       ],
-      "item_rotation": [
-        [
-          0,
-          [
-            0,
-            0,
-            0
-          ]
-        ],
-        [
-          0.85,
-          [
-            0,
-            0,
-            0
-          ]
-        ]
+      "impact_window": [
+        0.4,
+        0.7
       ],
       "unbalanced_windows": [
         [
-          0.025,
-          0.4799
-        ],
-        [
-          0.585,
-          0.85
+          0.42,
+          0.6
         ]
-      ],
-      "impact_window": [
-        0.4333,
-        0.55
       ],
       "swings": [
         {
-          "start": 0.47,
-          "end": 0.53,
+          "start": 0.4,
+          "end": 0.55,
           "part": "main",
-          "weight": "heavy"
+          "weight": "light"
         }
       ]
     },
@@ -7842,12 +7330,12 @@
       "blend_in": 0.1,
       "blend_out": 0.25,
       "fpv": false,
-      "upper_while_moving": true,
       "hand": "off",
+      "upper_while_moving": true,
       "phases": [
         {
           "id": "thrust",
-          "start": 0.4333,
+          "start": 0.4,
           "end": 0.55,
           "chain": [
             "pelvis",
@@ -7859,44 +7347,22 @@
           ]
         }
       ],
-      "item_rotation": [
-        [
-          0,
-          [
-            0,
-            0,
-            0
-          ]
-        ],
-        [
-          0.85,
-          [
-            0,
-            0,
-            0
-          ]
-        ]
+      "impact_window": [
+        0.4,
+        0.7
       ],
       "unbalanced_windows": [
         [
-          0.025,
-          0.4799
-        ],
-        [
-          0.585,
-          0.85
+          0.42,
+          0.6
         ]
-      ],
-      "impact_window": [
-        0.4333,
-        0.55
       ],
       "swings": [
         {
-          "start": 0.47,
-          "end": 0.53,
+          "start": 0.4,
+          "end": 0.55,
           "part": "off",
-          "weight": "heavy"
+          "weight": "light"
         }
       ]
     },
@@ -7908,12 +7374,12 @@
       "blend_in": 0.1,
       "blend_out": 0.25,
       "fpv": false,
-      "upper_while_moving": true,
       "hand": "main",
+      "upper_while_moving": true,
       "phases": [
         {
           "id": "thrust",
-          "start": 0.3,
+          "start": 0.4,
           "end": 0.55,
           "chain": [
             "pelvis",
@@ -7925,44 +7391,22 @@
           ]
         }
       ],
-      "item_rotation": [
-        [
-          0,
-          [
-            0,
-            0,
-            0
-          ]
-        ],
-        [
-          0.85,
-          [
-            0,
-            0,
-            0
-          ]
-        ]
+      "impact_window": [
+        0.35,
+        0.7
       ],
       "unbalanced_windows": [
         [
-          0.025,
-          0.4
-        ],
-        [
-          0.585,
-          0.85
+          0.15,
+          0.45
         ]
-      ],
-      "impact_window": [
-        0.3,
-        0.55
       ],
       "swings": [
         {
-          "start": 0.38,
-          "end": 0.48,
+          "start": 0.4,
+          "end": 0.55,
           "part": "main",
-          "weight": "heavy"
+          "weight": "light"
         }
       ]
     },
@@ -7974,12 +7418,12 @@
       "blend_in": 0.1,
       "blend_out": 0.25,
       "fpv": false,
-      "upper_while_moving": true,
       "hand": "off",
+      "upper_while_moving": true,
       "phases": [
         {
           "id": "thrust",
-          "start": 0.3,
+          "start": 0.4,
           "end": 0.55,
           "chain": [
             "pelvis",
@@ -7991,44 +7435,22 @@
           ]
         }
       ],
-      "item_rotation": [
-        [
-          0,
-          [
-            0,
-            0,
-            0
-          ]
-        ],
-        [
-          0.85,
-          [
-            0,
-            0,
-            0
-          ]
-        ]
+      "impact_window": [
+        0.35,
+        0.7
       ],
       "unbalanced_windows": [
         [
-          0.025,
-          0.4
-        ],
-        [
-          0.585,
-          0.85
+          0.15,
+          0.45
         ]
-      ],
-      "impact_window": [
-        0.3,
-        0.55
       ],
       "swings": [
         {
-          "start": 0.38,
-          "end": 0.48,
+          "start": 0.4,
+          "end": 0.55,
           "part": "off",
-          "weight": "heavy"
+          "weight": "light"
         }
       ]
     },
@@ -8040,12 +7462,12 @@
       "blend_in": 0.1,
       "blend_out": 0.25,
       "fpv": false,
-      "upper_while_moving": true,
       "hand": "main",
+      "upper_while_moving": true,
       "phases": [
         {
           "id": "thrust",
-          "start": 0.4833,
+          "start": 0.4,
           "end": 0.65,
           "chain": [
             "pelvis",
@@ -8057,42 +7479,20 @@
           ]
         }
       ],
-      "item_rotation": [
-        [
-          0,
-          [
-            0,
-            0,
-            0
-          ]
-        ],
-        [
-          1.0,
-          [
-            0,
-            0,
-            0
-          ]
-        ]
+      "impact_window": [
+        0.4,
+        0.8
       ],
       "unbalanced_windows": [
         [
-          0.025,
-          0.5499
-        ],
-        [
-          0.685,
-          1.0
+          0.4,
+          0.65
         ]
-      ],
-      "impact_window": [
-        0.4833,
-        0.65
       ],
       "swings": [
         {
-          "start": 0.52,
-          "end": 0.63,
+          "start": 0.4,
+          "end": 0.65,
           "part": "main",
           "weight": "heavy"
         }
@@ -8106,12 +7506,12 @@
       "blend_in": 0.1,
       "blend_out": 0.25,
       "fpv": false,
-      "upper_while_moving": true,
       "hand": "off",
+      "upper_while_moving": true,
       "phases": [
         {
           "id": "thrust",
-          "start": 0.4833,
+          "start": 0.4,
           "end": 0.65,
           "chain": [
             "pelvis",
@@ -8123,42 +7523,20 @@
           ]
         }
       ],
-      "item_rotation": [
-        [
-          0,
-          [
-            0,
-            0,
-            0
-          ]
-        ],
-        [
-          1.0,
-          [
-            0,
-            0,
-            0
-          ]
-        ]
+      "impact_window": [
+        0.4,
+        0.8
       ],
       "unbalanced_windows": [
         [
-          0.025,
-          0.5499
-        ],
-        [
-          0.685,
-          1.0
+          0.4,
+          0.65
         ]
-      ],
-      "impact_window": [
-        0.4833,
-        0.65
       ],
       "swings": [
         {
-          "start": 0.52,
-          "end": 0.63,
+          "start": 0.4,
+          "end": 0.6,
           "part": "off",
           "weight": "heavy"
         }
@@ -8172,12 +7550,12 @@
       "blend_in": 0.1,
       "blend_out": 0.25,
       "fpv": false,
-      "upper_while_moving": true,
       "hand": "main",
+      "upper_while_moving": true,
       "phases": [
         {
           "id": "thrust",
-          "start": 0.6,
+          "start": 0.58,
           "end": 0.8,
           "chain": [
             "pelvis",
@@ -8189,42 +7567,20 @@
           ]
         }
       ],
-      "item_rotation": [
-        [
-          0,
-          [
-            0,
-            0,
-            0
-          ]
-        ],
-        [
-          1.2,
-          [
-            0,
-            0,
-            0
-          ]
-        ]
+      "impact_window": [
+        0.3,
+        0.95
       ],
       "unbalanced_windows": [
         [
-          0.025,
-          0.68
-        ],
-        [
-          0.835,
-          1.2
+          0.2,
+          0.8
         ]
-      ],
-      "impact_window": [
-        0.6,
-        0.8
       ],
       "swings": [
         {
-          "start": 0.65,
-          "end": 0.77,
+          "start": 0.58,
+          "end": 0.8,
           "part": "main",
           "weight": "heavy"
         }
@@ -8238,12 +7594,12 @@
       "blend_in": 0.1,
       "blend_out": 0.25,
       "fpv": false,
-      "upper_while_moving": true,
       "hand": "off",
+      "upper_while_moving": true,
       "phases": [
         {
           "id": "thrust",
-          "start": 0.6,
+          "start": 0.58,
           "end": 0.8,
           "chain": [
             "pelvis",
@@ -8255,42 +7611,20 @@
           ]
         }
       ],
-      "item_rotation": [
-        [
-          0,
-          [
-            0,
-            0,
-            0
-          ]
-        ],
-        [
-          1.2,
-          [
-            0,
-            0,
-            0
-          ]
-        ]
+      "impact_window": [
+        0.3,
+        0.95
       ],
       "unbalanced_windows": [
         [
-          0.025,
-          0.68
-        ],
-        [
-          0.835,
-          1.2
+          0.2,
+          0.8
         ]
-      ],
-      "impact_window": [
-        0.6,
-        0.8
       ],
       "swings": [
         {
-          "start": 0.65,
-          "end": 0.77,
+          "start": 0.58,
+          "end": 0.8,
           "part": "off",
           "weight": "heavy"
         }
