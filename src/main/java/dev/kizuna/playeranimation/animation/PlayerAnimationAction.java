@@ -677,6 +677,12 @@ public enum PlayerAnimationAction {
     WATER_BUCKET_HOLD_EXIT("water_bucket_hold_exit", 12),
     FROG_JUMP("frog_jump"),
     FROG_JUMP_EXIT("frog_jump_exit", 10),
+    /** 练身卷第三门：踏阶（半格台阶）。起势后在 loop_region 里循环，宿主停循环时接放收势 6 刻。 */
+    STEP_UP("step_up"),
+    STEP_UP_EXIT("step_up_exit", 6),
+    /** 练身卷：急踏调息。起势后在 loop_region 里循环（一圈 = 急踏 12 步 + 调息提按两遍），宿主停循环时接放收势 8 刻。 */
+    HIGH_KNEE_BREATH("high_knee_breath"),
+    HIGH_KNEE_BREATH_EXIT("high_knee_breath_exit", 8),
     /**
      * 真炁功法（Story）：一套几式连成一条剪辑，中间不回架势。苇间五剑 3.9 秒（刺 0.6、劈 1.35、撩 1.95、扫 2.65、
      * 截 3.3，扫完转身、截在身后，root 左转满一圈回正）；重脊四刀 3.45 秒（斜斩 0.5、举刀过顶停住后竖劈 1.35、

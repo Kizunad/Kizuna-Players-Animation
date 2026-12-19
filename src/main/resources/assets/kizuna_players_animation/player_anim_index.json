@@ -36949,6 +36949,32 @@
           2.6
         ]
       ],
+      "item_offset": [
+        [
+          0.0,
+          [
+            0.0,
+            0.0,
+            0.0
+          ]
+        ],
+        [
+          0.12,
+          [
+            0.0,
+            0.0,
+            0.0
+          ]
+        ],
+        [
+          0.56,
+          [
+            0.0,
+            0.0,
+            9.5
+          ]
+        ]
+      ],
       "phases": [
         {
           "id": "raise",
@@ -36975,6 +37001,32 @@
         [
           0.0,
           0.1
+        ]
+      ],
+      "item_offset": [
+        [
+          0.0,
+          [
+            0.0,
+            0.0,
+            9.5
+          ]
+        ],
+        [
+          0.1,
+          [
+            0.0,
+            0.0,
+            9.5
+          ]
+        ],
+        [
+          0.5,
+          [
+            0.0,
+            0.0,
+            0.0
+          ]
         ]
       ],
       "phases": [
@@ -37057,6 +37109,124 @@
           "id": "stand",
           "start": 0.0,
           "end": 0.5,
+          "chain": [
+            "pelvis",
+            "waist",
+            "chest"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "step_up",
+      "file": "animations/step_up.animation.json",
+      "mask": "full",
+      "priority": 24,
+      "blend_in": 0.1,
+      "blend_out": 0.25,
+      "hand": "main",
+      "fpv": false,
+      "loop_region": [
+        0.3,
+        2.3
+      ],
+      "free_loop_region": true,
+      "unbalanced_windows": [
+        [
+          0.35,
+          2.25
+        ]
+      ],
+      "phases": [
+        {
+          "id": "climb",
+          "start": 0.8,
+          "end": 1.3,
+          "chain": [
+            "pelvis",
+            "waist",
+            "chest"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "step_up_exit",
+      "file": "animations/step_up_exit.animation.json",
+      "mask": "full",
+      "priority": 24,
+      "blend_in": 0.1,
+      "blend_out": 0.25,
+      "hand": "main",
+      "fpv": false,
+      "phases": [
+        {
+          "id": "stand",
+          "start": 0.0,
+          "end": 0.3,
+          "chain": [
+            "pelvis",
+            "waist",
+            "chest"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "high_knee_breath",
+      "file": "animations/high_knee_breath.animation.json",
+      "mask": "full",
+      "priority": 24,
+      "blend_in": 0.1,
+      "blend_out": 0.25,
+      "hand": "main",
+      "fpv": true,
+      "loop_region": [
+        0.4,
+        10.4
+      ],
+      "free_loop_region": true,
+      "unbalanced_windows": [
+        [
+          0.4,
+          6.75
+        ],
+        [
+          9.52,
+          9.95
+        ],
+        [
+          10.35,
+          10.4
+        ]
+      ],
+      "phases": [
+        {
+          "id": "breath",
+          "start": 6.6,
+          "end": 7.35,
+          "chain": [
+            "pelvis",
+            "waist",
+            "chest"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "high_knee_breath_exit",
+      "file": "animations/high_knee_breath_exit.animation.json",
+      "mask": "full",
+      "priority": 24,
+      "blend_in": 0.1,
+      "blend_out": 0.25,
+      "hand": "main",
+      "fpv": true,
+      "phases": [
+        {
+          "id": "stand",
+          "start": 0.0,
+          "end": 0.4,
           "chain": [
             "pelvis",
             "waist",

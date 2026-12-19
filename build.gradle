@@ -337,6 +337,10 @@ tasks.register('checkAnimationGates', Exec) {
             'stone_lock_lift', 'stone_lock_lift_exit', 'sand_palm_strike', 'sand_palm_strike_exit',
             // 练身卷第二批：平举水桶、蛙跳（起势+循环、收势）。
             'water_bucket_hold', 'water_bucket_hold_exit', 'frog_jump', 'frog_jump_exit',
+            // 练身卷第三门：踏阶（起势+循环、收势）。
+            'step_up', 'step_up_exit',
+            // 练身卷：急踏调息（起势+循环、收势）。
+            'high_knee_breath', 'high_knee_breath_exit',
             // 真炁功法：苇间五剑、重脊四刀（整套一条，转身动 root）。
             'weijian_zhenqi_chain', 'weijian_zhenqi_chain_off', 'saber_zhenqi_chain', 'saber_zhenqi_chain_off',
             'ferry_zhenqi_chain', 'ferry_zhenqi_chain_off',

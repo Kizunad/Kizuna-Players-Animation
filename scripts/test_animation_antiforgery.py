@@ -118,6 +118,17 @@ def item_rotation_sampler(model: SkeletonModel, degrees: float, seconds: float) 
     return AnimationSampler(model, {"format_version": "1.8.0", "animations": {key: animation}}, key)
 
 
+def item_offset_sampler(model: SkeletonModel, offset: list[float] | None) -> AnimationSampler:
+    """右前臂不动；offset 不为 None 时索引 item_offset 在 0.2 s 内把右手挂点挪到 offset（Blockbench 像素）。"""
+    key = "animation.kizuna_players_animation.player.water_bucket_hold"
+    animation = {"animation_length": 0.4, "bones": {"r_forearm": {"rotation": {"0": [-10, 0, 0], "0.4": [-10, 0, 0]}}}}
+    entry = {"hand": "main"}
+    if offset is not None:
+        entry["item_offset"] = [[0, [0, 0, 0]], [0.2, offset]]
+    attach_item_rotation(animation, entry)
+    return AnimationSampler(model, {"format_version": "1.8.0", "animations": {key: animation}}, key)
+
+
 def shifted_pelvis(document: dict, offset) -> dict:
     """导出文档的副本：胯的位置关键帧逐个加 offset(时刻) → (dx, dy, dz)。"""
     copy = json.loads(json.dumps(document))
@@ -169,6 +180,19 @@ def main() -> int:
     assert velocity_gates(slow, sample_times(slow))["pass"], "0.2 s 转 40° 的挂点应放行"
     fast = item_rotation_sampler(model, 40.0, 0.05)
     assert not velocity_gates(fast, sample_times(fast))["pass"], "0.05 s 转 40° 的挂点应被角速度门禁拒绝"
+    # 挂点平移：没写 item_offset 时挂点照旧贴在手上；写了就按骨骼位移同一约定挪（Bedrock X 反号回 Blockbench）。
+    still, _ = item_offset_sampler(model, None).forward_kinematics(0.3)
+    hung, _ = item_offset_sampler(model, [0.0, -9.0, 0.0]).forward_kinematics(0.3)
+    socket = model.origins["r_item"]
+    drop = [a - b for a, b in zip(hung["r_item"].point(socket), still["r_item"].point(socket))]
+    assert abs(math.dist(drop, (0.0, 0.0, 0.0)) - 9.0) < 1e-6, f"item_offset 应把挂点挪 9 像素: {drop}"
+    side, _ = item_offset_sampler(model, [2.0, 0.0, 0.0]).forward_kinematics(0.3)
+    shift = [a - b for a, b in zip(side["r_item"].point(socket), still["r_item"].point(socket))]
+    reference, _ = AnimationSampler(model, {"format_version": "1.8.0", "animations": {"k": {
+        "animation_length": 0.4, "bones": {"r_item": {"position": {"0": [2.0, 0, 0]}},
+                                           "r_forearm": {"rotation": {"0": [-10, 0, 0], "0.4": [-10, 0, 0]}}}}}}, "k").forward_kinematics(0.3)
+    expected = [a - b for a, b in zip(reference["r_item"].point(socket), still["r_item"].point(socket))]
+    assert math.dist(shift, expected) < 1e-6, f"item_offset 应与骨骼 position 帧同一约定: {shift} vs {expected}"
     world, _ = slow.forward_kinematics(0.3)
     origin = model.origins["r_item"]
     ahead = (origin[0], origin[1], origin[2] - 4)
@@ -205,6 +229,7 @@ def main() -> int:
     print("爆发窗口只放宽窗口内的蹬伸峰值")
     print("相触窗口拒绝分开与穿入；手指覆盖层拒绝张开的手指")
     print("item_rotation 绕挂点转手持物，转得过快被角速度门禁拒绝")
+    print("item_offset 按骨骼位移同一约定挪挂点，没写时挂点不动")
     print(f"触地即支撑：沉地 1 px 拒绝（最低点 {sunk['min_sole_y_px']:.2f} px），"
           f"臀滑 1.5 px 拒绝（{slide['seat_slip_px']:.2f} px）")
     print(f"日常站姿循环按站立口径查：两脚跟着滑 1.2 px 拒绝（{max(sway['support_foot_slip_px'].values()):.2f} px）")

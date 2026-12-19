@@ -246,7 +246,7 @@ UNBALANCED_WINDOW_PREFIXES = ("gesture_react_", "dodge_", "xunxi_", "technique_d
                               # 0.1.2 炼丹工序：掀盖后右脚撤半步、出丹渣退一步、武火开马步和收脚，挪脚那一段重心出脚。
                               "alchemy_",
                               # 练身卷蛙跳：起势开脚、蹬地腾空落地那一段重心不在两脚上；收势收脚。
-                              "frog_jump")
+                              "frog_jump", "step_up", "high_knee_breath")
 # 爆发窗口（索引字段 burst_windows）开放给闪避、轻步与撞门的后脚蹬伸、弓梢的前脚蹬地后撤
 # （每段至多一段、≤ 0.08 s）。
 BURST_WINDOW_PREFIXES = ("dodge_", "technique_dash_", "door_breaker_ram", "wayfarer_bow_strike")
@@ -1678,22 +1678,22 @@ def validate_item_states(animation_id: str, raw: dict[str, Any], duration: float
             previous = time
 
 
-def validate_item_rotation(animation_id: str, raw: dict[str, Any], duration: float) -> None:
-    """索引 item_rotation 在资源边界校验一次：只用于 main / off，非空 [[秒, [x, y, z]], ...]，时间在剪辑内且严格递增。"""
-    keys = raw["item_rotation"]
+def validate_item_rotation(animation_id: str, raw: dict[str, Any], duration: float, field: str = "item_rotation") -> None:
+    """索引 item_rotation / item_offset 在资源边界校验一次：只用于 main / off，非空 [[秒, [x, y, z]], ...]，时间在剪辑内且严格递增。"""
+    keys = raw[field]
     if raw.get("hand") not in ("main", "off"):
-        raise SystemExit(f"item_rotation 只能用于 hand 为 main / off 的动作: {animation_id}")
+        raise SystemExit(f"{field} 只能用于 hand 为 main / off 的动作: {animation_id}")
     if not isinstance(keys, list) or not keys:
-        raise SystemExit(f"item_rotation 必须是非空 [[秒, [x, y, z]], ...]: {animation_id}")
+        raise SystemExit(f"{field} 必须是非空 [[秒, [x, y, z]], ...]: {animation_id}")
     finite = lambda value: type(value) in (int, float) and math.isfinite(value)
     previous = -1.0
     for key in keys:
         if (not isinstance(key, list) or len(key) != 2 or not finite(key[0]) or not isinstance(key[1], list)
                 or len(key[1]) != 3 or not all(finite(value) for value in key[1])):
-            raise SystemExit(f"item_rotation 的键必须是 [秒, [x, y, z]]: {animation_id}")
+            raise SystemExit(f"{field} 的键必须是 [秒, [x, y, z]]: {animation_id}")
         time = float(key[0])
         if time < 0 or not previous < time <= duration:
-            raise SystemExit(f"item_rotation 时间必须在剪辑内且严格递增（{time}）: {animation_id}")
+            raise SystemExit(f"{field} 时间必须在剪辑内且严格递增（{time}）: {animation_id}")
         previous = time
 
 
@@ -1802,6 +1802,8 @@ def main() -> int:
                 validate_item_states(animation_id, raw_entry, duration)
             if "item_rotation" in raw_entry:
                 validate_item_rotation(animation_id, raw_entry, duration)
+            if "item_offset" in raw_entry:
+                validate_item_rotation(animation_id, raw_entry, duration, "item_offset")
             if "aim_windows" in raw_entry:
                 validate_aim_windows(animation_id, raw_entry["aim_windows"], duration)
             if animation_id in phase_declarations:

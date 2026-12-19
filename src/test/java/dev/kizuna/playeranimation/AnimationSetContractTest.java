@@ -608,6 +608,10 @@ class AnimationSetContractTest {
                 "stone_lock_lift", "stone_lock_lift_exit", "sand_palm_strike", "sand_palm_strike_exit",
                 // 练身卷第二批：平举水桶、蛙跳（起势+循环、收势）。
                 "water_bucket_hold", "water_bucket_hold_exit", "frog_jump", "frog_jump_exit",
+                // 练身卷第三门：踏阶（起势+循环、收势）。
+                "step_up", "step_up_exit",
+                // 练身卷：急踏调息（起势+循环、收势）。
+                "high_knee_breath", "high_knee_breath_exit",
                 // 真炁功法：苇间五剑、重脊四刀（整套一条，含副手）。
                 "weijian_zhenqi_chain", "weijian_zhenqi_chain_off", "saber_zhenqi_chain", "saber_zhenqi_chain_off",
                 "ferry_zhenqi_chain", "ferry_zhenqi_chain_off",
@@ -994,6 +998,42 @@ class AnimationSetContractTest {
         drawing.play(draw, 0, false /* leftHanded */);
         assertArrayEquals(drawing.sample(base, 0.3, false /* firstPerson */),
                 drawing.sampleFirstPersonBody(base, 0.3, false /* crouching */));
+    }
+
+    @Test
+    void firstPersonBodyKeepsTheRootUnderTheCameraButKeepsItsRise() throws Exception {
+        // 踏阶前移 0.56 格、升半格：全身第一人称里胯往前的位移取底层（身体留在镜头后方，不埋进胸口），
+        // 左右、竖直照旧；别的骨和第三人称取样都不变。
+        AnimationEntry step = resource("step_up");
+        Pose[] base = Rig.zeroPose();
+        AnimationPlayer stepping = new AnimationPlayer();
+        stepping.play(step, 0, false /* leftHanded */);
+        // 1.4 s：人站在台阶上，胯前移 9 像素、升 7.5 像素。
+        double onTop = 1.4;
+        Pose[] world = stepping.sample(base, onTop, false /* firstPerson */);
+        Pose[] body = stepping.sampleFirstPersonBody(base, onTop, false /* crouching */);
+        Pose worldPelvis = world[BoneId.PELVIS.ordinal()];
+        Pose bodyPelvis = body[BoneId.PELVIS.ordinal()];
+        assertTrue(worldPelvis.position().z() < -6, "第三人称胯前移: " + worldPelvis.position());
+        assertTrue(worldPelvis.position().y() > 4, "第三人称胯升高: " + worldPelvis.position());
+        assertEquals(worldPelvis.position().x(), bodyPelvis.position().x(), 1e-6f);
+        assertEquals(base[BoneId.PELVIS.ordinal()].position().z(), bodyPelvis.position().z(), 1e-6f);
+        assertEquals(worldPelvis.position().y(), bodyPelvis.position().y(), 1e-6f);
+        assertEquals(worldPelvis.rotation(), bodyPelvis.rotation());
+        for (BoneId bone : BoneId.values()) {
+            if (bone != BoneId.PELVIS && bone != BoneId.ROOT) {
+                assertEquals(world[bone.ordinal()], body[bone.ordinal()], bone.key);
+            }
+        }
+        AnimationPlayer again = new AnimationPlayer();
+        again.play(step, 0, false /* leftHanded */);
+        assertArrayEquals(world, again.sample(base, onTop, false /* firstPerson */));
+        // 往后坐胯（行者弓击后仰那一帧）不抵：第一人称和第三人称一样。
+        AnimationPlayer bow = new AnimationPlayer();
+        bow.play(resource("wayfarer_bow_strike"), 0, false /* leftHanded */);
+        Pose[] bowWorld = bow.sample(base, 2.0833, false /* firstPerson */);
+        assertTrue(bowWorld[BoneId.PELVIS.ordinal()].position().z() > 6, "弓击胯后移: " + bowWorld[BoneId.PELVIS.ordinal()]);
+        assertArrayEquals(bowWorld, bow.sampleFirstPersonBody(base, 2.0833, false /* crouching */));
     }
 
     private static Matrix4f itemsRelative(Skeleton skeleton, Pose[] pose) {

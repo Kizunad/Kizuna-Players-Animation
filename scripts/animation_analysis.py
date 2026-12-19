@@ -149,20 +149,30 @@ class AnimationSampler:
         # 索引 item_rotation 由 attach_item_rotation 注入：持物手挂点的 Blockbench 欧拉角轨道。
         self.item_rotation = [(float(time), tuple(float(value) for value in angles))
                               for time, angles in self.animation.get("item_rotation", [])]
-        self.item_socket = ITEM_SOCKETS.get(self.animation.get("hand")) if self.item_rotation else None
+        # 索引 item_offset 同样注入：持物手挂点的 Blockbench 位移轨道（像素），与骨骼 position 同一约定。
+        self.item_offset = [(float(time), tuple(float(value) for value in offset))
+                            for time, offset in self.animation.get("item_offset", [])]
+        self.item_socket = (ITEM_SOCKETS.get(self.animation.get("hand"))
+                            if self.item_rotation or self.item_offset else None)
 
-    def _item_rotation(self, time: float) -> Vec:
-        """与运行时 ItemRotation 一致：相邻键 smoothstep，首键前取首值、末键后保持；再按骨骼旋转同样恢复 X/Y 反号。"""
-        first = self.item_rotation[0]
+    @staticmethod
+    def _item_track(track: list, time: float) -> Vec:
+        """与运行时 ItemRotation 一致：相邻键 smoothstep，首键前取首值、末键后保持。"""
+        first = track[0]
         value = first[1]
         if time > first[0]:
-            index = bisect_right(self.item_rotation, time, key=FRAME_TIME)
-            if index == len(self.item_rotation):
-                value = self.item_rotation[-1][1]
+            index = bisect_right(track, time, key=FRAME_TIME)
+            if index == len(track):
+                value = track[-1][1]
             else:
-                previous, key = self.item_rotation[index - 1], self.item_rotation[index]
+                previous, key = track[index - 1], track[index]
                 amount = (time - previous[0]) / (key[0] - previous[0])
                 value = lerp(previous[1], key[1], amount * amount * (3 - 2 * amount))
+        return value
+
+    def _item_rotation(self, time: float) -> Vec:
+        """挂点旋转按骨骼旋转同样恢复 X/Y 反号。"""
+        value = self._item_track(self.item_rotation, time)
         return (-value[0], -value[1], value[2])
 
     def _frames(self, bone: str, channel: str) -> list[Frame]:
@@ -190,8 +200,14 @@ class AnimationSampler:
         return frames
 
     def value(self, bone: str, channel: str, time: float, wrap: bool = True) -> Vec:
-        if channel == "rotation" and bone == self.item_socket:
-            return self._item_rotation(time % self.duration if wrap and self.loop else time)
+        if bone == self.item_socket:
+            moment = time % self.duration if wrap and self.loop else time
+            if channel == "rotation" and self.item_rotation:
+                return self._item_rotation(moment)
+            if channel == "position" and self.item_offset:
+                # 与骨骼位移帧同一约定（vec_from_json）：X 反号。
+                value = self._item_track(self.item_offset, moment)
+                return (-value[0], value[1], value[2])
         frames = self._frames(bone, channel)
         if self.duration <= 0 or len(frames) == 1:
             return frames[0][1]
@@ -328,10 +344,11 @@ def source_animation_document(source: dict[str, Any], animation_id: str) -> tupl
 
 
 def attach_item_rotation(animation: dict[str, Any], entry: dict[str, Any]) -> None:
-    """索引 item_rotation 属于索引契约：连同持物手临时注入采样用的动画字典，不改写资源文件。"""
-    if "item_rotation" in entry:
-        animation["item_rotation"] = entry["item_rotation"]
-        animation["hand"] = entry["hand"]
+    """索引 item_rotation、item_offset 属于索引契约：连同持物手临时注入采样用的动画字典，不改写资源文件。"""
+    for field in ("item_rotation", "item_offset"):
+        if field in entry:
+            animation[field] = entry[field]
+            animation["hand"] = entry["hand"]
 
 
 def sample_times(sampler: AnimationSampler, hz: int = 60, include_end: bool = True) -> list[float]:

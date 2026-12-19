@@ -14,8 +14,20 @@ public record AnimationEntry(String id, String file, Mask mask, int priority, fl
                              AnimationClip clip, List<Window> impactWindows,
                              Float loopRegionStart, Float loopRegionEnd, boolean lookLayer,
                              ItemStates itemStates, ItemRotation itemRotation, List<AimWindow> aimWindows,
-                             List<SwingWindow> swings, RegionClock regionClock, boolean upperWhileMoving) {
+                             List<SwingWindow> swings, RegionClock regionClock, boolean upperWhileMoving,
+                             ItemRotation itemOffset) {
     public enum RegionClock { SCRUB_ONLY, FREE_AND_SCRUB }
+
+    public AnimationEntry(String id, String file, Mask mask, int priority, float blendIn,
+                          float blendOut, Hand hand, boolean firstPerson, boolean firstPersonTorso,
+                          AnimationClip clip, List<Window> impactWindows,
+                          Float loopRegionStart, Float loopRegionEnd, boolean lookLayer,
+                          ItemStates itemStates, ItemRotation itemRotation, List<AimWindow> aimWindows,
+                          List<SwingWindow> swings, RegionClock regionClock, boolean upperWhileMoving) {
+        this(id, file, mask, priority, blendIn, blendOut, hand, firstPerson, firstPersonTorso, clip,
+                impactWindows, loopRegionStart, loopRegionEnd, lookLayer, itemStates, itemRotation,
+                aimWindows, swings, regionClock, upperWhileMoving, null /* itemOffset */);
+    }
 
     public AnimationEntry(String id, String file, Mask mask, int priority, float blendIn,
                           float blendOut, Hand hand, boolean firstPerson, boolean firstPersonTorso,
@@ -34,8 +46,8 @@ public record AnimationEntry(String id, String file, Mask mask, int priority, fl
     }
 
     /** 人形专用的索引字段：持物、瞄准、第一人称、挥砍窗、看向层；非人形骨架的剪辑不准写。 */
-    private static final Set<String> HUMANOID_ONLY_FIELDS = Set.of("aim_windows", "fpv_torso", "item_rotation",
-            "item_states", "layer", "swings", "upper_while_moving");
+    private static final Set<String> HUMANOID_ONLY_FIELDS = Set.of("aim_windows", "fpv_torso", "item_offset",
+            "item_rotation", "item_states", "layer", "swings", "upper_while_moving");
 
     /** 这段剪辑用哪套骨架。 */
     public RigLayout rig() {
@@ -140,7 +152,8 @@ public record AnimationEntry(String id, String file, Mask mask, int priority, fl
             loopEnd = loop.end();
         }
         ItemStates itemStates = readItemStates(raw, hand, clip.duration());
-        ItemRotation itemRotation = readItemRotation(raw, hand, clip.duration());
+        ItemRotation itemRotation = readItemTrack(raw, hand, clip.duration(), "item_rotation");
+        ItemRotation itemOffset = readItemTrack(raw, hand, clip.duration(), "item_offset");
         List<AimWindow> aimWindows = List.of();
         if (raw.has("aim_windows")) {
             aimWindows = AimWindow.parse(raw.get("aim_windows"), clip.duration());
@@ -154,7 +167,7 @@ public record AnimationEntry(String id, String file, Mask mask, int priority, fl
                 JsonInput.nonnegative(raw, "blend_in"), JsonInput.nonnegative(raw, "blend_out"),
                 hand, JsonInput.bool(raw, "fpv"), readFirstPersonTorso(raw), clip, impact,
                 loopStart, loopEnd, readLookLayer(raw), itemStates, itemRotation, aimWindows, swings,
-                readRegionClock(raw, clip, loopStart), readUpperWhileMoving(raw, mask));
+                readRegionClock(raw, clip, loopStart), readUpperWhileMoving(raw, mask), itemOffset);
     }
 
     private static boolean readUpperWhileMoving(JsonObject raw, Mask mask) {
@@ -200,16 +213,16 @@ public record AnimationEntry(String id, String file, Mask mask, int priority, fl
         return ItemStates.parse(raw.get("item_states"), duration);
     }
 
-    private static ItemRotation readItemRotation(JsonObject raw, Hand hand, float duration) {
-        // 挂点旋转同样只绑定一只已明确的持物手：main 转右手挂点，off 转左手挂点，
+    private static ItemRotation readItemTrack(JsonObject raw, Hand hand, float duration, String field) {
+        // 挂点旋转、平移同样只绑定一只已明确的持物手：main 动右手挂点，off 动左手挂点，
         // 左撇子随剪辑镜像。
-        if (!raw.has("item_rotation")) {
+        if (!raw.has(field)) {
             return null;
         }
         if (hand != Hand.MAIN && hand != Hand.OFF) {
-            throw new IllegalArgumentException("item_rotation 只能用于 hand 为 main / off 的动作");
+            throw new IllegalArgumentException(field + " 只能用于 hand 为 main / off 的动作");
         }
-        return ItemRotation.parse(raw.get("item_rotation"), duration);
+        return ItemRotation.parse(raw.get(field), duration, field);
     }
 
     private static List<Window> readImpactWindows(JsonObject raw, float duration) {

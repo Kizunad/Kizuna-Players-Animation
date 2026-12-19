@@ -26,6 +26,8 @@ public final class AnimationPlayer {
     private static final float ITEM_STATE_MIN_WEIGHT = 0.5f;
     private static final BoneId[] SOCKETS = {BoneId.R_ITEM, BoneId.L_ITEM};
     private static final Set<BoneId> TORSO = EnumSet.of(BoneId.PELVIS, BoneId.WAIST, BoneId.CHEST, BoneId.HEAD);
+    /** 全身第一人称里不往前移的骨：整身的根。 */
+    private static final Set<BoneId> FORWARD_CLAMPED = EnumSet.of(BoneId.ROOT, BoneId.PELVIS);
     /** 实体刚进视野时，服务端会把它正在播的动作连同原起点一并补发；这段时间里收到的算补发。 */
     private static final double CATCH_UP_SECONDS = 0.25;
     private final List<Playback> playing = new ArrayList<>();
@@ -439,6 +441,12 @@ public final class AnimationPlayer {
             if (track.position() != null) {
                 Vec3 raw = track.position().sample(time, playback.loop() == AnimationClip.Loop.REPEAT);
                 position = new Vec3(playback.mirror ? raw.x() : -raw.x(), raw.y(), raw.z());
+                if (view == View.FIRST_PERSON_BODY && FORWARD_CLAMPED.contains(source)) {
+                    // 全身第一人称：镜头留在实体原位，根骨、胯往前移会把胸口推到镜头上（踏阶前移 0.56 格，
+                    // 整屏是衣服）。只抵掉往前（Blockbench −Z）的那部分，取下层；往后、左右、竖直照旧——
+                    // 往后坐胯、侧移不会顶到镜头，抵掉反而把前倾的胸口送到镜头前。四肢相对身体照旧走。
+                    position = new Vec3(position.x(), position.y(), Math.max(position.z(), lower.position().z()));
+                }
             }
             if (track.rotation() != null) {
                 Vec3 raw = track.rotation().sample(time, playback.loop() == AnimationClip.Loop.REPEAT);
@@ -487,7 +495,14 @@ public final class AnimationPlayer {
                 target = socket.mirrored();
             }
             Pose lower = result[target.ordinal()];
-            result[target.ordinal()] = lower.blend(new Pose(lower.position(), rotation), weight);
+            // item_offset 平移挂点，和骨骼位移关键帧同一约定（Blockbench X 反号，镜像时不反）；
+            // 没写这个字段的剪辑挂点位置照旧取下层。
+            Vec3 position = lower.position();
+            if (entry.itemOffset() != null && socket == itemSocket(entry.hand())) {
+                Vec3 raw = entry.itemOffset().sample(time);
+                position = new Vec3(playback.mirror ? raw.x() : -raw.x(), raw.y(), raw.z());
+            }
+            result[target.ordinal()] = lower.blend(new Pose(position, rotation), weight);
         }
     }
 
