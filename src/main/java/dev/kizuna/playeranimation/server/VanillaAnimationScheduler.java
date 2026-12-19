@@ -114,6 +114,14 @@ final class VanillaAnimationScheduler {
         long tailStart;
         int durationTicks = 6;
         ToolSwingState tool;
+        /** 这一下挥手起手时已被式的剪辑盖住：整下不画，剪辑收掉以后也不补尾巴。 */
+        boolean covered;
+        float previousSwing;
+
+        boolean begins(String next, float swing) {
+            // 没在挥、换了动作，或原版进度回退（挥到一半重挥）都算新的一下。
+            return !swinging || !next.equals(action) || swing < previousSwing;
+        }
     }
 
     static final class ToolSwingState {
@@ -524,7 +532,21 @@ final class VanillaAnimationScheduler {
         }
         AttackState state = attacks.computeIfAbsent(id, ignored -> new AttackState());
         state.durationTicks = Math.max(1, ((LivingEntityAccessor) (Object) player).kpa$getHandSwingDuration());
-        if (!action.equals(state.action)) {
+        float swing = player.getAttackAnim(1f);
+        if (state.begins(action, swing)) {
+            // 只在起手时定一次：普攻挥到一半才起式，照旧由式的剪辑在上层盖住，不从中间掐断。
+            state.covered = ServerPlayerAnimations.coversSwing(player, action);
+        }
+        state.previousSwing = swing;
+        if (state.covered) {
+            // 原版挥手本身照常（攻击冷却、别人看见出手都靠它），只是不登记动画；旧的挥砍由 tick 末尾统一停掉。
+            state.action = action;
+            state.tool = null;
+            state.tailStart = -1;
+            state.swinging = true;
+            return;
+        }
+        if (!action.equals(state.action) || mining && state.tool == null) {
             state.tool = mining ? new ToolSwingState() : null;
         }
         if (!state.swinging || !action.equals(state.action)) {
@@ -533,8 +555,8 @@ final class VanillaAnimationScheduler {
         }
         state.swinging = true;
         desired.add(action);
-        float progress = state.tool == null ? 0.60f * clampProgress(player.getAttackAnim(1f))
-                : state.tool.progress(true, player.getAttackAnim(1f),
+        float progress = state.tool == null ? 0.60f * clampProgress(swing)
+                : state.tool.progress(true, swing,
                         player.level().getGameTime(), state.durationTicks);
         syncScrub(player, action, progress, desired);
     }
@@ -542,6 +564,11 @@ final class VanillaAnimationScheduler {
     private void scheduleHandSwingTail(ServerPlayer player, Set<String> desired) {
         AttackState state = attacks.get(player.getUUID());
         if (state == null || state.swinging || state.action == null) {
+            return;
+        }
+        if (state.covered) {
+            // 被盖住的那一下没有画过，也就没有收势可播。
+            attacks.remove(player.getUUID());
             return;
         }
         if (state.tailStart < 0) {

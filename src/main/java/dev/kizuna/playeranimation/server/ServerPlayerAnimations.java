@@ -87,6 +87,12 @@ public final class ServerPlayerAnimations implements ModInitializer {
     private record TrackingPair(UUID target, UUID viewer) { }
     private record Receipt(UUID viewer, String request) { }
     private record PlaybackKey(UUID player, String animation) { }
+    /** 索引里一段剪辑的优先级，以及它管不管上身。 */
+    private record ClipLayer(int priority, boolean upperBody) { }
+    /** 第一次挥手时才读索引：只测纯函数的单测没有 Fabric 环境，不能在类初始化里读。 */
+    private static final class ClipLayers {
+        static final Map<String, ClipLayer> BY_ID = readClipLayers();
+    }
 
     @Override
     public void onInitialize() {
@@ -252,20 +258,57 @@ public final class ServerPlayerAnimations implements ModInitializer {
 
     /** 本模组内置动画索引中的全部 id，按索引顺序；供服务端指令补全，播放请求不据此校验。 */
     public static List<String> animationIds() {
-        // 服务端不读取客户端资源包，补全直接取模组自带的索引；缺失或格式错误说明打包已损坏，直接报错。
+        // 指令补全只要 id，索引的读法和挥手压盖共用一处。
+        List<String> ids = new ArrayList<>();
+        for (JsonObject entry : indexEntries()) {
+            ids.add(JsonInput.string(entry, "id"));
+        }
+        return List.copyOf(ids);
+    }
+
+    private static List<JsonObject> indexEntries() {
+        // 服务端不读取客户端资源包，直接取模组自带的索引；缺失或格式错误说明打包已损坏，直接报错。
         Path index = FabricLoader.getInstance().getModContainer(AnimationPackets.MOD_ID)
                 .flatMap(mod -> mod.findPath(ANIMATION_INDEX))
                 .orElseThrow(() -> new IllegalStateException("缺少内置动画索引: " + ANIMATION_INDEX));
         try (Reader reader = Files.newBufferedReader(index)) {
             JsonObject root = JsonParser.parseReader(reader).getAsJsonObject();
-            List<String> ids = new ArrayList<>();
+            List<JsonObject> entries = new ArrayList<>();
             for (JsonElement entry : JsonInput.array(root, "animations")) {
-                ids.add(JsonInput.string(entry.getAsJsonObject(), "id"));
+                entries.add(entry.getAsJsonObject());
             }
-            return List.copyOf(ids);
+            return entries;
         } catch (IOException exception) {
             throw new UncheckedIOException("读取内置动画索引失败: " + ANIMATION_INDEX, exception);
         }
+    }
+
+    /**
+     * 玩家此刻是否正播着能把这个挥手动作整个盖住的剪辑：显式播放（不是原版状态的 scrub）、管住上身、
+     * 优先级更高。索引外的剪辑服务端不知道优先级，不算盖住。
+     */
+    static boolean coversSwing(ServerPlayer player, String swing) {
+        // 只看登记表：到期或停掉的剪辑已经移出，淡出中的不算在播。
+        ClipLayer below = ClipLayers.BY_ID.get(swing);
+        for (PlayRequest request : STATE.snapshot(player.getUUID())) {
+            ClipLayer layer = ClipLayers.BY_ID.get(request.getAnimationId());
+            if (!request.hasNormalizedProgress() && layer != null && layer.upperBody()
+                    && layer.priority() > below.priority()) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    private static Map<String, ClipLayer> readClipLayers() {
+        // 全身和上身遮罩都接管双臂；移动时只让出腿的剪辑照样盖住挥手。
+        Map<String, ClipLayer> layers = new HashMap<>();
+        for (JsonObject entry : indexEntries()) {
+            String mask = JsonInput.string(entry, "mask");
+            layers.put(JsonInput.string(entry, "id"), new ClipLayer(JsonInput.integer(entry.get("priority")),
+                    mask.equals("full") || mask.equals("upper")));
+        }
+        return Map.copyOf(layers);
     }
 
     public static String stop(ServerPlayer player, String animation) {

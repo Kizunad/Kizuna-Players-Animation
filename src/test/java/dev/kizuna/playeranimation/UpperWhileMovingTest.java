@@ -9,6 +9,7 @@ import dev.kizuna.playeranimation.model.BoneId;
 import dev.kizuna.playeranimation.model.Pose;
 import dev.kizuna.playeranimation.model.Rig;
 import java.nio.file.Files;
+import java.util.List;
 import java.util.Set;
 import java.util.TreeSet;
 import org.junit.jupiter.api.Test;
@@ -23,6 +24,7 @@ class UpperWhileMovingTest {
     private static final String KEY = "animation.kizuna_players_animation.player.test";
     private static final String FLAG_ON = ",\"upper_while_moving\":true";
     private static final double SAMPLE_SECONDS = 0.5;
+    private static final double ROTATION_TOLERANCE = 0.001;
     private static final int BASE_PRIORITY = 1;
     private static final int TECHNIQUE_PRIORITY = 24;
     /** 底层和式各自的右大腿、右前臂角度（度），取不同值才分得出哪一层接管了这根骨。 */
@@ -116,7 +118,6 @@ class UpperWhileMovingTest {
             "changbing_chuo_huidian", "changbing_chuo_huidian_off",
             "piglin_sword_coil", "piglin_sword_coil_off", "piglin_sword_molten", "piglin_sword_molten_off",
             "wj_chuanwei", "wj_chuanwei_off",
-            "wj_yuebo", "wj_yuebo_off",
             "wj_dianshui", "wj_dianshui_off",
             "wj_tanwei", "wj_tanwei_off",
             "wj_cigen", "wj_cigen_off",
@@ -126,7 +127,6 @@ class UpperWhileMovingTest {
             "wj_tieshui", "wj_tieshui_off",
             "wj_huifeng", "wj_huifeng_off",
             "wj_baiwei", "wj_baiwei_off",
-            "wj_chuansuo", "wj_chuansuo_off",
             "wj_hengzhou", "wj_hengzhou_off",
             "wj_jiaolang", "wj_jiaolang_off",
             "wj_chougao", "wj_chougao_off",
@@ -278,6 +278,25 @@ class UpperWhileMovingTest {
         Pose[] onWalk = sample(base("stance_walk_forward"), plain, false /* crouching */);
         assertEquals(bone(alone, BoneId.R_THIGH), bone(onWalk, BoneId.R_THIGH));
         assertEquals(bone(alone, BoneId.R_FOREARM), bone(onWalk, BoneId.R_FOREARM));
+    }
+
+    @Test
+    void lungingReedClipsKeepTheirOwnLegsWhileMoving() throws Exception {
+        // 跃波进刺、穿梭平抹冲出去时玩家本来就在移动：跃步和抹冲步就是这两式的动作，腿不能让给走路。
+        for (String id : List.of("wj_yuebo", "wj_yuebo_off", "wj_chuansuo", "wj_chuansuo_off")) {
+            AnimationEntry entry = SwingProbe.entry(id);
+            Pose[] alone = sample(null, entry, false /* crouching */);
+            Pose[] onWalk = sample(base("stance_walk_forward"), entry, false /* crouching */);
+            assertSameRotation(bone(alone, BoneId.R_THIGH), bone(onWalk, BoneId.R_THIGH), id);
+            assertSameRotation(bone(alone, BoneId.L_THIGH), bone(onWalk, BoneId.L_THIGH), id);
+        }
+    }
+
+    private static void assertSameRotation(Pose expected, Pose actual, String id) {
+        // 底层先被整根盖掉再混，浮点末位会差一点；走路的腿差着几十度，这个容差分得开。
+        assertEquals(expected.rotation().x(), actual.rotation().x(), ROTATION_TOLERANCE, id);
+        assertEquals(expected.rotation().y(), actual.rotation().y(), ROTATION_TOLERANCE, id);
+        assertEquals(expected.rotation().z(), actual.rotation().z(), ROTATION_TOLERANCE, id);
     }
 
     @Test

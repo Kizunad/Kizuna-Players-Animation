@@ -66,7 +66,8 @@ final class RenderGuardProbe {
             }
             case SETTLE_TICKS * 3 -> {
                 capture(client, "fallback");
-                fellBack = RenderGuard.fellBackRecently(player.getId());
+                // 注入故障前刚清过账，只要这一段里退回过就算数；200ms 墙钟窗口在慢机器上会漏看。
+                fellBack = RenderGuard.fellBackSinceReset(player.getId());
             }
             case SETTLE_TICKS * 3 + 1 -> client.options.setCameraType(CameraType.FIRST_PERSON);
             case SETTLE_TICKS * 4 -> capture(client, "fallback-first-person");

@@ -177,6 +177,12 @@ public final class RenderGuard {
         submitFaultForTest = fault;
     }
 
+    /** 只给测试用：上次 resetForTest（或 forget）之后，这个实体有没有退回过原版。 */
+    static boolean fellBackSinceReset(int entityId) {
+        // 按事件判，不看隔了多久：机器忙时一帧就能拖过 fellBackRecently 的 200ms 窗口。
+        return STUCK.contains(entityId) || FAILED_AT.containsKey(entityId);
+    }
+
     /** 只给测试用：注入故障打到过的「入口#实体」。 */
     static Set<String> faultedForTest() {
         return Set.copyOf(FAULTED);

@@ -35,6 +35,86 @@ public final class HandSwingGameTest {
         assertScheduledSwing(context, InteractionHand.OFF_HAND, Items.STONE, Items.DIAMOND_SWORD, "attack_off");
     }
 
+    @GameTest
+    public void swingInsideTechniqueClipIsNeverDrawn(GameTestHelper context) throws ReflectiveOperationException {
+        // 式的剪辑盖着时命中另调的挥手不登记动画；剪辑先收掉、挥手还没完，也不能补出后半截。
+        assertCovered(context, InteractionHand.MAIN_HAND, Items.DIAMOND_SWORD, "wj_chuanwei");
+    }
+
+    @GameTest
+    public void offHandSwingInsideTechniqueClipIsNeverDrawn(GameTestHelper context)
+            throws ReflectiveOperationException {
+        // 副手出式挥的是副手，盖住的规则两只手一样。
+        assertCovered(context, InteractionHand.OFF_HAND, Items.DIAMOND_SWORD, "wj_chuanwei_off");
+    }
+
+    @GameTest
+    public void toolSwingInsideTechniqueClipIsNeverDrawn(GameTestHelper context) throws ReflectiveOperationException {
+        // 斧按挖掘剪辑挥，走的是独立游标，同样要盖住。
+        assertCovered(context, InteractionHand.MAIN_HAND, Items.DIAMOND_AXE, "door_breaker_knock");
+    }
+
+    @GameTest
+    public void swingOverLowerClipIsStillDrawn(GameTestHelper context) throws ReflectiveOperationException {
+        // 优先级更低的剪辑本来就盖不住挥手，普攻照旧播。
+        var server = context.getLevel().getServer();
+        var player = context.makeMockServerPlayerInLevel();
+        try {
+            player.setGameMode(GameType.SURVIVAL);
+            player.setItemInHand(InteractionHand.MAIN_HAND, new ItemStack(Items.DIAMOND_SWORD));
+            ServerPlayerAnimations.play(player, "guard_weapon_lower");
+            player.swing(InteractionHand.MAIN_HAND);
+            new VanillaAnimationScheduler().tick(server);
+            List<String> actions = actions(player);
+            context.assertTrue(actions.equals(List.of("guard_weapon_lower", "attack_main")), "实际 " + actions);
+        } finally {
+            ServerPlayerAnimations.stopAll(player);
+            server.getPlayerList().remove(player);
+        }
+        context.succeed();
+    }
+
+    private static void assertCovered(GameTestHelper context, InteractionHand hand, Item weapon, String clip)
+            throws ReflectiveOperationException {
+        // 同一个调度器连跑：剪辑在播时挥、剪辑停掉后同一下还没挥完、挥完以后再挥一下。
+        var server = context.getLevel().getServer();
+        var player = context.makeMockServerPlayerInLevel();
+        var scheduler = new VanillaAnimationScheduler();
+        try {
+            player.setGameMode(GameType.SURVIVAL);
+            player.setItemInHand(hand, new ItemStack(weapon));
+            ServerPlayerAnimations.play(player, clip);
+            player.swing(hand);
+            context.assertTrue(player.swinging, "原版挥手本身必须照常发生");
+            scheduler.tick(server);
+            context.assertTrue(actions(player).equals(List.of(clip)), "盖住时实际 " + actions(player));
+            ServerPlayerAnimations.stop(player, clip);
+            scheduler.tick(server);
+            context.assertTrue(actions(player).isEmpty(), "剪辑收掉后补出 " + actions(player));
+            player.swinging = false;
+            scheduler.tick(server);
+            context.assertTrue(actions(player).isEmpty(), "挥完后补出收势 " + actions(player));
+            player.swing(hand);
+            scheduler.tick(server);
+            context.assertTrue(actions(player).size() == 1, "下一记普攻没有动画 " + actions(player));
+        } finally {
+            ServerPlayerAnimations.stopAll(player);
+            server.getPlayerList().remove(player);
+        }
+        context.succeed();
+    }
+
+    private static List<String> actions(ServerPlayer player) throws ReflectiveOperationException {
+        // 登记表就是客户端收到的全部动作；假玩家悬空产生的跳跃不参与比较。
+        var field = ServerPlayerAnimations.class.getDeclaredField("STATE");
+        field.setAccessible(true /* flag */);
+        var state = (AnimationSyncState) field.get(null);
+        return state.snapshot(player.getUUID()).stream()
+                .map(request -> request.getAnimationId())
+                .filter(action -> !action.equals("jump"))
+                .toList();
+    }
+
     private static void assertScheduledSwing(GameTestHelper context, InteractionHand hand, Item main, Item off, String expected)
             throws ReflectiveOperationException {
         // 使用真实实体与原版物品使用、挥手入口，断言完整调度入口登记的动作。
@@ -47,13 +127,7 @@ public final class HandSwingGameTest {
             context.assertTrue(player.getUsedItemHand() != hand, "物品使用手与挥动手必须不同");
 
             new VanillaAnimationScheduler().tick(server);
-            var field = ServerPlayerAnimations.class.getDeclaredField("STATE");
-            field.setAccessible(true /* flag */);
-            var state = (AnimationSyncState) field.get(null);
-            List<String> actions = state.snapshot(player.getUUID()).stream()
-                    .map(request -> request.getAnimationId())
-                    .filter(action -> !action.equals("jump"))
-                    .toList();
+            List<String> actions = actions(player);
             context.assertTrue(actions.equals(List.of(expected)), "预期 " + expected + "，实际 " + actions);
         } finally {
             // 假连接不能留到后续人体同步 tick。

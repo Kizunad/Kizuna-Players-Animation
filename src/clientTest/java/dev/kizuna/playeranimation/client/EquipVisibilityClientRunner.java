@@ -17,6 +17,7 @@ public final class EquipVisibilityClientRunner implements ClientModInitializer {
     private final FamilyReviewRecording family = FamilyReviewRecording.requested();
     private final EatViewProbe eatView = new EatViewProbe();
     private final SpearClickProbe spearClicks = new SpearClickProbe();
+    private final SwingCoverProbe swingCover = new SwingCoverProbe();
     private final RenderGuardProbe renderGuard = new RenderGuardProbe();
     private final MobRenderGuardProbe mobRenderGuard = new MobRenderGuardProbe();
 
@@ -35,6 +36,10 @@ public final class EquipVisibilityClientRunner implements ClientModInitializer {
             }
             // 拿矛连点要真实逐帧渲染：戳刺进度越界会在渲染线程直接崩。
             if (!spearClicks.tick(client)) {
+                return;
+            }
+            // 式命中时的原版挥手：走真实发包逐刻取样，再在测试里断言。
+            if (!swingCover.tick(client)) {
                 return;
             }
             // 总兜底实拍：注入取样故障后玩家仍在画面上。
@@ -64,6 +69,7 @@ public final class EquipVisibilityClientRunner implements ClientModInitializer {
                         DiscoverySelectors.selectClass(PlaybackClockClientTest.class),
                         DiscoverySelectors.selectClass(WayfarerItemModelsClientTest.class),
                         DiscoverySelectors.selectClass(SpearClientTest.class),
+                        DiscoverySelectors.selectClass(SwingCoverClientTest.class),
                         DiscoverySelectors.selectClass(RenderGuardClientTest.class),
                         DiscoverySelectors.selectClass(ItemStatePropertyClientTest.class),
                         DiscoverySelectors.selectClass(EatViewClientTest.class),

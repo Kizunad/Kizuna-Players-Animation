@@ -109,6 +109,8 @@ classic 的动画不放在一个 `.bbmodel` 里，按模组分在 `models/player
 
 挥手路径以原版 `swinging` 和 `swingingArm` 确定正在挥动的手，并按该手物品选择攻击、挖掘或放置模板；持续使用物品的路径仍读取 `getUsedItemHand()`，两种手状态互不替代。挥手模板再按该手物品的 `SwingAnimation` 类型（26.2 新增数据组件，空手与未声明的物品为 `WHACK`）显式决定：`WHACK` 选攻击、挖掘或放置模板；`STAB` 由客户端按完整挥手进度采样 `spear_stab(_off)`；`NONE` 保留原版不摆臂行为。两者均丢弃普通挥砍的收势。
 
+功法每次打击都会另调一次原版挥手（攻击冷却、别人判断对方在出手都靠它）。挥手起手那一刻，玩家若正播着显式起播、`mask` 为 `full` 或 `upper`、优先级高于该挥手模板的剪辑，这一下从头到尾不登记动画，剪辑停止淡出时也不会露出挥砍的后半截；挥到一半重挥时重新判断。没有这样的剪辑（普攻、没交付剪辑的式）照旧播挥手模板。挥到一半才起式的，已经在播的挥砍照旧由式的剪辑盖住。
+
 矛使用四段单臂剪辑：`spear_charge(_off)` 首帧覆盖未使用时的持矛手臂，蓄力时间逐段映射物品 `KineticWeapon` 的延迟、落马、击退与伤害窗口；`spear_stab(_off)` 对应完整原版挥手进度。玩家与生物共用本帧采样，步态、潜行、骑乘与游泳不能盖住该臂，另一只手和腿保持下层动作。专属矛剪辑接管该手时关闭原版物品变换；未接管时沿原版顺序补戳刺和使用变换。第一人称持矛时保留原版双手与命中回弹。规格见 [蓄力](animation-specs/spear_charge.md) 与 [戳刺](animation-specs/spear_stab.md)。
 
 收纳袋第三人称继续使用 `use_item`；第一人称持有使用动画为 `BUNDLE` 的物品时，双手交还原版，
@@ -128,7 +130,7 @@ classic 的动画不放在一个 `.bbmodel` 里，按模组分在 `models/player
 | `hand` | `main`、`off`、`both`、`none`；main 模板按右主手，off 模板按左副手；none 固定解剖左右 |
 | `fpv` | 布尔，仅此标记为真的动画参与独立第一人称手臂播放；全身第一人称直接复用第三人称姿态，不受此标记限制 |
 | `fpv_torso` | 可选布尔，缺省 `true`。写 `false` 时，只在全身第一人称里不取本段的胯、腰、胸、头轨道（旋转和位移都不取），这四根骨用下层姿势；两臂、手指、持物挂点（含 `item_rotation`）和腿照剪辑。第三人称、其他玩家和独立 `fpv` 手臂入口不读它；门禁和 GIF 预览也不读。当前只有 `herb_knife_cut` |
-| `upper_while_moving` | 可选布尔，缺省 `false`。只对 `mask: full` 的条目起作用：写 `true` 时按格挡的移动遮罩取骨，静止架势（`stance_idle`）上整段生效，潜行或移动底层（原版行走、跑、潜行、跳跃、骑乘等，移动架势、进出过渡、闪避、轻步、跃步）正在播时只取 `upper`，腿听底层。不写或写 `false` 的条目照旧，已有动画的取骨一帧不变。门禁和 GIF 预览不读它（它们不叠底层）。流金剑上下卷五式十段使用 `piglin_sword_*`；剑鞘与磨石五段 `grave_scabbard_don/doff/draw`、`whetstone_grind/slip`（2026-12-10）也开：站着做时挪重心、半蹲磨剑，走动中只取上身 |
+| `upper_while_moving` | 可选布尔，缺省 `false`。只对 `mask: full` 的条目起作用：写 `true` 时按格挡的移动遮罩取骨，静止架势（`stance_idle`）上整段生效，潜行或移动底层（原版行走、跑、潜行、跳跃、骑乘等，移动架势、进出过渡、闪避、轻步、跃步）正在播时只取 `upper`，腿听底层。不写或写 `false` 的条目照旧，已有动画的取骨一帧不变。门禁和 GIF 预览不读它（它们不叠底层）。流金剑上下卷五式十段使用 `piglin_sword_*`；剑鞘与磨石五段 `grave_scabbard_don/doff/draw`、`whetstone_grind/slip`（2026-12-10）也开：站着做时挪重心、半蹲磨剑，走动中只取上身。苇间剑谱只有跃波进刺 `wj_yuebo(_off)` 和穿梭平抹 `wj_chuansuo(_off)` 不写：两式冲出去时玩家一直在移动，跃步、抹冲步就是动作本身，腿全程照剪辑 |
 | `impact_window` | 可选，`[开始秒, 结束秒]`，或多段 `[[开始秒, 结束秒], ...]`（多击的式每击一段，各段按时间先后、互不重叠），剪辑时间。只供门禁声明打击时段（角速度差分的末帧落在任一段内即按打击上限），运行时不读取；当前白名单为 `attack_main/off`、`mine_main/off`、`door_breaker_knock(_off)`、`door_breaker_cleave(_off)`、`door_breaker_ram(_off)`、`door_breaker_hook(_off)`、`door_breaker_close(_off)`、`door_breaker_chain(_off)`、`door_breaker_finale(_off)` 与千里腿八式 `peddler_snap_kick`、`peddler_push_kick`、`peddler_roundhouse`、`peddler_triple_kick`、`peddler_mule_kick`、`peddler_flying_kick`、`peddler_axe_kick`、`peddler_whirlwind`（蹲马步不打击）、`wayfarer_bow_strike(_off)`、袖手拳崩拳 `villager_crushing_fist`、流金剑抖 `piglin_sword_quiver(_off)` 与弹 `piglin_sword_spring_back(_off)`、云溪剑谱 `yunxi_wind_thrust(_off)`、`yunxi_moon_lift(_off)`、`yunxi_cloud_cleaver(_off)`、尸修尸毒 `undead_corpse_venom` |
 | `loop_region` | 可选，`[开始秒, 结束秒]`，剪辑时间。scrub 进度到达结束点后在该区间回绕；仅用于保持类的可重复动作（例如 `spyglass`、`brush`） |
 | `free_loop_region` | 可选布尔，缺省为假。声明为真时要求保持剪辑和有效的 `loop_region`。自由播放经过区间终点后按同一区间取姿，倍率、晚追踪和停止冻结均取原播放起点计算。现有进度取样不受此字段影响。 |
