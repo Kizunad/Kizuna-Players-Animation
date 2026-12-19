@@ -34,6 +34,10 @@ final class SpearClientTest {
     private static final float ATTACK_PROGRESS = 0.35f;
     private static final float USED_TICKS = 8;
     private static final double SETTLED = 1;
+    /** 长兵退步回刺：0.35 秒命中，剪辑 0.6 秒收完；铁矛一挥 19 刻。 */
+    private static final double HIT_SECONDS = 0.35;
+    private static final double STEP_SECONDS = 0.05;
+    private static final int STAB_STEPS = 19;
     private static final float CHARGE_SECONDS = 9.15f;
     private static final float READY_SECONDS = 0.4f;
     private static final float SOCKET_X = 0.25f;
@@ -62,7 +66,7 @@ final class SpearClientTest {
         assertFalse(socket.equals(actual, EPSILON), "使用中的矛必须确实改变矩阵");
 
         AnimationPlayer playback = new AnimationPlayer();
-        SpearPoses.update(playback, state, 0);
+        SpearPoses.update(playback, playback, state, 0);
         var source = SpearItemTransforms.source(playback, arm, mainArm, SETTLED);
         assertEquals(SpearItemTransforms.PoseSource.CLIP, source);
         assertEquals(socket, SpearItemTransforms.apply(socket, state, arm, source));
@@ -80,7 +84,7 @@ final class SpearClientTest {
         for (String base : BASES) {
             AnimationPlayer alone = base(base, mainArm);
             AnimationPlayer combined = base(base, mainArm);
-            SpearPoses.update(combined, state, 0);
+            SpearPoses.update(combined, combined, state, 0);
             Pose[] expected = alone.sample(Rig.zeroPose(), SETTLED, false /* firstPerson */);
             Pose[] actual = combined.sample(Rig.zeroPose(), SETTLED, false /* firstPerson */);
             AnimationEntry.Mask mask = AnimationEntry.Mask.R_ARM;
@@ -139,7 +143,7 @@ final class SpearClientTest {
         HumanoidRenderState state = state(HumanoidArm.LEFT, HumanoidArm.LEFT);
         state.xRot = LOOK_PITCH;
         AnimationPlayer playback = new AnimationPlayer();
-        SpearPoses.update(playback, state, 0);
+        SpearPoses.update(playback, playback, state, 0);
         var raw = JsonParser.parseString("""
                 {"id":"physical_right_overlay", "file":"animations/spear_charge.animation.json",
                  "mask":"r_arm", "priority":30, "blend_in":0, "blend_out":0,
@@ -162,16 +166,16 @@ final class SpearClientTest {
         // 游戏设置可在持物时切换惯用手，旧镜像实例必须淡出，不能继续留在原来的手臂。
         HumanoidRenderState state = state(HumanoidArm.RIGHT, HumanoidArm.RIGHT);
         AnimationPlayer playback = new AnimationPlayer();
-        SpearPoses.update(playback, state, 0);
+        SpearPoses.update(playback, playback, state, 0);
         state.mainArm = HumanoidArm.LEFT;
         state.leftHandItemStack = state.rightHandItemStack;
         state.rightHandItemStack = ItemStack.EMPTY;
-        SpearPoses.update(playback, state, SETTLED);
+        SpearPoses.update(playback, playback, state, SETTLED);
         Pose[] pose = playback.sample(Rig.zeroPose(), SETTLED + SETTLED, false /* firstPerson */);
         assertEquals(Pose.ZERO, pose[BoneId.R_UPPER_ARM.ordinal()]);
         assertNotEquals(Pose.ZERO, pose[BoneId.L_UPPER_ARM.ordinal()]);
         state.leftHandItemStack = ItemStack.EMPTY;
-        SpearPoses.update(playback, state, SETTLED + SETTLED);
+        SpearPoses.update(playback, playback, state, SETTLED + SETTLED);
         playback.advance(SETTLED + SETTLED + SETTLED, (action, event) -> { });
         assertTrue(playback.empty(), "换下矛后不得残留本地覆盖层");
     }
@@ -187,8 +191,38 @@ final class SpearClientTest {
         state.attackArm = HumanoidArm.RIGHT;
         state.attackTime = attackTime;
         AnimationPlayer playback = new AnimationPlayer();
-        assertDoesNotThrow(() -> SpearPoses.update(playback, state, 0));
+        assertDoesNotThrow(() -> SpearPoses.update(playback, playback, state, 0));
         assertDoesNotThrow(() -> playback.sample(Rig.zeroPose(), SETTLED, false /* firstPerson */));
+    }
+
+    @ParameterizedTest
+    @CsvSource({"RIGHT, RIGHT", "RIGHT, LEFT", "LEFT, RIGHT", "LEFT, LEFT"})
+    void stabBegunUnderTechniqueNeverShowsForPlayerOrMob(HumanoidArm mainArm, HumanoidArm arm) {
+        // 铁矛一挥近一秒，比式的收势长得多：命中那次戳刺若照画，式收完以后会单独再刺一遍。
+        HumanoidRenderState state = state(mainArm, arm);
+        state.isUsingItem = false;
+        state.ticksUsingItem = 0;
+        state.swingAnimationType = net.minecraft.world.item.SwingAnimationType.STAB;
+        String stab = arm == mainArm ? "spear_stab" : "spear_stab_off";
+        for (boolean mob : new boolean[]{false, true}) {
+            // 玩家的剪辑和矛在同一层，生物的在自动层上面。
+            AnimationPlayer above = base("changbing_chuo_huidian", mainArm);
+            AnimationPlayer playback = mob ? new AnimationPlayer() : above;
+            for (int step = 1; step <= STAB_STEPS; step++) {
+                double now = HIT_SECONDS + step * STEP_SECONDS;
+                state.attackTime = (float) step / STAB_STEPS;
+                SpearPoses.update(playback, above, state, now);
+                assertFalse(playback.hasActive(stab, now + STEP_SECONDS / 2), stab + " mob=" + mob + " 第 " + step);
+            }
+            double after = HIT_SECONDS + (STAB_STEPS + 1) * STEP_SECONDS;
+            assertFalse(above.hasActive("changbing_chuo_huidian", after), "式的剪辑应当已经收完");
+            // 挥手停下以后再刺一下是普攻，照旧画。
+            state.attackTime = 0;
+            SpearPoses.update(playback, above, state, after);
+            state.attackTime = ATTACK_PROGRESS;
+            SpearPoses.update(playback, above, state, after + STEP_SECONDS);
+            assertTrue(playback.hasActive(stab, after + 2 * STEP_SECONDS), stab + " mob=" + mob + " 普攻没画");
+        }
     }
 
     @Test
@@ -207,7 +241,7 @@ final class SpearClientTest {
             for (float progress : new float[]{sample.atCrashDelta(), sample.upperBound()}) {
                 state.attackTime = progress;
                 AnimationPlayer playback = new AnimationPlayer();
-                assertDoesNotThrow(() -> SpearPoses.update(playback, state, 0), sample.toString());
+                assertDoesNotThrow(() -> SpearPoses.update(playback, playback, state, 0), sample.toString());
             }
         }
     }

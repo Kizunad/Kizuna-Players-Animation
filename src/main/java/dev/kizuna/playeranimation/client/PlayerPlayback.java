@@ -81,7 +81,7 @@ public final class PlayerPlayback {
             players.put(id, playback);
         }
         if (playback != null) {
-            SpearPoses.update(playback, state, now);
+            SpearPoses.update(playback, playback, state, now);
         }
         return playback;
     }
@@ -108,7 +108,7 @@ public final class PlayerPlayback {
         var action = animations.get(request.getActionAnimationId());
         var automatic = automaticEntities.computeIfAbsent(entity.getId(), ignored -> new AutomaticAnimationPlayer());
         Handedness hand = entity.getMainArm() == HumanoidArm.LEFT ? Handedness.LEFT : Handedness.RIGHT;
-        automatic.update(base, action, request.getActionProgress(), hand, now(0));
+        automatic.update(base, action, request.getActionProgress(), hand, now(0), entities.get(entity.getId()));
     }
 
     public void play(UUID playerId, String animationId) {

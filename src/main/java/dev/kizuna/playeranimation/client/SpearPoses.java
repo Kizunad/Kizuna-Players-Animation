@@ -41,11 +41,12 @@ final class SpearPoses {
                 || state.swingAnimationType == SwingAnimationType.STAB && state.attackTime > 0;
     }
 
-    static void update(AnimationPlayer playback, ArmedEntityRenderState state, double now) {
+    /** above 是出招剪辑所在的那一层：玩家与矛同层，生物是自动层上面的显式动作层，没有时为 null。 */
+    static void update(AnimationPlayer playback, AnimationPlayer above, ArmedEntityRenderState state, double now) {
         // 主副手模板由惯用手镜像；两手持矛可同时保持，挥手只覆盖正在戳刺的一侧。
         if (!eligible(state)) {
             for (String action : new String[]{"spear_charge", "spear_charge_off", "spear_stab", "spear_stab_off"}) {
-                playback.stop(action, now);
+                playback.endSwing(action, now);
             }
             return;
         }
@@ -63,12 +64,16 @@ final class SpearPoses {
                 playback.stop(charge, now);
             }
             String stab = "spear_stab" + suffix;
-            if (state.swingAnimationType == SwingAnimationType.STAB && state.attackArm == arm && state.attackTime > 0) {
+            AnimationEntry stabEntry = PlayerAnimationClient.ASSETS.animations().get(stab);
+            if (state.swingAnimationType == SwingAnimationType.STAB && state.attackArm == arm && state.attackTime > 0
+                    && stabEntry != null) {
                 // 原版 getAttackAnim 在上一挥未完又重挥、挥手时长中途变长时会插值到 1 以上；
                 // 原版矛姿态各段都先 Mth.clamp 到 [0,1]，越过 1 就停在戳到底的那一帧，这里同样夹到 1。
-                sample(playback, stab, Math.min(state.attackTime, 1), state.mainArm, now);
+                // 功法出手带出的那次挥手，起手时若被式的剪辑盖住，整下戳刺都不画。
+                playback.scrubSwing(stabEntry, now, Math.min(state.attackTime, 1), state.mainArm == HumanoidArm.LEFT,
+                        above);
             } else {
-                playback.stop(stab, now);
+                playback.endSwing(stab, now);
             }
         }
     }

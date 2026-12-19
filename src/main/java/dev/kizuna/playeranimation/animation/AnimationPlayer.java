@@ -8,7 +8,9 @@ import dev.kizuna.playeranimation.model.Vec3;
 import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.EnumSet;
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 import java.util.Set;
 import java.util.concurrent.atomic.AtomicBoolean;
 import java.util.function.BiConsumer;
@@ -31,6 +33,7 @@ public final class AnimationPlayer {
     /** 实体刚进视野时，服务端会把它正在播的动作连同原起点一并补发；这段时间里收到的算补发。 */
     private static final double CATCH_UP_SECONDS = 0.25;
     private final List<Playback> playing = new ArrayList<>();
+    private final Map<String, Swing> swings = new HashMap<>();
     private long sequence;
     /** 这个播放器第一次收到播放的时刻；还没收到过是 NaN。 */
     private double firstPlayAt = Double.NaN;
@@ -185,6 +188,49 @@ public final class AnimationPlayer {
         playing.add(playback);
         playing.sort(Comparator.comparingInt((Playback p) -> p.loop() == AnimationClip.Loop.REPEAT ? 0 : 1)
                 .thenComparingInt(p -> p.entry.priority()).thenComparingLong(p -> p.sequence));
+    }
+
+    /** 原版一下挥手：上次取样的进度，以及起手时是否已被出招剪辑盖住。 */
+    private record Swing(float progress, boolean covered) { }
+
+    /**
+     * 画原版的一下挥手（普攻挥砍、矛戳刺）。功法每次打击都会另调一次原版挥手；起手那一刻 {@code above} 里正播着管住双臂、
+     * 优先级更高的剪辑，这一下从头到尾不画，剪辑先收掉也不会露出后半截。进度回退算新的一下，重新判断。
+     */
+    public void scrubSwing(AnimationEntry entry, double now, float progress, boolean leftHanded,
+                           AnimationPlayer above) {
+        // 只在起手时定一次：普攻挥到一半才起式，照旧由式的剪辑在上层盖住，不从中间掐断。
+        Swing last = swings.get(entry.id());
+        boolean covered;
+        if (last != null && progress >= last.progress()) {
+            covered = last.covered();
+        } else {
+            covered = above != null && above.coversArms(entry.priority(), now);
+        }
+        swings.put(entry.id(), new Swing(progress, covered));
+        if (covered) {
+            stop(entry.id(), now);
+        } else {
+            scrub(entry, now, progress, leftHanded);
+        }
+    }
+
+    /** 这一下挥手结束：停掉动画，下次再挥重新判断有没有被盖住。 */
+    public void endSwing(String id, double now) {
+        swings.remove(id);
+        stop(id, now);
+    }
+
+    private boolean coversArms(int priority, double now) {
+        // 淡出中的不算；原版状态驱动的 scrub 不是出招。移动时只让出腿的剪辑照样管着双臂。
+        for (Playback playback : playing) {
+            var mask = playback.entry.mask();
+            if (!playback.scrub && now < playback.fadeStart() && playback.entry.priority() > priority
+                    && (mask == AnimationEntry.Mask.FULL || mask == AnimationEntry.Mask.UPPER)) {
+                return true;
+            }
+        }
+        return false;
     }
 
     /** 返回是否处理了新的播放请求；同一实例的补发返回 false，供调用方保留附属视觉状态。 */

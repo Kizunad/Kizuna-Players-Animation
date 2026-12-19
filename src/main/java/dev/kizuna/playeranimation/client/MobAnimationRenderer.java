@@ -98,7 +98,7 @@ public final class MobAnimationRenderer {
             base = basePose(vanilla);
         } else {
             if (state instanceof ArmedEntityRenderState armed) {
-                SpearPoses.update(automatic, armed, now);
+                SpearPoses.update(automatic, animation, armed, now);
             }
             base = automatic.sample(Rig.zeroPose(), now, false /* firstPerson */, crouching);
             if (state instanceof ArmedEntityRenderState armed) {

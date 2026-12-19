@@ -13,6 +13,7 @@ import java.util.Arrays;
 import org.junit.jupiter.api.Test;
 
 import static org.junit.jupiter.api.Assertions.assertArrayEquals;
+import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertNotEquals;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
@@ -21,6 +22,9 @@ final class AutomaticAnimationTest {
     private static final double SAMPLE_TIME = 0.3;
     private static final double TICK_SECONDS = 0.05;
     private static final double ENDED_TIME = 2;
+    private static final double HIT_TIME = 0.35;
+    private static final int SWING_TICKS = 6;
+    private static final float SWING_END = 0.6f;
 
     @Test
     void repeatedObservationKeepsClockAndCrossfadesMovement() throws Exception {
@@ -29,14 +33,14 @@ final class AutomaticAnimationTest {
         var run = entry("run");
         var automatic = new AutomaticAnimationPlayer();
         var reference = new AutomaticAnimationPlayer();
-        automatic.update(walk, null, 0, AnimationPlayer.Handedness.RIGHT, 0);
-        reference.update(walk, null, 0, AnimationPlayer.Handedness.RIGHT, 0);
+        automatic.update(walk, null, 0, AnimationPlayer.Handedness.RIGHT, 0, null);
+        reference.update(walk, null, 0, AnimationPlayer.Handedness.RIGHT, 0, null);
         for (double time = TICK_SECONDS; time <= SAMPLE_TIME; time += TICK_SECONDS) {
-            automatic.update(walk, null, 0, AnimationPlayer.Handedness.RIGHT, time);
+            automatic.update(walk, null, 0, AnimationPlayer.Handedness.RIGHT, time, null);
         }
         Pose[] walking = sample(reference.playback(), SAMPLE_TIME);
         assertArrayEquals(walking, sample(automatic.playback(), SAMPLE_TIME));
-        automatic.update(run, null, 0, AnimationPlayer.Handedness.RIGHT, SAMPLE_TIME);
+        automatic.update(run, null, 0, AnimationPlayer.Handedness.RIGHT, SAMPLE_TIME, null);
         assertArrayEquals(walking, sample(automatic.playback(), SAMPLE_TIME));
         automatic.playback().advance(ENDED_TIME, (animation, event) -> { });
         assertTrue(automatic.playback().hasActive("run", ENDED_TIME));
@@ -46,7 +50,7 @@ final class AutomaticAnimationTest {
     void explicitActionOverridesAutomaticAndReturnsAfterNaturalEnd() throws Exception {
         // 显式动作最后采样，完成与停止后都露出仍在推进的自动层。
         var automatic = new AutomaticAnimationPlayer();
-        automatic.update(entry("walk"), entry("crossbow_hold"), 1, AnimationPlayer.Handedness.RIGHT, 0);
+        automatic.update(entry("walk"), entry("crossbow_hold"), 1, AnimationPlayer.Handedness.RIGHT, 0, null);
         var explicit = new AnimationPlayer();
         var request = new AnimationPlayer.PlaybackRequest(0, AnimationPlayer.Handedness.RIGHT, "cast", null);
         explicit.play(entry("attack_main"), 0, request);
@@ -57,6 +61,65 @@ final class AutomaticAnimationTest {
         Pose[] after = sample(automatic.playback(), ENDED_TIME);
         assertArrayEquals(after, explicit.sample(after, ENDED_TIME, false /* firstPerson */));
         assertTrue(automatic.playback().hasActive("walk", ENDED_TIME));
+    }
+
+    @Test
+    void swingThatBeginsUnderTechniqueStaysHiddenAfterTheClipEnds() throws Exception {
+        // 阔头钢刀后撩 0.65 秒收完，命中那次挥手 0.35 秒才起：剪辑淡出时不能露出挥砍的后半截。
+        var automatic = new AutomaticAnimationPlayer();
+        var explicit = technique("dao_houliao");
+        for (int tick = 0; tick <= SWING_TICKS; tick++) {
+            double now = HIT_TIME + tick * TICK_SECONDS;
+            swing(automatic, explicit, tick, now);
+            assertFalse(automatic.playback().hasActive("attack_main", now + TICK_SECONDS / 2), "第 " + tick + " 刻");
+        }
+        assertFalse(explicit.hasActive("dao_houliao", ENDED_TIME));
+        // 收招以后再挥一下是普攻，照旧画。
+        automatic.update(entry("stance_idle"), null, 0, AnimationPlayer.Handedness.RIGHT, ENDED_TIME, explicit);
+        swing(automatic, explicit, 1, ENDED_TIME + TICK_SECONDS);
+        assertTrue(automatic.playback().hasActive("attack_main", ENDED_TIME + 2 * TICK_SECONDS));
+    }
+
+    @Test
+    void reswingAfterTheClipEndsIsDrawn() throws Exception {
+        // 中间没有停顿、只是进度回退，也算新的一下：剪辑已经收掉就要画。
+        var automatic = new AutomaticAnimationPlayer();
+        var explicit = technique("dao_houliao");
+        swing(automatic, explicit, SWING_TICKS, HIT_TIME);
+        swing(automatic, explicit, 1, ENDED_TIME);
+        assertTrue(automatic.playback().hasActive("attack_main", ENDED_TIME + TICK_SECONDS));
+    }
+
+    @Test
+    void ordinarySwingIsDrawnWithoutCoveringClip() throws Exception {
+        // 没有出招剪辑、上层只是日常姿态、或挥到一半才起式，普攻都照旧画。
+        var idle = technique("idle_arms_crossed");
+        for (var above : new AnimationPlayer[]{null, new AnimationPlayer(), idle}) {
+            var automatic = new AutomaticAnimationPlayer();
+            swing(automatic, above, 1, HIT_TIME);
+            assertTrue(automatic.playback().hasActive("attack_main", HIT_TIME + TICK_SECONDS));
+        }
+        var automatic = new AutomaticAnimationPlayer();
+        var explicit = new AnimationPlayer();
+        swing(automatic, explicit, 1, 0);
+        explicit.play(entry("dao_houliao"), TICK_SECONDS, false /* leftHanded */);
+        swing(automatic, explicit, 2, TICK_SECONDS);
+        assertTrue(automatic.playback().hasActive("attack_main", 2 * TICK_SECONDS));
+    }
+
+    private static AnimationPlayer technique(String id) throws Exception {
+        // 零时刻起播一段显式剪辑，和服务端发来的播放请求同一种实例。
+        var explicit = new AnimationPlayer();
+        explicit.play(entry(id), 0, false /* leftHanded */);
+        return explicit;
+    }
+
+    private static void swing(AutomaticAnimationPlayer automatic, AnimationPlayer above, int tick, double now)
+            throws Exception {
+        // 自动层每刻把原版挥手游标折成前六成进度交过来。
+        float progress = SWING_END * tick / SWING_TICKS;
+        automatic.update(entry("stance_idle"), entry("attack_main"), progress, AnimationPlayer.Handedness.RIGHT, now,
+                above);
     }
 
     private static Pose[] sample(AnimationPlayer playback, double time) {
