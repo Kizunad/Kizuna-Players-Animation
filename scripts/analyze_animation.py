@@ -1710,11 +1710,13 @@ def validate_item_rotation(animation_id: str, raw: dict[str, Any], duration: flo
 
 
 def validate_fpv_offset(animation_id: str, groups: Any, duration: float) -> None:
-    """索引 fpv_offset：arms、items、legs 至少写一组，每组的键同 item_offset。"""
-    if not isinstance(groups, dict) or not groups or not set(groups) <= {"arms", "items", "legs"}:
-        raise SystemExit(f"fpv_offset 必须是 arms / items / legs 的键表，至少写一组: {animation_id}")
+    """索引 fpv_offset：arms、r_arm_turn、l_arm_turn、items、legs 至少写一组，每组的键同 item_offset；*_arm_turn 第三个数只能是 0。"""
+    if not isinstance(groups, dict) or not groups or not set(groups) <= {"arms", "r_arm_turn", "l_arm_turn", "items", "legs"}:
+        raise SystemExit(f"fpv_offset 必须是 arms / r_arm_turn / l_arm_turn / items / legs 的键表，至少写一组: {animation_id}")
     for name, keys in groups.items():
         validate_offset_keys(animation_id, keys, duration, f"fpv_offset.{name}")
+        if name.endswith("_arm_turn") and any(key[1][2] != 0 for key in keys):
+            raise SystemExit(f"fpv_offset.{name} 的键是 [往前抬, 往中线收, 0]: {animation_id}")
 
 
 def validate_offset_keys(animation_id: str, keys: Any, duration: float, field: str) -> None:
