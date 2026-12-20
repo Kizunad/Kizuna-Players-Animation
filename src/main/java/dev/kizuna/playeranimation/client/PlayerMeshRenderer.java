@@ -117,7 +117,12 @@ public final class PlayerMeshRenderer {
             float pitch = (float) Math.toDegrees(vanilla.head.xRot);
             LookLayer.apply(pose, look, yaw, pitch, lookPitchWeight(animation, now) * aim.lookPitchScale());
         }
-        return new Frame(model, Rig.matrices(model.skeleton(), pose));
+        Matrix4f[] matrices = Rig.matrices(model.skeleton(), pose);
+        if (animation != null && FirstPersonBody.rendering(player)) {
+            // 索引写了 fpv_offset 的剪辑：只在本地第一人称这一趟把两臂、两腿挪进画面。
+            FirstPersonReach.apply(matrices, FirstPersonReach.offsets(animation, now), player.getViewXRot(tickDelta));
+        }
+        return new Frame(model, matrices);
     }
 
     private static boolean lookEnabled(AbstractClientPlayer player, boolean firstPerson) {

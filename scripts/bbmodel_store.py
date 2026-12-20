@@ -44,6 +44,10 @@ GROUPS: tuple[tuple[str, tuple[str, ...]], ...] = (
     ("npc_react", ("gesture_react_",)),
     # 江湖往来（搭话）：没名没姓的 NPC 公共「交谈」手势，和玩家自己的打招呼、告辞（0.1.2）。
     ("social", ("gesture_social_", "social_")),
+    # 求签：神龛前上香、摇签筒（0.1.2，玩家专用）。
+    ("lots", ("lots_",)),
+    # 移动（0.1.2 一档）：滑铲贴地、攀沿扒沿，位移由程序给。
+    ("move", ("move_",)),
     ("npc_poses", ("campfire_", "idle_", "gesture_meiwang_", "gesture_seer_",
                    # 子夜鬼市四个摊主的手势，跟各自的活计放一起。
                    "gesture_sleeve_pinch", "gesture_spine_tap", "gesture_sigh_count", "gesture_condition")),

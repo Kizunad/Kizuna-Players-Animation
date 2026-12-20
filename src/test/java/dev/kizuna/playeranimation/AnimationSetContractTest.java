@@ -637,7 +637,7 @@ class AnimationSetContractTest {
                 "gesture_whisper_peek_robed", "gesture_whisper_peek_tell_robed",
                 "gesture_whisper_part_calm_robed", "gesture_whisper_part_hurry_robed",
                 // 剧情 NPC 和路人挨打的反应（0.1.2 G 线）：惊慌、求饶、求饶起身、护物求饶、拔兵器、空手还手，玩家版和 _robed。
-                "gesture_react_panic", "gesture_react_plead", "gesture_react_guard_plead", "gesture_react_draw", "gesture_react_draw_bare", "gesture_react_plead_rise",
+                "gesture_react_hunter_raise", "gesture_react_panic", "gesture_react_plead", "gesture_react_guard_plead", "gesture_react_draw", "gesture_react_draw_bare", "gesture_react_plead_rise",
                 "gesture_react_panic_robed", "gesture_react_plead_robed", "gesture_react_guard_plead_robed", "gesture_react_draw_robed", "gesture_react_draw_bare_robed", "gesture_react_plead_rise_robed",
                 // 江湖往来（搭话）：公共交谈池的招呼、告辞（玩家版和村民骨架版），玩家自己的打招呼、告辞（空手、拿着东西）。
                 "gesture_social_greet_nod", "gesture_social_greet_nod_off", "gesture_social_greet_palm",
@@ -648,6 +648,21 @@ class AnimationSetContractTest {
                 "social_hail_off", "social_hail_held", "social_hail_held_off",
                 "social_part", "social_part_off", "social_part_held",
                 "social_part_held_off",
+                // 求签（0.1.2）：神龛前上香、摇签筒。
+                "lots_shrine_incense", "lots_tube_shake",
+                // 江湖往来（搭话）第二批：打量、见兵器一缩、扭头不理、指路五个方向（玩家版和村民骨架版）。
+                "gesture_social_greet_wary", "gesture_social_flinch", "gesture_social_rebuff",
+                "gesture_social_rebuff_off", "gesture_social_point_front", "gesture_social_point_front_off",
+                "gesture_social_point_front_left", "gesture_social_point_front_left_off", "gesture_social_point_front_right",
+                "gesture_social_point_front_right_off", "gesture_social_point_left", "gesture_social_point_left_off",
+                "gesture_social_point_right", "gesture_social_point_right_off", "gesture_social_greet_wary_robed",
+                "gesture_social_flinch_robed", "gesture_social_rebuff_robed", "gesture_social_rebuff_off_robed",
+                "gesture_social_point_front_robed", "gesture_social_point_front_off_robed", "gesture_social_point_front_left_robed",
+                "gesture_social_point_front_left_off_robed", "gesture_social_point_front_right_robed", "gesture_social_point_front_right_off_robed",
+                "gesture_social_point_left_robed", "gesture_social_point_left_off_robed", "gesture_social_point_right_robed",
+                "gesture_social_point_right_off_robed",
+                // 移动（0.1.2 一档）：滑铲贴地、攀沿扒沿。
+                "move_slide_enter", "move_slide", "move_slide_exit", "move_ledge_hang", "move_ledge_climb",
                 // 路人（0.1.2 路过的江湖人）：收旧货的、带伤赶路的、劫道头目和喽啰、被追杀的、追的人。
                 "idle_passer_scrap_carry", "gesture_passer_scrap_set_down", "idle_passer_scrap",
                 "gesture_passer_scrap_shoulder", "gesture_passer_scrap_appraise", "idle_passer_wounded_limp",

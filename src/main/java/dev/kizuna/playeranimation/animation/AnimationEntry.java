@@ -15,7 +15,7 @@ public record AnimationEntry(String id, String file, Mask mask, int priority, fl
                              Float loopRegionStart, Float loopRegionEnd, boolean lookLayer,
                              ItemStates itemStates, ItemRotation itemRotation, List<AimWindow> aimWindows,
                              List<SwingWindow> swings, RegionClock regionClock, boolean upperWhileMoving,
-                             ItemRotation itemOffset) {
+                             ItemRotation itemOffset, FirstPersonOffset firstPersonOffset) {
     public enum RegionClock { SCRUB_ONLY, FREE_AND_SCRUB }
 
     public AnimationEntry(String id, String file, Mask mask, int priority, float blendIn,
@@ -26,7 +26,7 @@ public record AnimationEntry(String id, String file, Mask mask, int priority, fl
                           List<SwingWindow> swings, RegionClock regionClock, boolean upperWhileMoving) {
         this(id, file, mask, priority, blendIn, blendOut, hand, firstPerson, firstPersonTorso, clip,
                 impactWindows, loopRegionStart, loopRegionEnd, lookLayer, itemStates, itemRotation,
-                aimWindows, swings, regionClock, upperWhileMoving, null /* itemOffset */);
+                aimWindows, swings, regionClock, upperWhileMoving, null /* itemOffset */, null /* firstPersonOffset */);
     }
 
     public AnimationEntry(String id, String file, Mask mask, int priority, float blendIn,
@@ -46,7 +46,7 @@ public record AnimationEntry(String id, String file, Mask mask, int priority, fl
     }
 
     /** 人形专用的索引字段：持物、瞄准、第一人称、挥砍窗、看向层；非人形骨架的剪辑不准写。 */
-    private static final Set<String> HUMANOID_ONLY_FIELDS = Set.of("aim_windows", "fpv_torso", "item_offset",
+    private static final Set<String> HUMANOID_ONLY_FIELDS = Set.of("aim_windows", "fpv_offset", "fpv_torso", "item_offset",
             "item_rotation", "item_states", "layer", "swings", "upper_while_moving");
 
     /** 这段剪辑用哪套骨架。 */
@@ -167,7 +167,8 @@ public record AnimationEntry(String id, String file, Mask mask, int priority, fl
                 JsonInput.nonnegative(raw, "blend_in"), JsonInput.nonnegative(raw, "blend_out"),
                 hand, JsonInput.bool(raw, "fpv"), readFirstPersonTorso(raw), clip, impact,
                 loopStart, loopEnd, readLookLayer(raw), itemStates, itemRotation, aimWindows, swings,
-                readRegionClock(raw, clip, loopStart), readUpperWhileMoving(raw, mask), itemOffset);
+                readRegionClock(raw, clip, loopStart), readUpperWhileMoving(raw, mask), itemOffset,
+                readFirstPersonOffset(raw, clip.duration()));
     }
 
     private static boolean readUpperWhileMoving(JsonObject raw, Mask mask) {
@@ -200,6 +201,13 @@ public record AnimationEntry(String id, String file, Mask mask, int priority, fl
             return true;
         }
         return JsonInput.bool(raw, "fpv_torso");
+    }
+
+    private static FirstPersonOffset readFirstPersonOffset(JsonObject raw, float duration) {
+        if (!raw.has("fpv_offset")) {
+            return null;
+        }
+        return FirstPersonOffset.parse(raw.get("fpv_offset"), duration);
     }
 
     private static ItemStates readItemStates(JsonObject raw, Hand hand, float duration) {

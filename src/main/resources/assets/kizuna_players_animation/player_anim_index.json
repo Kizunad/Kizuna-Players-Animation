@@ -35416,7 +35416,7 @@
         {
           "id": "body",
           "start": 0.0,
-          "end": 1.65,
+          "end": 1.28,
           "chain": [
             "pelvis",
             "waist",
@@ -35435,8 +35435,8 @@
         }
       ],
       "loop_region": [
-        1.25,
-        1.65
+        2.0,
+        2.4
       ]
     },
     {
@@ -35552,6 +35552,44 @@
       ]
     },
     {
+      "id": "gesture_react_hunter_raise",
+      "file": "animations/gesture_react_hunter_raise.animation.json",
+      "mask": "full",
+      "priority": 10,
+      "blend_in": 0.06,
+      "blend_out": 0.15,
+      "hand": "main",
+      "fpv": false,
+      "phases": [
+        {
+          "id": "body",
+          "start": 0.0,
+          "end": 0.5,
+          "chain": [
+            "pelvis",
+            "waist",
+            "chest"
+          ]
+        },
+        {
+          "id": "arm",
+          "start": 0.1,
+          "end": 0.46,
+          "chain": [
+            "r_upper_arm",
+            "r_forearm",
+            "r_hand"
+          ]
+        }
+      ],
+      "unbalanced_windows": [
+        [
+          0.02,
+          0.46
+        ]
+      ]
+    },
+    {
       "id": "gesture_react_draw_bare",
       "file": "animations/gesture_react_draw_bare.animation.json",
       "mask": "full",
@@ -35640,7 +35678,7 @@
         {
           "id": "body",
           "start": 0.0,
-          "end": 1.65,
+          "end": 1.28,
           "chain": [
             "pelvis",
             "waist",
@@ -35659,8 +35697,8 @@
         }
       ],
       "loop_region": [
-        1.25,
-        1.65
+        2.0,
+        2.4
       ]
     },
     {
@@ -36934,6 +36972,44 @@
       "blend_out": 0.25,
       "hand": "main",
       "fpv": false,
+      "fpv_offset": {
+        "arms": [
+          [
+            0.0,
+            [
+              0.0,
+              0.0,
+              0.0
+            ]
+          ],
+          [
+            0.56,
+            [
+              0.0,
+              1.5,
+              -6.0
+            ]
+          ]
+        ],
+        "items": [
+          [
+            0.12,
+            [
+              0.0,
+              0.0,
+              0.0
+            ]
+          ],
+          [
+            0.56,
+            [
+              0.0,
+              4.0,
+              -5.0
+            ]
+          ]
+        ]
+      },
       "loop_region": [
         0.6,
         2.6
@@ -36993,6 +37069,44 @@
       "blend_out": 0.25,
       "hand": "main",
       "fpv": false,
+      "fpv_offset": {
+        "arms": [
+          [
+            0.0,
+            [
+              0.0,
+              1.5,
+              -6.0
+            ]
+          ],
+          [
+            0.48,
+            [
+              0.0,
+              0.0,
+              0.0
+            ]
+          ]
+        ],
+        "items": [
+          [
+            0.0,
+            [
+              0.0,
+              4.0,
+              -5.0
+            ]
+          ],
+          [
+            0.48,
+            [
+              0.0,
+              0.0,
+              0.0
+            ]
+          ]
+        ]
+      },
       "hand_contact_windows": [
         [
           0.0,
@@ -37122,6 +37236,50 @@
       "blend_out": 0.25,
       "hand": "main",
       "fpv": false,
+      "fpv_offset": {
+        "legs": [
+          [
+            0.3,
+            [
+              0.0,
+              0.0,
+              0.0
+            ]
+          ],
+          [
+            0.6,
+            [
+              0.0,
+              8.5,
+              -9.0
+            ]
+          ],
+          [
+            0.9,
+            [
+              0.0,
+              8.5,
+              -9.0
+            ]
+          ],
+          [
+            1.25,
+            [
+              0.0,
+              2.5,
+              -8.0
+            ]
+          ],
+          [
+            1.6,
+            [
+              0.0,
+              0.0,
+              0.0
+            ]
+          ]
+        ]
+      },
       "loop_region": [
         0.3,
         2.3
@@ -37177,6 +37335,26 @@
       "blend_out": 0.25,
       "hand": "main",
       "fpv": true,
+      "fpv_offset": {
+        "arms": [
+          [
+            0.0,
+            [
+              0.0,
+              0.0,
+              0.0
+            ]
+          ],
+          [
+            0.4,
+            [
+              0.0,
+              2.5,
+              -6.0
+            ]
+          ]
+        ]
+      },
       "loop_region": [
         0.4,
         10.4
@@ -37218,6 +37396,26 @@
       "blend_out": 0.25,
       "hand": "main",
       "fpv": true,
+      "fpv_offset": {
+        "arms": [
+          [
+            0.0,
+            [
+              0.0,
+              2.5,
+              -6.0
+            ]
+          ],
+          [
+            0.32,
+            [
+              0.0,
+              0.0,
+              0.0
+            ]
+          ]
+        ]
+      },
       "phases": [
         {
           "id": "stand",
@@ -37982,6 +38180,1140 @@
           ]
         }
       ]
+    },
+    {
+      "id": "lots_shrine_incense",
+      "file": "animations/lots_shrine_incense.animation.json",
+      "mask": "full",
+      "priority": 24,
+      "blend_in": 0.1,
+      "blend_out": 0.2,
+      "hand": "main",
+      "fpv": true,
+      "phases": [
+        {
+          "id": "body",
+          "chain": [
+            "pelvis",
+            "waist",
+            "chest"
+          ],
+          "start": 0.74,
+          "end": 1.12
+        },
+        {
+          "id": "arm",
+          "chain": [
+            "r_upper_arm",
+            "r_forearm",
+            "r_hand"
+          ],
+          "start": 0.12,
+          "end": 0.6
+        }
+      ]
+    },
+    {
+      "id": "lots_tube_shake",
+      "file": "animations/lots_tube_shake.animation.json",
+      "mask": "full",
+      "priority": 24,
+      "blend_in": 0.1,
+      "blend_out": 0.2,
+      "hand": "main",
+      "fpv": true,
+      "phases": [
+        {
+          "id": "body",
+          "chain": [
+            "pelvis",
+            "waist",
+            "chest"
+          ],
+          "start": 1.04,
+          "end": 1.28
+        },
+        {
+          "id": "arm",
+          "chain": [
+            "r_upper_arm",
+            "r_forearm",
+            "r_hand"
+          ],
+          "start": 0.1,
+          "end": 0.46
+        }
+      ],
+      "item_rotation": [
+        [
+          0.0,
+          [
+            14.0,
+            0.0,
+            0.0
+          ]
+        ]
+      ],
+      "item_offset": [
+        [
+          0.0,
+          [
+            -3.93,
+            1.2,
+            0.35
+          ]
+        ]
+      ]
+    },
+    {
+      "id": "gesture_social_greet_wary",
+      "file": "animations/gesture_social_greet_wary.animation.json",
+      "mask": "full",
+      "priority": 6,
+      "blend_in": 0.12,
+      "blend_out": 0.15,
+      "hand": "main",
+      "fpv": false,
+      "phases": [
+        {
+          "id": "body",
+          "chain": [
+            "pelvis",
+            "waist",
+            "chest"
+          ],
+          "start": 0.14,
+          "end": 0.54
+        },
+        {
+          "id": "arm",
+          "chain": [
+            "r_upper_arm",
+            "r_forearm",
+            "r_hand"
+          ],
+          "start": 0.14,
+          "end": 0.56
+        }
+      ]
+    },
+    {
+      "id": "gesture_social_flinch",
+      "file": "animations/gesture_social_flinch.animation.json",
+      "mask": "full",
+      "priority": 6,
+      "blend_in": 0.12,
+      "blend_out": 0.15,
+      "hand": "main",
+      "fpv": false,
+      "phases": [
+        {
+          "id": "body",
+          "chain": [
+            "pelvis",
+            "waist",
+            "chest"
+          ],
+          "start": 0.14,
+          "end": 0.44
+        },
+        {
+          "id": "arm",
+          "chain": [
+            "r_upper_arm",
+            "r_forearm",
+            "r_hand"
+          ],
+          "start": 0.09,
+          "end": 0.38
+        }
+      ]
+    },
+    {
+      "id": "gesture_social_rebuff",
+      "file": "animations/gesture_social_rebuff.animation.json",
+      "mask": "upper",
+      "priority": 6,
+      "blend_in": 0.12,
+      "blend_out": 0.15,
+      "hand": "main",
+      "fpv": false,
+      "phases": [
+        {
+          "id": "body",
+          "chain": [
+            "pelvis",
+            "waist",
+            "chest"
+          ],
+          "start": 0.13,
+          "end": 0.62
+        },
+        {
+          "id": "arm",
+          "chain": [
+            "r_upper_arm",
+            "r_forearm",
+            "r_hand"
+          ],
+          "start": 0.08,
+          "end": 0.34
+        }
+      ]
+    },
+    {
+      "id": "gesture_social_rebuff_off",
+      "file": "animations/gesture_social_rebuff_off.animation.json",
+      "mask": "upper",
+      "priority": 6,
+      "blend_in": 0.12,
+      "blend_out": 0.15,
+      "hand": "main",
+      "fpv": false,
+      "phases": [
+        {
+          "id": "body",
+          "chain": [
+            "pelvis",
+            "waist",
+            "chest"
+          ],
+          "start": 0.13,
+          "end": 0.62
+        },
+        {
+          "id": "arm",
+          "chain": [
+            "l_upper_arm",
+            "l_forearm",
+            "l_hand"
+          ],
+          "start": 0.08,
+          "end": 0.34
+        }
+      ]
+    },
+    {
+      "id": "gesture_social_point_front",
+      "file": "animations/gesture_social_point_front.animation.json",
+      "mask": "full",
+      "priority": 6,
+      "blend_in": 0.12,
+      "blend_out": 0.15,
+      "hand": "main",
+      "fpv": false,
+      "phases": [
+        {
+          "id": "body",
+          "chain": [
+            "pelvis",
+            "waist",
+            "chest"
+          ],
+          "start": 0.12,
+          "end": 0.5
+        },
+        {
+          "id": "arm",
+          "chain": [
+            "r_upper_arm",
+            "r_forearm",
+            "r_hand"
+          ],
+          "start": 0.1,
+          "end": 0.46
+        }
+      ]
+    },
+    {
+      "id": "gesture_social_point_front_off",
+      "file": "animations/gesture_social_point_front_off.animation.json",
+      "mask": "full",
+      "priority": 6,
+      "blend_in": 0.12,
+      "blend_out": 0.15,
+      "hand": "main",
+      "fpv": false,
+      "phases": [
+        {
+          "id": "body",
+          "chain": [
+            "pelvis",
+            "waist",
+            "chest"
+          ],
+          "start": 0.12,
+          "end": 0.5
+        },
+        {
+          "id": "arm",
+          "chain": [
+            "l_upper_arm",
+            "l_forearm",
+            "l_hand"
+          ],
+          "start": 0.1,
+          "end": 0.46
+        }
+      ]
+    },
+    {
+      "id": "gesture_social_point_front_left",
+      "file": "animations/gesture_social_point_front_left.animation.json",
+      "mask": "full",
+      "priority": 6,
+      "blend_in": 0.12,
+      "blend_out": 0.15,
+      "hand": "main",
+      "fpv": false,
+      "phases": [
+        {
+          "id": "body",
+          "chain": [
+            "pelvis",
+            "waist",
+            "chest"
+          ],
+          "start": 0.12,
+          "end": 0.5
+        },
+        {
+          "id": "arm",
+          "chain": [
+            "l_upper_arm",
+            "l_forearm",
+            "l_hand"
+          ],
+          "start": 0.1,
+          "end": 0.46
+        }
+      ]
+    },
+    {
+      "id": "gesture_social_point_front_left_off",
+      "file": "animations/gesture_social_point_front_left_off.animation.json",
+      "mask": "full",
+      "priority": 6,
+      "blend_in": 0.12,
+      "blend_out": 0.15,
+      "hand": "main",
+      "fpv": false,
+      "phases": [
+        {
+          "id": "body",
+          "chain": [
+            "pelvis",
+            "waist",
+            "chest"
+          ],
+          "start": 0.12,
+          "end": 0.5
+        },
+        {
+          "id": "arm",
+          "chain": [
+            "r_upper_arm",
+            "r_forearm",
+            "r_hand"
+          ],
+          "start": 0.1,
+          "end": 0.46
+        }
+      ]
+    },
+    {
+      "id": "gesture_social_point_front_right",
+      "file": "animations/gesture_social_point_front_right.animation.json",
+      "mask": "full",
+      "priority": 6,
+      "blend_in": 0.12,
+      "blend_out": 0.15,
+      "hand": "main",
+      "fpv": false,
+      "phases": [
+        {
+          "id": "body",
+          "chain": [
+            "pelvis",
+            "waist",
+            "chest"
+          ],
+          "start": 0.12,
+          "end": 0.5
+        },
+        {
+          "id": "arm",
+          "chain": [
+            "r_upper_arm",
+            "r_forearm",
+            "r_hand"
+          ],
+          "start": 0.1,
+          "end": 0.46
+        }
+      ]
+    },
+    {
+      "id": "gesture_social_point_front_right_off",
+      "file": "animations/gesture_social_point_front_right_off.animation.json",
+      "mask": "full",
+      "priority": 6,
+      "blend_in": 0.12,
+      "blend_out": 0.15,
+      "hand": "main",
+      "fpv": false,
+      "phases": [
+        {
+          "id": "body",
+          "chain": [
+            "pelvis",
+            "waist",
+            "chest"
+          ],
+          "start": 0.12,
+          "end": 0.5
+        },
+        {
+          "id": "arm",
+          "chain": [
+            "l_upper_arm",
+            "l_forearm",
+            "l_hand"
+          ],
+          "start": 0.1,
+          "end": 0.46
+        }
+      ]
+    },
+    {
+      "id": "gesture_social_point_left",
+      "file": "animations/gesture_social_point_left.animation.json",
+      "mask": "full",
+      "priority": 6,
+      "blend_in": 0.12,
+      "blend_out": 0.15,
+      "hand": "main",
+      "fpv": false,
+      "phases": [
+        {
+          "id": "body",
+          "chain": [
+            "pelvis",
+            "waist",
+            "chest"
+          ],
+          "start": 0.12,
+          "end": 0.5
+        },
+        {
+          "id": "arm",
+          "chain": [
+            "l_upper_arm",
+            "l_forearm",
+            "l_hand"
+          ],
+          "start": 0.1,
+          "end": 0.46
+        }
+      ]
+    },
+    {
+      "id": "gesture_social_point_left_off",
+      "file": "animations/gesture_social_point_left_off.animation.json",
+      "mask": "full",
+      "priority": 6,
+      "blend_in": 0.12,
+      "blend_out": 0.15,
+      "hand": "main",
+      "fpv": false,
+      "phases": [
+        {
+          "id": "body",
+          "chain": [
+            "pelvis",
+            "waist",
+            "chest"
+          ],
+          "start": 0.12,
+          "end": 0.5
+        },
+        {
+          "id": "arm",
+          "chain": [
+            "r_upper_arm",
+            "r_forearm",
+            "r_hand"
+          ],
+          "start": 0.1,
+          "end": 0.46
+        }
+      ]
+    },
+    {
+      "id": "gesture_social_point_right",
+      "file": "animations/gesture_social_point_right.animation.json",
+      "mask": "full",
+      "priority": 6,
+      "blend_in": 0.12,
+      "blend_out": 0.15,
+      "hand": "main",
+      "fpv": false,
+      "phases": [
+        {
+          "id": "body",
+          "chain": [
+            "pelvis",
+            "waist",
+            "chest"
+          ],
+          "start": 0.12,
+          "end": 0.5
+        },
+        {
+          "id": "arm",
+          "chain": [
+            "r_upper_arm",
+            "r_forearm",
+            "r_hand"
+          ],
+          "start": 0.1,
+          "end": 0.46
+        }
+      ]
+    },
+    {
+      "id": "gesture_social_point_right_off",
+      "file": "animations/gesture_social_point_right_off.animation.json",
+      "mask": "full",
+      "priority": 6,
+      "blend_in": 0.12,
+      "blend_out": 0.15,
+      "hand": "main",
+      "fpv": false,
+      "phases": [
+        {
+          "id": "body",
+          "chain": [
+            "pelvis",
+            "waist",
+            "chest"
+          ],
+          "start": 0.12,
+          "end": 0.5
+        },
+        {
+          "id": "arm",
+          "chain": [
+            "l_upper_arm",
+            "l_forearm",
+            "l_hand"
+          ],
+          "start": 0.1,
+          "end": 0.46
+        }
+      ]
+    },
+    {
+      "id": "gesture_social_greet_wary_robed",
+      "file": "animations/gesture_social_greet_wary_robed.animation.json",
+      "mask": "full",
+      "priority": 6,
+      "blend_in": 0.12,
+      "blend_out": 0.15,
+      "hand": "main",
+      "fpv": false,
+      "phases": [
+        {
+          "id": "body",
+          "chain": [
+            "pelvis",
+            "waist",
+            "chest"
+          ],
+          "start": 0.14,
+          "end": 0.54
+        },
+        {
+          "id": "arm",
+          "chain": [
+            "r_upper_arm",
+            "r_forearm",
+            "r_hand"
+          ],
+          "start": 0.14,
+          "end": 0.56
+        }
+      ]
+    },
+    {
+      "id": "gesture_social_flinch_robed",
+      "file": "animations/gesture_social_flinch_robed.animation.json",
+      "mask": "full",
+      "priority": 6,
+      "blend_in": 0.12,
+      "blend_out": 0.15,
+      "hand": "main",
+      "fpv": false,
+      "phases": [
+        {
+          "id": "body",
+          "chain": [
+            "pelvis",
+            "waist",
+            "chest"
+          ],
+          "start": 0.14,
+          "end": 0.44
+        },
+        {
+          "id": "arm",
+          "chain": [
+            "r_upper_arm",
+            "r_forearm",
+            "r_hand"
+          ],
+          "start": 0.09,
+          "end": 0.38
+        }
+      ]
+    },
+    {
+      "id": "gesture_social_rebuff_robed",
+      "file": "animations/gesture_social_rebuff_robed.animation.json",
+      "mask": "upper",
+      "priority": 6,
+      "blend_in": 0.12,
+      "blend_out": 0.15,
+      "hand": "main",
+      "fpv": false,
+      "phases": [
+        {
+          "id": "body",
+          "chain": [
+            "pelvis",
+            "waist",
+            "chest"
+          ],
+          "start": 0.13,
+          "end": 0.62
+        },
+        {
+          "id": "arm",
+          "chain": [
+            "r_upper_arm",
+            "r_forearm",
+            "r_hand"
+          ],
+          "start": 0.08,
+          "end": 0.34
+        }
+      ]
+    },
+    {
+      "id": "gesture_social_rebuff_off_robed",
+      "file": "animations/gesture_social_rebuff_off_robed.animation.json",
+      "mask": "upper",
+      "priority": 6,
+      "blend_in": 0.12,
+      "blend_out": 0.15,
+      "hand": "main",
+      "fpv": false,
+      "phases": [
+        {
+          "id": "body",
+          "chain": [
+            "pelvis",
+            "waist",
+            "chest"
+          ],
+          "start": 0.13,
+          "end": 0.62
+        },
+        {
+          "id": "arm",
+          "chain": [
+            "l_upper_arm",
+            "l_forearm",
+            "l_hand"
+          ],
+          "start": 0.08,
+          "end": 0.34
+        }
+      ]
+    },
+    {
+      "id": "gesture_social_point_front_robed",
+      "file": "animations/gesture_social_point_front_robed.animation.json",
+      "mask": "full",
+      "priority": 6,
+      "blend_in": 0.12,
+      "blend_out": 0.15,
+      "hand": "main",
+      "fpv": false,
+      "phases": [
+        {
+          "id": "body",
+          "chain": [
+            "pelvis",
+            "waist",
+            "chest"
+          ],
+          "start": 0.12,
+          "end": 0.5
+        },
+        {
+          "id": "arm",
+          "chain": [
+            "r_upper_arm",
+            "r_forearm",
+            "r_hand"
+          ],
+          "start": 0.1,
+          "end": 0.46
+        }
+      ]
+    },
+    {
+      "id": "gesture_social_point_front_off_robed",
+      "file": "animations/gesture_social_point_front_off_robed.animation.json",
+      "mask": "full",
+      "priority": 6,
+      "blend_in": 0.12,
+      "blend_out": 0.15,
+      "hand": "main",
+      "fpv": false,
+      "phases": [
+        {
+          "id": "body",
+          "chain": [
+            "pelvis",
+            "waist",
+            "chest"
+          ],
+          "start": 0.12,
+          "end": 0.5
+        },
+        {
+          "id": "arm",
+          "chain": [
+            "l_upper_arm",
+            "l_forearm",
+            "l_hand"
+          ],
+          "start": 0.1,
+          "end": 0.46
+        }
+      ]
+    },
+    {
+      "id": "gesture_social_point_front_left_robed",
+      "file": "animations/gesture_social_point_front_left_robed.animation.json",
+      "mask": "full",
+      "priority": 6,
+      "blend_in": 0.12,
+      "blend_out": 0.15,
+      "hand": "main",
+      "fpv": false,
+      "phases": [
+        {
+          "id": "body",
+          "chain": [
+            "pelvis",
+            "waist",
+            "chest"
+          ],
+          "start": 0.12,
+          "end": 0.5
+        },
+        {
+          "id": "arm",
+          "chain": [
+            "l_upper_arm",
+            "l_forearm",
+            "l_hand"
+          ],
+          "start": 0.1,
+          "end": 0.46
+        }
+      ]
+    },
+    {
+      "id": "gesture_social_point_front_left_off_robed",
+      "file": "animations/gesture_social_point_front_left_off_robed.animation.json",
+      "mask": "full",
+      "priority": 6,
+      "blend_in": 0.12,
+      "blend_out": 0.15,
+      "hand": "main",
+      "fpv": false,
+      "phases": [
+        {
+          "id": "body",
+          "chain": [
+            "pelvis",
+            "waist",
+            "chest"
+          ],
+          "start": 0.12,
+          "end": 0.5
+        },
+        {
+          "id": "arm",
+          "chain": [
+            "r_upper_arm",
+            "r_forearm",
+            "r_hand"
+          ],
+          "start": 0.1,
+          "end": 0.46
+        }
+      ]
+    },
+    {
+      "id": "gesture_social_point_front_right_robed",
+      "file": "animations/gesture_social_point_front_right_robed.animation.json",
+      "mask": "full",
+      "priority": 6,
+      "blend_in": 0.12,
+      "blend_out": 0.15,
+      "hand": "main",
+      "fpv": false,
+      "phases": [
+        {
+          "id": "body",
+          "chain": [
+            "pelvis",
+            "waist",
+            "chest"
+          ],
+          "start": 0.12,
+          "end": 0.5
+        },
+        {
+          "id": "arm",
+          "chain": [
+            "r_upper_arm",
+            "r_forearm",
+            "r_hand"
+          ],
+          "start": 0.1,
+          "end": 0.46
+        }
+      ]
+    },
+    {
+      "id": "gesture_social_point_front_right_off_robed",
+      "file": "animations/gesture_social_point_front_right_off_robed.animation.json",
+      "mask": "full",
+      "priority": 6,
+      "blend_in": 0.12,
+      "blend_out": 0.15,
+      "hand": "main",
+      "fpv": false,
+      "phases": [
+        {
+          "id": "body",
+          "chain": [
+            "pelvis",
+            "waist",
+            "chest"
+          ],
+          "start": 0.12,
+          "end": 0.5
+        },
+        {
+          "id": "arm",
+          "chain": [
+            "l_upper_arm",
+            "l_forearm",
+            "l_hand"
+          ],
+          "start": 0.1,
+          "end": 0.46
+        }
+      ]
+    },
+    {
+      "id": "gesture_social_point_left_robed",
+      "file": "animations/gesture_social_point_left_robed.animation.json",
+      "mask": "full",
+      "priority": 6,
+      "blend_in": 0.12,
+      "blend_out": 0.15,
+      "hand": "main",
+      "fpv": false,
+      "phases": [
+        {
+          "id": "body",
+          "chain": [
+            "pelvis",
+            "waist",
+            "chest"
+          ],
+          "start": 0.12,
+          "end": 0.5
+        },
+        {
+          "id": "arm",
+          "chain": [
+            "l_upper_arm",
+            "l_forearm",
+            "l_hand"
+          ],
+          "start": 0.1,
+          "end": 0.46
+        }
+      ]
+    },
+    {
+      "id": "gesture_social_point_left_off_robed",
+      "file": "animations/gesture_social_point_left_off_robed.animation.json",
+      "mask": "full",
+      "priority": 6,
+      "blend_in": 0.12,
+      "blend_out": 0.15,
+      "hand": "main",
+      "fpv": false,
+      "phases": [
+        {
+          "id": "body",
+          "chain": [
+            "pelvis",
+            "waist",
+            "chest"
+          ],
+          "start": 0.12,
+          "end": 0.5
+        },
+        {
+          "id": "arm",
+          "chain": [
+            "r_upper_arm",
+            "r_forearm",
+            "r_hand"
+          ],
+          "start": 0.1,
+          "end": 0.46
+        }
+      ]
+    },
+    {
+      "id": "gesture_social_point_right_robed",
+      "file": "animations/gesture_social_point_right_robed.animation.json",
+      "mask": "full",
+      "priority": 6,
+      "blend_in": 0.12,
+      "blend_out": 0.15,
+      "hand": "main",
+      "fpv": false,
+      "phases": [
+        {
+          "id": "body",
+          "chain": [
+            "pelvis",
+            "waist",
+            "chest"
+          ],
+          "start": 0.12,
+          "end": 0.5
+        },
+        {
+          "id": "arm",
+          "chain": [
+            "r_upper_arm",
+            "r_forearm",
+            "r_hand"
+          ],
+          "start": 0.1,
+          "end": 0.46
+        }
+      ]
+    },
+    {
+      "id": "gesture_social_point_right_off_robed",
+      "file": "animations/gesture_social_point_right_off_robed.animation.json",
+      "mask": "full",
+      "priority": 6,
+      "blend_in": 0.12,
+      "blend_out": 0.15,
+      "hand": "main",
+      "fpv": false,
+      "phases": [
+        {
+          "id": "body",
+          "chain": [
+            "pelvis",
+            "waist",
+            "chest"
+          ],
+          "start": 0.12,
+          "end": 0.5
+        },
+        {
+          "id": "arm",
+          "chain": [
+            "l_upper_arm",
+            "l_forearm",
+            "l_hand"
+          ],
+          "start": 0.1,
+          "end": 0.46
+        }
+      ]
+    },
+    {
+      "id": "move_slide_enter",
+      "file": "animations/move_slide_enter.animation.json",
+      "mask": "full",
+      "priority": 24,
+      "blend_in": 0.05,
+      "blend_out": 0.05,
+      "hand": "main",
+      "fpv": true,
+      "fpv_offset": {
+        "legs": [
+          [
+            0.05,
+            [
+              0.0,
+              0.0,
+              0.0
+            ]
+          ],
+          [
+            0.2,
+            [
+              0.0,
+              -1.0,
+              -7.0
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "id": "move_slide",
+      "file": "animations/move_slide.animation.json",
+      "mask": "full",
+      "priority": 24,
+      "blend_in": 0.05,
+      "blend_out": 0.1,
+      "hand": "main",
+      "fpv": true,
+      "fpv_offset": {
+        "legs": [
+          [
+            0.0,
+            [
+              0.0,
+              -1.0,
+              -7.0
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "id": "move_slide_exit",
+      "file": "animations/move_slide_exit.animation.json",
+      "mask": "full",
+      "priority": 24,
+      "blend_in": 0.05,
+      "blend_out": 0.1,
+      "hand": "main",
+      "fpv": true,
+      "fpv_offset": {
+        "legs": [
+          [
+            0.0,
+            [
+              0.0,
+              -1.0,
+              -7.0
+            ]
+          ],
+          [
+            0.18,
+            [
+              0.0,
+              0.0,
+              0.0
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "id": "move_ledge_hang",
+      "file": "animations/move_ledge_hang.animation.json",
+      "mask": "full",
+      "priority": 24,
+      "blend_in": 0.05,
+      "blend_out": 0.05,
+      "hand": "main",
+      "fpv": true,
+      "fpv_offset": {
+        "arms": [
+          [
+            0.0,
+            [
+              0.0,
+              0.8,
+              -6.0
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "id": "move_ledge_climb",
+      "file": "animations/move_ledge_climb.animation.json",
+      "mask": "full",
+      "priority": 24,
+      "blend_in": 0.05,
+      "blend_out": 0.1,
+      "hand": "main",
+      "fpv": true,
+      "phases": [
+        {
+          "id": "stand",
+          "start": 0.185,
+          "end": 0.3,
+          "chain": [
+            "r_thigh",
+            "r_shin",
+            "r_foot"
+          ]
+        }
+      ],
+      "fpv_offset": {
+        "arms": [
+          [
+            0.0,
+            [
+              0.0,
+              0.8,
+              -6.0
+            ]
+          ],
+          [
+            0.15,
+            [
+              0.0,
+              0.8,
+              -6.0
+            ]
+          ],
+          [
+            0.27,
+            [
+              0.0,
+              0.0,
+              0.0
+            ]
+          ]
+        ]
+      }
     }
   ]
 }

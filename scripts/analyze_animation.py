@@ -100,6 +100,7 @@ FULL_BODY_IDS = {
     "climb", "swim", "ride", "sleep", "elytra", "qinggong_wall_kick", "qinggong_wall_climb",
     "qinggong_air_step", "qinggong_water_run", "qinggong_water_sink", "qinggong_wall_run_right", "qinggong_wall_run_left", "qinggong_wall_climb_fast", "qinggong_glide_open", "qinggong_glide", "qinggong_glide_land",
     "dodge_forward", "dodge_back", "dodge_left", "dodge_right",
+    "move_slide_enter", "move_slide", "move_slide_exit",
     "technique_dash_forward", "technique_dash_back", "technique_dash_left", "technique_dash_right", "technique_leap",
     "block_two_hand", "block_two_hand_hit",
     "guard_arms", "guard_arms_lower", "guard_arms_hit",
@@ -186,7 +187,7 @@ GRIP_IDS = {
 
 # 跃步与 jump 同类：整段在空中，着地口径由原型自查的脚底高度代替（docs/animation-specs/technique_leap.md 第 9 节）。
 # 二段跳整段在空中；失速下沉是脚下一空往水里沉（0.1.2 轻功，docs/animation-specs/qinggong_air_step.md、qinggong_water_sink.md）。
-NON_STANDING_IDS = {"meditate", "jump", "technique_leap", "qinggong_wall_kick", "qinggong_wall_climb", "qinggong_air_step", "qinggong_water_sink", "qinggong_wall_run_right", "qinggong_wall_run_left", "qinggong_wall_climb_fast", "qinggong_glide_open", "qinggong_glide", "climb", "swim", "ride", "sleep", "elytra"}
+NON_STANDING_IDS = {"move_ledge_climb", "meditate", "jump", "technique_leap", "qinggong_wall_kick", "qinggong_wall_climb", "qinggong_air_step", "qinggong_water_sink", "qinggong_wall_run_right", "qinggong_wall_run_left", "qinggong_wall_climb_fast", "qinggong_glide_open", "qinggong_glide", "climb", "swim", "ride", "sleep", "elytra"}
 # 站立循环：静止潜行双脚全程锁定，循环动作也要检查脚底、滑动与重心。
 # 村民骨架版剪辑以这个后缀结尾，只在 --robed 给的几何上量（docs/animation-specs/PROGRESS-npc-poses.md 第 2 节）。
 ROBED_SUFFIX = "_robed"
@@ -213,8 +214,18 @@ GROUND_SUPPORT_PREFIXES = ("gesture_react_plead", "campfire_", "idle_squat", "id
                            # 0.1.2 带伤赶路的坐地裹伤：坐着那段靠胯和大腿着地。
                            "gesture_passer_wounded_dress",
                            # 0.1.2 重做的腿上包扎、上夹板：右膝跪地，膝和小腿也是支撑面。
-                           "medical_wrap_leg", "medical_splint_leg")
+                           "medical_wrap_leg", "medical_splint_leg",
+                           # 0.1.2 滑铲贴地的循环：臀、大腿外侧、脚跟和撑地的手着地。
+                           "move_slide")
 SEAT_BONES = ("pelvis", "r_thigh", "l_thigh")
+# 位移由程序给的移动过渡段：着地的脚跟着地面往后走，原地看就是滑，不查脚滑和重心，只查全身不穿地。
+TRAVEL_GROUND_IDS = {"move_slide_enter", "move_slide_exit"}
+# 时长由位移程序定死的极短全身动作（翻上沿 6 刻、身子同时被抬起 1.4 格）：手脚钉在世界里，关节转速由位移决定，
+# 按移动循环的上限查，不按一次性动作的 720°/s。只给这一类，别的剪辑不许进来凑数。
+SHORT_TRAVEL_IDS = {"move_ledge_climb"}
+# 要从矮洞下过的剪辑：全身（不计膨胀）离地不超过这么高（格）。玩家模型 16 像素 = 0.9375 格。
+CEILING_BLOCKS = {"move_slide": 0.95}
+BLOCKS_PER_PX = 0.9375 / 16
 SUPPORT_MARGIN_PX = 2.0
 # 原地循环步态：支撑脚相对 root 匀速后移，使用 walk/run 的循环支撑检查。
 GAIT_IDS = {"walk", "run", "sneak_walk", "stance_walk_forward", "stance_walk_back", "stance_walk_left",
@@ -697,8 +708,9 @@ def velocity_gates(sampler: AnimationSampler, times: list[float],
                 max_jerk_burst = max(max_jerk_burst, abs(jerk))
             else:
                 max_jerk_outside = max(max_jerk_outside, abs(jerk))
-    speed_limit = MAX_CYCLIC_SPEED_DEG_S if sampler.loop else MAX_ANGULAR_SPEED_DEG_S
-    jerk_limit = MAX_CYCLIC_JERK_DEG_S3 if sampler.loop else MAX_JERK_DEG_S3
+    fast = sampler.loop or sampler.key.rsplit(".", 1)[-1] in SHORT_TRAVEL_IDS
+    speed_limit = MAX_CYCLIC_SPEED_DEG_S if fast else MAX_ANGULAR_SPEED_DEG_S
+    jerk_limit = MAX_CYCLIC_JERK_DEG_S3 if fast else MAX_JERK_DEG_S3
     if impact_window is not None and sampler.loop:
         raise ValueError("循环动画不能声明 impact_window")
     if bursts and sampler.loop:
@@ -750,6 +762,7 @@ def ground_and_center_gates(sampler: AnimationSampler, times: list[float]) -> di
     foot_positions = {bone: [] for bone in feet}
     centers = []
     soles: list[float] = []
+    tops: list[float] = []
     contacts: list[dict[str, Any]] = []
     # 触地即支撑要用的逐帧数据：贴地的方块角点、臀部最低点和胯枢轴位置。
     ground_points: list[list[Vec]] = []
@@ -831,6 +844,7 @@ def ground_and_center_gates(sampler: AnimationSampler, times: list[float]) -> di
             centers.append(tuple(sum(point[i] for point in points) / len(points) for i in range(3)))
         sole = min(point[1] for point in points)
         soles.append(sole)
+        tops.append(max(point[1] for point in points))
         contacts.append({side: min((point[1] for point in values), default=math.inf) for side, values in foot_points.items()})
         ground_points.append(frame_ground)
         seat_lows.append(seat_low)
@@ -839,7 +853,8 @@ def ground_and_center_gates(sampler: AnimationSampler, times: list[float]) -> di
     animation_id = sampler.key.rsplit(".", 1)[-1]
     standing = (not sampler.loop and animation_id not in NON_STANDING_IDS) or animation_id in STANDING_LOOP_IDS
     # 坐地与蹲的剪辑按触地即支撑查：循环段也查地面；臀着地的帧不算脚的支撑段。
-    ground_support = animation_id.startswith(GROUND_SUPPORT_PREFIXES)
+    travel = animation_id in TRAVEL_GROUND_IDS
+    ground_support = animation_id.startswith(GROUND_SUPPORT_PREFIXES) and not travel
     standing = standing or ground_support
     seated = [ground_support and low <= GROUND_TOLERANCE_PX for low in seat_lows]
     contact_frames = [index for index, value in enumerate(soles) if value >= -GROUND_TOLERANCE_PX]
@@ -949,6 +964,10 @@ def ground_and_center_gates(sampler: AnimationSampler, times: list[float]) -> di
         ground_pass = bool(gait_support["pass"])
         ground_applicable = True
         ground_reason = gait_support["reason"]
+    elif travel:
+        ground_pass = min(soles) >= -GROUND_TOLERANCE_PX
+        ground_applicable = True
+        ground_reason = "位移由程序给的移动过渡段：只查全身不穿地"
     elif standing:
         ground_pass = bool(contact_frames) and max(support_slip.values(), default=0) <= MAX_FOOT_SLIP_PX \
             and min(soles) >= -GROUND_TOLERANCE_PX and center_pass and seat_slip <= MAX_FOOT_SLIP_PX
@@ -960,10 +979,15 @@ def ground_and_center_gates(sampler: AnimationSampler, times: list[float]) -> di
         ground_pass = True
         ground_applicable = False
         ground_reason = "游泳、攀爬、骑乘、鞘翅、跳跃腾空、睡觉或打坐没有站立地面支撑"
+    ceiling = CEILING_BLOCKS.get(animation_id)
+    if ceiling is not None:
+        ground_pass = ground_pass and max(tops) * BLOCKS_PER_PX <= ceiling
     result = {
         "pass": ground_pass,
         "applicable": ground_applicable,
         "reason": ground_reason,
+        "max_height_blocks": max(tops, default=0.0) * BLOCKS_PER_PX,
+        "ceiling_blocks": ceiling,
         "standing_checks": "applied" if standing else "not_applicable_without_standing_support",
         "min_sole_y_px": min(soles, default=math.inf),
         "contact_frame_count": len(contact_frames),
@@ -1679,10 +1703,22 @@ def validate_item_states(animation_id: str, raw: dict[str, Any], duration: float
 
 
 def validate_item_rotation(animation_id: str, raw: dict[str, Any], duration: float, field: str = "item_rotation") -> None:
-    """索引 item_rotation / item_offset 在资源边界校验一次：只用于 main / off，非空 [[秒, [x, y, z]], ...]，时间在剪辑内且严格递增。"""
-    keys = raw[field]
+    """索引 item_rotation / item_offset 在资源边界校验一次：只用于 main / off，键见 validate_offset_keys。"""
     if raw.get("hand") not in ("main", "off"):
         raise SystemExit(f"{field} 只能用于 hand 为 main / off 的动作: {animation_id}")
+    validate_offset_keys(animation_id, raw[field], duration, field)
+
+
+def validate_fpv_offset(animation_id: str, groups: Any, duration: float) -> None:
+    """索引 fpv_offset：arms、items、legs 至少写一组，每组的键同 item_offset。"""
+    if not isinstance(groups, dict) or not groups or not set(groups) <= {"arms", "items", "legs"}:
+        raise SystemExit(f"fpv_offset 必须是 arms / items / legs 的键表，至少写一组: {animation_id}")
+    for name, keys in groups.items():
+        validate_offset_keys(animation_id, keys, duration, f"fpv_offset.{name}")
+
+
+def validate_offset_keys(animation_id: str, keys: Any, duration: float, field: str) -> None:
+    """非空 [[秒, [x, y, z]], ...]，时间在剪辑内且严格递增，分量为有限数。"""
     if not isinstance(keys, list) or not keys:
         raise SystemExit(f"{field} 必须是非空 [[秒, [x, y, z]], ...]: {animation_id}")
     finite = lambda value: type(value) in (int, float) and math.isfinite(value)
@@ -1804,6 +1840,8 @@ def main() -> int:
                 validate_item_rotation(animation_id, raw_entry, duration)
             if "item_offset" in raw_entry:
                 validate_item_rotation(animation_id, raw_entry, duration, "item_offset")
+            if "fpv_offset" in raw_entry:
+                validate_fpv_offset(animation_id, raw_entry["fpv_offset"], duration)
             if "aim_windows" in raw_entry:
                 validate_aim_windows(animation_id, raw_entry["aim_windows"], duration)
             if animation_id in phase_declarations:

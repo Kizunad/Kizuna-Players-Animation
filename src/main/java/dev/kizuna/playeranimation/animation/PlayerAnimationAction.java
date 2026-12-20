@@ -721,7 +721,10 @@ public enum PlayerAnimationAction {
     SOCIAL_PART("social_part", 24),
     SOCIAL_PART_OFF("social_part_off", 24),
     SOCIAL_PART_HELD("social_part_held", 24),
-    SOCIAL_PART_HELD_OFF("social_part_held_off", 24);
+    SOCIAL_PART_HELD_OFF("social_part_held_off", 24),
+    /** 求签：土地庙神龛前上香（两手举香、躬身一拜、右手插香、退半步）；摇签筒（两手捧筒前后摇三下、探出一支签、低头看住）。 */
+    LOTS_SHRINE_INCENSE("lots_shrine_incense", 50),
+    LOTS_TUBE_SHAKE("lots_tube_shake", 40);
 
     private final String id;
     private final int naturalDurationTicks;
