@@ -81,6 +81,8 @@ GROUPS: tuple[tuple[str, tuple[str, ...]], ...] = (
     ("accessory_draw", ("draw_",)),
     # 复用普查修复：唤魔者、幻术师施法与卫道士举斧，陈恪守架三段，商人递货（各自一组）。
     ("illager", ("illager_",)),
+    # 骷髅、流浪者自己的拉弓（只作上身层，PA-Mobs 自动层播）。
+    ("skeleton", ("skeleton_",)),
     ("rival", ("rival_",)),
     ("merchant", ("merchant_",)),
     # 练身卷两门（举石锁、铁砂掌）的起势循环和收势。

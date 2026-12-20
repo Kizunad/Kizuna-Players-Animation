@@ -695,7 +695,8 @@ class AnimationSetContractTest {
                 "idle_weigh_herbs_enter", "idle_weigh_herbs", "idle_weigh_herbs_exit", "gesture_sigh_count",
                 "idle_seal_pouch_enter", "idle_seal_pouch", "idle_seal_pouch_exit", "gesture_condition",
                 "illager_evoker_fangs", "illager_evoker_summon", "illager_evoker_wololo", "illager_illusioner_mirror",
-                "illager_illusioner_blind", "illager_vindicator_axe_ready", "rival_guard", "rival_guard_hit",
+                "illager_illusioner_blind", "illager_vindicator_axe_ready",
+                "skeleton_bow_shot", "skeleton_bow_shot_off", "rival_guard", "rival_guard_hit",
                 "rival_guard_lower", "merchant_hand_over", "witch_brew_pour_off", "witch_brew_stoke_off",
                 "witch_brew_rake_off", "suxi_enter", "xunxi_side_step_left", "xunxi_side_step_right",
                 "xunxi_side_step_left_off", "xunxi_side_step_right_off"), ids);

@@ -47,6 +47,7 @@ classic 的动画不放在一个 `.bbmodel` 里，按模组分在 `models/player
 | `accessory_draw.bbmodel` | `draw_`（BS3D 快捷栏七种挂件的取用，另有挂件给斜挎包让位时的两段 `_beside`；关键帧由 `scripts/author_accessory_draw_pa.py` 生成，见[挂件取用动作](animation-specs/PROGRESS-accessory-draw.md)） |
 | `piglin_gold.bbmodel` | `swallow_gold`、`gold_cast`（猪灵服金诀两段；ID 不带前缀，和猪灵目录的表现 ID 去掉命名空间后一致） |
 | `illager.bbmodel` | `illager_`（唤魔者、幻术师按法术的施法五段，卫道士举斧；PA-Mobs 播，见[规格](animation-specs/reuse-fix.md)） |
+| `skeleton.bbmodel` | `skeleton_`（骷髅、流浪者自己的拉弓放箭，只作上身层；PA-Mobs 播，见[规格](animation-specs/skeleton-bow-shot.md)） |
 | `rival.bbmodel` | `rival_`（陈恪守架保持、受击、收势；Humanoid 守式播） |
 | `merchant.bbmodel` | `merchant_`（商人递货；PA-Mobs `MerchantAnimations`） |
 

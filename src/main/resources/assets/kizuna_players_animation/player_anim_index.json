@@ -35535,7 +35535,7 @@
         },
         {
           "id": "arm",
-          "start": 0.3,
+          "start": 0.34,
           "end": 0.52,
           "chain": [
             "r_upper_arm",
@@ -35548,6 +35548,10 @@
         [
           0.02,
           0.28
+        ],
+        [
+          0.42,
+          0.64
         ]
       ]
     },
@@ -35797,7 +35801,7 @@
         },
         {
           "id": "arm",
-          "start": 0.3,
+          "start": 0.34,
           "end": 0.52,
           "chain": [
             "r_upper_arm",
@@ -35810,6 +35814,10 @@
         [
           0.02,
           0.28
+        ],
+        [
+          0.42,
+          0.64
         ]
       ]
     },
@@ -39314,6 +39322,112 @@
           ]
         ]
       }
+    },
+    {
+      "id": "skeleton_bow_shot",
+      "file": "animations/skeleton_bow_shot.animation.json",
+      "mask": "upper",
+      "priority": 15,
+      "blend_in": 0.08,
+      "blend_out": 0.15,
+      "hand": "main",
+      "fpv": false,
+      "loop_region": [
+        1.0,
+        1.6
+      ],
+      "aim_windows": [
+        {
+          "start": 0.1,
+          "end": 1.85,
+          "mode": "pitch"
+        }
+      ],
+      "phases": [
+        {
+          "id": "raise",
+          "start": 0.08,
+          "end": 0.38,
+          "chain": [
+            "waist",
+            "chest",
+            "r_upper_arm"
+          ]
+        },
+        {
+          "id": "draw",
+          "start": 0.66,
+          "end": 1.0,
+          "chain": [
+            "waist",
+            "chest",
+            "l_upper_arm"
+          ]
+        },
+        {
+          "id": "release",
+          "start": 1.6,
+          "end": 1.8,
+          "chain": [
+            "waist",
+            "chest",
+            "l_upper_arm"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "skeleton_bow_shot_off",
+      "file": "animations/skeleton_bow_shot_off.animation.json",
+      "mask": "upper",
+      "priority": 15,
+      "blend_in": 0.08,
+      "blend_out": 0.15,
+      "hand": "off",
+      "fpv": false,
+      "loop_region": [
+        1.0,
+        1.6
+      ],
+      "aim_windows": [
+        {
+          "start": 0.1,
+          "end": 1.85,
+          "mode": "pitch"
+        }
+      ],
+      "phases": [
+        {
+          "id": "raise",
+          "start": 0.08,
+          "end": 0.38,
+          "chain": [
+            "waist",
+            "chest",
+            "l_upper_arm"
+          ]
+        },
+        {
+          "id": "draw",
+          "start": 0.66,
+          "end": 1.0,
+          "chain": [
+            "waist",
+            "chest",
+            "r_upper_arm"
+          ]
+        },
+        {
+          "id": "release",
+          "start": 1.6,
+          "end": 1.8,
+          "chain": [
+            "waist",
+            "chest",
+            "r_upper_arm"
+          ]
+        }
+      ]
     }
   ]
 }
