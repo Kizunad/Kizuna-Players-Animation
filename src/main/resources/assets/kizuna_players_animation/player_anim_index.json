@@ -33712,7 +33712,7 @@
       "phases": [
         {
           "id": "draw",
-          "start": 0.26,
+          "start": 0.32,
           "end": 0.64,
           "chain": [
             "chest",
@@ -37227,6 +37227,758 @@
             "pelvis",
             "waist",
             "chest"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "gesture_social_greet_nod",
+      "file": "animations/gesture_social_greet_nod.animation.json",
+      "mask": "full",
+      "priority": 6,
+      "blend_in": 0.12,
+      "blend_out": 0.15,
+      "hand": "main",
+      "fpv": false,
+      "phases": [
+        {
+          "id": "body",
+          "chain": [
+            "pelvis",
+            "waist",
+            "chest"
+          ],
+          "start": 0.2,
+          "end": 0.55
+        },
+        {
+          "id": "arm",
+          "chain": [
+            "r_upper_arm",
+            "r_forearm",
+            "r_hand"
+          ],
+          "start": 0.12,
+          "end": 0.5
+        }
+      ]
+    },
+    {
+      "id": "gesture_social_greet_nod_off",
+      "file": "animations/gesture_social_greet_nod_off.animation.json",
+      "mask": "full",
+      "priority": 6,
+      "blend_in": 0.12,
+      "blend_out": 0.15,
+      "hand": "main",
+      "fpv": false,
+      "phases": [
+        {
+          "id": "body",
+          "chain": [
+            "pelvis",
+            "waist",
+            "chest"
+          ],
+          "start": 0.2,
+          "end": 0.55
+        },
+        {
+          "id": "arm",
+          "chain": [
+            "l_upper_arm",
+            "l_forearm",
+            "l_hand"
+          ],
+          "start": 0.12,
+          "end": 0.5
+        }
+      ]
+    },
+    {
+      "id": "gesture_social_greet_palm",
+      "file": "animations/gesture_social_greet_palm.animation.json",
+      "mask": "full",
+      "priority": 6,
+      "blend_in": 0.12,
+      "blend_out": 0.15,
+      "hand": "main",
+      "fpv": false,
+      "phases": [
+        {
+          "id": "body",
+          "chain": [
+            "pelvis",
+            "waist",
+            "chest"
+          ],
+          "start": 0.14,
+          "end": 0.56
+        },
+        {
+          "id": "arm",
+          "chain": [
+            "r_upper_arm",
+            "r_forearm",
+            "r_hand"
+          ],
+          "start": 0.12,
+          "end": 0.5
+        }
+      ]
+    },
+    {
+      "id": "gesture_social_greet_palm_off",
+      "file": "animations/gesture_social_greet_palm_off.animation.json",
+      "mask": "full",
+      "priority": 6,
+      "blend_in": 0.12,
+      "blend_out": 0.15,
+      "hand": "main",
+      "fpv": false,
+      "phases": [
+        {
+          "id": "body",
+          "chain": [
+            "pelvis",
+            "waist",
+            "chest"
+          ],
+          "start": 0.14,
+          "end": 0.56
+        },
+        {
+          "id": "arm",
+          "chain": [
+            "l_upper_arm",
+            "l_forearm",
+            "l_hand"
+          ],
+          "start": 0.12,
+          "end": 0.5
+        }
+      ]
+    },
+    {
+      "id": "gesture_social_farewell_bow",
+      "file": "animations/gesture_social_farewell_bow.animation.json",
+      "mask": "full",
+      "priority": 6,
+      "blend_in": 0.12,
+      "blend_out": 0.15,
+      "hand": "main",
+      "fpv": false,
+      "phases": [
+        {
+          "id": "body",
+          "chain": [
+            "pelvis",
+            "waist",
+            "chest"
+          ],
+          "start": 0.18,
+          "end": 0.66
+        },
+        {
+          "id": "arm",
+          "chain": [
+            "r_upper_arm",
+            "r_forearm",
+            "r_hand"
+          ],
+          "start": 0.12,
+          "end": 0.6
+        }
+      ]
+    },
+    {
+      "id": "gesture_social_farewell_wave",
+      "file": "animations/gesture_social_farewell_wave.animation.json",
+      "mask": "full",
+      "priority": 6,
+      "blend_in": 0.12,
+      "blend_out": 0.15,
+      "hand": "main",
+      "fpv": false,
+      "phases": [
+        {
+          "id": "body",
+          "chain": [
+            "pelvis",
+            "waist",
+            "chest"
+          ],
+          "start": 0.8,
+          "end": 1.15
+        },
+        {
+          "id": "arm",
+          "chain": [
+            "r_upper_arm",
+            "r_forearm",
+            "r_hand"
+          ],
+          "start": 0.1,
+          "end": 0.4
+        }
+      ]
+    },
+    {
+      "id": "gesture_social_farewell_wave_off",
+      "file": "animations/gesture_social_farewell_wave_off.animation.json",
+      "mask": "full",
+      "priority": 6,
+      "blend_in": 0.12,
+      "blend_out": 0.15,
+      "hand": "main",
+      "fpv": false,
+      "phases": [
+        {
+          "id": "body",
+          "chain": [
+            "pelvis",
+            "waist",
+            "chest"
+          ],
+          "start": 0.8,
+          "end": 1.15
+        },
+        {
+          "id": "arm",
+          "chain": [
+            "l_upper_arm",
+            "l_forearm",
+            "l_hand"
+          ],
+          "start": 0.1,
+          "end": 0.4
+        }
+      ]
+    },
+    {
+      "id": "gesture_social_greet_nod_robed",
+      "file": "animations/gesture_social_greet_nod_robed.animation.json",
+      "mask": "full",
+      "priority": 6,
+      "blend_in": 0.12,
+      "blend_out": 0.15,
+      "hand": "main",
+      "fpv": false,
+      "phases": [
+        {
+          "id": "body",
+          "chain": [
+            "pelvis",
+            "waist",
+            "chest"
+          ],
+          "start": 0.2,
+          "end": 0.55
+        },
+        {
+          "id": "arm",
+          "chain": [
+            "r_upper_arm",
+            "r_forearm",
+            "r_hand"
+          ],
+          "start": 0.12,
+          "end": 0.5
+        }
+      ]
+    },
+    {
+      "id": "gesture_social_greet_nod_off_robed",
+      "file": "animations/gesture_social_greet_nod_off_robed.animation.json",
+      "mask": "full",
+      "priority": 6,
+      "blend_in": 0.12,
+      "blend_out": 0.15,
+      "hand": "main",
+      "fpv": false,
+      "phases": [
+        {
+          "id": "body",
+          "chain": [
+            "pelvis",
+            "waist",
+            "chest"
+          ],
+          "start": 0.2,
+          "end": 0.55
+        },
+        {
+          "id": "arm",
+          "chain": [
+            "l_upper_arm",
+            "l_forearm",
+            "l_hand"
+          ],
+          "start": 0.12,
+          "end": 0.5
+        }
+      ]
+    },
+    {
+      "id": "gesture_social_greet_palm_robed",
+      "file": "animations/gesture_social_greet_palm_robed.animation.json",
+      "mask": "full",
+      "priority": 6,
+      "blend_in": 0.12,
+      "blend_out": 0.15,
+      "hand": "main",
+      "fpv": false,
+      "phases": [
+        {
+          "id": "body",
+          "chain": [
+            "pelvis",
+            "waist",
+            "chest"
+          ],
+          "start": 0.14,
+          "end": 0.56
+        },
+        {
+          "id": "arm",
+          "chain": [
+            "r_upper_arm",
+            "r_forearm",
+            "r_hand"
+          ],
+          "start": 0.12,
+          "end": 0.5
+        }
+      ]
+    },
+    {
+      "id": "gesture_social_greet_palm_off_robed",
+      "file": "animations/gesture_social_greet_palm_off_robed.animation.json",
+      "mask": "full",
+      "priority": 6,
+      "blend_in": 0.12,
+      "blend_out": 0.15,
+      "hand": "main",
+      "fpv": false,
+      "phases": [
+        {
+          "id": "body",
+          "chain": [
+            "pelvis",
+            "waist",
+            "chest"
+          ],
+          "start": 0.14,
+          "end": 0.56
+        },
+        {
+          "id": "arm",
+          "chain": [
+            "l_upper_arm",
+            "l_forearm",
+            "l_hand"
+          ],
+          "start": 0.12,
+          "end": 0.5
+        }
+      ]
+    },
+    {
+      "id": "gesture_social_farewell_bow_robed",
+      "file": "animations/gesture_social_farewell_bow_robed.animation.json",
+      "mask": "full",
+      "priority": 6,
+      "blend_in": 0.12,
+      "blend_out": 0.15,
+      "hand": "main",
+      "fpv": false,
+      "phases": [
+        {
+          "id": "body",
+          "chain": [
+            "pelvis",
+            "waist",
+            "chest"
+          ],
+          "start": 0.18,
+          "end": 0.66
+        },
+        {
+          "id": "arm",
+          "chain": [
+            "r_upper_arm",
+            "r_forearm",
+            "r_hand"
+          ],
+          "start": 0.12,
+          "end": 0.6
+        }
+      ]
+    },
+    {
+      "id": "gesture_social_farewell_wave_robed",
+      "file": "animations/gesture_social_farewell_wave_robed.animation.json",
+      "mask": "full",
+      "priority": 6,
+      "blend_in": 0.12,
+      "blend_out": 0.15,
+      "hand": "main",
+      "fpv": false,
+      "phases": [
+        {
+          "id": "body",
+          "chain": [
+            "pelvis",
+            "waist",
+            "chest"
+          ],
+          "start": 0.8,
+          "end": 1.15
+        },
+        {
+          "id": "arm",
+          "chain": [
+            "r_upper_arm",
+            "r_forearm",
+            "r_hand"
+          ],
+          "start": 0.1,
+          "end": 0.4
+        }
+      ]
+    },
+    {
+      "id": "gesture_social_farewell_wave_off_robed",
+      "file": "animations/gesture_social_farewell_wave_off_robed.animation.json",
+      "mask": "full",
+      "priority": 6,
+      "blend_in": 0.12,
+      "blend_out": 0.15,
+      "hand": "main",
+      "fpv": false,
+      "phases": [
+        {
+          "id": "body",
+          "chain": [
+            "pelvis",
+            "waist",
+            "chest"
+          ],
+          "start": 0.8,
+          "end": 1.15
+        },
+        {
+          "id": "arm",
+          "chain": [
+            "l_upper_arm",
+            "l_forearm",
+            "l_hand"
+          ],
+          "start": 0.1,
+          "end": 0.4
+        }
+      ]
+    },
+    {
+      "id": "social_hail",
+      "file": "animations/social_hail.animation.json",
+      "mask": "full",
+      "priority": 24,
+      "blend_in": 0.1,
+      "blend_out": 0.2,
+      "hand": "main",
+      "fpv": true,
+      "phases": [
+        {
+          "id": "body",
+          "chain": [
+            "pelvis",
+            "waist",
+            "chest"
+          ],
+          "start": 0.1,
+          "end": 0.46
+        },
+        {
+          "id": "arm",
+          "chain": [
+            "r_upper_arm",
+            "r_forearm",
+            "r_hand"
+          ],
+          "start": 0.08,
+          "end": 0.44
+        }
+      ]
+    },
+    {
+      "id": "social_hail_off",
+      "file": "animations/social_hail_off.animation.json",
+      "mask": "full",
+      "priority": 24,
+      "blend_in": 0.1,
+      "blend_out": 0.2,
+      "hand": "main",
+      "fpv": true,
+      "phases": [
+        {
+          "id": "body",
+          "chain": [
+            "pelvis",
+            "waist",
+            "chest"
+          ],
+          "start": 0.1,
+          "end": 0.46
+        },
+        {
+          "id": "arm",
+          "chain": [
+            "l_upper_arm",
+            "l_forearm",
+            "l_hand"
+          ],
+          "start": 0.08,
+          "end": 0.44
+        }
+      ]
+    },
+    {
+      "id": "social_hail_held",
+      "file": "animations/social_hail_held.animation.json",
+      "mask": "full",
+      "priority": 24,
+      "blend_in": 0.1,
+      "blend_out": 0.2,
+      "hand": "main",
+      "fpv": true,
+      "phases": [
+        {
+          "id": "body",
+          "chain": [
+            "pelvis",
+            "waist",
+            "chest"
+          ],
+          "start": 0.1,
+          "end": 0.46
+        },
+        {
+          "id": "arm",
+          "chain": [
+            "r_upper_arm",
+            "r_forearm",
+            "r_hand"
+          ],
+          "start": 0.08,
+          "end": 0.44
+        }
+      ]
+    },
+    {
+      "id": "social_hail_held_off",
+      "file": "animations/social_hail_held_off.animation.json",
+      "mask": "full",
+      "priority": 24,
+      "blend_in": 0.1,
+      "blend_out": 0.2,
+      "hand": "main",
+      "fpv": true,
+      "phases": [
+        {
+          "id": "body",
+          "chain": [
+            "pelvis",
+            "waist",
+            "chest"
+          ],
+          "start": 0.1,
+          "end": 0.46
+        },
+        {
+          "id": "arm",
+          "chain": [
+            "l_upper_arm",
+            "l_forearm",
+            "l_hand"
+          ],
+          "start": 0.08,
+          "end": 0.44
+        }
+      ]
+    },
+    {
+      "id": "social_part",
+      "file": "animations/social_part.animation.json",
+      "mask": "full",
+      "priority": 24,
+      "blend_in": 0.1,
+      "blend_out": 0.2,
+      "hand": "main",
+      "fpv": true,
+      "phases": [
+        {
+          "id": "body",
+          "chain": [
+            "pelvis",
+            "waist",
+            "chest"
+          ],
+          "start": 0.14,
+          "end": 0.58
+        },
+        {
+          "id": "arm",
+          "chain": [
+            "r_upper_arm",
+            "r_forearm",
+            "r_hand"
+          ],
+          "start": 0.08,
+          "end": 0.44
+        }
+      ]
+    },
+    {
+      "id": "social_part_off",
+      "file": "animations/social_part_off.animation.json",
+      "mask": "full",
+      "priority": 24,
+      "blend_in": 0.1,
+      "blend_out": 0.2,
+      "hand": "main",
+      "fpv": true,
+      "phases": [
+        {
+          "id": "body",
+          "chain": [
+            "pelvis",
+            "waist",
+            "chest"
+          ],
+          "start": 0.14,
+          "end": 0.58
+        },
+        {
+          "id": "arm",
+          "chain": [
+            "l_upper_arm",
+            "l_forearm",
+            "l_hand"
+          ],
+          "start": 0.08,
+          "end": 0.44
+        }
+      ]
+    },
+    {
+      "id": "social_part_held",
+      "file": "animations/social_part_held.animation.json",
+      "mask": "full",
+      "priority": 24,
+      "blend_in": 0.1,
+      "blend_out": 0.2,
+      "hand": "main",
+      "fpv": true,
+      "phases": [
+        {
+          "id": "body",
+          "chain": [
+            "pelvis",
+            "waist",
+            "chest"
+          ],
+          "start": 0.14,
+          "end": 0.58
+        },
+        {
+          "id": "arm",
+          "chain": [
+            "r_upper_arm",
+            "r_forearm",
+            "r_hand"
+          ],
+          "start": 0.08,
+          "end": 0.44
+        }
+      ]
+    },
+    {
+      "id": "social_part_held_off",
+      "file": "animations/social_part_held_off.animation.json",
+      "mask": "full",
+      "priority": 24,
+      "blend_in": 0.1,
+      "blend_out": 0.2,
+      "hand": "main",
+      "fpv": true,
+      "phases": [
+        {
+          "id": "body",
+          "chain": [
+            "pelvis",
+            "waist",
+            "chest"
+          ],
+          "start": 0.14,
+          "end": 0.58
+        },
+        {
+          "id": "arm",
+          "chain": [
+            "l_upper_arm",
+            "l_forearm",
+            "l_hand"
+          ],
+          "start": 0.08,
+          "end": 0.44
+        }
+      ]
+    },
+    {
+      "id": "draw_tool_roll_beside",
+      "file": "animations/draw_tool_roll_beside.animation.json",
+      "mask": "full",
+      "upper_while_moving": true,
+      "priority": 18,
+      "blend_in": 0.06,
+      "blend_out": 0.15,
+      "hand": "main",
+      "fpv": false,
+      "phases": [
+        {
+          "id": "draw",
+          "start": 0.48,
+          "end": 0.7,
+          "chain": [
+            "chest",
+            "r_upper_arm",
+            "r_forearm",
+            "r_hand"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "draw_food_pouch_beside",
+      "file": "animations/draw_food_pouch_beside.animation.json",
+      "mask": "full",
+      "upper_while_moving": true,
+      "priority": 18,
+      "blend_in": 0.06,
+      "blend_out": 0.15,
+      "hand": "main",
+      "fpv": false,
+      "phases": [
+        {
+          "id": "draw",
+          "start": 0.26,
+          "end": 0.5,
+          "chain": [
+            "chest",
+            "r_upper_arm",
+            "r_forearm",
+            "r_hand"
           ]
         }
       ]

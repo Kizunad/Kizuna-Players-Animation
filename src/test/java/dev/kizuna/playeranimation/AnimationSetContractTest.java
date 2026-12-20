@@ -639,6 +639,15 @@ class AnimationSetContractTest {
                 // 剧情 NPC 和路人挨打的反应（0.1.2 G 线）：惊慌、求饶、求饶起身、护物求饶、拔兵器、空手还手，玩家版和 _robed。
                 "gesture_react_panic", "gesture_react_plead", "gesture_react_guard_plead", "gesture_react_draw", "gesture_react_draw_bare", "gesture_react_plead_rise",
                 "gesture_react_panic_robed", "gesture_react_plead_robed", "gesture_react_guard_plead_robed", "gesture_react_draw_robed", "gesture_react_draw_bare_robed", "gesture_react_plead_rise_robed",
+                // 江湖往来（搭话）：公共交谈池的招呼、告辞（玩家版和村民骨架版），玩家自己的打招呼、告辞（空手、拿着东西）。
+                "gesture_social_greet_nod", "gesture_social_greet_nod_off", "gesture_social_greet_palm",
+                "gesture_social_greet_palm_off", "gesture_social_farewell_bow", "gesture_social_farewell_wave",
+                "gesture_social_farewell_wave_off", "gesture_social_greet_nod_robed", "gesture_social_greet_nod_off_robed",
+                "gesture_social_greet_palm_robed", "gesture_social_greet_palm_off_robed", "gesture_social_farewell_bow_robed",
+                "gesture_social_farewell_wave_robed", "gesture_social_farewell_wave_off_robed", "social_hail",
+                "social_hail_off", "social_hail_held", "social_hail_held_off",
+                "social_part", "social_part_off", "social_part_held",
+                "social_part_held_off",
                 // 路人（0.1.2 路过的江湖人）：收旧货的、带伤赶路的、劫道头目和喽啰、被追杀的、追的人。
                 "idle_passer_scrap_carry", "gesture_passer_scrap_set_down", "idle_passer_scrap",
                 "gesture_passer_scrap_shoulder", "gesture_passer_scrap_appraise", "idle_passer_wounded_limp",
@@ -650,6 +659,7 @@ class AnimationSetContractTest {
                 "gesture_passer_chaser_stand_down", "gesture_passer_scrap_haggle",
                 "draw_sword_case", "draw_bow", "draw_crossbow",
                 "draw_tool_roll", "draw_food_pouch", "draw_medicine_case", "draw_spear_strap",
+                "draw_tool_roll_beside", "draw_food_pouch_beside",
                 "gesture_fei_tingchao_scroll",
                 "gesture_road_scout_block_robed", "gesture_baleful_stray_knuckle_robed",
                 "gesture_fist_master_greet_robed",

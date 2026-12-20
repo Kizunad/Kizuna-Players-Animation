@@ -709,7 +709,19 @@ public enum PlayerAnimationAction {
     ALCHEMY_FIRE_SEAL_WU("alchemy_fire_seal_wu", 40),
     ALCHEMY_LID_CLOSE("alchemy_lid_close", 30),
     ALCHEMY_PILL_TAKE("alchemy_pill_take", 36),
-    ALCHEMY_FAIL("alchemy_fail", 30);
+    ALCHEMY_FAIL("alchemy_fail", 30),
+    /**
+     * 江湖往来（搭话）里玩家自己的两个动作：右键搭话成功时抬手打招呼 20 刻，点「告辞」关窗时抱拳告辞 24 刻。
+     * _held 是做动作的那只手拿着东西（腕不翻、拳不松），_off 是换左手做（右臂伤了）。
+     */
+    SOCIAL_HAIL("social_hail", 20),
+    SOCIAL_HAIL_OFF("social_hail_off", 20),
+    SOCIAL_HAIL_HELD("social_hail_held", 20),
+    SOCIAL_HAIL_HELD_OFF("social_hail_held_off", 20),
+    SOCIAL_PART("social_part", 24),
+    SOCIAL_PART_OFF("social_part_off", 24),
+    SOCIAL_PART_HELD("social_part_held", 24),
+    SOCIAL_PART_HELD_OFF("social_part_held_off", 24);
 
     private final String id;
     private final int naturalDurationTicks;

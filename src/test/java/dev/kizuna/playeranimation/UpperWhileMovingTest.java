@@ -35,7 +35,8 @@ class UpperWhileMovingTest {
     private static final Set<String> SCABBARD_IDS = Set.of("grave_scabbard_don", "grave_scabbard_doff",
             "grave_scabbard_draw", "whetstone_grind", "whetstone_slip");
     private static final Set<String> ACCESSORY_DRAW_IDS = Set.of("draw_sword_case", "draw_bow", "draw_crossbow",
-            "draw_tool_roll", "draw_food_pouch", "draw_medicine_case", "draw_spear_strap");
+            "draw_tool_roll", "draw_food_pouch", "draw_medicine_case", "draw_spear_strap",
+            "draw_tool_roll_beside", "draw_food_pouch_beside");
     private static final Set<String> SWORD_IDS = Set.of(
             "piglin_sword_wind_around", "piglin_sword_wind_around_off",
             "piglin_sword_quiver", "piglin_sword_quiver_off",
