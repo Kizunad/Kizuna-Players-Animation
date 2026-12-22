@@ -100,7 +100,7 @@ FULL_BODY_IDS = {
     "climb", "swim", "ride", "sleep", "elytra", "qinggong_wall_kick", "qinggong_wall_climb",
     "qinggong_air_step", "qinggong_water_run", "qinggong_water_sink", "qinggong_wall_run_right", "qinggong_wall_run_left", "qinggong_wall_climb_fast", "qinggong_glide_open", "qinggong_glide", "qinggong_glide_land",
     "dodge_forward", "dodge_back", "dodge_left", "dodge_right",
-    "move_slide_enter", "move_slide", "move_slide_exit",
+    "move_slide_enter", "move_slide", "move_slide_exit", "move_roll", "move_slide_jump", "move_wall_run_up",
     "technique_dash_forward", "technique_dash_back", "technique_dash_left", "technique_dash_right", "technique_leap",
     "block_two_hand", "block_two_hand_hit",
     "guard_arms", "guard_arms_lower", "guard_arms_hit",
@@ -187,7 +187,7 @@ GRIP_IDS = {
 
 # 跃步与 jump 同类：整段在空中，着地口径由原型自查的脚底高度代替（docs/animation-specs/technique_leap.md 第 9 节）。
 # 二段跳整段在空中；失速下沉是脚下一空往水里沉（0.1.2 轻功，docs/animation-specs/qinggong_air_step.md、qinggong_water_sink.md）。
-NON_STANDING_IDS = {"move_ledge_climb", "meditate", "jump", "technique_leap", "qinggong_wall_kick", "qinggong_wall_climb", "qinggong_air_step", "qinggong_water_sink", "qinggong_wall_run_right", "qinggong_wall_run_left", "qinggong_wall_climb_fast", "qinggong_glide_open", "qinggong_glide", "climb", "swim", "ride", "sleep", "elytra"}
+NON_STANDING_IDS = {"move_ledge_climb", "move_slide_jump", "move_wall_run_up", "meditate", "jump", "technique_leap", "qinggong_wall_kick", "qinggong_wall_climb", "qinggong_air_step", "qinggong_water_sink", "qinggong_wall_run_right", "qinggong_wall_run_left", "qinggong_wall_climb_fast", "qinggong_glide_open", "qinggong_glide", "climb", "swim", "ride", "sleep", "elytra"}
 # 站立循环：静止潜行双脚全程锁定，循环动作也要检查脚底、滑动与重心。
 # 村民骨架版剪辑以这个后缀结尾，只在 --robed 给的几何上量（docs/animation-specs/PROGRESS-npc-poses.md 第 2 节）。
 ROBED_SUFFIX = "_robed"
@@ -219,10 +219,10 @@ GROUND_SUPPORT_PREFIXES = ("gesture_react_plead", "campfire_", "idle_squat", "id
                            "move_slide")
 SEAT_BONES = ("pelvis", "r_thigh", "l_thigh")
 # 位移由程序给的移动过渡段：着地的脚跟着地面往后走，原地看就是滑，不查脚滑和重心，只查全身不穿地。
-TRAVEL_GROUND_IDS = {"move_slide_enter", "move_slide_exit"}
+TRAVEL_GROUND_IDS = {"move_slide_enter", "move_slide_exit", "move_roll"}
 # 时长由位移程序定死的极短全身动作（翻上沿 6 刻、身子同时被抬起 1.4 格）：手脚钉在世界里，关节转速由位移决定，
 # 按移动循环的上限查，不按一次性动作的 720°/s。只给这一类，别的剪辑不许进来凑数。
-SHORT_TRAVEL_IDS = {"move_ledge_climb"}
+SHORT_TRAVEL_IDS = {"move_ledge_climb", "move_roll", "move_slide_jump", "move_wall_run_up"}
 # 要从矮洞下过的剪辑：全身（不计膨胀）离地不超过这么高（格）。玩家模型 16 像素 = 0.9375 格。
 CEILING_BLOCKS = {"move_slide": 0.95}
 BLOCKS_PER_PX = 0.9375 / 16
@@ -854,7 +854,7 @@ def ground_and_center_gates(sampler: AnimationSampler, times: list[float]) -> di
     standing = (not sampler.loop and animation_id not in NON_STANDING_IDS) or animation_id in STANDING_LOOP_IDS
     # 坐地与蹲的剪辑按触地即支撑查：循环段也查地面；臀着地的帧不算脚的支撑段。
     travel = animation_id in TRAVEL_GROUND_IDS
-    ground_support = animation_id.startswith(GROUND_SUPPORT_PREFIXES) and not travel
+    ground_support = animation_id.startswith(GROUND_SUPPORT_PREFIXES) and not travel and animation_id not in NON_STANDING_IDS
     standing = standing or ground_support
     seated = [ground_support and low <= GROUND_TOLERANCE_PX for low in seat_lows]
     contact_frames = [index for index, value in enumerate(soles) if value >= -GROUND_TOLERANCE_PX]

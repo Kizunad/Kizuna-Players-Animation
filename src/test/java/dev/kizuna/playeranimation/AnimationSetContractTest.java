@@ -663,6 +663,7 @@ class AnimationSetContractTest {
                 "gesture_social_point_right_off_robed",
                 // 移动（0.1.2 一档）：滑铲贴地、攀沿扒沿。
                 "move_slide_enter", "move_slide", "move_slide_exit", "move_ledge_hang", "move_ledge_climb",
+                "move_roll", "move_wall_run_up", "move_slide_jump",
                 // 路人（0.1.2 路过的江湖人）：收旧货的、带伤赶路的、劫道头目和喽啰、被追杀的、追的人。
                 "idle_passer_scrap_carry", "gesture_passer_scrap_set_down", "idle_passer_scrap",
                 "gesture_passer_scrap_shoulder", "gesture_passer_scrap_appraise", "idle_passer_wounded_limp",
