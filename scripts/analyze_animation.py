@@ -59,6 +59,31 @@ MULTI_AXIS_ROTATION_DEG = 3.0
 MIN_MULTI_AXIS_BONES = 3
 
 
+# 兵器在挂点局部的几何（像素，主手、副手同一套）：柄尾、尖端两点连成中心线，锤另有锤头方块。
+# 数值由原版模型的第三人称 display 经 Rig.itemTransform 换算；只量中心线，不算兵器自身的粗细。
+WEAPON_SHAPES: dict[str, dict[str, Any]] = {
+    "sword": {"line": ((0.0, 2.0, 4.9), (0.0, -1.2, -13.5))},
+    "axe": {"line": ((0.0, 2.0, 4.9), (0.0, -1.2, -13.5))},
+    "staff": {"line": ((0.0, 2.0, 13.8), (0.0, 2.0, -17.8))},
+    "spear": {"line": ((0.0, 2.0, 16.6), (0.0, 2.0, -20.6))},
+    "mace": {"line": ((0.0, 2.7, 5.8), (0.0, -0.8, -14.5)), "head": ((0.0, 0.1, -9.3), (0.0, -0.8, -14.5), 2.6)},
+}
+# 剪辑 ID 前缀 → 拿的兵器；先写的先认。新的持械剪辑族必须在这里登记，否则量不到。弓弩、三叉戟的握姿各异，不在内。
+WEAPON_PREFIXES: tuple[tuple[str, str], ...] = (
+    ("gate_", "staff"), ("gun_", "staff"),
+    ("ferry_", "spear"), ("changbing_", "spear"), ("spear_", "spear"),
+    ("hammer_", "mace"), ("chui_", "mace"),
+    ("door_breaker_", "axe"), ("illager_vindicator_", "axe"),
+    ("dao_", "sword"), ("saber_", "sword"), ("weijian_", "sword"), ("wj_", "sword"), ("yunxi_", "sword"),
+    ("taiji_", "sword"), ("piglin_sword_", "sword"), ("xunxi_held_thrust", "sword"), ("xunxi_back_lift", "sword"),
+    ("attack_", "sword"), ("block_one_hand", "sword"), ("block_two_hand", "sword"), ("guard_weapon", "sword"),
+    ("idle_fame_bounty_hunter", "sword"), ("gesture_fame_bounty_hunter_", "sword"),
+    ("idle_chenke_", "sword"), ("gesture_chenke_", "sword"),
+)
+WEAPON_BODY_TOLERANCE_PX = 1.0
+WEAPON_SAMPLE_STEP_PX = 0.5
+
+
 YUNXI_IDS = {"yunxi_" + move + hand for move in
              ("wind_thrust", "moon_lift", "cloud_cleaver", "flash_parry", "flash_parry_hit", "flash_parry_lower")
              for hand in ("", "_off")}
@@ -254,6 +279,8 @@ UNBALANCED_WINDOW_PREFIXES = ("gesture_react_", "dodge_", "xunxi_", "technique_d
                               "weijian_zhenqi_", "saber_zhenqi_",
                               # 渡舷五枪：上步、拔身上步、回刺退步和转身一圈。
                               "ferry_zhenqi_",
+                              # 守院四棍：起手扎开宽步、封拍上步、收势收脚。
+                              "gate_zhenqi_",
                               # 0.1.2 炼丹工序：掀盖后右脚撤半步、出丹渣退一步、武火开马步和收脚，挪脚那一段重心出脚。
                               "alchemy_",
                               # 练身卷蛙跳：起势开脚、蹬地腾空落地那一段重心不在两脚上；收势收脚。
@@ -280,6 +307,7 @@ IMPACT_WINDOW_IDS = {"undead_corpse_venom",
                      # 0.1.2 真炁功法：一条剪辑连着五剑（四刀），每一剑的出剑段各一窗（≤ 0.35 s）。
                      "weijian_zhenqi_chain", "weijian_zhenqi_chain_off", "saber_zhenqi_chain", "saber_zhenqi_chain_off",
                      "ferry_zhenqi_chain", "ferry_zhenqi_chain_off",
+                     "gate_zhenqi_chain", "gate_zhenqi_chain_off",
                      # 练身卷蛙跳：蹬地起跳（两臂前上甩）、落地压下各一窗。
                      "frog_jump",
                      "gun_pi_tuishao", "gun_pi_tuishao_off",
@@ -1181,6 +1209,65 @@ def arm_intersection_gates(sampler: AnimationSampler, times: list[float]) -> dic
     }
 
 
+def weapon_of(animation_id: str) -> str | None:
+    return next((weapon for prefix, weapon in WEAPON_PREFIXES if animation_id.startswith(prefix)), None)
+
+
+def _weapon_points(origin: Vec, shape: dict[str, Any]) -> list[Vec]:
+    def along(start: Vec, end: Vec) -> list[Vec]:
+        count = max(1, math.ceil(math.dist(start, end) / WEAPON_SAMPLE_STEP_PX))
+        return [tuple(origin[k] + start[k] + (end[k] - start[k]) * i / count for k in range(3)) for i in range(count + 1)]
+
+    points = along(*shape["line"])
+    if "head" in shape:
+        start, end, half = shape["head"]
+        corners = [(x, y, 0.0) for x in (-half, 0.0, half) for y in (-half, 0.0, half) if (x, y) != (0.0, 0.0)]
+        points += [add(point, corner) for point in along(start, end) for corner in corners]
+    return points
+
+
+def weapon_body_gates(sampler: AnimationSampler, times: list[float], known_px: dict[str, float] | None = None) -> dict[str, Any]:
+    """兵器中心线（锤连锤头）扎进头、胸、腰、胯方块的深度不得超过容差。
+
+    known_px 是立这道门以前就有的旧账（骨 → 深度），这段剪辑只许变浅，不许变深。
+    """
+    animation_id = sampler.key.rsplit(".", 1)[-1]
+    weapon = weapon_of(animation_id)
+    if weapon is None:
+        return {"pass": True, "applicable": False, "reason": "不是登记过的持械剪辑"}
+    socket = f"{'l' if animation_id.removesuffix(ROBED_SUFFIX).endswith('_off') else 'r'}_item"
+    points = _weapon_points(sampler.model.origins[socket], WEAPON_SHAPES[weapon])
+    boxes: list[tuple[str, dict[str, Any]]] = []
+    for element in sampler.model.elements:
+        bone = sampler.model.element_bones.get(element.get("uuid"))
+        if bone in {"head", "chest", "waist", "pelvis"} and element.get("type") == "cube" and not element.get("inflate"):
+            boxes.append((bone, element))
+    deepest: dict[str, dict[str, float]] = {}
+    spans: dict[str, list[list[float]]] = {}
+    for time in times:
+        world, _ = sampler.forward_kinematics(time)
+        placed = [world[socket].point(point) for point in points]
+        for bone, element in boxes:
+            center, axes, half = _cube_obb(world[bone], element)
+            depth = max(min(half[k] - abs(_dot(axes[k], sub(point, center))) for k in range(3)) for point in placed)
+            if depth > deepest.get(bone, {"depth_px": 0.0})["depth_px"]:
+                deepest[bone] = {"depth_px": depth, "time_s": time}
+            if depth > WEAPON_BODY_TOLERANCE_PX:
+                runs = spans.setdefault(bone, [])
+                if runs and time - runs[-1][1] < 0.03:
+                    runs[-1][1] = time
+                else:
+                    runs.append([time, time])
+    known = known_px or {}
+    failures = [f"{weapon} 穿 {bone} {depth['depth_px']:.2f}px，最深在 {depth['time_s']:.2f}s"
+                for bone, depth in deepest.items()
+                if depth["depth_px"] > max(WEAPON_BODY_TOLERANCE_PX, known.get(bone, 0.0) + 0.05)]
+    return {"pass": not failures, "applicable": True,
+            "reason": "兵器中心线（锤连锤头）穿进头、胸、腰、胯的深度不得超过容差；旧账只许变浅",
+            "weapon": weapon, "deepest": deepest, "spans_s": spans, "known_px": known,
+            "failures": failures, "tolerance_px": WEAPON_BODY_TOLERANCE_PX}
+
+
 def hand_contact_gates(sampler: AnimationSampler, times: list[float]) -> dict[str, Any]:
     """两手相触窗口：每帧至少一对手与目标贴合，所有手与目标对的穿入不超过容差。"""
     windows = [tuple(map(float, window)) for window in sampler.animation.get("hand_contact_windows", [])]
@@ -1554,7 +1641,8 @@ def look_layer_gates(sampler: AnimationSampler, times: list[float]) -> dict[str,
             "failures": failures}
 
 
-def report(sampler: AnimationSampler, impact_window: list[tuple[float, float]] | None = None) -> dict[str, Any]:
+def report(sampler: AnimationSampler, impact_window: list[tuple[float, float]] | None = None,
+           weapon_known_px: dict[str, float] | None = None) -> dict[str, Any]:
     times = sample_times(sampler)
     animation_id = sampler.key.rsplit(".", 1)[-1]
     threshold = SLEEP_EFFECTIVE_ROTATION_DEG if animation_id in SLEEP_POSE_IDS else EFFECTIVE_ROTATION_DEG
@@ -1574,6 +1662,7 @@ def report(sampler: AnimationSampler, impact_window: list[tuple[float, float]] |
     angle = angle_gates(sampler, times)
     overlap = overlap_gates(sampler, times)
     arm_intersection = arm_intersection_gates(sampler, times)
+    weapon_body = weapon_body_gates(sampler, times, weapon_known_px)
     hand_contact = hand_contact_gates(sampler, times)
     correlation = anti_forgery_correlation_gates(sampler, times, active)
     peak_order = anti_forgery_peak_order_gates(sampler, times, active)
@@ -1630,7 +1719,7 @@ def report(sampler: AnimationSampler, impact_window: list[tuple[float, float]] |
             item.update({"pass": True, "applicable": False, "reason": reason})
     # 总结果必须包含角速度/抽搐检查，不能只在明细中报告失败却返回成功。
     gate_pass = all((item.get("pass", True) or not item.get("applicable", True))
-                    for item in (angle, preparation, overlap, arm_intersection, hand_contact, grip, ground, cycle,
+                    for item in (angle, preparation, overlap, arm_intersection, weapon_body, hand_contact, grip, ground, cycle,
                                  correlation, peak_order, multi_axis, velocity, look_layer))
     return {
         "pass": gate_pass and effective_pass and torso_pass and all_body_pass,
@@ -1653,6 +1742,7 @@ def report(sampler: AnimationSampler, impact_window: list[tuple[float, float]] |
         "preparation_follow_through": preparation,
         "overlap_and_offset": overlap,
         "arm_intersection": arm_intersection,
+        "weapon_body": weapon_body,
         "hand_contact": hand_contact,
         "anti_forgery_correlation": correlation,
         "anti_forgery_peak_order": peak_order,
@@ -1767,6 +1857,7 @@ def main() -> int:
     args = parser.parse_args()
     index = load_json(args.index)
     entries = {raw.get("id"): raw for raw in index.get("animations", [])}
+    weapon_known = load_json(Path(__file__).with_name("weapon_body_known.json"))
     impact_windows: dict[str, list[tuple[float, float]]] = {}
     phase_declarations: dict[str, Any] = {}
     index_extras: dict[str, dict[str, Any]] = {}
@@ -1855,7 +1946,8 @@ def main() -> int:
                 # 挂点旋转与骨骼旋转一起进角速度、角加加速度检查。
                 attach_item_rotation(animation, raw_entry)
             key = next(name for name in document["animations"] if name.rsplit(".", 1)[-1] == animation_id)
-            item = report(AnimationSampler(model, document, key), impact_windows.get(animation_id))
+            item = report(AnimationSampler(model, document, key), impact_windows.get(animation_id),
+                          weapon_known.get(animation_id))
             item["model"] = label
             reports.append(item)
     failed = [f"{item['animation']}[{item['model']}]" for item in reports if not item["pass"]]
@@ -1874,6 +1966,7 @@ def main() -> int:
                   f"pre={gate_label(item['preparation_follow_through'])} "
                   f"overlap={gate_label(item['overlap_and_offset'])} "
                   f"arm_intersection={gate_label(item['arm_intersection'])} "
+                  f"weapon_body={gate_label(item['weapon_body'])} "
                   f"hand_contact={gate_label(item['hand_contact'])} "
                   f"correlation={gate_label(item['anti_forgery_correlation'])} "
                   f"peak_order={gate_label(item['anti_forgery_peak_order'])} "

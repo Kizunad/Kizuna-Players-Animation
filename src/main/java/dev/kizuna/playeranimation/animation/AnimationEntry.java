@@ -451,6 +451,8 @@ public record AnimationEntry(String id, String file, Mask mask, int priority, fl
                 "saber_zhenqi_chain", "saber_zhenqi_chain_off",
                 // 渡舷五枪：点膝、挑盾、锁喉、回刺、绕劈各一窗。
                 "ferry_zhenqi_chain", "ferry_zhenqi_chain_off",
+                // 守院四棍：横推、立棍旁拨、沉膝重杵、过顶封拍各一窗。
+                "gate_zhenqi_chain", "gate_zhenqi_chain_off",
                 // 练身卷蛙跳：蹬地起跳、落地压下各一窗。
                 "frog_jump",
                 // 劫掠兽四式（四足骨架，见 docs/animation-specs/ravager.md）：挑、顶角、蛮冲落地、践踏砸蹄。

@@ -699,6 +699,12 @@ public enum PlayerAnimationAction {
     FERRY_ZHENQI_CHAIN("ferry_zhenqi_chain", 86),
     FERRY_ZHENQI_CHAIN_OFF("ferry_zhenqi_chain_off", 86),
     /**
+     * 镇门守院棍「真炁篇」守院四棍 3.95 秒，双手持棍（棍挂主手，左手贴杆）：蹬步横推 0.55、立棍旁拨 1.25（一定往身体右侧）、
+     * 沉膝重杵 2.1（棍在手里先送上去再滑下来，item_offset）、过顶封拍 3.25。左手持棍播 _off：前三下同一套身子，封拍由左手从左后抡起。
+     */
+    GATE_ZHENQI_CHAIN("gate_zhenqi_chain", 79),
+    GATE_ZHENQI_CHAIN_OFF("gate_zhenqi_chain_off", 79),
+    /**
      * 炼丹工序（Brewing 一阶丹炉，人站在火盆前 0.8 格）：掀炉盖 30 刻（第 17 刻盖离炉口）、投药 24 刻（第 14 刻药落炉，
      * 首尾站姿，连投接自己）、掐诀控火文火/武火各 40 刻（火档切换时播一次；推到点：文火第 27 刻、武火第 21 刻）、
      * 封炉 30 刻（第 20 刻按盖封印）、开炉取丹 36 刻（第 10 刻掀盖、第 17 刻拈起丹）、出丹渣 30 刻（第 10 刻被烟呛到）。

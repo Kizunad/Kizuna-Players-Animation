@@ -16,7 +16,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 import bbmodel_store
 from animation_analysis import AnimationSampler, SkeletonModel, attach_item_rotation, load_json, sample_times
-from analyze_animation import hand_contact_gates, report, velocity_gates
+from analyze_animation import hand_contact_gates, report, velocity_gates, weapon_body_gates
 
 
 def fake_from_spec(path: Path) -> tuple[dict, str]:
@@ -222,6 +222,27 @@ def main() -> int:
     crossed_robed = load_json(animations / "idle_arms_crossed_robed.animation.json")
     assert not gates_of(robed, crossed)["arm_intersection"]["pass"], "玩家版抱臂在村民几何上应穿进躯干"
     assert gates_of(robed, crossed_robed)["arm_intersection"]["pass"], "村民版抱臂在村民几何上应放行"
+    # 兵器穿身：同一根棍，挂点离开身前放行，挪到头中央拒绝；记过旧账的深度放行，比旧账更深仍拒绝；空手剪辑不查。
+    def staff_gate(offset: tuple[float, float, float], known: dict[str, float] | None = None, name: str = "gun_test"):
+        key = "animation.kizuna_players_animation.player." + name
+        animation = {"animation_length": 0.1, "bones": {}, "hand": "main", "item_offset": [[0.0, list(offset)], [0.1, list(offset)]]}
+        sampler = AnimationSampler(model, {"animations": {key: animation}}, key)
+        return weapon_body_gates(sampler, sample_times(sampler), known)
+
+    origin = model.origins["r_item"]
+    head = next(element for element in model.elements if model.element_bones.get(element.get("uuid")) == "head"
+                and element.get("type") == "cube" and not element.get("inflate"))
+    center = [(low + high) / 2 for low, high in zip(head["from"], head["to"])]
+    # item_offset 的 X 同 Blockbench，正负号与模型坐标相反
+    into_head = (origin[0] - center[0], center[1] - origin[1] - 2.0, center[2] - origin[2])
+    outside = (into_head[0] + 12.0, into_head[1], into_head[2])
+    clear, pierced = staff_gate(outside), staff_gate(into_head)
+    assert clear["applicable"] and clear["pass"], clear
+    assert not pierced["pass"] and pierced["deepest"]["head"]["depth_px"] > 3.0, pierced
+    depth = pierced["deepest"]["head"]["depth_px"]
+    assert staff_gate(into_head, {"head": depth})["pass"], "和旧账一样深应放行"
+    assert not staff_gate(into_head, {"head": depth - 0.5})["pass"], "比旧账更深应拒绝"
+    assert not staff_gate(into_head, name="walk_test")["applicable"], "没登记持械的剪辑不查"
     print("旧伪造 attack_main 夹具被相关性、主链错峰、多轴门禁全部拒绝")
     print(f"correlation ratio={correlation['ratio']:.3f}, pairs={correlation['correlated_pair_count']}")
     print(f"peak order={peak_order['peak_times_s']}")
@@ -234,6 +255,7 @@ def main() -> int:
           f"臀滑 1.5 px 拒绝（{slide['seat_slip_px']:.2f} px）")
     print(f"日常站姿循环按站立口径查：两脚跟着滑 1.2 px 拒绝（{max(sway['support_foot_slip_px'].values()):.2f} px）")
     print("村民几何：玩家版抱臂穿进袍子被拒绝，村民版放行")
+    print("兵器穿身：棍横在身前放行，挪进头里拒绝；旧账只许变浅")
     return 0
 
 
