@@ -24,18 +24,23 @@ final class AimCompensation {
 
     static Weights weights(AnimationPlayer animation, double now) {
         // 时段权重乘播放实例的淡入淡出权重；多段同时生效时各取最大，俯仰补偿只看 PITCH 段。
+        // 时段从剪辑开头就生效的一段（举着瞄准接着出手）改为盖在下层上叠加：两段交叉淡化时取最大，手臂会往水平掉一半。
         float pitch = 0;
         float suppressed = 0;
         for (AnimationPlayer.ActivePlayback active : animation.active(now)) {
             for (AimWindow window : active.entry().aimWindows()) {
-                float weight = active.weight() * window.weight(active.time());
-                suppressed = Math.max(suppressed, weight);
+                float weight = active.weight() * window.weight(active.time(), active.entry().clip().duration());
+                suppressed = combine(suppressed, weight, window);
                 if (window.mode() == AimWindow.Mode.PITCH) {
-                    pitch = Math.max(pitch, weight);
+                    pitch = combine(pitch, weight, window);
                 }
             }
         }
         return new Weights(pitch, 1 - suppressed);
+    }
+
+    private static float combine(float below, float weight, AimWindow window) {
+        return window.start() <= 0 ? below + (1 - below) * weight : Math.max(below, weight);
     }
 
     /**

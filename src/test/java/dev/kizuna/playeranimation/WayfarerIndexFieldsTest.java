@@ -19,6 +19,7 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 /** 行矢引入的索引字段 item_states、aim_windows 与弓梢打击时段（docs/asset-contract.md「索引条目」）。 */
 class WayfarerIndexFieldsTest {
     private static final String KEY = "animation.kizuna_players_animation.player.test";
+    private static final float DURATION = 6;
 
     private static AnimationClip clip() {
         JsonObject document = JsonParser.parseString("{\"format_version\":\"1.8.0\",\"animations\":{\"" + KEY
@@ -87,10 +88,18 @@ class WayfarerIndexFieldsTest {
         assertEquals(AimWindow.Mode.PITCH, first.mode());
         assertEquals(AimWindow.Mode.YAW, parsed.aimWindows().get(1).mode());
         // 渐入渐出都在时段内：端点为 0，起点后 0.15 s 到满权重。
-        assertEquals(0, first.weight(2.25f), 0.0001f);
-        assertEquals(0.5f, first.weight(2.325f), 0.0001f);
-        assertEquals(1, first.weight(2.5f), 0.0001f);
-        assertEquals(0, first.weight(3.0f), 0.0001f);
+        assertEquals(0, first.weight(2.25f, DURATION), 0.0001f);
+        assertEquals(0.5f, first.weight(2.325f, DURATION), 0.0001f);
+        assertEquals(1, first.weight(2.5f, DURATION), 0.0001f);
+        assertEquals(0, first.weight(3.0f, DURATION), 0.0001f);
+        // 贴着剪辑首尾的那一头不渐变（举着瞄准的循环转回开头不能掉一下），另一头照旧。
+        AimWindow whole = new AimWindow(0, DURATION, AimWindow.Mode.PITCH);
+        assertEquals(1, whole.weight(0, DURATION), 0.0001f);
+        assertEquals(1, whole.weight(DURATION, DURATION), 0.0001f);
+        AimWindow leaving = new AimWindow(0, 1, AimWindow.Mode.PITCH);
+        assertEquals(1, leaving.weight(0, DURATION), 0.0001f);
+        assertEquals(0.5f, leaving.weight(0.925f, DURATION), 0.0001f);
+        assertEquals(0, leaving.weight(1.5f, DURATION), 0.0001f);
         for (String bad : new String[]{
                 ",\"aim_windows\":[]",
                 ",\"aim_windows\":[{\"start\":2,\"end\":1,\"mode\":\"pitch\"}]",

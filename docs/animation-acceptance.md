@@ -441,6 +441,12 @@ Gradle `checkAnimationGates` 同时覆盖这 22 段。状态切换回归的有�
 新的持械剪辑族必须在 `WEAPON_PREFIXES` 登记，否则量不到；弓弩、三叉戟不在内，腿和兵器粗细不查。
 立门禁时主线已有 60 段超过容差，深度记在 `scripts/weapon_body_known.json`：这些剪辑只许变浅，修好一段删一条，不许往里加新剪辑。
 
+拔、收剪辑只量兵器在手的时段（2026-12-24，`weapon_held_window`）：ID 以 `_draw` 结尾的从 timeline 的 `equip` 起量，以 `_stow` 结尾的量到 `release` 止，
+两边各多量一刻（游戏按整刻换手）；没有标记的照旧全程量。别的剪辑的 `release` 是放箭、撒东西，不算兵器离手。
+这两个标记必须就是游戏换手用的那一处：Quickbar 的 `DrawClip` 直接读 PA 剪辑文件的 timeline，不许另抄一份时刻，也不许为了过门禁挪标记。
+两边用 `held_moments.json`（随包）拴住：本仓的 `test_animation_antiforgery.py` 拿门禁读到的时刻对这张表，Quickbar 的单测拿运行时读到的时刻对同一张表。
+新的持械拔、收剪辑两边都要登记：`WEAPON_PREFIXES` 和这张表。
+
 ### 打击时段的声明（2026-10-22，审阅方确认）
 
 第 3 节“除了打击瞬间”的放宽只对显式声明的时段生效：

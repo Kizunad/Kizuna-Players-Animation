@@ -33,7 +33,20 @@ class UpperWhileMovingTest {
     private static final int TECHNIQUE_THIGH = -40;
     private static final int TECHNIQUE_FOREARM = -60;
     private static final Set<String> SCABBARD_IDS = Set.of("grave_scabbard_don", "grave_scabbard_doff",
-            "grave_scabbard_draw", "whetstone_grind", "whetstone_slip");
+            "grave_scabbard_draw", "whetstone_grind", "whetstone_slip",
+            "iron_hoop_sheath_draw", "iron_hoop_sheath_stow", "falling_star_sheath_draw",
+            "falling_star_sheath_stow", "baleful_star_sheath_draw", "baleful_star_sheath_stow",
+            "tide_bone_sheath_draw", "tide_bone_sheath_stow", "hip_sheath_don",
+            "hip_sheath_doff");
+    private static final Set<String> HIDDEN_WEAPON_IDS = Set.of("plum_dart_aim", "plum_dart_cock", "plum_dart_draw", "plum_dart_fan",
+            "plum_dart_gather", "plum_dart_lower", "plum_dart_throw", "plum_dart_toss",
+            "sleeve_arrow_aim", "sleeve_arrow_ease", "sleeve_arrow_fire", "sleeve_arrow_level",
+            "sleeve_arrow_lower", "sleeve_arrow_raise", "sleeve_arrow_ready", "sleeve_arrow_snap",
+            "locust_stone_draw", "locust_stone_aim", "locust_stone_hurl", "locust_stone_lower",
+            "iron_lotus_draw", "iron_lotus_aim", "iron_lotus_flick", "iron_lotus_lower",
+            "sleeve_arrow_raise_off", "sleeve_arrow_ready_off", "sleeve_arrow_level_off", "sleeve_arrow_aim_off",
+            "sleeve_arrow_fire_off", "sleeve_arrow_snap_off", "sleeve_arrow_ease_off", "sleeve_arrow_lower_off",
+            "draw_dart_pouch");
     private static final Set<String> ACCESSORY_DRAW_IDS = Set.of("draw_sword_case", "draw_bow", "draw_crossbow",
             "draw_tool_roll", "draw_food_pouch", "draw_medicine_case", "draw_spear_strap",
             "draw_tool_roll_beside", "draw_food_pouch_beside");
@@ -315,6 +328,8 @@ class UpperWhileMovingTest {
         expected.addAll(SCABBARD_IDS);
         // 挂件取用六段（BS3D 快捷栏）：站着整段生效，走动中只取上身。
         expected.addAll(ACCESSORY_DRAW_IDS);
+        // 暗器 33 段（袖箭、梅花镖、铁莲子、飞蝗石、镖囊取镖）：站着整段生效，走动中只取上身。
+        expected.addAll(HIDDEN_WEAPON_IDS);
         assertEquals(expected, flagged);
         for (String id : expected) {
             assertTrue(SwingProbe.entry(id).upperWhileMoving(), id);

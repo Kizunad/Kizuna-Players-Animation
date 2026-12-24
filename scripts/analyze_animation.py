@@ -79,9 +79,18 @@ WEAPON_PREFIXES: tuple[tuple[str, str], ...] = (
     ("attack_", "sword"), ("block_one_hand", "sword"), ("block_two_hand", "sword"), ("guard_weapon", "sword"),
     ("idle_fame_bounty_hunter", "sword"), ("gesture_fame_bounty_hunter_", "sword"),
     ("idle_chenke_", "sword"), ("gesture_chenke_", "sword"),
+    # 神兵待机：匕首先按剑形量（比真匕首长，只会偏严）；弓不登记。
+    ("weaponidle_heavy_", "mace"), ("weaponidle_pole_", "staff"),
+    ("weaponidle_sword_", "sword"), ("weaponidle_saber_", "sword"), ("weaponidle_dagger_", "sword"), ("weaponidle_spirit_", "sword"),
+    # 四只鞘的拔、收。
+    ("iron_hoop_sheath_", "sword"), ("falling_star_sheath_", "sword"), ("baleful_star_sheath_", "sword"), ("tide_bone_sheath_", "sword"),
 )
 WEAPON_BODY_TOLERANCE_PX = 1.0
 WEAPON_SAMPLE_STEP_PX = 0.5
+# 拔、收剪辑里兵器不是全程在手：到手、离手的时刻就是剪辑 timeline 的 equip / release，游戏里换手读的是同一处（Quickbar 的 DrawClip）。
+# 只认这两种后缀：别的剪辑的 release 是放箭、撒东西，不是兵器离手。游戏按整刻换手，两边各多量一刻。
+WEAPON_HELD_MARKERS = (("_draw", "equip"), ("_stow", "release"))
+WEAPON_HELD_MARGIN_S = 0.05
 
 
 YUNXI_IDS = {"yunxi_" + move + hand for move in
@@ -221,13 +230,21 @@ IDLE_LOOP_IDS = {f"idle_{pose}{suffix}"
                  for pose in ("akimbo", "arms_crossed", "squat", "hands_behind", "lean_counter")
                  for suffix in ("", ROBED_SUFFIX)} | {
     "idle_lamp_tend", "idle_read_ground", "idle_weigh_herbs", "idle_seal_pouch",
+    # 白苇馆主看练剑、苦主攥衣角、比武围观（踮脚张望、攥拳较劲）：都站着，两脚着地。
+    "idle_guan_watch", "idle_fame_aggrieved", "idle_onlook_crane", "idle_onlook_crane_robed",
+    "idle_onlook_tense", "idle_onlook_tense_robed",
+    # 江湖榜席主的活计：压腿、撑篙、理缆绳、试掌，都站着，两脚不离地。
+    "idle_he_leg_press", "idle_ye_pole_punt", "idle_ye_coil_rope", "idle_guan_palm_post",
 }
 # 生人平和待机的站姿循环（垂手站和五种站姿）同样两脚着地，换脚、踱步不滑。
 CALM_LOOP_IDS = {f"calm_{pose}{suffix}"
                  for pose in ("hands_down", "hands_behind", "akimbo", "arms_folded", "belt", "sleeves")
                  for suffix in ("", ROBED_SUFFIX)}
+# 踮脚：脚跟抬起来、前掌着地，踝本来就要升高，拿踝点量会把抬脚跟当成滑脚。
+# 这几段改量脚尖前沿着地那条边的左右、前后位移（踝点那一路不看前后，这里要看），阈值不变。
+TIPTOE_IDS = {f"idle_onlook_crane{part}{suffix}" for part in ("", "_enter", "_exit") for suffix in ("", ROBED_SUFFIX)}
 # 尸修拜月、掐的保持循环同样两脚锁定。
-STANDING_LOOP_IDS = ({"sneak", "stance_idle", "undead_moon_bow_hold", "undead_throttle_hold"} | IDLE_LOOP_IDS
+STANDING_LOOP_IDS = ({"sleeve_arrow_ready", "sleeve_arrow_aim", "plum_dart_aim", "plum_dart_cock", "iron_lotus_aim", "locust_stone_aim", "sleeve_arrow_ready_off", "sleeve_arrow_aim_off", "sneak", "stance_idle", "undead_moon_bow_hold", "undead_throttle_hold"} | IDLE_LOOP_IDS
                      | CALM_LOOP_IDS)
 # 坐地与蹲：凡是最低点贴地的骨都算支撑（臀、袍子、大腿、小腿、撑地的手），重心投影落在这些接地点的
 # 包围盒加支撑余量内；坐着的帧不查脚滑，改查臀在着地期间不滑。
@@ -240,6 +257,8 @@ GROUND_SUPPORT_PREFIXES = ("gesture_react_plead", "campfire_", "idle_squat", "id
                            "gesture_passer_wounded_dress",
                            # 0.1.2 重做的腿上包扎、上夹板：右膝跪地，膝和小腿也是支撑面。
                            "medical_wrap_leg", "medical_splint_leg",
+                           # 姜照砚坐石闭目：坐着，臀、大腿和盘着的那条腿着地；坐下、起身也按触地即支撑查。
+                           "idle_jiang_sit_rock",
                            # 0.1.2 滑铲贴地的循环：臀、大腿外侧、脚跟和撑地的手着地。
                            "move_slide")
 SEAT_BONES = ("pelvis", "r_thigh", "l_thigh")
@@ -269,7 +288,7 @@ LATERAL_GAIT_IDS = {"stance_walk_left", "stance_walk_right"}
 # （docs/animation-specs/PROGRESS-wayfarer.md C4、C9、C10）。袖手拳背摔转身、回身时右脚离地垫步，各有一段只有左脚着地
 # （docs/animation-specs/villager_shoulder_throw.md 第 3 节）。
 # 挨打反应（惊慌撤步、拔兵器撤步、空手上步）是挨打后的踉跄，迈步那一段单脚撑、重心往迈出的脚上倒（docs/animation-specs/PROGRESS-npc-react.md）。
-UNBALANCED_WINDOW_PREFIXES = ("gesture_react_", "dodge_", "xunxi_", "technique_dash_", "gun_pi_tuishao", "gun_sao_zhuankua", "gun_chuo_chouba", "gun_wuhua_suibu", "gun_cheng_chenggao", "gun_wuhua_celun", "gun_wuhua_xuanding", "gun_liao_fenshui", "gun_xuan_dutou", "gun_tui_dengbu", "gun_bo_lizhu", "gun_chu_chenxi", "gun_pi_fengpai", "gun_chuo_tuibu", "gun_chuo_dianxi", "gun_liao_dianjian", "gun_chuo_daoba", "quanjiao_zhua_banzhua", "quanjiao_zhua_guadi", "quanjiao_dian_chuxiu", "quanjiao_zhua_fumian", "quanjiao_zhua_yangshou", "quanjiao_zhua_hekou", "quanjiao_zhua_raowan", "quanjiao_baiquan_luannao", "quanjiao_zhua_chenjian", "quanjiao_zhua_ningwan", "quanjiao_zhua_jiuling", "quanjiao_dian_ningzhi", "quanjiao_dian_tanzhi", "quanjiao_tuizhang_fubing", "quanjiao_dian_xunbi", "quanjiao_dian_ningqi", "quanjiao_dian_shanbei", "quanjiao_dian_kouding", "quanjiao_dian_dianjian", "quanjiao_dian_chuoxi", "quanjiao_dian_shuanglian", "quanjiao_dian_jiebei", "quanjiao_dian_yuesuo", "quanjiao_tuizhang_tiexiong", "quanjiao_tuizhang_shuangan", "quanjiao_pizhang_pailei", "quanjiao_tuizhang_fanan", "quanjiao_tuizhang_hezhang", "quanjiao_baiquan_sanzhuang", "dao_houliao_dicao", "dao_pumo_fanmo", "dao_puliao_tiaohou", "quanjiao_dian_zuanye", "quanjiao_zhiquan_daofu", "quanjiao_zhiquan_chonghe", "quanjiao_baiquan_hengbai", "dao_pumo_beipai", "dao_xiepi_yaza", "dao_tiedi_huansao", "dao_cebai_jiehou", "dao_puliao_kangzhuang", "dao_dinghuan", "changbing_chuo_dianxi", "changbing_tiao_shudun", "changbing_chuo_suohou", "changbing_huishen_chema", "changbing_sao_tiedi", "changbing_lun", "changbing_chuo_huagan", "changbing_chuo_tabu", "changbing_chuo_huidian", "door_breaker_cleave", "door_breaker_ram", "door_breaker_hook",
+UNBALANCED_WINDOW_PREFIXES = ("sleeve_arrow_", "plum_dart_", "iron_lotus_", "locust_stone_", "draw_dart_pouch", "gesture_react_", "dodge_", "xunxi_", "technique_dash_", "gun_pi_tuishao", "gun_sao_zhuankua", "gun_chuo_chouba", "gun_wuhua_suibu", "gun_cheng_chenggao", "gun_wuhua_celun", "gun_wuhua_xuanding", "gun_liao_fenshui", "gun_xuan_dutou", "gun_tui_dengbu", "gun_bo_lizhu", "gun_chu_chenxi", "gun_pi_fengpai", "gun_chuo_tuibu", "gun_chuo_dianxi", "gun_liao_dianjian", "gun_chuo_daoba", "quanjiao_zhua_banzhua", "quanjiao_zhua_guadi", "quanjiao_dian_chuxiu", "quanjiao_zhua_fumian", "quanjiao_zhua_yangshou", "quanjiao_zhua_hekou", "quanjiao_zhua_raowan", "quanjiao_baiquan_luannao", "quanjiao_zhua_chenjian", "quanjiao_zhua_ningwan", "quanjiao_zhua_jiuling", "quanjiao_dian_ningzhi", "quanjiao_dian_tanzhi", "quanjiao_tuizhang_fubing", "quanjiao_dian_xunbi", "quanjiao_dian_ningqi", "quanjiao_dian_shanbei", "quanjiao_dian_kouding", "quanjiao_dian_dianjian", "quanjiao_dian_chuoxi", "quanjiao_dian_shuanglian", "quanjiao_dian_jiebei", "quanjiao_dian_yuesuo", "quanjiao_tuizhang_tiexiong", "quanjiao_tuizhang_shuangan", "quanjiao_pizhang_pailei", "quanjiao_tuizhang_fanan", "quanjiao_tuizhang_hezhang", "quanjiao_baiquan_sanzhuang", "dao_houliao_dicao", "dao_pumo_fanmo", "dao_puliao_tiaohou", "quanjiao_dian_zuanye", "quanjiao_zhiquan_daofu", "quanjiao_zhiquan_chonghe", "quanjiao_baiquan_hengbai", "dao_pumo_beipai", "dao_xiepi_yaza", "dao_tiedi_huansao", "dao_cebai_jiehou", "dao_puliao_kangzhuang", "dao_dinghuan", "changbing_chuo_dianxi", "changbing_tiao_shudun", "changbing_chuo_suohou", "changbing_huishen_chema", "changbing_sao_tiedi", "changbing_lun", "changbing_chuo_huagan", "changbing_chuo_tabu", "changbing_chuo_huidian", "door_breaker_cleave", "door_breaker_ram", "door_breaker_hook",
                               "door_breaker_sweep", "door_breaker_close", "door_breaker_chain", "door_breaker_finale",
                               "peddler_", "wayfarer_", "quanjiao_", "evoker_earth_legs", "evoker_water_return", "wj_", "chui_", "dao_",
                               "villager_shoulder_throw", "yunxi_wind_thrust", "changbing_", "yunxi_twin_pearls", "yunxi_shadow_return", "taiji_",
@@ -281,9 +300,16 @@ UNBALANCED_WINDOW_PREFIXES = ("gesture_react_", "dodge_", "xunxi_", "technique_d
                               "ferry_zhenqi_",
                               # 守院四棍：起手扎开宽步、封拍上步、收势收脚。
                               "gate_zhenqi_",
+                              # 透腑四掌：让步、落膝、三桩；崩岳四锤：上步、旋锤转身一圈。
+                              "through_zhenqi_", "hammer_zhenqi_",
+                              # 神兵待机：换步、收脚。四只鞘的拔收：撤步、收脚。
+                              "weaponidle_", "iron_hoop_sheath_", "baleful_star_sheath_", "tide_bone_sheath_",
                               # 0.1.2 炼丹工序：掀盖后右脚撤半步、出丹渣退一步、武火开马步和收脚，挪脚那一段重心出脚。
                               "alchemy_",
                               # 练身卷蛙跳：起势开脚、蹬地腾空落地那一段重心不在两脚上；收势收脚。
+                              # 0.1.2 治疗物自用（伤在右腿的 _off）：先右脚上前、左脚撤后，换成伤腿在前，干完再换回来，换脚时单脚撑。
+                              "medical_salve_leg_off", "medical_plaster_leg_off", "medical_pull_arrow_leg_off",
+                              "medical_tourniquet_leg_off", "medical_unwrap_leg_off", "medical_unsplint_leg_off",
                               "frog_jump", "step_up", "high_knee_breath")
 # 爆发窗口（索引字段 burst_windows）开放给闪避、轻步与撞门的后脚蹬伸、弓梢的前脚蹬地后撤
 # （每段至多一段、≤ 0.08 s）。
@@ -304,10 +330,14 @@ LOOK_LAYER_SYMMETRY_TOLERANCE_DEG = 0.05
 # piglin_sword_spring_back.md 第 5 节）；绕不声明。
 # 尸修尸毒的斜抓超过一次性动作上限（docs/animation-specs/undead_corpse_venom.md 第 5 节）。
 IMPACT_WINDOW_IDS = {"undead_corpse_venom",
+                     # 暗器出手：袖箭压腕弹起、甩镖弹指都在一两刻里走完（≤ 0.25 s）。
+                     "sleeve_arrow_fire", "sleeve_arrow_snap", "plum_dart_throw", "plum_dart_toss", "plum_dart_fan",
+                     "iron_lotus_flick", "locust_stone_hurl", "sleeve_arrow_fire_off", "sleeve_arrow_snap_off",
                      # 0.1.2 真炁功法：一条剪辑连着五剑（四刀），每一剑的出剑段各一窗（≤ 0.35 s）。
                      "weijian_zhenqi_chain", "weijian_zhenqi_chain_off", "saber_zhenqi_chain", "saber_zhenqi_chain_off",
                      "ferry_zhenqi_chain", "ferry_zhenqi_chain_off",
-                     "gate_zhenqi_chain", "gate_zhenqi_chain_off",
+                     "gate_zhenqi_chain", "gate_zhenqi_chain_off", "through_zhenqi_chain",
+                     "hammer_zhenqi_chain", "hammer_zhenqi_chain_off",
                      # 练身卷蛙跳：蹬地起跳（两臂前上甩）、落地压下各一窗。
                      "frog_jump",
                      "gun_pi_tuishao", "gun_pi_tuishao_off",
@@ -491,7 +521,8 @@ ARM_OVERLAY_IDS = {"door_breaker_guard": "l", "door_breaker_guard_off": "r",
                    "spear_stab": "r", "spear_stab_off": "l",
                    "witch_brew_feed_off": "l", "idle_fame_admirer_carry": "r",
                    "witch_brew_pour_off": "l", "witch_brew_stoke_off": "l",
-                   "witch_brew_rake_off": "l"}
+                   "witch_brew_rake_off": "l",
+                   "medical_sling_hold_left": "l", "medical_sling_hold_right": "r"}
 MIN_ARM_OVERLAY_BONES = 3
 # 手指覆盖层（遮罩只含一只手的拇指与两组手指，见 docs/animation-specs/evoker_grip.md 第 6 节）：值为覆盖手一侧。
 # 整段保持握拳，不要求运动：三片手指旋转绝对值都不低于有效运动阈值即算参与；躯干、腿、预备跟随、错峰不适用。
@@ -788,6 +819,9 @@ def ground_and_center_gates(sampler: AnimationSampler, times: list[float]) -> di
     # 循环步态与坐姿没有固定支撑脚，仍报告几何接触数据供接触表核对。
     feet = ("r_foot", "r_toe", "l_foot", "l_toe")
     foot_positions = {bone: [] for bone in feet}
+    toe_edges: dict[str, list[Vec]] = {"r": [], "l": []}
+    toe_boxes = {side: [element for element in sampler.model.elements if element.get("type") == "cube"
+                        and sampler.model.element_bones.get(element.get("uuid")) == f"{side}_toe"] for side in ("r", "l")}
     centers = []
     soles: list[float] = []
     tops: list[float] = []
@@ -806,6 +840,11 @@ def ground_and_center_gates(sampler: AnimationSampler, times: list[float]) -> di
         world, _ = sampler.forward_kinematics(time)
         for bone in feet:
             foot_positions[bone].append(world[bone].point(sampler.model.origins[bone]))
+        for side, boxes in toe_boxes.items():
+            # 脚尖前沿下边的中点（前方是 -Z）。
+            box = min(boxes, key=lambda element: float(element["from"][2]))
+            toe_edges[side].append(world[f"{side}_toe"].point((
+                (float(box["from"][0]) + float(box["to"][0])) / 2, float(box["from"][1]), float(box["from"][2]))))
         points = []
         weighted_centers: list[tuple[Vec, float]] = []
         bone_volume: dict[str, float] = {}
@@ -898,6 +937,10 @@ def ground_and_center_gates(sampler: AnimationSampler, times: list[float]) -> di
             else:
                 segments.append([index])
         for segment in segments:
+            if animation_id in TIPTOE_IDS:
+                spread = vec_range([toe_edges[side][index] for index in segment])
+                support_slip[side] = max(support_slip[side], spread[0], spread[2])
+                continue
             positions = [foot_positions[f"{side}_foot"][index] for index in segment]
             support_slip[side] = max(support_slip[side], max(vec_range(positions)[:2]))
     center_pass = True
@@ -1213,6 +1256,16 @@ def weapon_of(animation_id: str) -> str | None:
     return next((weapon for prefix, weapon in WEAPON_PREFIXES if animation_id.startswith(prefix)), None)
 
 
+def weapon_held_window(sampler: AnimationSampler) -> tuple[float, float]:
+    """兵器画在手里的时段；不是拔、收剪辑，或者没有标记，就是全程。"""
+    animation_id = sampler.key.rsplit(".", 1)[-1].removesuffix(ROBED_SUFFIX).removesuffix("_off")
+    for suffix, marker in WEAPON_HELD_MARKERS:
+        moment = _timeline_time(sampler, marker) if animation_id.endswith(suffix) else None
+        if moment is not None:
+            return (moment, math.inf) if marker == "equip" else (0.0, moment)
+    return 0.0, math.inf
+
+
 def _weapon_points(origin: Vec, shape: dict[str, Any]) -> list[Vec]:
     def along(start: Vec, end: Vec) -> list[Vec]:
         count = max(1, math.ceil(math.dist(start, end) / WEAPON_SAMPLE_STEP_PX))
@@ -1244,7 +1297,10 @@ def weapon_body_gates(sampler: AnimationSampler, times: list[float], known_px: d
             boxes.append((bone, element))
     deepest: dict[str, dict[str, float]] = {}
     spans: dict[str, list[list[float]]] = {}
+    held_from, held_to = weapon_held_window(sampler)
     for time in times:
+        if not held_from - WEAPON_HELD_MARGIN_S <= time <= held_to + WEAPON_HELD_MARGIN_S:
+            continue
         world, _ = sampler.forward_kinematics(time)
         placed = [world[socket].point(point) for point in points]
         for bone, element in boxes:

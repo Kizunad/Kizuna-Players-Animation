@@ -27,6 +27,8 @@ class WayfarerAimTest {
     private static final double HALF_BLEND_SECONDS = 2.775;
     private static final double FULL_AIM_SECONDS = 3.3;
     private static final float HALF_WEIGHT = 0.5f;
+    /** 两段淡化正中间各剩一半，叠加后至少还有四分之三。 */
+    private static final float HELD_WEIGHT = 0.75f;
     private static final float WEIGHT_EPSILON = 0.001f;
     private static final float[] AIM_PITCHES = {-60, -30, 30, 60};
 
@@ -61,6 +63,43 @@ class WayfarerAimTest {
             checked++;
         }
         assertEquals(2, checked);
+    }
+
+    /** 举着瞄准的循环转回开头、瞄准接出手再接回瞄准，俯仰补偿都不能掉下来（掉了手臂会往水平沉一下）。 */
+    @Test
+    void hiddenWeaponAimHoldsAcrossTheLoopSeamAndIntoTheShot() throws Exception {
+        for (String[] pair : new String[][]{{"sleeve_arrow_aim", "sleeve_arrow_fire"}, {"plum_dart_aim", "plum_dart_throw"}}) {
+            AnimationEntry aim = load(pair[0]);
+            AnimationEntry shot = load(pair[1]);
+            AnimationPlayer animation = new AnimationPlayer();
+            var request = new AnimationPlayer.PlaybackRequest(0, AnimationPlayer.Handedness.RIGHT, null, null);
+            animation.play(aim, 0, request);
+            double fired = aim.clip().duration() + 0.5;
+            assertAimHeld(animation, 0.3, fired, 1, pair[0]);
+            animation.play(shot, fired, request);
+            assertAimHeld(animation, fired, fired + shot.clip().duration(), HELD_WEIGHT, pair[1]);
+        }
+    }
+
+    private static void assertAimHeld(AnimationPlayer animation, double from, double to, float least, String id) {
+        for (double now = from; now < to; now += 1 / 60.0) {
+            float pitch = AimCompensation.weights(animation, now).pitch();
+            assertTrue(pitch >= least - EPSILON, id + "@" + now + " 俯仰补偿掉到 " + pitch);
+        }
+    }
+
+    private static AnimationEntry load(String id) throws Exception {
+        Path assets = Path.of("src/main/resources/assets/kizuna_players_animation");
+        JsonObject index = JsonParser.parseString(Files.readString(assets.resolve("player_anim_index.json"))).getAsJsonObject();
+        for (var element : index.getAsJsonArray("animations")) {
+            JsonObject raw = element.getAsJsonObject();
+            if (raw.get("id").getAsString().equals(id)) {
+                JsonObject document = JsonParser.parseString(Files.readString(assets.resolve(raw.get("file").getAsString()))).getAsJsonObject();
+                return AnimationEntry.parse(raw, AnimationClip.parse(document, "animation.kizuna_players_animation.player." + id,
+                        error -> { throw new AssertionError(error); }));
+            }
+        }
+        throw new AssertionError("索引里没有 " + id);
     }
 
     private static void assertSlowedAim(AnimationEntry entry, AnimationPlayer original) {

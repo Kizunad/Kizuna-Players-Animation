@@ -23,6 +23,8 @@
 - 躯干错峰：胯、腰、胸、头依次晚 0.033 s；保持型剪辑最后 0.25 s 停在站姿。
 - 躯干缠绕只绕到身侧（60°）不绕到背后：上臂过万向节角，欧拉角会翻支，末帧与站姿接不上。
 
+- 2026-12-24：`medical_wrap_arm`、`medical_splint_arm` 细臂版的前臂中心落进腰、胸（门禁不过）。两段的左右前臂各加一条平滑小修正（首末为 0），上臂、手腕角、时长和事件时刻不变。这条修正直接写在 `medical.bbmodel` 里；重跑 `author_medical_pa.py` 会把它冲掉，要重新加。
+
 ## 门禁
 
 `checkAnimationGates` 已登记全部八段（`build.gradle`）。`scripts/analyze_animation.py` 对玩家版量粗臂、细臂，对 `_robed` 版量村民几何，十五项量全部通过（2026-12-03）。声明的阶段只有「躯干链 胯 → 腰 → 胸」一段（站姿 → 工作姿势）：绕圈是匀速来回的小动作，没有单峰主动作，不声明臂链。
@@ -30,3 +32,42 @@
 ## 预览
 
 GIF 在 `handoff/i5-c4-c8-work/medical-gifs/`（三视角，玩家版 classic、slim）。离线渲染器不出村民骨架版。
+
+## 抹药、贴膏药、拔箭（2026-12-23）
+
+三样各出手臂、腿、躯干；手臂、腿另有 `_off`（伤在右边、左手干活），共 15 段，只有玩家骨架。从 `stance_idle` 首帧起，`mask: full`、优先级 6、淡入 0.20 s、淡出 0.25 s，`_off` 的 `hand` 是 `off`，其余是 `main`；两种左主手都整段镜像。宿主选段：伤在主手对侧用原段，伤在主手同侧用 `_off`。
+
+| ID | 时长 | 关键时刻（`rub`） | 末帧 |
+| --- | --- | --- | --- |
+| `medical_salve_{arm,leg,torso}`、`_{arm,leg}_off` | 3.0 s | 0.50 蘸药（无事件）；0.90、1.50、2.10 各抹一道；2.60 按住 | 停在按住 |
+| `medical_plaster_{arm,leg,torso}`、`_{arm,leg}_off` | 2.0 s | 0.40 揭开；1.00 贴上；1.40 压实 | 停在压住 |
+| `medical_pull_arrow_{arm,leg,torso}`、`_{arm,leg}_off` | 3.2 s | 0.50 握住；2.00 拔出 | 回到站姿 |
+
+- 手里的东西由宿主画：药罐在不干活的手心里（掌心朝上）；膏药在干活的手上，0.25–1.00 s；拔出的箭在干活的手上，2.00–2.80 s。手臂、腿两种拔箭是拇指朝外攥，箭头在小指那头；躯干是拇指朝身子，箭头在拇指那头。
+- 伤臂：手臂三样里伤臂横在身前当台子，抹药时它的手心还托着药罐。拔出后伤臂收到怀里，干活的手捂上去；腿、躯干由另一只手捂。
+- 腿：弯腰处理大腿下段和膝，不跪。`_off` 先换步（右脚上前、左脚撤后），两次抬脚那一下重心出支撑面，按 `unbalanced_windows` 申报，都不到半秒。
+- 设计数据 `MotionBricks-Intergrate-Test/scripts/wounds_actions.py`，解算 `author_npcd_pa.py --set wounds`，导入 `import_npcd_pa.py --set wounds`。
+
+## 旧包扎、上夹板的 `_off`（2026-12-23）
+
+`medical_wrap_arm_off`、`medical_wrap_leg_off`、`medical_splint_arm_off`、`medical_splint_leg_off`：伤在右边、左手干活，时长和事件同原段，原段没动。腿的两段左膝跪地，进场右脚先上前、左脚再撤后跪下，起身倒着来。解算 `author_medical_off_pa.py`，导入 `import_npcd_pa.py --set medical_off`。
+
+## 止血带、吊臂、取下绷带和夹板（2026-12-24）
+
+共 17 段，只有玩家骨架，`mask: full`（吊臂姿态除外）、优先级 6。`_off` 伤在右边、左手干活，`hand: off`；吊臂的左右说的是**断臂**，`hand: none`，不随左主手镜像。
+
+| ID | 时长 | 关键时刻（`rub`） | 末帧 |
+| --- | --- | --- | --- |
+| `medical_tourniquet_arm`、`_arm_off` | 3.0 s | 0.42 兜过去；0.92 勒紧；1.55、1.95、2.30 绞棍各拧一圈；2.55 别住 | 停在别住 |
+| `medical_tourniquet_leg`、`_leg_off` | 3.0 s | 0.46、0.94；1.60、1.98、2.34；2.55 | 停在别住 |
+| `medical_sling_put_on_left`、`_right` | 3.0 s | 0.60 布从肘下穿过；1.50 绕到颈后；2.40 打结抽紧 | 接 `sling_hold` 首帧 |
+| `medical_sling_hold_left`、`_right` | 3.2 s 循环 | 无 | 只动断的那条手臂（`mask: l_arm` / `r_arm`，优先级 5），叠在走、跑上 |
+| `medical_unwrap_arm`、`_arm_off` | 2.4 s | 0.62、1.05、1.50 各抽一把 | 回到站姿 |
+| `medical_unwrap_leg`、`_leg_off` | 2.6 s | 0.64、1.22、1.72 | 回到站姿 |
+| `medical_unwrap_torso` | 2.4 s | 0.60、1.26 | 回到站姿 |
+| `medical_unsplint_arm`、`_arm_off` | 2.8 s | 0.64、1.02 挑开两道结；1.42 揭下板子 | 回到站姿 |
+| `medical_unsplint_leg`、`_leg_off` | 3.0 s | 0.60、1.02 挑开两道结；1.50 两块板往两旁分开 | 回到站姿 |
+
+- 取下的不是倒放缠绕：缠是绕圈，拆是一把一把往外抽；取夹板是挑结、揭板。
+- 吊臂姿态登记在 `scripts/analyze_animation.py` 的 `ARM_OVERLAY_IDS`：单臂叠加，只量那条手臂。右臂那份在左臂上解好，再跟着胸口左右翻，两边吊得一样弯。
+- 解算 `author_npcd_pa.py --set aids`、`--set undo`，导入 `import_npcd_pa.py` 同名。

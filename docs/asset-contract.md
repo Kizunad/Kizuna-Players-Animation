@@ -31,7 +31,9 @@ classic 的动画不放在一个 `.bbmodel` 里，按模组分在 `models/player
 | `villager.bbmodel` | `villager_` |
 | `piglin_sword.bbmodel` | `piglin_sword_` |
 | `yunxi.bbmodel` | `yunxi_` |
-| `fame_visitors.bbmodel` | `idle_fame_`、`gesture_fame_`（剧情名声访客三位：挑战者、赏金客、慕名行商的活计和手势，只出玩家骨架版；`GROUPS` 里排在 `npc_poses` 前，不然 `idle_fame_` 归那一组） |
+| `fame_visitors.bbmodel` | `idle_fame_`、`gesture_fame_`（剧情名声访客：挑战者、赏金客、慕名行商、苦主的活计和手势，只出玩家骨架版；`GROUPS` 里排在 `npc_poses` 前，不然 `idle_fame_` 归那一组） |
+| `baiwei.bbmodel` | `idle_guan_watch`、`gesture_guan_`（`gesture_guan_bosheng_` 除外）、`gesture_steward_`、`pupil_`（白苇馆拜师，只出玩家骨架版；`GROUPS` 里排在 `npc_poses`、`npc_gestures` 前） |
+| `onlook.bbmodel` | `idle_onlook_`、`gesture_onlook_`（比武围观的人，玩家版和 `_robed`；`GROUPS` 里排在 `npc_poses`、`npc_gestures` 前） |
 | `chenke.bbmodel` | `idle_chenke_`、`gesture_chenke_`（守墓人线的剑客陈恪：向碑行礼、约练成再来等专属手势，只出玩家骨架版、右手握剑；`GROUPS` 里排在 `npc_poses` 前，不然 `idle_chenke_` 归那一组） |
 | `npc_poses.bbmodel` | `campfire_`、`idle_`、`gesture_meiwang_`、`gesture_seer_`、`gesture_sleeve_pinch`、`gesture_spine_tap`、`gesture_sigh_count`、`gesture_condition`（NPC 日常姿态、烤火与昧妄、盲眼算命人、子夜鬼市四个摊主的专属手势，玩家版和村民骨架版 `_robed` 都在这里） |
 | `restraint.bbmodel` | `restraint_`（囚禁附属：被铐、挣扎、被拴、上铐；关键帧由 `scripts/author_restraint_pa.py` 生成，见[囚禁动作](animation-specs/PROGRESS-restraint.md)） |
@@ -42,6 +44,7 @@ classic 的动画不放在一个 `.bbmodel` 里，按模组分在 `models/player
 | `social.bbmodel` | `gesture_social_`（没名没姓的 NPC 公共「交谈」手势：招呼、打量、见兵器一缩、告辞、扭头不理、指路；玩家版和 `_robed`）、`social_`（玩家自己的打招呼、告辞），见[江湖往来](animation-specs/PROGRESS-social.md) |
 | `lots.bbmodel` | `lots_`（求签：土地庙神龛前上香、摇签筒，玩家专用，见[求签](animation-specs/PROGRESS-lots.md)） |
 | `move.bbmodel` | `move_`（移动：滑铲贴地、攀沿扒沿，玩家专用，位移由程序给，见[移动](animation-specs/PROGRESS-move.md)） |
+| `vehicle.bbmodel` | `vehicle_raft_`（竹筏撑篙）、`vehicle_boat_`（渔船双桨）、`vehicle_crossbow_`（床弩瞄准、绞弦、装弩枪、击发），只做玩家骨架，见[车船器械](animation-specs/PROGRESS-vehicle.md) |
 | `undead.bbmodel` | `undead_` |
 | `scabbard.bbmodel` | `grave_scabbard_`、`whetstone_`（剑鞘系、解、拔，磨石磨剑、打滑；关键帧由 `scripts/author_scabbard_pa.py` 生成，见[剑鞘与磨石动作](animation-specs/PROGRESS-scabbard.md)） |
 | `accessory_draw.bbmodel` | `draw_`（BS3D 快捷栏七种挂件的取用，另有挂件给斜挎包让位时的两段 `_beside`；关键帧由 `scripts/author_accessory_draw_pa.py` 生成，见[挂件取用动作](animation-specs/PROGRESS-accessory-draw.md)） |
@@ -149,7 +152,7 @@ classic 的动画不放在一个 `.bbmodel` 里，按模组分在 `models/player
 | `item_states` | 可选，持物模型的剪辑时间轨道：`{"pull": [[秒, 值], ...], "pulling": [...], "charged": [...], "arrow": [...], "open": [...]}`。前四种给弓、弩，`open` 给任何物品（物品定义经 `kizuna_players_animation:item_state` 数值属性读取，见下文）。每种通道至少一个键，时间在剪辑内且严格递增。`pull`、`open` 取 `[0, 1]` 并线性插值；其余通道取 0 / 1 并阶跃。首键前取首值，末键后保持。仅用于 `hand: main/off`；实际运行时自上而下取该手第一个权重 ≥ 0.5 的持物层；一层都不过半时，取还在淡入（未停止、未过 `blend_in`）的最高一层，所以从原版淡入的剪辑首帧就用剪辑值；交叉淡入仍在新层过半时交接，停止淡出不过半交回原版；都没有或缺省通道交回原版。承接偏移和停止淡出沿用播放器时钟。`pull` 到值后在 `pulling` 关闭帧补同值键，只在 `pulling` 关闭时下降。 |
 | `item_rotation` | 可选，持物手挂点的剪辑时间旋转：`[[秒, [x, y, z]], ...]`，至少一个键，时间在剪辑内且严格递增，角度为有限数。角度与 Blockbench 骨骼旋转关键帧同一约定（度），绕本手挂点转（`main` 转 `r_item`、`off` 转 `l_item`，左撇子随剪辑镜像），手里的物品跟着转；相邻键之间按 smoothstep 缓动，每个键都是停顿，首键前取首值、末键后保持。仅用于 `hand: main/off`。挂点跟着接管这条手臂的最高层：上层动画驱动这条手臂（遮罩含这只手、剪辑有这条手臂的轨道）却没写本字段时，挂点转回原版握法；随该层淡入淡出。门禁把它当作挂点的旋转轨道，一起查角速度与角加加速度；`render_animation_gif.py` 预览时挂在挂点上的道具跟着转 |
 | `item_offset` | 可选，持物手挂点的剪辑时间平移：格式和缓动同 `item_rotation`（`[[秒, [x, y, z]], ...]`，至少一个键，时间在剪辑内且严格递增，分量为有限数；相邻键 smoothstep，首键前取首值、末键后保持）。值与 Blockbench 骨骼位移关键帧同一约定（像素，在本手的局部坐标里），把挂点（`main` 挪 `r_item`、`off` 挪 `l_item`，左撇子随剪辑镜像）连同手里的物品一起挪；可以和 `item_rotation` 同时写（先挪后转，转仍绕挪过的挂点）。仅用于 `hand: main/off`。没写这个字段的剪辑挂点位置照旧取下层，旧索引行为不变；跟着接管手臂的最高层、随该层淡入淡出，同 `item_rotation`。门禁采样和预览把它当作挂点的位移轨道。用例：平举水桶把原版水桶从两拳上方挪到拳下 |
-| `aim_windows` | 可选，`[{"start": 秒, "end": 秒, "mode": 模式}, ...]`，模式为 `pitch` 或 `yaw`，剪辑时间，`start < end`、按时间排列且不重叠。权重在段内由起点后 0.15 s 线性升到 1、终点前 0.15 s 线性降到 0，再乘该播放实例的淡入淡出权重 w。`pitch`：视线俯仰 × w 加到头部，双臂绕胸坐标系中两肩枢轴连线刚性转同一角度（同 `bow_draw`）；`yaw`：不补俯仰。两种模式下视线层俯仰权重都乘 (1 − w)，偏航照常由视线层给。多段同时生效时取 w 最大的一段 |
+| `aim_windows` | 可选，`[{"start": 秒, "end": 秒, "mode": 模式}, ...]`，模式为 `pitch` 或 `yaw`，剪辑时间，`start < end`、按时间排列且不重叠。权重在段内由起点后 0.15 s 线性升到 1、终点前 0.15 s 线性降到 0（`start` 为 0 或 `end` 等于剪辑长度时那一头不渐变，由剪辑的淡入淡出接手，供举着瞄准的循环用；`start` 为 0 的一段和下层的瞄准段交叉淡化时叠加，其余多段同时生效取最大），再乘该播放实例的淡入淡出权重 w。`pitch`：视线俯仰 × w 加到头部，双臂绕胸坐标系中两肩枢轴连线刚性转同一角度（同 `bow_draw`）；`yaw`：不补俯仰。两种模式下视线层俯仰权重都乘 (1 − w)，偏航照常由视线层给。多段同时生效时取 w 最大的一段 |
 | `swings` | 可选，`[{"start": 秒, "end": 秒, "part": 部位, "weight": 轻重}, ...]`，剪辑时间，`0 ≤ start < end ≤ 时长`。部位为 `main` / `off`（主手、副手里的兵器）、`r_hand` / `l_hand`、`r_foot` / `l_foot`，按右撇子写，镜像播放时左右对调；轻重为 `light` / `heavy`。渲染器读取（`SwingTrails`）：这段时间里该部位拖一条淡出的风痕，起点放一声破风；兵器段只在那只手真拿着东西时生效，空手段只在那只手空着时生效。数值不手写：`SwingWindowsContractTest` 按 1/60 s 采样量部位末端速度（连续高于 4 格/s 且峰值 ≥ 6 格/s 的一段算一次挥击，峰值 ≥ 12 格/s 算重），量得的结果写到 `build/swing-windows.json`，`scripts/apply_swing_windows.py` 并入索引；索引与实测差 0.02 s 以上测试不过。流金剑三式 `piglin_sword_*` 只量索引 `phases` 声明的发力段，段外（端剑、弹回、收势，含 `item_rotation` 转回原版握法）的速度记为零，淡入（`blend_in`）期间也记为零：测量从零姿势淡入，游戏里从架势起手没有这一下，破风声要落在刺、点、斩上。其余剪辑照旧。改了这些剪辑的关键帧要重跑这两步。 |
 | `reaction` | 可选，只接受 `hit`，只用于 `*_hit` 受击后坐：门禁对被动动作免查反向预备，跟随与回落照查；运行时不读取 |
 | `hand_contact_windows` | 可选，`[[开始秒, 结束秒], ...]`。只供门禁声明两手相触时段，运行时不读取：窗口内每帧至少一对「手 ↔ 目标」（手含拇指与两组手指；目标为另一只手、另一条前臂、头、胸、腰、胯、两条大腿）分离轴间隙 ≤ 0.5 px，且所有对穿入 ≤ 0.25 px；窗口外不查。只加要求、不放宽，不设白名单；当前为 `evoker_metal_edge` `[[1.10, 1.52]]`（左剑指贴右手背抹到指尖）、`evoker_fire_burn` `[[0.95, 1.80]]`（两掌相合搓掌、捧到嘴前）、`evoker_wood_thunder` `[[1.40, 1.45]]`（击掌）、`evoker_refine_heart` 每遍 `[T + 1.85, T + 2.30]`（捧掌）与 `[T + 3.50, T + 4.80]`（掌背相靠下插）、`evoker_refine_kidney` 每遍 `[T + 1.90, T + 2.90]`（摩腰到胯侧）与 `[T + 3.60, T + 4.90]`（抚腹摩回腰后）（T = 1、6、…、26，各 12 个窗口）；行药诀服药 `witch_imbibe` `[[0.60, 3.20]]`（左掌贴胸腹导药）、敷两臂 `witch_anoint_arms` `[[0.95, 1.65], [1.85, 2.55]]`（抹右前臂、蹭左臂）、敷两腿 `witch_anoint_legs` `[[1.10, 2.40], [2.53, 2.58]]`（搓大腿、拍腿） |
@@ -228,6 +231,8 @@ NPC 日常姿态与烤火（2026-11-27 资源接入，见[总览](animation-spec
 `timeline` 的值是事件名或事件名数组，白名单为 `hit`、`release`、`step_l`、`step_r`、`cancel_ok`、`equip`、`cast`、`clap`。`cast`（法诀成形）与 `clap`（两掌相击）只作客户端通知，运行时不另做处理。`equip` 是穿戴动作唯一的层切换点：事件前隐藏对应盔甲层并渲染手中盔甲物品，事件后恢复盔甲层。胸甲、头盔、护腿和靴子均遵循同一约定；靴子层按左右腿分别隐藏。事件按播放时钟推进发送，跨帧、跨循环均不漏发；渲染取样不发送事件。这是客户端通知接口，不直接触发服务端伤害。
 
 时间线白名单另含 `cork`（拔塞）、`sip`（啜饮）、`rub`（搓抹、搅拌）；三者只作客户端通知，声音仍由服务端播放。
+
+暗器另加 `restock`（手里出现下一枚）、`gathered`（捻成三枚）：手里换哪个模型由出暗器的附属按这两个事件做，本模组不处理。
 
 穿戴同步从当前进度恢复已经越过的 `equip` 所对应的内部显隐状态，不向公开事件接口补发历史回调。相同起点与请求 ID 的重复同步保留现有显隐状态；新播放才重新初始化。靴子依次恢复两侧：主手模板先恢复惯用手同侧，副手模板先恢复另一侧，左主手随骨架一起镜像；两次事件之间仍持有第二只靴子。
 
@@ -385,3 +390,7 @@ Mobs 客户端完成 167 张整帧采集和自然施放检查；截图按上述�
 上述 26.2 画面来自 Linux 游戏客户端；Windows 原生第三人称录制及全动作双客户端逐段验收另记。
 
 生人平和待机与手势（2026-12-05 资源接入，见[总览](animation-specs/PROGRESS-npc-calm.md)）：垂手站 `calm_hands_down`（循环 12.0 s，是其余各段的锚点：首末帧都落在它的首帧上，不再接 `stance_idle`）；站姿 `calm_<姿态>_enter`、`calm_<姿态>`（循环 12.0 s）、`calm_<姿态>_exit`，姿态为 `hands_behind`、`akimbo`、`arms_folded`、`belt`、`sleeves`（进入 0.55–0.62 s、退出 0.50–0.57 s，各自的时长以索引为准）；进出打斗 `calm_guard_up`（0.45 s，垂手站 → `stance_idle` 首帧）、`calm_guard_down`（0.70 s，反过来）；手势 `gesture_<名>`（1.0–4.7 s，首末帧都是垂手站首帧，末尾 0.3 s 停稳）。每段都有村民骨架版（`_robed`），只给一种骨架演的角色只出那一种（人物卡角色只出玩家版，鬼市、村钟、给卷的村民只出 `_robed`）。全部 `mask: full`、优先级 6、`hand: main`、`fpv: false`；循环 `loop: true`，其余 `hold_on_last_frame`。站姿循环按站立口径查地面和重心（`analyze_animation.py` 的 `CALM_LOOP_IDS`）。谁在什么时候播由 PA-Mobs `MobIdlePoses` 决定，时长从本索引读。
+
+白苇馆拜师（0.1.2，见 [PROGRESS](animation-specs/PROGRESS-baiwei.md)）：关泊声 `gesture_guan_accept_card`、`gesture_guan_decline_card`、`gesture_guan_approve`、`idle_guan_watch`（循环 4.0 s，带 `_enter`、`_exit`），以及 `gesture_guan_correct_wrist`、`_correct_stance`、`_receive_blade`、`_slow_palm`、`_give_copy`、`_hang_plate`、`_farewell_pupil`；执事 `gesture_steward_address`、`_note`、`_doubt`，优先级 6、`fpv: false`，一次性的末帧保持；玩家 `pupil_present_card`（40 tick）、`pupil_bow_master`（70 tick）、`pupil_offer_incense`（100 tick），优先级 24、`fpv: true`，播完即停。全部 `mask: full`、`hand: main`，只有玩家骨架版。时间线：收帖 `grab` 0.60、`release` 2.70；递帖 `step_l` 0.72 / 1.88、`release` 1.34；拜师礼 `step_l` 1.60 / 3.12。 给抄本 `equip` 0.80、`release` 2.45；挂名牌 `release` 1.30；上香 `release` 3.72。
+
+比武围观（0.1.2，见 [PROGRESS](animation-specs/PROGRESS-onlook.md)）：`idle_onlook_crane`（循环 6.4 s）、`idle_onlook_tense`（循环 5.6 s），各带 `_enter`、`_exit`；`gesture_onlook_clap`、`_hail`、`_approve`、`_flinch`、`_shield`、`_point`、`_lean`、`_groan`、`_mimic`。玩家版和 `_robed` 各一份，`mask: full`、优先级 6、`fpv: false`，一次性的末帧保持。时间线：拍掌 `clap` 0.56 / 0.82 / 1.06 / 1.28 / 1.50；拍腿 `clap` 0.62。

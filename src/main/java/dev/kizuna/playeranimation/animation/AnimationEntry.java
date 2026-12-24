@@ -453,8 +453,14 @@ public record AnimationEntry(String id, String file, Mask mask, int priority, fl
                 "ferry_zhenqi_chain", "ferry_zhenqi_chain_off",
                 // 守院四棍：横推、立棍旁拨、沉膝重杵、过顶封拍各一窗。
                 "gate_zhenqi_chain", "gate_zhenqi_chain_off",
+                // 透腑四掌：暗吐、拍肋、双按、连拍三记各一窗。
+                "through_zhenqi_chain",
+                // 崩岳四锤：点胸、钩盾、崩地、旋锤各一窗。
+                "hammer_zhenqi_chain", "hammer_zhenqi_chain_off",
                 // 练身卷蛙跳：蹬地起跳、落地压下各一窗。
                 "frog_jump",
+                "sleeve_arrow_fire", "sleeve_arrow_snap", "plum_dart_throw", "plum_dart_toss", "plum_dart_fan",
+                "iron_lotus_flick", "locust_stone_hurl", "sleeve_arrow_fire_off", "sleeve_arrow_snap_off",
                 // 劫掠兽四式（四足骨架，见 docs/animation-specs/ravager.md）：挑、顶角、蛮冲落地、践踏砸蹄。
                 "ravager_toss", "ravager_gore", "ravager_charge", "ravager_trample").contains(id)) {
             throw new IllegalArgumentException("此动作不支持 impact_window: " + id);

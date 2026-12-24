@@ -341,10 +341,21 @@ tasks.register('checkAnimationGates', Exec) {
             'step_up', 'step_up_exit',
             // 练身卷：急踏调息（起势+循环、收势）。
             'high_knee_breath', 'high_knee_breath_exit',
+            // 暗器：袖箭、梅花镖、铁莲子、飞蝗石。
+            'sleeve_arrow_raise', 'sleeve_arrow_ready', 'sleeve_arrow_level', 'sleeve_arrow_aim',
+            'sleeve_arrow_fire', 'sleeve_arrow_snap', 'sleeve_arrow_ease', 'sleeve_arrow_lower',
+            'plum_dart_draw', 'plum_dart_aim', 'plum_dart_throw', 'plum_dart_toss',
+            'plum_dart_gather', 'plum_dart_cock', 'plum_dart_fan', 'plum_dart_lower',
+            'iron_lotus_draw', 'iron_lotus_aim', 'iron_lotus_flick', 'iron_lotus_lower',
+            'locust_stone_draw', 'locust_stone_aim', 'locust_stone_hurl', 'locust_stone_lower',
+            'sleeve_arrow_raise_off', 'sleeve_arrow_ready_off', 'sleeve_arrow_level_off', 'sleeve_arrow_aim_off',
+            'sleeve_arrow_fire_off', 'sleeve_arrow_snap_off', 'sleeve_arrow_ease_off', 'sleeve_arrow_lower_off',
+            'draw_dart_pouch',
             // 真炁功法：苇间五剑、重脊四刀（整套一条，转身动 root）。
             'weijian_zhenqi_chain', 'weijian_zhenqi_chain_off', 'saber_zhenqi_chain', 'saber_zhenqi_chain_off',
             'ferry_zhenqi_chain', 'ferry_zhenqi_chain_off',
             'gate_zhenqi_chain', 'gate_zhenqi_chain_off',
+            'through_zhenqi_chain', 'hammer_zhenqi_chain', 'hammer_zhenqi_chain_off',
             // 炼丹工序：掀盖、投药、掐诀控火（文、武）、封炉、开炉取丹、出丹渣。
             'alchemy_lid_open', 'alchemy_feed', 'alchemy_fire_seal_wen', 'alchemy_fire_seal_wu',
             'alchemy_lid_close', 'alchemy_pill_take', 'alchemy_fail',
@@ -383,9 +394,57 @@ tasks.register('checkAnimationGates', Exec) {
             'gesture_social_point_front_left_off_robed', 'gesture_social_point_front_right_robed', 'gesture_social_point_front_right_off_robed',
             'gesture_social_point_left_robed', 'gesture_social_point_left_off_robed', 'gesture_social_point_right_robed',
             'gesture_social_point_right_off_robed',
+            // 白苇馆拜师（0.1.2）：关泊声收帖、点拨、送行，执事说话，玩家递帖行礼，玩家骨架。
+            'idle_guan_watch', 'idle_guan_watch_enter', 'idle_guan_watch_exit',
+            'gesture_guan_accept_card', 'gesture_guan_decline_card', 'gesture_guan_approve',
+            'pupil_present_card', 'pupil_bow_master',
+            // 名声访客·苦主上门（0.1.2）：攥衣角等着，指面、说理、接回东西、作罢、被赶走，玩家骨架。
+            'idle_fame_aggrieved', 'idle_fame_aggrieved_enter', 'idle_fame_aggrieved_exit',
+            'gesture_fame_aggrieved_arrive', 'gesture_fame_aggrieved_talk', 'gesture_fame_aggrieved_take',
+            'gesture_fame_aggrieved_relent', 'gesture_fame_aggrieved_driven',
+            // 比武围观（0.1.2）：踮脚张望、攥拳较劲两段活计，叫好、缩脖、护人、议论九样手势，玩家版和村民骨架版。
+            'idle_onlook_crane', 'idle_onlook_tense', 'idle_onlook_crane_enter',
+            'idle_onlook_crane_exit', 'idle_onlook_tense_enter', 'idle_onlook_tense_exit',
+            'gesture_onlook_clap', 'gesture_onlook_hail', 'gesture_onlook_approve',
+            'gesture_onlook_flinch', 'gesture_onlook_shield', 'gesture_onlook_point',
+            'gesture_onlook_lean', 'gesture_onlook_groan', 'gesture_onlook_mimic',
+            'idle_onlook_crane_robed', 'idle_onlook_tense_robed', 'idle_onlook_crane_enter_robed',
+            'idle_onlook_crane_exit_robed', 'idle_onlook_tense_enter_robed', 'idle_onlook_tense_exit_robed',
+            'gesture_onlook_clap_robed', 'gesture_onlook_hail_robed', 'gesture_onlook_approve_robed',
+            'gesture_onlook_flinch_robed', 'gesture_onlook_shield_robed', 'gesture_onlook_point_robed',
+            'gesture_onlook_lean_robed', 'gesture_onlook_groan_robed', 'gesture_onlook_mimic_robed',
+            'gesture_guan_correct_wrist', 'gesture_guan_correct_stance', 'gesture_guan_receive_blade',
+            'gesture_guan_slow_palm', 'gesture_guan_give_copy', 'gesture_guan_hang_plate',
+            'gesture_guan_farewell_pupil', 'pupil_offer_incense', 'gesture_steward_address',
+            'gesture_steward_note', 'gesture_steward_doubt',
+            // 旧包扎、上夹板四段的 _off（0.1.2）：伤在右边、左手干活，原段不动，玩家骨架。
+            'medical_wrap_arm_off', 'medical_wrap_leg_off', 'medical_splint_arm_off',
+            'medical_splint_leg_off',
+            // 伤口和治疗物自用动作（0.1.2）：抹药、贴膏药、拔箭，手臂、腿、躯干各一，玩家骨架。
+            'medical_salve_arm', 'medical_salve_leg', 'medical_salve_torso',
+            'medical_plaster_arm', 'medical_plaster_leg', 'medical_plaster_torso',
+            'medical_pull_arrow_arm', 'medical_pull_arrow_leg', 'medical_pull_arrow_torso',
+            'medical_salve_arm_off', 'medical_salve_leg_off', 'medical_plaster_arm_off',
+            'medical_plaster_leg_off', 'medical_pull_arrow_arm_off', 'medical_pull_arrow_leg_off',
+            // 治疗物自用动作（0.1.2）：止血带臂、腿，挂吊臂带和吊臂姿态左、右，玩家骨架。
+            'medical_sling_hold_left', 'medical_sling_hold_right', 'medical_tourniquet_arm',
+            'medical_tourniquet_leg', 'medical_sling_put_on_left', 'medical_sling_put_on_right',
+            'medical_tourniquet_arm_off', 'medical_tourniquet_leg_off',
+            // 取下绷带、取下夹板（0.1.2）：臂、腿（各带 _off）、躯干，玩家骨架。
+            'medical_unwrap_arm', 'medical_unwrap_leg', 'medical_unwrap_torso',
+            'medical_unsplint_arm', 'medical_unsplint_leg', 'medical_unwrap_arm_off',
+            'medical_unwrap_leg_off', 'medical_unsplint_arm_off', 'medical_unsplint_leg_off',
             // 移动（0.1.2 一档）：滑铲贴地、攀沿扒沿。
             'move_slide_enter', 'move_slide', 'move_slide_exit', 'move_ledge_hang', 'move_ledge_climb',
             'move_roll', 'move_wall_run_up', 'move_slide_jump',
+            // 神兵待机（0.1.2）：把玩、练功、有灵。
+            'weaponidle_sword_flourish', 'weaponidle_sword_toss', 'weaponidle_sword_form_one', 'weaponidle_saber_spin',
+            'weaponidle_spirit_orbit', 'weaponidle_spirit_hover',
+            // 鞘（0.1.2）：四只鞘的拔、收，腰上系鞘、解鞘。
+            'iron_hoop_sheath_draw', 'iron_hoop_sheath_stow', 'falling_star_sheath_draw',
+            'falling_star_sheath_stow', 'baleful_star_sheath_draw', 'baleful_star_sheath_stow',
+            'tide_bone_sheath_draw', 'tide_bone_sheath_stow', 'hip_sheath_don',
+            'hip_sheath_doff',
             // 路人（0.1.2 路过的江湖人）：收旧货的、带伤赶路的、劫道头目和喽啰、被追杀的、追的人，玩家骨架。
             'idle_passer_scrap_carry', 'gesture_passer_scrap_set_down', 'idle_passer_scrap',
             'gesture_passer_scrap_shoulder', 'gesture_passer_scrap_appraise', 'idle_passer_wounded_limp',
@@ -395,6 +454,12 @@ tasks.register('checkAnimationGates', Exec) {
             'gesture_passer_lackey_jeer', 'gesture_passer_lackey_limp_off', 'idle_passer_runaway',
             'gesture_passer_runaway_clutch', 'idle_passer_runaway_hide', 'gesture_passer_chaser_demand',
             'gesture_passer_chaser_stand_down', 'gesture_passer_scrap_haggle',
+            // 车船器械（一档）：竹筏、渔船、床弩，玩家骨架。
+            'vehicle_raft_stand', 'vehicle_raft_push', 'vehicle_raft_turn_l',
+            'vehicle_raft_turn_r', 'vehicle_raft_back', 'vehicle_raft_drift',
+            'vehicle_boat_sit', 'vehicle_boat_row', 'vehicle_boat_turn_l',
+            'vehicle_boat_turn_r', 'vehicle_boat_back', 'vehicle_crossbow_aim',
+            'vehicle_crossbow_crank', 'vehicle_crossbow_load', 'vehicle_crossbow_fire',
             '--robed', 'models/robed_skeleton.bbmodel'])
 }
 
@@ -500,6 +565,10 @@ loom {
             source sourceSets.clientTest
             runDir clienttestRunDirectory
             programArgs '--quickPlaySingleplayer', 'animation-test'
+            if (System.getenv('KPA_WEAPONIDLE_FRAMES')) {
+                // 实拍要交 720 高的片子，缺省窗口只有 480。
+                programArgs '--width', '1280', '--height', '720'
+            }
             vmArg '-Dkpa.clientTest.report=../clienttest-results.txt'
         }
     }

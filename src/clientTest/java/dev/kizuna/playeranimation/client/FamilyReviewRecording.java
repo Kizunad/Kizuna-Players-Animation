@@ -11,6 +11,8 @@ import net.minecraft.client.CameraType;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.Screenshot;
 import net.minecraft.client.player.RemotePlayer;
+import net.minecraft.core.component.DataComponents;
+import net.minecraft.resources.Identifier;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.HumanoidArm;
@@ -24,9 +26,16 @@ import net.minecraft.world.item.Items;
  * 刀还没有物品，暂拿铁剑；锤拿原版重锤；内功空手。只在设了 KPA_FAMILY_FRAMES 时录。
  */
 final class FamilyReviewRecording {
-    private record Clip(String id, double seconds, Item item, List<String> views) {
+    private record Clip(String id, double seconds, Item item, List<String> views, String model) {
         Clip(String id, double seconds, Item item) {
-            this(id, seconds, item, List.of("side", "front"));
+            this(id, seconds, item, List.of("side", "front"), null);
+        }
+        Clip(String id, double seconds, Item item, List<String> views) {
+            this(id, seconds, item, views, null);
+        }
+        /** 拿着测试资源里的立体兵器模型拍，正面在前。 */
+        static Clip weapon(String id, double seconds, String model) {
+            return new Clip(id, seconds, Items.IRON_SWORD, List.of("front", "side"), model);
         }
     }
     private record Shot(Clip clip, String view, float yaw, int start) { }
@@ -51,6 +60,23 @@ final class FamilyReviewRecording {
             new Clip("wj_chougao", 0.85, Items.IRON_SWORD),
             new Clip("wj_yuebo", 0.9, Items.IRON_SWORD),
             new Clip("wj_raozhuang", 1.2, Items.IRON_SWORD));
+    /** 神兵待机六段样板，拿乙组定稿的折铁长剑、流云雁翎刀；只在设了 KPA_WEAPONIDLE_FRAMES 时录。 */
+    private static final List<Clip> WEAPON_IDLE = List.of(
+            Clip.weapon("weaponidle_sword_flourish", 3.6, "dingda_sword"),
+            Clip.weapon("weaponidle_sword_toss", 3.1, "dingda_sword"),
+            Clip.weapon("weaponidle_sword_form_one", 8.2, "dingda_sword"),
+            Clip.weapon("weaponidle_saber_spin", 3.6, "menpai_saber"),
+            Clip.weapon("weaponidle_spirit_orbit", 5.8, "dingda_sword"),
+            Clip.weapon("weaponidle_spirit_hover", 5.2, "dingda_sword"),
+            // 鞘的拔、收：这里只看剑在手里的轨迹，鞘的挂件在 Forge 仓。
+            Clip.weapon("iron_hoop_sheath_draw", 1.45, "dingda_sword"),
+            Clip.weapon("iron_hoop_sheath_stow", 1.65, "dingda_sword"),
+            Clip.weapon("falling_star_sheath_draw", 1.65, "falling_star"),
+            Clip.weapon("falling_star_sheath_stow", 1.9, "falling_star"),
+            Clip.weapon("baleful_star_sheath_draw", 1.6, "baleful_star"),
+            Clip.weapon("baleful_star_sheath_stow", 1.8, "baleful_star"),
+            Clip.weapon("tide_bone_sheath_draw", 1.55, "tide_bone"),
+            Clip.weapon("tide_bone_sheath_stow", 1.8, "tide_bone"));
     // 26.2 按 UUID 选默认皮肤，这个账号取粗臂 Steve（同 GuardReviewRecording）。
     private static final UUID WIDE_ID = UUID.fromString("00000000-0000-0000-0000-00000000000f");
     private static final int SUBJECT_ENTITY_ID = Integer.MAX_VALUE - 1;
@@ -67,10 +93,10 @@ final class FamilyReviewRecording {
     private int frame = -WARMUP_TICKS;
     private int saved;
 
-    private FamilyReviewRecording(Path directory) {
+    private FamilyReviewRecording(Path directory, List<Clip> clips) {
         this.directory = directory;
         int start = 0;
-        for (Clip clip : CLIPS) {
+        for (Clip clip : clips) {
             for (String view : clip.views()) {
                 float yaw = switch (view) {
                     case "side" -> 90;
@@ -85,8 +111,12 @@ final class FamilyReviewRecording {
     }
 
     static FamilyReviewRecording requested() {
+        String weapons = System.getenv("KPA_WEAPONIDLE_FRAMES");
+        if (weapons != null) {
+            return new FamilyReviewRecording(Path.of(weapons), WEAPON_IDLE);
+        }
         String output = System.getenv("KPA_FAMILY_FRAMES");
-        return output == null ? null : new FamilyReviewRecording(Path.of(output));
+        return output == null ? null : new FamilyReviewRecording(Path.of(output), CLIPS);
     }
 
     private static int length(Clip clip) {
@@ -173,7 +203,12 @@ final class FamilyReviewRecording {
         subject.setOldPosAndRot();
         subject.setMainArm(HumanoidArm.RIGHT);
         Item item = shot.clip().item();
-        subject.setItemInHand(InteractionHand.MAIN_HAND, item == null ? ItemStack.EMPTY : new ItemStack(item));
+        ItemStack held = item == null ? ItemStack.EMPTY : new ItemStack(item);
+        if (shot.clip().model() != null) {
+            held.set(DataComponents.ITEM_MODEL,
+                    Identifier.fromNamespaceAndPath("meridian_forge", shot.clip().model()));
+        }
+        subject.setItemInHand(InteractionHand.MAIN_HAND, held);
         client.level.addEntity(subject);
         PlayerAnimations.stopAll(WIDE_ID);
         PlayerAnimations.play(WIDE_ID, "stance_idle");

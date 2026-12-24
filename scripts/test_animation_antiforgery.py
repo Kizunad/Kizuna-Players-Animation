@@ -16,7 +16,8 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 import bbmodel_store
 from animation_analysis import AnimationSampler, SkeletonModel, attach_item_rotation, load_json, sample_times
-from analyze_animation import hand_contact_gates, report, velocity_gates, weapon_body_gates
+from analyze_animation import (hand_contact_gates, report, velocity_gates, weapon_body_gates, weapon_held_window,
+                               weapon_of)
 
 
 def fake_from_spec(path: Path) -> tuple[dict, str]:
@@ -243,6 +244,33 @@ def main() -> int:
     assert staff_gate(into_head, {"head": depth})["pass"], "和旧账一样深应放行"
     assert not staff_gate(into_head, {"head": depth - 0.5})["pass"], "比旧账更深应拒绝"
     assert not staff_gate(into_head, name="walk_test")["applicable"], "没登记持械的剪辑不查"
+    # 拔、收剪辑只量兵器在手的时段：两秒长，兵器有一秒在头里。
+    def marked_gate(name: str, inside: tuple[float, float], marker: dict[float, str]):
+        key = "animation.kizuna_players_animation.player." + name
+        keys = [(0.0, inside[0] <= 0.0), (inside[0] - 0.01, False), (inside[0], True), (inside[1], True), (inside[1] + 0.01, False), (2.0, inside[1] >= 2.0)]
+        offsets = [[time, list(into_head if pierced else outside)] for time, pierced in sorted(keys) if 0.0 <= time <= 2.0]
+        animation = {"animation_length": 2.0, "bones": {}, "hand": "main", "item_offset": offsets,
+                     "timeline": {str(time): [event] for time, event in marker.items()}}
+        sampler = AnimationSampler(model, {"animations": {key: animation}}, key)
+        return weapon_body_gates(sampler, [index / 60 for index in range(121)])
+
+    draw, stow = "iron_hoop_sheath_draw", "iron_hoop_sheath_stow"
+    assert not marked_gate(draw, (1.4, 1.8), {1.0: "equip"})["pass"], "剑到手以后穿头应拒绝"
+    assert marked_gate(draw, (0.2, 0.6), {1.0: "equip"})["pass"], "剑还在鞘里、空手过肩应放行"
+    assert not marked_gate(stow, (0.2, 0.6), {1.0: "release"})["pass"], "剑回鞘以前穿头应拒绝"
+    assert marked_gate(stow, (1.4, 1.8), {1.0: "release"})["pass"], "剑回了鞘、空手过肩应放行"
+    assert not marked_gate(draw, (0.2, 0.6), {})["pass"], "没有标记的照旧全程量"
+    assert not marked_gate("piglin_sword_gold_splash", (1.4, 1.8), {1.0: "release"})["pass"], "撒东西的 release 不算兵器离手"
+    # 门禁认的换手时刻和 held_moments.json 对得上；Quickbar 的测试拿它自己读到的时刻对同一张表，两边改了哪边都会红。
+    moments = load_json(root / "src/main/resources/assets/kizuna_players_animation/held_moments.json")
+    read = {}
+    for path in animations.glob("*.animation.json"):
+        name = path.name.removesuffix(".animation.json")
+        if weapon_of(name) and name.endswith(("_draw", "_stow")):
+            document = load_json(path)
+            start, end = weapon_held_window(AnimationSampler(model, document, next(iter(document["animations"]))))
+            read[name] = {"equip": start} if name.endswith("_draw") else {"release": end}
+    assert read == moments, (read, moments)
     print("旧伪造 attack_main 夹具被相关性、主链错峰、多轴门禁全部拒绝")
     print(f"correlation ratio={correlation['ratio']:.3f}, pairs={correlation['correlated_pair_count']}")
     print(f"peak order={peak_order['peak_times_s']}")
@@ -255,6 +283,7 @@ def main() -> int:
           f"臀滑 1.5 px 拒绝（{slide['seat_slip_px']:.2f} px）")
     print(f"日常站姿循环按站立口径查：两脚跟着滑 1.2 px 拒绝（{max(sway['support_foot_slip_px'].values()):.2f} px）")
     print("村民几何：玩家版抱臂穿进袍子被拒绝，村民版放行")
+    print("兵器穿身：拔、收剪辑只量兵器在手的时段；没标记的全程量")
     print("兵器穿身：棍横在身前放行，挪进头里拒绝；旧账只许变浅")
     return 0
 

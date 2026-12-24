@@ -705,6 +705,17 @@ public enum PlayerAnimationAction {
     GATE_ZHENQI_CHAIN("gate_zhenqi_chain", 79),
     GATE_ZHENQI_CHAIN_OFF("gate_zhenqi_chain_off", 79),
     /**
+     * 透腑掌「真炁篇」透腑四掌 3.85 秒，空手，起止是拳脚族的拳架：贴胸暗吐 0.5（右掌）、让步拍肋 1.15（左掌）、落膝双按 1.95、
+     * 三桩连拍 2.6（左掌）2.85（右掌）3.25（右臂横抡）。按前手、后手算，没有 _off。
+     */
+    THROUGH_ZHENQI_CHAIN("through_zhenqi_chain", 77),
+    /**
+     * 崩岳锤「真炁篇」崩岳四锤 4.4 秒，双手持重锤（锤挂主手，左手握柄尾）：端锤点胸 0.6、钩沿磕盾 1.45（左手先松开再接回）、
+     * 过顶崩地 2.45、旋锤震野 3.7（转身一圈，动 root）。左手持锤播 _off：左右镜像，同族 chui_ 的副手版也是这样。
+     */
+    HAMMER_ZHENQI_CHAIN("hammer_zhenqi_chain", 88),
+    HAMMER_ZHENQI_CHAIN_OFF("hammer_zhenqi_chain_off", 88),
+    /**
      * 炼丹工序（Brewing 一阶丹炉，人站在火盆前 0.8 格）：掀炉盖 30 刻（第 17 刻盖离炉口）、投药 24 刻（第 14 刻药落炉，
      * 首尾站姿，连投接自己）、掐诀控火文火/武火各 40 刻（火档切换时播一次；推到点：文火第 27 刻、武火第 21 刻）、
      * 封炉 30 刻（第 20 刻按盖封印）、开炉取丹 36 刻（第 10 刻掀盖、第 17 刻拈起丹）、出丹渣 30 刻（第 10 刻被烟呛到）。
@@ -730,7 +741,11 @@ public enum PlayerAnimationAction {
     SOCIAL_PART_HELD_OFF("social_part_held_off", 24),
     /** 求签：土地庙神龛前上香（两手举香、躬身一拜、右手插香、退半步）；摇签筒（两手捧筒前后摇三下、探出一支签、低头看住）。 */
     LOTS_SHRINE_INCENSE("lots_shrine_incense", 50),
-    LOTS_TUBE_SHAKE("lots_tube_shake", 40);
+    LOTS_TUBE_SHAKE("lots_tube_shake", 40),
+    /** 白苇馆拜师：双手递拜帖（第 27 刻松手），单膝跪地行拜师礼；给传功老人上香（第 74 刻插稳松手）。 */
+    PUPIL_PRESENT_CARD("pupil_present_card", 40),
+    PUPIL_BOW_MASTER("pupil_bow_master", 70),
+    PUPIL_OFFER_INCENSE("pupil_offer_incense", 100);
 
     private final String id;
     private final int naturalDurationTicks;

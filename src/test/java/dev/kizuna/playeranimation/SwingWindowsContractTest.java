@@ -238,7 +238,8 @@ class SwingWindowsContractTest {
         BATCH_A_PARTS.put("changbing_chuo_huidian", List.of("main"));
         BATCH_A_OFF_PARTS.put("changbing_chuo_huidian", List.of("off"));
         // 真炁功法两条连招（苇间五剑、重脊四刀）：一条剪辑里多击，按 phases 各量一段。
-        for (String id : List.of("weijian_zhenqi_chain", "saber_zhenqi_chain", "ferry_zhenqi_chain", "gate_zhenqi_chain")) {
+        for (String id : List.of("weijian_zhenqi_chain", "saber_zhenqi_chain", "ferry_zhenqi_chain", "gate_zhenqi_chain",
+                "hammer_zhenqi_chain")) {
             BATCH_A.add(id);
             BATCH_A_PARTS.put(id, List.of("main"));
             BATCH_A_OFF_PARTS.put(id, List.of("off"));
@@ -381,6 +382,8 @@ class SwingWindowsContractTest {
         for (String move : FIST_MOVES) {
             clips.put("villager_" + move, List.of("r_hand", "l_hand"));
         }
+        // 透腑四掌：一条剪辑六记，左右手都有，没有 _off；同样只在发力段量。
+        clips.put("through_zhenqi_chain", List.of("r_hand", "l_hand"));
         clips.put("quanjiao_zhiquan", List.of("r_hand"));
         clips.put("quanjiao_zhiquan_off", List.of("l_hand"));
         clips.put("quanjiao_baiquan", List.of("r_hand"));
@@ -459,7 +462,7 @@ class SwingWindowsContractTest {
         for (String part : parts) {
             var speeds = SwingProbe.speeds(entry, skeleton, part);
             boolean batchA = BATCH_A.contains(id.endsWith("_off") ? id.substring(0, id.length() - 4) : id);
-            if (batchA || id.startsWith(SWORD_PREFIX) || id.startsWith("yunxi_") || id.startsWith("changbing_") || id.startsWith("taiji_")) {
+            if (batchA || id.startsWith(SWORD_PREFIX) || id.startsWith("yunxi_") || id.startsWith("changbing_") || id.startsWith("taiji_") || id.startsWith("through_")) {
                 keepStrikePhases(speeds, strikePhases(id), entry.blendIn());
             }
             if (id.startsWith("dao_")) {

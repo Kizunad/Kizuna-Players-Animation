@@ -80,6 +80,7 @@ public final class ServerPlayerAnimations implements ModInitializer {
     private static final Map<UUID, RequiredAnimationChannels> CONNECTIONS = new HashMap<>();
     private static final Map<PlaybackKey, Long> FINITE_EXPIRIES = new HashMap<>();
     private static final VanillaAnimationScheduler VANILLA = new VanillaAnimationScheduler();
+    private static final WeaponIdle WEAPON_IDLE = new WeaponIdle();
     private static final int RECEIPT_TIMEOUT_TICKS = 20 * 30;
     /** scrub 进度没变时隔这么多 tick 才重发一次；重发只为让清过播放表的客户端（如资源重载）重新摆好姿态。 */
     static final int SCRUB_REFRESH_TICKS = 20;
@@ -141,17 +142,20 @@ public final class ServerPlayerAnimations implements ModInitializer {
             STATE.stop(id, null);
             FINITE_EXPIRIES.keySet().removeIf(key -> key.player.equals(id));
             VANILLA.clear(id);
+            WEAPON_IDLE.clear(id);
             SYNC.removeIf(pair -> pair.target.equals(id) || pair.viewer.equals(id));
             PENDING.keySet().removeIf(receipt -> receipt.viewer.equals(id));
             CONNECTIONS.remove(id);
         }));
         ServerEntityLevelChangeEvents.AFTER_PLAYER_CHANGE_LEVEL.register((player, origin, destination) -> {
             VANILLA.clear(player.getUUID());
+            WEAPON_IDLE.clear(player.getUUID());
             stopAll(player);
         });
         ServerPlayerEvents.AFTER_RESPAWN.register((oldPlayer, newPlayer, alive) -> {
             VANILLA.clear(oldPlayer.getUUID());
             VANILLA.clear(newPlayer.getUUID());
+            WEAPON_IDLE.clear(newPlayer.getUUID());
             stopAll(newPlayer);
         });
         ServerLifecycleEvents.SERVER_STOPPED.register(server -> {
@@ -162,6 +166,7 @@ public final class ServerPlayerAnimations implements ModInitializer {
             SCRUB_RETRIES.clear();
             CONNECTIONS.clear();
             VANILLA.clear();
+            WEAPON_IDLE.clear();
         });
         registerCommands();
     }
@@ -300,6 +305,28 @@ public final class ServerPlayerAnimations implements ModInitializer {
         return false;
     }
 
+    /** 这段剪辑此刻登记着在播（到期、停掉的已经移出）。 */
+    static boolean isPlaying(ServerPlayer player, String animation) {
+        return STATE.saved(player.getUUID(), animation) != null;
+    }
+
+    /** 玩家身上此刻登记着的剪辑，先登记的在前。 */
+    static List<String> activeAnimations(ServerPlayer player) {
+        return STATE.snapshot(player.getUUID()).stream().map(PlayRequest::getAnimationId).toList();
+    }
+
+    /** 除了 own 以外，玩家身上还有没有别人显式播的、管上身、优先级不低于这个数的剪辑；原版状态的 scrub 不算。 */
+    static boolean playsOver(ServerPlayer player, int priority, String own) {
+        for (PlayRequest request : STATE.snapshot(player.getUUID())) {
+            ClipLayer layer = ClipLayers.BY_ID.get(request.getAnimationId());
+            if (!request.hasNormalizedProgress() && !request.getAnimationId().equals(own) && layer != null
+                    && layer.upperBody() && layer.priority() >= priority) {
+                return true;
+            }
+        }
+        return false;
+    }
+
     private static Map<String, ClipLayer> readClipLayers() {
         // 全身和上身遮罩都接管双臂；移动时只让出腿的剪辑照样盖住挥手。
         Map<String, ClipLayer> layers = new HashMap<>();
@@ -402,6 +429,8 @@ public final class ServerPlayerAnimations implements ModInitializer {
             }
         }
         expireFinite(server);
+        // 待机先判：这一刻出手的人先停掉待机，下面的挥手才不会被它盖住。
+        WEAPON_IDLE.tick(server);
         VANILLA.tick(server);
         // 同一个 tick 内重复的追踪/通道事件只补发一次，并重新检查实体仍可见。
         for (TrackingPair pair : Set.copyOf(SYNC)) {

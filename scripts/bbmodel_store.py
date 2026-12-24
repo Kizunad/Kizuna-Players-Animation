@@ -37,6 +37,13 @@ GROUPS: tuple[tuple[str, tuple[str, ...]], ...] = (
     ("passer", ("idle_passer_", "gesture_passer_")),
     # 名声访客三位（挑战者、赏金客、慕名行商）的活计和手势；要排在 npc_poses 前面，不然 idle_fame_ 归到那一组。
     ("fame_visitors", ("idle_fame_", "gesture_fame_")),
+    # 白苇馆拜师（0.1.2）：关泊声、执事的手势和看练剑，玩家递帖行礼。要排在 npc_poses、npc_gestures 前面；
+    # 渡口线的 gesture_guan_bosheng_ 仍归 npc_gestures，所以关泊声这几段逐个列名。
+    ("baiwei", ("idle_guan_watch", "gesture_guan_accept_card", "gesture_guan_decline_card", "gesture_guan_approve",
+                "gesture_guan_correct_", "gesture_guan_receive_blade", "gesture_guan_slow_palm", "gesture_guan_give_copy",
+                "gesture_guan_hang_plate", "gesture_guan_farewell_pupil", "gesture_steward_", "pupil_")),
+    # 比武围观：圈外看热闹的街坊（玩家版和 _robed）；要排在 npc_poses 前面，不然 idle_onlook_ 归到那一组。
+    ("onlook", ("idle_onlook_", "gesture_onlook_")),
     # 陈恪（守墓人线的剑客）的专属手势和抱剑等人；要排在 npc_poses 前面，不然 idle_chenke_ 归到那一组。
     ("chenke", ("idle_chenke_", "gesture_chenke_")),
     # 昧妄（贡献者 NPC）的专属手势跟他的火边坐放一起；只认自己的前缀，别抢 npc_gestures 的。
@@ -48,6 +55,10 @@ GROUPS: tuple[tuple[str, tuple[str, ...]], ...] = (
     ("lots", ("lots_",)),
     # 移动（0.1.2 一档）：滑铲贴地、攀沿扒沿，位移由程序给。
     ("move", ("move_",)),
+    # 江湖榜五位席主和渡口账房的活计（0.1.2）；要排在 npc_poses 前面。
+    ("masters", ("idle_he_", "idle_ye_", "idle_guan_palm_post", "idle_jiang_", "idle_fei_", "idle_clerk_")),
+    # 车船器械（0.1.2 一档）：竹筏、渔船、床弩，人位由车船附属给。
+    ("vehicle", ("vehicle_",)),
     ("npc_poses", ("campfire_", "idle_", "gesture_meiwang_", "gesture_seer_",
                    # 子夜鬼市四个摊主的手势，跟各自的活计放一起。
                    "gesture_sleeve_pinch", "gesture_spine_tap", "gesture_sigh_count", "gesture_condition")),
@@ -79,6 +90,8 @@ GROUPS: tuple[tuple[str, tuple[str, ...]], ...] = (
     ("restraint", ("restraint_",)),
     ("scabbard", ("grave_scabbard_", "whetstone_")),
     ("accessory_draw", ("draw_",)),
+    # 暗器：袖箭、梅花镖、铁莲子、飞蝗石（玩家由武器附属按 ID 直接播）。
+    ("hidden_weapon", ("sleeve_arrow_", "plum_dart_", "iron_lotus_", "locust_stone_")),
     # 复用普查修复：唤魔者、幻术师施法与卫道士举斧，陈恪守架三段，商人递货（各自一组）。
     ("illager", ("illager_",)),
     # 骷髅、流浪者自己的拉弓（只作上身层，PA-Mobs 自动层播）。
@@ -90,7 +103,12 @@ GROUPS: tuple[tuple[str, tuple[str, ...]], ...] = (
     # 溯息诀起式（运功开关），不进 combat 的 technique_ 前缀组。
     ("suxi", ("suxi_",)),
     # 真炁功法：一套几式连成一条剪辑（苇间五剑、重脊四刀），整套转身动 root。
-    ("zhenqi", ("weijian_zhenqi_", "saber_zhenqi_", "ferry_zhenqi_", "gate_zhenqi_")),
+    ("zhenqi", ("weijian_zhenqi_", "saber_zhenqi_", "ferry_zhenqi_", "gate_zhenqi_", "through_zhenqi_",
+                "hammer_zhenqi_")),
+    # 神兵待机（0.1.2）：把玩、有灵、练功。
+    ("weaponidle", ("weaponidle_",)),
+    # 鞘（0.1.2）：四只鞘各自的拔、收，腰上共用的系鞘、解鞘。
+    ("sheath", ("iron_hoop_sheath_", "falling_star_sheath_", "baleful_star_sheath_", "tide_bone_sheath_", "hip_sheath_")),
     # 炼丹工序（掀盖、投药、掐诀控火、封炉、开炉取丹、出丹渣），玩家站在火盆上的一阶丹炉前。
     ("alchemy", ("alchemy_",)),
     ("combat", ("stance_", "dodge_", "block_one_hand", "block_two_hand", "guard_arms", "guard_weapon",

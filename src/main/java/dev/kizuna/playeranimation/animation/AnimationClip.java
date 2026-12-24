@@ -19,7 +19,7 @@ public record AnimationClip(float duration, Loop loop, Map<Joint, Track> tracks,
     public record Track(Channel position, Channel rotation) { }
     public record TimelineEvent(float seconds, String name) { }
     public static final Set<String> EVENTS = Set.of(
-            "hit", "release", "step_l", "step_r", "cancel_ok", "equip", "cast", "clap", "cork", "sip", "rub", "grab");
+            "hit", "release", "step_l", "step_r", "cancel_ok", "equip", "cast", "clap", "cork", "sip", "rub", "grab", "restock", "gathered");
 
     /** 人形剪辑（旧写法）。 */
     public AnimationClip(float duration, Loop loop, Map<Joint, Track> tracks, List<TimelineEvent> events) {
