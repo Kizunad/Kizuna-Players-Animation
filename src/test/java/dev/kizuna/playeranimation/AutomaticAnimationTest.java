@@ -47,6 +47,74 @@ final class AutomaticAnimationTest {
     }
 
     @Test
+    void unitBaseRateMatchesTheOldEntry() throws Exception {
+        var walk = entry("walk");
+        var plain = new AutomaticAnimationPlayer();
+        var rated = new AutomaticAnimationPlayer();
+        for (double time = 0; time <= ENDED_TIME; time += TICK_SECONDS) {
+            plain.update(walk, null, 0, AnimationPlayer.Handedness.RIGHT, time, null);
+            rated.update(new AutomaticAnimationPlayer.Base(walk, 1f), null, 0, AnimationPlayer.Handedness.RIGHT, time,
+                    null);
+            assertArrayEquals(sample(plain.playback(), time), sample(rated.playback(), time));
+        }
+    }
+
+    @Test
+    void changingTheRateKeepsThePoseAndOnlyChangesTheSpeed() throws Exception {
+        // 先原速走到 0.3 秒，再加倍；加倍那一刻姿势不跳，之后 0.1 秒走完原速 0.2 秒的路。
+        var walk = entry("walk");
+        var rated = new AutomaticAnimationPlayer();
+        var plain = new AutomaticAnimationPlayer();
+        rated.update(new AutomaticAnimationPlayer.Base(walk, 1f), null, 0, AnimationPlayer.Handedness.RIGHT, 0, null);
+        plain.update(walk, null, 0, AnimationPlayer.Handedness.RIGHT, 0, null);
+        Pose[] before = sample(rated.playback(), SAMPLE_TIME);
+        rated.update(new AutomaticAnimationPlayer.Base(walk, 2f), null, 0, AnimationPlayer.Handedness.RIGHT,
+                SAMPLE_TIME, null);
+        assertNear(before, sample(rated.playback(), SAMPLE_TIME));
+        assertNear(sample(plain.playback(), SAMPLE_TIME + 0.2), sample(rated.playback(), SAMPLE_TIME + 0.1));
+    }
+
+    @Test
+    void ratedGaitChangeCarriesThePhase() throws Exception {
+        // 走到一圈的四成时换跑：盖满以后，跑也接在四成处，不从头起。
+        var walk = entry("walk");
+        var run = entry("run");
+        double switched = walk.clip().duration() * 0.4;
+        var automatic = new AutomaticAnimationPlayer();
+        automatic.update(new AutomaticAnimationPlayer.Base(walk, 1f), null, 0, AnimationPlayer.Handedness.RIGHT, 0,
+                null);
+        automatic.update(new AutomaticAnimationPlayer.Base(run, 1f), null, 0, AnimationPlayer.Handedness.RIGHT,
+                switched, null);
+        var reference = new AutomaticAnimationPlayer();
+        reference.update(run, null, 0, AnimationPlayer.Handedness.RIGHT, 0, null);
+        double later = run.blendIn() + 0.1;
+        assertNear(sample(reference.playback(), run.clip().duration() * 1.4 + later),
+                sample(automatic.playback(), switched + later));
+    }
+
+    @Test
+    void badRatesAreRejected() throws Exception {
+        var walk = entry("walk");
+        for (float rate : new float[] {0, -1, 4.5f, Float.NaN, Float.POSITIVE_INFINITY}) {
+            org.junit.jupiter.api.Assertions.assertThrows(IllegalArgumentException.class,
+                    () -> new AutomaticAnimationPlayer.Base(walk, rate));
+        }
+    }
+
+    private static void assertNear(Pose[] expected, Pose[] actual) {
+        for (int i = 0; i < expected.length; i++) {
+            float[] a = values(expected[i]);
+            float[] b = values(actual[i]);
+            assertArrayEquals(a, b, 0.05f, "第 " + i + " 根骨");
+        }
+    }
+
+    private static float[] values(Pose pose) {
+        return new float[] {pose.position().x(), pose.position().y(), pose.position().z(), pose.rotation().x(),
+                pose.rotation().y(), pose.rotation().z()};
+    }
+
+    @Test
     void explicitActionOverridesAutomaticAndReturnsAfterNaturalEnd() throws Exception {
         // 显式动作最后采样，完成与停止后都露出仍在推进的自动层。
         var automatic = new AutomaticAnimationPlayer();

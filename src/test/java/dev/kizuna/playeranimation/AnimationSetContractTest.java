@@ -19,6 +19,7 @@ import java.nio.file.Path;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.HashSet;
+import java.util.List;
 import java.util.Map;
 import java.util.Set;
 import org.joml.Matrix4f;
@@ -249,6 +250,7 @@ class AnimationSetContractTest {
         JsonObject index = JsonParser.parseString(Files.readString(INDEX)).getAsJsonObject();
         Set<String> ids = new HashSet<>();
         Map<String, AnimationClip> clips = new HashMap<>();
+        List<String> rejected = new ArrayList<>();
         for (var element : index.getAsJsonArray("animations")) {
             JsonObject entry = element.getAsJsonObject();
             String id = entry.get("id").getAsString();
@@ -262,7 +264,14 @@ class AnimationSetContractTest {
             assertTrue(errors.isEmpty(), id + ": " + errors);
             clip.tracks().keySet().forEach(bone -> assertFalse(bone.socket(), id + " 写入挂点"));
             clips.put(id, clip);
+            // 播放参数也要照客户端加载时那样解析：有一条不合格，客户端就停用全部玩家动画。
+            try {
+                AnimationEntry.parse(entry, clip);
+            } catch (IllegalArgumentException failure) {
+                rejected.add(id + ": " + failure.getMessage());
+            }
         }
+        assertEquals(List.of(), rejected);
         // 索引只收实际打包片段；导出检查另行核对 .bbmodel 与 JSON 的全部轨道。
         assertEquals(Set.of("walk", "run", "meditate", "crouch_work", "calib_zero", "calib_axes",
                 "calib_item", "calib_mirror", "calib_layer", "attack_main", "attack_off", "jump",
@@ -588,6 +597,43 @@ class AnimationSetContractTest {
                 "gesture_fame_admirer_farewell",
                 "ravager_surge", "ravager_charge", "ravager_toss", "ravager_roar", "ravager_gore",
                 "ravager_trample",
+                // 山狼五段循环（四足骨架）：站着张望、嗅地、走、小跑、奔。
+                "mountain_wolf_idle", "mountain_wolf_sniff", "mountain_wolf_walk", "mountain_wolf_trot",
+                "mountain_wolf_run", "mountain_wolf_stalk", "mountain_wolf_pounce", "mountain_wolf_rend",
+                "mountain_wolf_howl", "mountain_wolf_land", "mountain_wolf_hurt_l", "mountain_wolf_hurt_r",
+                "mountain_wolf_death",
+                // 玄蛇（蛇骨架）。
+                "dark_serpent_idle", "dark_serpent_walk", "dark_serpent_coil", "dark_serpent_hiss",
+                "dark_serpent_strike", "dark_serpent_tail", "dark_serpent_hurt_l", "dark_serpent_hurt_r",
+                "dark_serpent_death",
+                // 金雕、丹顶鹤、白鹭、鱼鹰、红腹锦鸡（飞禽骨架）。
+                "golden_eagle_perch", "golden_eagle_walk", "golden_eagle_flap", "golden_eagle_soar",
+                "golden_eagle_stoop", "golden_eagle_fall", "golden_eagle_takeoff", "golden_eagle_land",
+                "golden_eagle_strike", "golden_eagle_peck", "golden_eagle_call", "golden_eagle_hurt_l",
+                "golden_eagle_hurt_r", "golden_eagle_air_hurt_l", "golden_eagle_air_hurt_r", "golden_eagle_death",
+                "golden_eagle_mantle", "red_crowned_crane_perch", "red_crowned_crane_walk", "red_crowned_crane_flap",
+                "red_crowned_crane_soar", "red_crowned_crane_fall", "red_crowned_crane_takeoff", "red_crowned_crane_land",
+                "red_crowned_crane_call", "red_crowned_crane_hurt_l", "red_crowned_crane_hurt_r", "red_crowned_crane_air_hurt_l",
+                "red_crowned_crane_air_hurt_r", "red_crowned_crane_death", "red_crowned_crane_peck", "red_crowned_crane_dance",
+                "egret_perch", "egret_walk", "egret_flap", "egret_soar",
+                "egret_fall", "egret_takeoff", "egret_land", "egret_call",
+                "egret_hurt_l", "egret_hurt_r", "egret_air_hurt_l", "egret_air_hurt_r",
+                "egret_death", "egret_fish", "cormorant_perch", "cormorant_walk",
+                "cormorant_flap", "cormorant_soar", "cormorant_fall", "cormorant_takeoff",
+                "cormorant_land", "cormorant_call", "cormorant_hurt_l", "cormorant_hurt_r",
+                "cormorant_air_hurt_l", "cormorant_air_hurt_r", "cormorant_death", "cormorant_peck",
+                "cormorant_dry", "golden_pheasant_perch", "golden_pheasant_walk", "golden_pheasant_flap",
+                "golden_pheasant_soar", "golden_pheasant_fall", "golden_pheasant_takeoff", "golden_pheasant_land",
+                "golden_pheasant_call", "golden_pheasant_hurt_l", "golden_pheasant_hurt_r", "golden_pheasant_air_hurt_l",
+                "golden_pheasant_air_hurt_r", "golden_pheasant_death", "golden_pheasant_peck", "golden_pheasant_display",
+                // 鹰（飞禽骨架）：循环六段、一次性十段。
+                "eagle_perch", "eagle_walk", "eagle_flap", "eagle_soar",
+                "eagle_stoop", "eagle_fall", "eagle_takeoff", "eagle_land",
+                "eagle_strike", "eagle_peck", "eagle_call", "eagle_hurt_l",
+                "eagle_hurt_r", "eagle_air_hurt_l", "eagle_air_hurt_r", "eagle_death",
+                // 蛇（蛇骨架）：循环三段、一次性五段。
+                "viper_idle", "viper_walk", "viper_coil", "viper_strike",
+                "viper_hiss", "viper_hurt_l", "viper_hurt_r", "viper_death",
                 // 昧妄（贡献者 NPC）：火边坐进入、循环、起身、挨打快起，坐着的八个手势，站着的打量和猫腰溜。
                 "idle_meiwang_fireside_enter", "idle_meiwang_fireside", "idle_meiwang_fireside_exit",
                 "idle_meiwang_fireside_exit_quick",
@@ -657,6 +703,22 @@ class AnimationSetContractTest {
                 "vehicle_boat_sit", "vehicle_boat_row", "vehicle_boat_turn_l",
                 "vehicle_boat_turn_r", "vehicle_boat_back", "vehicle_crossbow_aim",
                 "vehicle_crossbow_crank", "vehicle_crossbow_load", "vehicle_crossbow_fire",
+                // 床弩两个帮手推绞盘，玩家骨架。
+                "vehicle_crossbow_help_l", "vehicle_crossbow_help_r",
+                "vehicle_boat_fisher", "vehicle_crossbow_wait_l", "vehicle_crossbow_wait_r",
+                // 铁匠：磨刀、回炉、接过看刃、对光、递还，玩家版和 _robed。
+                "idle_smith_whet_enter", "idle_smith_whet", "idle_smith_whet_exit",
+                "idle_smith_reforge_enter", "idle_smith_reforge", "idle_smith_reforge_exit",
+                "gesture_smith_take", "gesture_smith_sight", "gesture_smith_hand_back",
+                "idle_smith_whet_enter_robed", "idle_smith_whet_robed", "idle_smith_whet_exit_robed",
+                "idle_smith_reforge_enter_robed", "idle_smith_reforge_robed", "idle_smith_reforge_exit_robed",
+                "gesture_smith_take_robed", "gesture_smith_sight_robed", "gesture_smith_hand_back_robed",
+                // 揭榜（第一步）：逃犯、差人、玩家，玩家骨架。
+                "idle_fugitive_eat", "idle_fugitive_kneel", "gesture_fugitive_recognized",
+                "gesture_fugitive_yield", "gesture_fugitive_explain", "gesture_fugitive_give_key",
+                "gesture_fugitive_leave", "gesture_runner_greet", "gesture_runner_check_proof",
+                "gesture_runner_pay", "gesture_runner_check_captive", "gesture_runner_take_chain",
+                "player_take_notice", "player_compare_notice", "player_present_proof",
                 // 江湖往来（搭话）：公共交谈池的招呼、告辞（玩家版和村民骨架版），玩家自己的打招呼、告辞（空手、拿着东西）。
                 "gesture_social_greet_nod", "gesture_social_greet_nod_off", "gesture_social_greet_palm",
                 "gesture_social_greet_palm_off", "gesture_social_farewell_bow", "gesture_social_farewell_wave",
@@ -719,6 +781,35 @@ class AnimationSetContractTest {
                 "medical_unwrap_arm", "medical_unwrap_leg", "medical_unwrap_torso",
                 "medical_unsplint_arm", "medical_unsplint_leg", "medical_unwrap_arm_off",
                 "medical_unwrap_leg_off", "medical_unsplint_arm_off", "medical_unsplint_leg_off",
+                // 戴眼罩（带 _off，伤右眼）、蒙眼布（0.1.2），玩家骨架。
+                "medical_eyepatch_on", "medical_eyepatch_on_off", "medical_blindfold_on",
+                // 敷眼药（0.1.2）：左眼、右眼各一，玩家骨架。
+                "medical_eye_salve_left", "medical_eye_salve_right",
+                // 拄拐走路、拄拐站着（0.1.2）：伤左腿、伤右腿各一，循环，玩家骨架。
+                "medical_crutch_walk_left", "medical_crutch_walk_right", "medical_crutch_idle_left",
+                "medical_crutch_idle_right",
+                // 江湖榜席主的活计（0.1.2）：压腿、撑篙、理缆绳、对桩试掌、坐石闭目，各进、循环、出，玩家骨架。
+                "idle_he_leg_press", "idle_ye_pole_punt", "idle_ye_coil_rope",
+                "idle_guan_palm_post", "idle_jiang_sit_rock", "idle_he_leg_press_enter",
+                "idle_he_leg_press_exit", "idle_ye_pole_punt_enter", "idle_ye_pole_punt_exit",
+                "idle_ye_coil_rope_enter", "idle_ye_coil_rope_exit", "idle_guan_palm_post_enter",
+                "idle_guan_palm_post_exit", "idle_jiang_sit_rock_enter", "idle_jiang_sit_rock_exit",
+                // 费听潮拭剑、走剑，渡口账房拨算盘、翻账（0.1.2），各进、循环、出，玩家骨架。
+                "idle_fei_wipe_sword", "idle_fei_solo_sword", "idle_clerk_abacus",
+                "idle_clerk_ledger", "idle_fei_wipe_sword_enter", "idle_fei_wipe_sword_exit",
+                "idle_fei_solo_sword_enter", "idle_fei_solo_sword_exit", "idle_clerk_abacus_enter",
+                "idle_clerk_abacus_exit", "idle_clerk_ledger_enter", "idle_clerk_ledger_exit",
+                // 剧情人物的活计（0.1.2）：失主来回倒脚，山贼抛铜钱、磨刀，走火修士抱头，寻仇少年按剑手，各进、循环、出，玩家骨架。
+                "idle_cartowner_pace", "idle_bandit_coin", "idle_bandit_whet",
+                "idle_frantic_clutch", "idle_avenger_hilt", "idle_cartowner_pace_enter",
+                "idle_cartowner_pace_exit", "idle_bandit_coin_enter", "idle_bandit_coin_exit",
+                "idle_bandit_whet_enter", "idle_bandit_whet_exit", "idle_frantic_clutch_enter",
+                "idle_frantic_clutch_exit", "idle_avenger_hilt_enter", "idle_avenger_hilt_exit",
+                // 剧情人物的活计·第二批（0.1.2）：传功弟子扫地，黑店店家擦桌，柴房旅人捆着手，角落客人抿酒，各进、循环、出，玩家骨架。
+                "idle_disciple_sweep", "idle_innkeeper_wipe", "idle_traveler_bound",
+                "idle_guest_sip", "idle_disciple_sweep_enter", "idle_disciple_sweep_exit",
+                "idle_innkeeper_wipe_enter", "idle_innkeeper_wipe_exit", "idle_traveler_bound_enter",
+                "idle_traveler_bound_exit", "idle_guest_sip_enter", "idle_guest_sip_exit",
                 // 移动（0.1.2 一档）：滑铲贴地、攀沿扒沿。
                 "move_slide_enter", "move_slide", "move_slide_exit", "move_ledge_hang", "move_ledge_climb",
                 "move_roll", "move_wall_run_up", "move_slide_jump",
@@ -738,6 +829,8 @@ class AnimationSetContractTest {
                 "gesture_passer_lackey_jeer", "gesture_passer_lackey_limp_off", "idle_passer_runaway",
                 "gesture_passer_runaway_clutch", "idle_passer_runaway_hide", "gesture_passer_chaser_demand",
                 "gesture_passer_chaser_stand_down", "gesture_passer_scrap_haggle",
+                // 镖队商人（0.1.3）：牵骡子走、牵绳歇脚、开箱看货。
+                "idle_passer_convoy_lead", "idle_passer_convoy_rest", "gesture_passer_convoy_show",
                 "draw_sword_case", "draw_bow", "draw_crossbow",
                 "draw_tool_roll", "draw_food_pouch", "draw_medicine_case", "draw_spear_strap",
                 "draw_tool_roll_beside", "draw_food_pouch_beside",
@@ -765,7 +858,31 @@ class AnimationSetContractTest {
                 "skeleton_bow_shot", "skeleton_bow_shot_off", "rival_guard", "rival_guard_hit",
                 "rival_guard_lower", "merchant_hand_over", "witch_brew_pour_off", "witch_brew_stoke_off",
                 "witch_brew_rake_off", "suxi_enter", "xunxi_side_step_left", "xunxi_side_step_right",
-                "xunxi_side_step_left_off", "xunxi_side_step_right_off"), ids);
+                "xunxi_side_step_left_off", "xunxi_side_step_right_off",
+                // 江湖野兽、马科。
+                "leopard_idle", "leopard_sniff", "leopard_walk", "leopard_trot",
+                "leopard_run", "leopard_stalk", "leopard_pounce", "leopard_swipe",
+                "leopard_land", "leopard_hurt_l", "leopard_hurt_r", "leopard_death",
+                "tiger_idle",
+                "tiger_sniff", "tiger_walk", "tiger_trot", "tiger_run",
+                "tiger_stalk", "tiger_pounce", "tiger_swipe", "tiger_heave",
+                "tiger_tail", "tiger_roar", "tiger_land", "tiger_hurt_l",
+                "tiger_hurt_r", "tiger_death", "dhole_idle", "dhole_sniff",
+                "dhole_walk", "dhole_trot", "dhole_run", "dhole_stalk",
+                "dhole_pounce", "dhole_rend", "dhole_land", "dhole_hurt_l",
+                "dhole_hurt_r", "dhole_death", "horse_idle", "horse_graze",
+                "horse_walk", "horse_trot", "horse_run", "horse_rear",
+                "horse_kick", "horse_land", "horse_hurt_l", "horse_hurt_r",
+                "horse_death", "donkey_idle", "donkey_graze", "donkey_walk",
+                "donkey_trot", "donkey_run", "donkey_rear", "donkey_kick",
+                "donkey_land", "donkey_hurt_l", "donkey_hurt_r", "donkey_death",
+                "mule_idle", "mule_graze", "mule_walk", "mule_trot",
+                "mule_run", "mule_rear", "mule_kick", "mule_land",
+                "mule_hurt_l", "mule_hurt_r", "mule_death", "bear_idle",
+                "bear_sniff", "bear_walk", "bear_trot", "bear_run",
+                "bear_stalk", "bear_rend", "bear_swipe", "bear_slam",
+                "bear_roar", "bear_land", "bear_hurt_l", "bear_hurt_r",
+                "bear_death"), ids);
         // 已交付标记必须与打包资源一致：调度只请求已交付动作，未打包的动作不得标为已交付。
         for (PlayerAnimationAction action : PlayerAnimationAction.values()) {
             assertEquals(ids.contains(action.id()), action.delivered(), action.id());

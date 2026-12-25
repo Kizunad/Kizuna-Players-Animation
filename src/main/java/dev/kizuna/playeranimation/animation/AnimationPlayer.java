@@ -295,6 +295,30 @@ public final class AnimationPlayer {
         return null;
     }
 
+    /** 这条道上正在播的一段此刻走到剪辑的几分之几（循环的取一圈以内）；没有在播的返回 0。 */
+    double lanePhase(String lane, double now) {
+        Playback playback = onLane(lane, now);
+        return playback == null ? 0 : playback.time(now) / playback.entry.clip().duration();
+    }
+
+    /** 改这条道上正在播的一段的倍率：已经播到的位置不变，从此刻起按新倍率走。 */
+    void laneRate(String lane, double now, double rate) {
+        Playback playback = onLane(lane, now);
+        if (playback != null && playback.rate != rate) {
+            playback.start = now - (now - playback.start) * playback.rate / rate;
+            playback.rate = rate;
+        }
+    }
+
+    private Playback onLane(String lane, double now) {
+        for (Playback playback : playing) {
+            if (lane.equals(playback.lane) && now <= playback.fadeStart()) {
+                return playback;
+            }
+        }
+        return null;
+    }
+
     private double shownAt(double localStart, double now) {
         // 淡入从这个实例真正开始显示的那一刻算：承接时后一式从剪辑中间起播、效果迟到，时钟起点都早于现在，
         // 照时钟起点算淡入就是一出现就全权重，等于硬切。
@@ -624,11 +648,11 @@ public final class AnimationPlayer {
 
     private static final class Playback {
         final AnimationEntry entry;
-        final double start;
+        double start;
         /** 淡入的起点，见 {@link AnimationPlayer#shownAt}。 */
         final double shownAt;
         final double requestedStart;
-        final double rate;
+        double rate;
         final boolean mirror;
         final long sequence;
         final String playId;

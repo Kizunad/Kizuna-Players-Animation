@@ -2,6 +2,7 @@ package dev.kizuna.playeranimation.client;
 
 import com.google.protobuf.InvalidProtocolBufferException;
 import dev.kizuna.playeranimation.animation.AnimationClip;
+import dev.kizuna.playeranimation.animation.AutomaticAnimationPlayer;
 import dev.kizuna.playeranimation.model.RigLayout;
 import dev.kizuna.playeranimation.protocol.pb.EntityAnimationProtocol.EntityAnimationRequest;
 import dev.kizuna.playeranimation.protocol.pb.EntityAnimationProtocol.EntityAnimationResponse;
@@ -57,6 +58,9 @@ public final class EntityAnimationApi {
         float progress = automatic.getActionProgress();
         if (!Float.isFinite(progress) || progress < 0 || progress > 1) {
             return response(request.getRequestId(), EntityAnimationResponse.Code.INVALID_REQUEST, "自动动作进度必须在 [0,1]");
+        }
+        if (automatic.hasBaseRate() && !AutomaticAnimationPlayer.validRate(automatic.getBaseRate())) {
+            return response(request.getRequestId(), EntityAnimationResponse.Code.INVALID_REQUEST, "底层倍率超出范围");
         }
         var animations = PlayerAnimationClient.ASSETS.animations();
         String action = automatic.getActionAnimationId();

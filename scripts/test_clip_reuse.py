@@ -53,6 +53,27 @@ def sway(u: float, bone: str) -> tuple[float, float, float]:
     return {"pelvis": (0, 10 * a, 3 * a), "chest": (0, -8 * a, 0)}.get(bone, (5 * a, 0, 0))
 
 
+POOL = {"species": {"beast": ["tiger", "leopard"], "avian": ["egret", "eagle"]}, "actions": ["walk", "run", "hurt_l", "hurt_r"],
+        "rig_actions": {"avian": ["flap", "fall", "air_hurt_l", "air_hurt_r"]}}
+
+
+def beast_pool_failures() -> list[str]:
+    """兽类日常池：同骨架两种兽的同一个日常动作放行；招式、不同动作、跨骨架、没登记的物种照拦。"""
+    rigs = {"tiger": "beast", "leopard": "beast", "egret": "avian", "eagle": "avian", "wolf": "beast"}
+    clips = {f"{who}_{act}": {"rig": rig} for who, rig in rigs.items()
+             for act in ("walk", "run", "swipe", "hurt_l", "hurt_r", "walk_swipe", "flap", "fall", "call", "air_hurt_l", "air_hurt_r")}
+    cases = [(("tiger_walk", "leopard_walk"), True), (("tiger_hurt_l", "leopard_hurt_r"), True),
+             (("tiger_hurt_l", "tiger_hurt_r"), True), (("tiger_swipe", "leopard_swipe"), False),
+             (("tiger_walk", "leopard_run"), False), (("tiger_walk", "egret_walk"), False),
+             (("tiger_walk", "wolf_walk"), False), (("tiger_walk", "leopard_walk_swipe"), False),
+             (("egret_flap", "eagle_flap"), True), (("egret_walk", "eagle_walk"), True),
+             (("egret_air_hurt_l", "eagle_air_hurt_r"), True), (("egret_air_hurt_l", "eagle_hurt_l"), False),
+             (("egret_flap", "eagle_fall"), False), (("egret_call", "eagle_call"), False),
+             (("tiger_fall", "leopard_fall"), False)]
+    return [f"兽类日常池：{' / '.join(ids)} {'该放没放' if want else '不该放却放了'}" for ids, want in cases
+            if reuse.in_beast_pool(list(ids), clips, POOL) != want]
+
+
 def main() -> int:
     clips = {
         "base": clip(0.7, False, punch),
@@ -77,6 +98,7 @@ def main() -> int:
         failures.append("循环错相位没被拦")
     if frozenset(("base", "different")) in pairs:
         failures.append("不同的动作被误拦")
+    failures += beast_pool_failures()
     for f in failures:
         print("FAIL", f)
     print("剪辑借用检查回归：" + ("通过" if not failures else f"{len(failures)} 处失败"))

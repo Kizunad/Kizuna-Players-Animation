@@ -156,7 +156,7 @@ def load_animations(path: Path) -> dict[str, dict[str, Any]]:
 
 
 # 非人形骨架的剪辑（索引 rig 不是人形）存在各自骨架的 .bbmodel 里，和 classic 分组一起导出、一起核对。
-RIG_SOURCES = (Path("models/quadruped"),)
+RIG_SOURCES = (Path("models/quadruped"), Path("models/avian"), Path("models/serpent"))
 
 
 def load_sources(source: Path) -> dict[str, dict[str, Any]]:

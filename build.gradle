@@ -434,6 +434,35 @@ tasks.register('checkAnimationGates', Exec) {
             'medical_unwrap_arm', 'medical_unwrap_leg', 'medical_unwrap_torso',
             'medical_unsplint_arm', 'medical_unsplint_leg', 'medical_unwrap_arm_off',
             'medical_unwrap_leg_off', 'medical_unsplint_arm_off', 'medical_unsplint_leg_off',
+            // 戴眼罩（带 _off，伤右眼）、蒙眼布（0.1.2），玩家骨架。
+            'medical_eyepatch_on', 'medical_eyepatch_on_off', 'medical_blindfold_on',
+            // 敷眼药（0.1.2）：左眼、右眼各一，玩家骨架。
+            'medical_eye_salve_left', 'medical_eye_salve_right',
+            // 拄拐走路、拄拐站着（0.1.2）：伤左腿、伤右腿各一，循环，玩家骨架。
+            'medical_crutch_walk_left', 'medical_crutch_walk_right', 'medical_crutch_idle_left',
+            'medical_crutch_idle_right',
+            // 江湖榜席主的活计（0.1.2）：压腿、撑篙、理缆绳、对桩试掌、坐石闭目，各进、循环、出，玩家骨架。
+            'idle_he_leg_press', 'idle_ye_pole_punt', 'idle_ye_coil_rope',
+            'idle_guan_palm_post', 'idle_jiang_sit_rock', 'idle_he_leg_press_enter',
+            'idle_he_leg_press_exit', 'idle_ye_pole_punt_enter', 'idle_ye_pole_punt_exit',
+            'idle_ye_coil_rope_enter', 'idle_ye_coil_rope_exit', 'idle_guan_palm_post_enter',
+            'idle_guan_palm_post_exit', 'idle_jiang_sit_rock_enter', 'idle_jiang_sit_rock_exit',
+            // 费听潮拭剑、走剑，渡口账房拨算盘、翻账（0.1.2），各进、循环、出，玩家骨架。
+            'idle_fei_wipe_sword', 'idle_fei_solo_sword', 'idle_clerk_abacus',
+            'idle_clerk_ledger', 'idle_fei_wipe_sword_enter', 'idle_fei_wipe_sword_exit',
+            'idle_fei_solo_sword_enter', 'idle_fei_solo_sword_exit', 'idle_clerk_abacus_enter',
+            'idle_clerk_abacus_exit', 'idle_clerk_ledger_enter', 'idle_clerk_ledger_exit',
+            // 剧情人物的活计（0.1.2）：失主来回倒脚，山贼抛铜钱、磨刀，走火修士抱头，寻仇少年按剑手，各进、循环、出，玩家骨架。
+            'idle_cartowner_pace', 'idle_bandit_coin', 'idle_bandit_whet',
+            'idle_frantic_clutch', 'idle_avenger_hilt', 'idle_cartowner_pace_enter',
+            'idle_cartowner_pace_exit', 'idle_bandit_coin_enter', 'idle_bandit_coin_exit',
+            'idle_bandit_whet_enter', 'idle_bandit_whet_exit', 'idle_frantic_clutch_enter',
+            'idle_frantic_clutch_exit', 'idle_avenger_hilt_enter', 'idle_avenger_hilt_exit',
+            // 剧情人物的活计·第二批（0.1.2）：传功弟子扫地，黑店店家擦桌，柴房旅人捆着手，角落客人抿酒，各进、循环、出，玩家骨架。
+            'idle_disciple_sweep', 'idle_innkeeper_wipe', 'idle_traveler_bound',
+            'idle_guest_sip', 'idle_disciple_sweep_enter', 'idle_disciple_sweep_exit',
+            'idle_innkeeper_wipe_enter', 'idle_innkeeper_wipe_exit', 'idle_traveler_bound_enter',
+            'idle_traveler_bound_exit', 'idle_guest_sip_enter', 'idle_guest_sip_exit',
             // 移动（0.1.2 一档）：滑铲贴地、攀沿扒沿。
             'move_slide_enter', 'move_slide', 'move_slide_exit', 'move_ledge_hang', 'move_ledge_climb',
             'move_roll', 'move_wall_run_up', 'move_slide_jump',
@@ -460,6 +489,24 @@ tasks.register('checkAnimationGates', Exec) {
             'vehicle_boat_sit', 'vehicle_boat_row', 'vehicle_boat_turn_l',
             'vehicle_boat_turn_r', 'vehicle_boat_back', 'vehicle_crossbow_aim',
             'vehicle_crossbow_crank', 'vehicle_crossbow_load', 'vehicle_crossbow_fire',
+            // 床弩两个帮手推绞盘，玩家骨架。
+            'vehicle_crossbow_help_l', 'vehicle_crossbow_help_r',
+            'vehicle_boat_fisher', 'vehicle_crossbow_wait_l', 'vehicle_crossbow_wait_r',
+            // 铁匠：磨刀、回炉、接过看刃、对光、递还，玩家版和 _robed。
+            'idle_smith_whet_enter', 'idle_smith_whet', 'idle_smith_whet_exit',
+            'idle_smith_reforge_enter', 'idle_smith_reforge', 'idle_smith_reforge_exit',
+            'gesture_smith_take', 'gesture_smith_sight', 'gesture_smith_hand_back',
+            'idle_smith_whet_enter_robed', 'idle_smith_whet_robed', 'idle_smith_whet_exit_robed',
+            'idle_smith_reforge_enter_robed', 'idle_smith_reforge_robed', 'idle_smith_reforge_exit_robed',
+            'gesture_smith_take_robed', 'gesture_smith_sight_robed', 'gesture_smith_hand_back_robed',
+            // 揭榜（第一步）：逃犯、差人、玩家，玩家骨架。
+            'idle_fugitive_eat', 'idle_fugitive_kneel', 'gesture_fugitive_recognized',
+            'gesture_fugitive_yield', 'gesture_fugitive_explain', 'gesture_fugitive_give_key',
+            'gesture_fugitive_leave', 'gesture_runner_greet', 'gesture_runner_check_proof',
+            'gesture_runner_pay', 'gesture_runner_check_captive', 'gesture_runner_take_chain',
+            'player_take_notice', 'player_compare_notice', 'player_present_proof',
+            // 镖队商人（0.1.3）：牵骡子走、牵绳歇脚、开箱看货。
+            'idle_passer_convoy_lead', 'idle_passer_convoy_rest', 'gesture_passer_convoy_show',
             '--robed', 'models/robed_skeleton.bbmodel'])
 }
 
@@ -498,7 +545,34 @@ tasks.register('checkQuadrupedGates', Exec) {
             marker.get().asFile.absolutePath
 }
 
+// 飞禽剪辑（索引 rig=avian）的门禁，先跑反例。
+tasks.register('checkAvianGates', Exec) {
+    inputs.files('scripts/analyze_avian.py', 'scripts/test_avian_gates.py', 'scripts/analyze_animation.py',
+            'scripts/animation_analysis.py', 'src/main/resources/assets/kizuna_players_animation/player_anim_index.json')
+    inputs.dir('models/avian')
+    inputs.dir('src/main/resources/assets/kizuna_players_animation/animations')
+    def marker = layout.buildDirectory.file('reports/avian-gates.ok')
+    outputs.file(marker)
+    commandLine 'sh', '-c', 'python3 scripts/test_avian_gates.py && python3 scripts/analyze_avian.py && touch "$0"',
+            marker.get().asFile.absolutePath
+}
+
+// 蛇剪辑（索引 rig=serpent）的门禁，先跑反例。
+tasks.register('checkSerpentGates', Exec) {
+    inputs.files('scripts/analyze_serpent.py', 'scripts/test_serpent_gates.py', 'scripts/analyze_avian.py',
+            'scripts/analyze_animation.py', 'scripts/animation_analysis.py',
+            'src/main/resources/assets/kizuna_players_animation/player_anim_index.json')
+    inputs.dir('models/serpent')
+    inputs.dir('src/main/resources/assets/kizuna_players_animation/animations')
+    def marker = layout.buildDirectory.file('reports/serpent-gates.ok')
+    outputs.file(marker)
+    commandLine 'sh', '-c', 'python3 scripts/test_serpent_gates.py && python3 scripts/analyze_serpent.py && touch "$0"',
+            marker.get().asFile.absolutePath
+}
+
 tasks.named('check') {
+    dependsOn tasks.named('checkSerpentGates')
+    dependsOn tasks.named('checkAvianGates')
     dependsOn tasks.named('checkQuadrupedGates')
     dependsOn tasks.named('checkAnimationAssets')
     dependsOn tasks.named('checkAnimationGates')

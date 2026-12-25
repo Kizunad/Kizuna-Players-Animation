@@ -13,6 +13,8 @@
 - variant_suffixes：同一动作给别的手、别的骨架、别的方向出的变体（_off、_robed、左右），去掉后缀同名即算一族，族内相似不报。
 - common_pool：用户允许共用的日常动作池（吃喝、坐卧、走跑跳游攀、拾放、开关门箱、挨打倒地、翻书看卷），按 ID 前缀列，
   池内的剪辑被谁用、和谁相似都不报，单列在报告里。
+- beast_pool：兽类的日常池。species 按骨架列物种，actions 列动作；同一套骨架的两个物种，同一个日常动作（走跑、落地、受击、倒毙）
+  可以相似，左右受击算一个动作。rig_actions 是只给某套骨架加的（鸟在空中的扇翅、滑翔、受击、坠落）。站相、招式、叫声这些认得出是哪种兽的动作不在池里，照查。
 - pairs：逐对放行的（写清理由，例如同一动作族按参数出的高低变体）。
 
 用法：python3 scripts/check_clip_reuse.py [--books DIR …] [--substitutes FILE] [--threshold 1.5] [--json]
@@ -130,6 +132,23 @@ def in_pool(clip_id: str, pool: list[str]) -> bool:
     return any(clip_id == p or clip_id.startswith(p) for p in pool)
 
 
+def beast_action(clip_id: str, rig: str, pool: dict) -> tuple[str, str] | None:
+    """兽类日常池里的剪辑拆成（物种，动作）；不在池里返回 None。物种只在它自己那套骨架的名单里认。"""
+    actions = [*pool.get("actions", []), *pool.get("rig_actions", {}).get(rig, [])]
+    for species in pool.get("species", {}).get(rig, []):
+        if clip_id.startswith(species + "_") and (action := clip_id[len(species) + 1:]) in actions:
+            return species, action[:-2] if action.endswith(("hurt_l", "hurt_r")) else action
+    return None
+
+
+def in_beast_pool(ids: list[str], clips: dict, pool: dict) -> bool:
+    """这几段是不是同一套骨架上的同一个日常动作。"""
+    if any(i not in clips for i in ids) or len({clips[i]["rig"] for i in ids}) != 1:
+        return False
+    actions = [beast_action(i, clips[i]["rig"], pool) for i in ids]
+    return all(actions) and len({a[1] for a in actions}) == 1
+
+
 def near_pairs(clips: dict, threshold: float, relative: float) -> list[tuple[str, str, float, str, float]]:
     by_rig = defaultdict(list)
     for cid, clip in clips.items():
@@ -236,6 +255,7 @@ def main() -> int:
     args = parser.parse_args()
     allow = json.loads(ALLOW.read_text(encoding="utf-8"))
     suffixes, pool = allow["variant_suffixes"], allow["common_pool"]
+    beasts = allow.get("beast_pool", {})
     allowed_pairs = {tuple(sorted(p["ids"])) for p in allow.get("pairs", [])}
     # 待换：主线上已有、已报 orch 排了重做的；照样列出来，但不让检查失败。新出现的一律失败。
     pending_ids = {i for p in allow.get("pending", []) for i in p["ids"]}
@@ -246,7 +266,8 @@ def main() -> int:
 
     def report(kind: str, ids: list[str], detail: str) -> None:
         item = {"kind": kind, "ids": ids, "detail": detail}
-        if all(in_pool(i, pool) for i in ids if i in clips) or tuple(sorted(ids)) in allowed_pairs:
+        if all(in_pool(i, pool) for i in ids if i in clips) or tuple(sorted(ids)) in allowed_pairs \
+                or in_beast_pool(ids, clips, beasts):
             pooled.append(item)
         elif any(family(i, suffixes) in pending_ids for i in ids):
             pending.append(item)
@@ -276,7 +297,7 @@ def main() -> int:
         detail = f"{how}后均方根差 {d:.2f}°，占动作幅度 {ratio:.0%}"
         if d < args.threshold or ratio < args.relative:
             report("近似重复", [a, b], detail)
-        elif tuple(sorted((a, b))) not in allowed_pairs:
+        elif tuple(sorted((a, b))) not in allowed_pairs and not in_beast_pool([a, b], clips, beasts):
             review.append({"kind": "待人看", "ids": [a, b], "detail": detail})
 
     if args.books:

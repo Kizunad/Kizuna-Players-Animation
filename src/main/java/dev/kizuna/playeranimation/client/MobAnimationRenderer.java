@@ -53,7 +53,7 @@ public final class MobAnimationRenderer {
         PlayerAssets.Model body = model.body();
         Pose[] sampled = model.rig() == RigLayout.HUMANOID
                 ? samplePose(entity, state, vanilla, tickDelta, body)
-                : sampleOtherRig(entity, state, vanilla, tickDelta, model.rig());
+                : sampleOtherRig(entity, state, vanilla, tickDelta, body);
         if (sampled == null) {
             return null;
         }
@@ -116,7 +116,8 @@ public final class MobAnimationRenderer {
     }
 
     private static Pose[] sampleOtherRig(LivingEntity entity, LivingEntityRenderState state, EntityModel<?> vanilla,
-                                         float tickDelta, RigLayout rig) {
+                                         float tickDelta, PlayerAssets.Model body) {
+        RigLayout rig = body.skeleton().layout();
         // 非人形骨架：自动层或原版本帧姿态打底，显式动作叠在上面；没有瞄准补偿和矛姿。
         int entityId = entity.getId();
         AnimationPlayer animation = PlayerAnimationClient.PLAYBACK.entity(entityId);
@@ -128,6 +129,8 @@ public final class MobAnimationRenderer {
         Pose[] base;
         if (automatic != null) {
             base = automatic.sample(Rig.zeroPose(rig), now, false /* firstPerson */);
+            QuadrupedLook.apply(base, rig, state.yRot, state.xRot);
+            SerpentTrail.apply(base, rig, body.skeleton(), entity, state, now);
         } else {
             setupAnim(vanilla, state);
             base = quadrupedBasePose(vanilla, rig);

@@ -25,7 +25,7 @@ message RegisterGeometry {
   repeated string entity_types = 3;
   // 可选的独立外层几何，位于同一 JSON 中；共享本体的骨骼枢轴和当前姿态。
   string overlay_geometry_id = 4;
-  // 可选：几何用哪套骨架，"quadruped" 是四足；不写（空串）是人形。只能放同一骨架的剪辑（索引条目的 rig 字段）。
+  // 可选：几何用哪套骨架，"quadruped" 是四足，"beast" 是走兽（骨更多的四足）；不写（空串）是人形。只能放同一骨架的剪辑（索引条目的 rig 字段）。
   string rig = 5;
 }
 
@@ -68,6 +68,9 @@ message Automatic {
   string base_animation_id = 2;
   string action_animation_id = 3;
   float action_progress = 4;
+  // 可选：底层剪辑的播放倍率，有限值 (0,4]，按实际步速算，免得滑步；不写就是原速。
+  // 写了以后，换底层剪辑（走换跑）从同一个步态相位接着播，不从头播。
+  optional float base_rate = 5;
 }
 
 message EntityAnimationResponse {

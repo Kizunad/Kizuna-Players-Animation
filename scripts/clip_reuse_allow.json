@@ -20,6 +20,45 @@
     "status_stagger",
     "golem_stagger"
   ],
+  "beast_pool": {
+    "species": {
+      "beast": [
+        "tiger",
+        "leopard",
+        "dhole",
+        "bear",
+        "horse",
+        "donkey",
+        "mule"
+      ],
+      "avian": [
+        "eagle",
+        "golden_eagle",
+        "red_crowned_crane",
+        "egret",
+        "cormorant",
+        "golden_pheasant"
+      ]
+    },
+    "actions": [
+      "walk",
+      "trot",
+      "run",
+      "land",
+      "hurt_l",
+      "hurt_r",
+      "death"
+    ],
+    "rig_actions": {
+      "avian": [
+        "flap",
+        "soar",
+        "air_hurt_l",
+        "air_hurt_r",
+        "fall"
+      ]
+    }
+  },
   "pairs": [
     {
       "ids": [

@@ -78,10 +78,16 @@ WEAPON_PREFIXES: tuple[tuple[str, str], ...] = (
     ("taiji_", "sword"), ("piglin_sword_", "sword"), ("xunxi_held_thrust", "sword"), ("xunxi_back_lift", "sword"),
     ("attack_", "sword"), ("block_one_hand", "sword"), ("block_two_hand", "sword"), ("guard_weapon", "sword"),
     ("idle_fame_bounty_hunter", "sword"), ("gesture_fame_bounty_hunter_", "sword"),
+    # 锻打的进入段右手先拿剑、第 0.8 秒才抓锤：整段按剑量，抓锤以后另用锤子量过（docs/animation-specs/PROGRESS-smith.md）。
+    ("idle_smith_reforge_enter", "sword"), ("idle_smith_reforge", "mace"), ("idle_smith_", "sword"), ("gesture_smith_", "sword"),
     ("idle_chenke_", "sword"), ("gesture_chenke_", "sword"),
     # 神兵待机：匕首先按剑形量（比真匕首长，只会偏严）；弓不登记。
     ("weaponidle_heavy_", "mace"), ("weaponidle_pole_", "staff"),
     ("weaponidle_sword_", "sword"), ("weaponidle_saber_", "sword"), ("weaponidle_dagger_", "sword"), ("weaponidle_spirit_", "sword"),
+    # 山贼磨的、寻仇少年垂着的，都是主手里那把剑。
+    ("idle_bandit_whet", "sword"), ("idle_avenger_hilt", "sword"),
+    # 费听潮拭剑、走剑，手里是原版铁剑。
+    ("idle_fei_", "sword"),
     # 四只鞘的拔、收。
     ("iron_hoop_sheath_", "sword"), ("falling_star_sheath_", "sword"), ("baleful_star_sheath_", "sword"), ("tide_bone_sheath_", "sword"),
 )
@@ -230,6 +236,13 @@ IDLE_LOOP_IDS = {f"idle_{pose}{suffix}"
                  for pose in ("akimbo", "arms_crossed", "squat", "hands_behind", "lean_counter")
                  for suffix in ("", ROBED_SUFFIX)} | {
     "idle_lamp_tend", "idle_read_ground", "idle_weigh_herbs", "idle_seal_pouch",
+    # 剧情人物的活计：抛铜钱、磨刀、抱头、按剑手、扫地、擦桌、抿酒两脚不离地；捆着手是坐着；失主来回倒脚，迈步那几下另有失衡窗。
+    "idle_bandit_coin", "idle_bandit_whet", "idle_frantic_clutch", "idle_avenger_hilt", "idle_cartowner_pace",
+    "idle_disciple_sweep", "idle_innkeeper_wipe", "idle_traveler_bound", "idle_guest_sip",
+    # 费听潮拭剑、走剑，渡口账房拨算盘、翻账：都站着。
+    "idle_fei_wipe_sword", "idle_fei_solo_sword", "idle_clerk_abacus", "idle_clerk_ledger",
+    # 拄拐站着：两脚不离地，伤脚前掌点着。
+    "medical_crutch_idle_left", "medical_crutch_idle_right",
     # 白苇馆主看练剑、苦主攥衣角、比武围观（踮脚张望、攥拳较劲）：都站着，两脚着地。
     "idle_guan_watch", "idle_fame_aggrieved", "idle_onlook_crane", "idle_onlook_crane_robed",
     "idle_onlook_tense", "idle_onlook_tense_robed",
@@ -259,8 +272,12 @@ GROUND_SUPPORT_PREFIXES = ("gesture_react_plead", "campfire_", "idle_squat", "id
                            "medical_wrap_leg", "medical_splint_leg",
                            # 姜照砚坐石闭目：坐着，臀、大腿和盘着的那条腿着地；坐下、起身也按触地即支撑查。
                            "idle_jiang_sit_rock",
+                           # 柴房旅人捆着手：抱膝坐地，臀和两脚着地。
+                           "idle_traveler_bound",
                            # 0.1.2 滑铲贴地的循环：臀、大腿外侧、脚跟和撑地的手着地。
-                           "move_slide")
+                           "move_slide",
+                           # 揭榜的逃犯：蹲着啃干粮，双膝跪地撑手等发落，以及从这两个姿势起落的几段。
+                           "idle_fugitive_", "gesture_fugitive_")
 SEAT_BONES = ("pelvis", "r_thigh", "l_thigh")
 # 位移由程序给的移动过渡段：着地的脚跟着地面往后走，原地看就是滑，不查脚滑和重心，只查全身不穿地。
 TRAVEL_GROUND_IDS = {"move_slide_enter", "move_slide_exit", "move_roll"}
@@ -277,7 +294,11 @@ GAIT_IDS = {"walk", "run", "sneak_walk", "stance_walk_forward", "stance_walk_bac
             # 水上漂：水面当地面，原地循环碎步（docs/animation-specs/qinggong_water_run.md）。
             "qinggong_water_run",
             # 0.1.2 路过的江湖人：挑担走、跛行、回头跑（代替公共走路/跑步，脚着地段匀速后移）。
-            "idle_passer_scrap_carry", "idle_passer_wounded_limp", "idle_passer_runaway"}
+            "idle_passer_scrap_carry", "idle_passer_wounded_limp", "idle_passer_runaway",
+            # 0.1.2 拄拐走路：原地循环，宿主按水平距离推进度。
+            "medical_crutch_walk_left", "medical_crutch_walk_right",
+            # 0.1.3 镖队商人牵着骡子走。
+            "idle_passer_convoy_lead"}
 # 侧滑步的支撑脚沿 X 后移，循环支撑检查改查 X 向速度。
 LATERAL_GAIT_IDS = {"stance_walk_left", "stance_walk_right"}
 # 失衡窗口（索引字段 unbalanced_windows）：验收规则允许闪避类写明失衡，窗口内不查重心投影。
@@ -288,7 +309,7 @@ LATERAL_GAIT_IDS = {"stance_walk_left", "stance_walk_right"}
 # （docs/animation-specs/PROGRESS-wayfarer.md C4、C9、C10）。袖手拳背摔转身、回身时右脚离地垫步，各有一段只有左脚着地
 # （docs/animation-specs/villager_shoulder_throw.md 第 3 节）。
 # 挨打反应（惊慌撤步、拔兵器撤步、空手上步）是挨打后的踉跄，迈步那一段单脚撑、重心往迈出的脚上倒（docs/animation-specs/PROGRESS-npc-react.md）。
-UNBALANCED_WINDOW_PREFIXES = ("sleeve_arrow_", "plum_dart_", "iron_lotus_", "locust_stone_", "draw_dart_pouch", "gesture_react_", "dodge_", "xunxi_", "technique_dash_", "gun_pi_tuishao", "gun_sao_zhuankua", "gun_chuo_chouba", "gun_wuhua_suibu", "gun_cheng_chenggao", "gun_wuhua_celun", "gun_wuhua_xuanding", "gun_liao_fenshui", "gun_xuan_dutou", "gun_tui_dengbu", "gun_bo_lizhu", "gun_chu_chenxi", "gun_pi_fengpai", "gun_chuo_tuibu", "gun_chuo_dianxi", "gun_liao_dianjian", "gun_chuo_daoba", "quanjiao_zhua_banzhua", "quanjiao_zhua_guadi", "quanjiao_dian_chuxiu", "quanjiao_zhua_fumian", "quanjiao_zhua_yangshou", "quanjiao_zhua_hekou", "quanjiao_zhua_raowan", "quanjiao_baiquan_luannao", "quanjiao_zhua_chenjian", "quanjiao_zhua_ningwan", "quanjiao_zhua_jiuling", "quanjiao_dian_ningzhi", "quanjiao_dian_tanzhi", "quanjiao_tuizhang_fubing", "quanjiao_dian_xunbi", "quanjiao_dian_ningqi", "quanjiao_dian_shanbei", "quanjiao_dian_kouding", "quanjiao_dian_dianjian", "quanjiao_dian_chuoxi", "quanjiao_dian_shuanglian", "quanjiao_dian_jiebei", "quanjiao_dian_yuesuo", "quanjiao_tuizhang_tiexiong", "quanjiao_tuizhang_shuangan", "quanjiao_pizhang_pailei", "quanjiao_tuizhang_fanan", "quanjiao_tuizhang_hezhang", "quanjiao_baiquan_sanzhuang", "dao_houliao_dicao", "dao_pumo_fanmo", "dao_puliao_tiaohou", "quanjiao_dian_zuanye", "quanjiao_zhiquan_daofu", "quanjiao_zhiquan_chonghe", "quanjiao_baiquan_hengbai", "dao_pumo_beipai", "dao_xiepi_yaza", "dao_tiedi_huansao", "dao_cebai_jiehou", "dao_puliao_kangzhuang", "dao_dinghuan", "changbing_chuo_dianxi", "changbing_tiao_shudun", "changbing_chuo_suohou", "changbing_huishen_chema", "changbing_sao_tiedi", "changbing_lun", "changbing_chuo_huagan", "changbing_chuo_tabu", "changbing_chuo_huidian", "door_breaker_cleave", "door_breaker_ram", "door_breaker_hook",
+UNBALANCED_WINDOW_PREFIXES = ("idle_smith_", "gesture_fugitive_", "gesture_runner_", "sleeve_arrow_", "plum_dart_", "iron_lotus_", "locust_stone_", "draw_dart_pouch", "gesture_react_", "dodge_", "xunxi_", "technique_dash_", "gun_pi_tuishao", "gun_sao_zhuankua", "gun_chuo_chouba", "gun_wuhua_suibu", "gun_cheng_chenggao", "gun_wuhua_celun", "gun_wuhua_xuanding", "gun_liao_fenshui", "gun_xuan_dutou", "gun_tui_dengbu", "gun_bo_lizhu", "gun_chu_chenxi", "gun_pi_fengpai", "gun_chuo_tuibu", "gun_chuo_dianxi", "gun_liao_dianjian", "gun_chuo_daoba", "quanjiao_zhua_banzhua", "quanjiao_zhua_guadi", "quanjiao_dian_chuxiu", "quanjiao_zhua_fumian", "quanjiao_zhua_yangshou", "quanjiao_zhua_hekou", "quanjiao_zhua_raowan", "quanjiao_baiquan_luannao", "quanjiao_zhua_chenjian", "quanjiao_zhua_ningwan", "quanjiao_zhua_jiuling", "quanjiao_dian_ningzhi", "quanjiao_dian_tanzhi", "quanjiao_tuizhang_fubing", "quanjiao_dian_xunbi", "quanjiao_dian_ningqi", "quanjiao_dian_shanbei", "quanjiao_dian_kouding", "quanjiao_dian_dianjian", "quanjiao_dian_chuoxi", "quanjiao_dian_shuanglian", "quanjiao_dian_jiebei", "quanjiao_dian_yuesuo", "quanjiao_tuizhang_tiexiong", "quanjiao_tuizhang_shuangan", "quanjiao_pizhang_pailei", "quanjiao_tuizhang_fanan", "quanjiao_tuizhang_hezhang", "quanjiao_baiquan_sanzhuang", "dao_houliao_dicao", "dao_pumo_fanmo", "dao_puliao_tiaohou", "quanjiao_dian_zuanye", "quanjiao_zhiquan_daofu", "quanjiao_zhiquan_chonghe", "quanjiao_baiquan_hengbai", "dao_pumo_beipai", "dao_xiepi_yaza", "dao_tiedi_huansao", "dao_cebai_jiehou", "dao_puliao_kangzhuang", "dao_dinghuan", "changbing_chuo_dianxi", "changbing_tiao_shudun", "changbing_chuo_suohou", "changbing_huishen_chema", "changbing_sao_tiedi", "changbing_lun", "changbing_chuo_huagan", "changbing_chuo_tabu", "changbing_chuo_huidian", "door_breaker_cleave", "door_breaker_ram", "door_breaker_hook",
                               "door_breaker_sweep", "door_breaker_close", "door_breaker_chain", "door_breaker_finale",
                               "peddler_", "wayfarer_", "quanjiao_", "evoker_earth_legs", "evoker_water_return", "wj_", "chui_", "dao_",
                               "villager_shoulder_throw", "yunxi_wind_thrust", "changbing_", "yunxi_twin_pearls", "yunxi_shadow_return", "taiji_",
@@ -310,6 +331,12 @@ UNBALANCED_WINDOW_PREFIXES = ("sleeve_arrow_", "plum_dart_", "iron_lotus_", "loc
                               # 0.1.2 治疗物自用（伤在右腿的 _off）：先右脚上前、左脚撤后，换成伤腿在前，干完再换回来，换脚时单脚撑。
                               "medical_salve_leg_off", "medical_plaster_leg_off", "medical_pull_arrow_leg_off",
                               "medical_tourniquet_leg_off", "medical_unwrap_leg_off", "medical_unsplint_leg_off",
+                              # 0.1.2 剧情人物的活计：进、出时两脚依次挪位，失主循环里来回迈步，都是单脚撑的那一下。
+                              "idle_cartowner_pace", "idle_bandit_coin_", "idle_bandit_whet_", "idle_frantic_clutch_", "idle_avenger_hilt_",
+                              "idle_disciple_sweep_", "idle_innkeeper_wipe_", "idle_guest_sip_",
+                              # 0.1.2 江湖榜席主、渡口账房的活计：进、出时两脚依次挪位，压腿换边时挪脚，都是单脚撑的那一下。
+                              "idle_he_leg_press", "idle_ye_pole_punt_", "idle_ye_coil_rope_", "idle_guan_palm_post_",
+                              "idle_fei_wipe_sword_", "idle_fei_solo_sword_", "idle_clerk_abacus_", "idle_clerk_ledger_",
                               "frog_jump", "step_up", "high_knee_breath")
 # 爆发窗口（索引字段 burst_windows）开放给闪避、轻步与撞门的后脚蹬伸、弓梢的前脚蹬地后撤
 # （每段至多一段、≤ 0.08 s）。

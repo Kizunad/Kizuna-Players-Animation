@@ -55,10 +55,18 @@ GROUPS: tuple[tuple[str, tuple[str, ...]], ...] = (
     ("lots", ("lots_",)),
     # 移动（0.1.2 一档）：滑铲贴地、攀沿扒沿，位移由程序给。
     ("move", ("move_",)),
+    # 剧情人物的活计（0.1.2）：失主、山贼、走火的修士、寻仇少年、传功弟子、黑店店家、柴房旅人、角落的客人；要排在 npc_poses 前面。
+    ("folk", ("idle_cartowner_", "idle_bandit_", "idle_frantic_", "idle_avenger_",
+              "idle_disciple_", "idle_innkeeper_", "idle_traveler_", "idle_guest_")),
     # 江湖榜五位席主和渡口账房的活计（0.1.2）；要排在 npc_poses 前面。
     ("masters", ("idle_he_", "idle_ye_", "idle_guan_palm_post", "idle_jiang_", "idle_fei_", "idle_clerk_")),
     # 车船器械（0.1.2 一档）：竹筏、渔船、床弩，人位由车船附属给。
     ("vehicle", ("vehicle_",)),
+    # 铁匠磨刀、回炉的活计和手势；要排在 npc_poses 前面，不然 idle_smith_ 归到那一组。
+    ("smith", ("idle_smith_", "gesture_smith_")),
+    # 揭榜：逃犯和差人的手势、活计，玩家揭榜文、比对、交信物；要排在 npc_poses 前面，不然 idle_fugitive_ 归到那一组。
+    ("bounty", ("idle_fugitive_", "gesture_fugitive_", "gesture_runner_", "player_take_notice", "player_compare_notice",
+                "player_present_proof")),
     ("npc_poses", ("campfire_", "idle_", "gesture_meiwang_", "gesture_seer_",
                    # 子夜鬼市四个摊主的手势，跟各自的活计放一起。
                    "gesture_sleeve_pinch", "gesture_spine_tap", "gesture_sigh_count", "gesture_condition")),

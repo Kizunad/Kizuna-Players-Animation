@@ -68,7 +68,63 @@ final class QuadrupedRigTest {
         assertSame(RigLayout.HUMANOID, RigLayout.of(null));
         assertSame(RigLayout.QUADRUPED, RigLayout.of("quadruped"));
         assertThrows(IllegalArgumentException.class, () -> RigLayout.of("Quadruped"));
-        assertThrows(IllegalArgumentException.class, () -> RigLayout.of("serpent"));
+        assertThrows(IllegalArgumentException.class, () -> RigLayout.of("no_such_rig"));
+    }
+
+    @Test
+    void serpentBoneTableIsOrderedAndItsOwnMirror() {
+        assertSame(RigLayout.SERPENT, RigLayout.of("serpent"));
+        assertEquals(22, RigLayout.SERPENT.size());
+        for (Joint joint : RigLayout.SERPENT.joints()) {
+            assertSame(RigLayout.SERPENT, joint.layout());
+            assertEquals(joint, RigLayout.SERPENT.joint(joint.index()));
+            if (joint.parentJoint() != null) {
+                assertTrue(joint.parentJoint().index() < joint.index(), joint.key());
+            }
+            assertSame(joint, joint.mirrored());
+        }
+        assertEquals("s01", RigLayout.SERPENT.named("head").parentJoint().key());
+        assertEquals("s07", RigLayout.SERPENT.named("s08").parentJoint().key());
+    }
+
+    @Test
+    void avianBoneTableIsOrderedAndMirrored() {
+        assertSame(RigLayout.AVIAN, RigLayout.of("avian"));
+        assertEquals(31, RigLayout.AVIAN.size());
+        for (Joint joint : RigLayout.AVIAN.joints()) {
+            assertSame(RigLayout.AVIAN, joint.layout());
+            assertEquals(joint, RigLayout.AVIAN.joint(joint.index()));
+            if (joint.parentJoint() != null) {
+                assertTrue(joint.parentJoint().index() < joint.index(), joint.key());
+            }
+            assertSame(joint, joint.mirrored().mirrored());
+        }
+        assertEquals("r_wing_prim_out", RigLayout.AVIAN.named("l_wing_prim_out").mirrored().key());
+        assertEquals("neck_c", RigLayout.AVIAN.named("head").parentJoint().key());
+    }
+
+    @Test
+    void beastBoneTableAddsToTheQuadrupedOne() {
+        assertSame(RigLayout.BEAST, RigLayout.of("beast"));
+        assertEquals(36, RigLayout.BEAST.size());
+        for (Joint joint : RigLayout.BEAST.joints()) {
+            assertSame(RigLayout.BEAST, joint.layout());
+            assertEquals(joint, RigLayout.BEAST.joint(joint.index()));
+            if (joint.parentJoint() != null) {
+                assertTrue(joint.parentJoint().index() < joint.index(), joint.key());
+            }
+            assertSame(joint, joint.mirrored().mirrored());
+        }
+        // 四足的骨一根不少，父子也一样；只有头改挂颈上半节。
+        for (Joint joint : RigLayout.QUADRUPED.joints()) {
+            Joint same = RigLayout.BEAST.named(joint.key());
+            if (joint == QuadBoneId.HEAD) {
+                assertEquals("neck_b", same.parentJoint().key());
+            } else if (joint.parentJoint() != null) {
+                assertEquals(joint.parentJoint().key(), same.parentJoint().key(), joint.key());
+            }
+        }
+        assertThrows(IllegalArgumentException.class, () -> RigLayout.QUADRUPED.named("neck_b"));
     }
 
     @Test
@@ -195,7 +251,7 @@ final class QuadrupedRigTest {
         assertThrows(IllegalArgumentException.class, () -> AnimationEntry.parse(swings, quad));
         // rig 写空串、写错都拒绝；人形不写这个字段。
         assertThrows(IllegalArgumentException.class, () -> AnimationEntry.rigOf(entry("", "full", "none")));
-        assertThrows(IllegalArgumentException.class, () -> AnimationEntry.rigOf(entry("serpent", "full", "none")));
+        assertThrows(IllegalArgumentException.class, () -> AnimationEntry.rigOf(entry("no_such_rig", "full", "none")));
     }
 
     @Test

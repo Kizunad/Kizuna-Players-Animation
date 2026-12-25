@@ -462,7 +462,21 @@ public record AnimationEntry(String id, String file, Mask mask, int priority, fl
                 "sleeve_arrow_fire", "sleeve_arrow_snap", "plum_dart_throw", "plum_dart_toss", "plum_dart_fan",
                 "iron_lotus_flick", "locust_stone_hurl", "sleeve_arrow_fire_off", "sleeve_arrow_snap_off",
                 // 劫掠兽四式（四足骨架，见 docs/animation-specs/ravager.md）：挑、顶角、蛮冲落地、践踏砸蹄。
-                "ravager_toss", "ravager_gore", "ravager_charge", "ravager_trample").contains(id)) {
+                "ravager_toss", "ravager_gore", "ravager_charge", "ravager_trample",
+                // 山狼（四足骨架，见 docs/animation-specs/mountain_wolf.md）：扑咬合口、撕扯甩头。
+                "mountain_wolf_pounce", "mountain_wolf_rend",
+                // 虎（白额虎王也用这套）、豹：扑、挥爪，虎另有掀、扫尾。
+                "tiger_pounce", "tiger_swipe", "tiger_heave", "tiger_tail",
+                "leopard_pounce", "leopard_swipe",
+                // 豺、熊。
+                "dhole_pounce", "dhole_rend", "bear_rend", "bear_swipe",
+                "bear_slam",
+                // 马科后踢。
+                "horse_kick", "donkey_kick", "mule_kick",
+                // 鹰、金雕（飞禽骨架）：抓、啄。
+                "eagle_strike", "eagle_peck", "golden_eagle_strike", "golden_eagle_peck",
+                // 蛇（蛇骨架）：扑咬、扫尾。
+                "viper_strike", "dark_serpent_strike", "dark_serpent_tail").contains(id)) {
             throw new IllegalArgumentException("此动作不支持 impact_window: " + id);
         }
     }

@@ -745,7 +745,11 @@ public enum PlayerAnimationAction {
     /** 白苇馆拜师：双手递拜帖（第 27 刻松手），单膝跪地行拜师礼；给传功老人上香（第 74 刻插稳松手）。 */
     PUPIL_PRESENT_CARD("pupil_present_card", 40),
     PUPIL_BOW_MASTER("pupil_bow_master", 70),
-    PUPIL_OFFER_INCENSE("pupil_offer_incense", 100);
+    PUPIL_OFFER_INCENSE("pupil_offer_incense", 100),
+    // 揭榜（第一步）：揭榜文、举榜比对、交信物。
+    PLAYER_TAKE_NOTICE("player_take_notice", 40),
+    PLAYER_COMPARE_NOTICE("player_compare_notice", 45),
+    PLAYER_PRESENT_PROOF("player_present_proof", 35);
 
     private final String id;
     private final int naturalDurationTicks;

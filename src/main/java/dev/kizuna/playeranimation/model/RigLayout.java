@@ -2,11 +2,17 @@ package dev.kizuna.playeranimation.model;
 
 import java.util.List;
 
-/** 一套骨架的骨表。人形 {@link #HUMANOID} 就是 {@link BoneId} 的 27 根，四足 {@link #QUADRUPED} 是 {@link QuadBoneId} 的 22 根。 */
+/** 一套骨架的骨表。人形 {@link #HUMANOID} 就是 {@link BoneId} 的 27 根，四足 {@link #QUADRUPED} 是 {@link QuadBoneId} 的 22 根，走兽
+ * {@link #BEAST} 是 {@link BeastBoneId} 的 36 根。 */
 public final class RigLayout {
     public static final RigLayout HUMANOID = new RigLayout("humanoid", List.of(BoneId.ALL));
     public static final RigLayout QUADRUPED = new RigLayout("quadruped", List.of(QuadBoneId.ALL));
-    private static final List<RigLayout> ALL = List.of(HUMANOID, QUADRUPED);
+    public static final RigLayout BEAST = new RigLayout("beast", List.of(BeastBoneId.ALL));
+    /** 飞禽，见 {@link AvianBoneId}。 */
+    public static final RigLayout AVIAN = new RigLayout("avian", List.of(AvianBoneId.ALL));
+    /** 蛇，见 {@link SerpentBoneId}。 */
+    public static final RigLayout SERPENT = new RigLayout("serpent", List.of(SerpentBoneId.ALL));
+    private static final List<RigLayout> ALL = List.of(HUMANOID, QUADRUPED, BEAST, AVIAN, SERPENT);
 
     private final String name;
     private final List<Joint> joints;

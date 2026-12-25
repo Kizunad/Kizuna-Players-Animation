@@ -108,7 +108,8 @@ public final class PlayerPlayback {
         var action = animations.get(request.getActionAnimationId());
         var automatic = automaticEntities.computeIfAbsent(entity.getId(), ignored -> new AutomaticAnimationPlayer());
         Handedness hand = entity.getMainArm() == HumanoidArm.LEFT ? Handedness.LEFT : Handedness.RIGHT;
-        automatic.update(base, action, request.getActionProgress(), hand, now(0), entities.get(entity.getId()));
+        Float rate = request.hasBaseRate() ? request.getBaseRate() : null;
+        automatic.update(new AutomaticAnimationPlayer.Base(base, rate), action, request.getActionProgress(), hand, now(0), entities.get(entity.getId()));
     }
 
     public void play(UUID playerId, String animationId) {

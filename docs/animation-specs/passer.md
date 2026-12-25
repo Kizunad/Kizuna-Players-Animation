@@ -1,4 +1,4 @@
-# 路人（0.1.2 路过的江湖人）23 段
+# 路人（0.1.2 路过的江湖人）26 段
 
 需求单：handoff/i5-c4-c8-work/passersby/CLIPS-TASK.md（fable-npcgrowth）。作者脚本：MotionBricks-Intergrate-Test/scripts/author_passer_pa.py
 （关键姿势 + 样条 + 有界三自由度腿反解 plant2，最后过 SOMA）。分组 `models/player_skeleton_classic/passer.bbmodel`，只做玩家骨架（粗臂、细臂都过门禁）。
@@ -28,6 +28,13 @@
 | `idle_passer_runaway_hide` | 缩身躲着 | 2.40 s | 循环 | — | — |
 | `gesture_passer_chaser_demand` | 指人喝问 | 1.80 s | 一次 | [[0.0, 0.62]] | 0.5–1.1 |
 | `gesture_passer_chaser_stand_down` | 收兵作罢 | 2.00 s | 一次 | [[1.4, 1.85]] | — |
+| `idle_passer_convoy_lead` | 牵骡子走 | 2.80 s | 循环 | — | — |
+| `idle_passer_convoy_rest` | 牵绳歇脚 | 4.00 s | 循环 | — | — |
+| `gesture_passer_convoy_show` | 开箱看货 | 2.60 s | 一次 | — | 1.16–1.62 |
+
+镖队商人这三段（0.1.3）由 MotionBricks-Intergrate-Test/scripts/author_convoy_pa.py 生成。右手一直攥着缰绳：走的时候绳在身后，牲口拖一下、
+右臂被拉直，身子前倾把它带动，后半程回头看一眼；歇脚时绳收在腰前，低头抬左手抹一把额头的汗；看货时左手往侧后掀开箱盖，捞出一样托到身前。
+步速 20 像素/秒（1.25 格/秒，和路人仓 Convoy.PACE 对上），一个复步 0.93 s。
 
 ## 和需求单不同处
 - 跛行 1.1 s 一循环、16 像素/秒（1 格/秒）：单子要每秒 2 格，一步要 24 像素，腿够不着。
