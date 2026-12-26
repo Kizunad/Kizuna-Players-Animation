@@ -80,6 +80,7 @@ final class EatViewProbe {
     private CameraType oldCamera;
     private int oldScale;
     private ChatVisiblity oldChat;
+    private boolean oldHudHidden;
     private boolean done;
     private int attempts;
     private int lastUsed;
@@ -207,6 +208,11 @@ final class EatViewProbe {
                 server.getCommands().performPrefixedCommand(source, command);
             }
         });
+        // 界面藏着时原版连第一人称的手也不画，取样会只剩云和碎屑；不靠前面的录制留下什么状态，自己打开。
+        oldHudHidden = client.gui.hud.isHidden();
+        if (oldHudHidden) {
+            client.gui.hud.toggle();
+        }
         oldCamera = client.options.getCameraType();
         oldScale = client.options.guiScale().get();
         client.options.setCameraType(CameraType.FIRST_PERSON);
@@ -224,6 +230,9 @@ final class EatViewProbe {
         client.player.stopUsingItem();
         client.player.setItemInHand(InteractionHand.MAIN_HAND, ItemStack.EMPTY);
         client.player.setItemInHand(InteractionHand.OFF_HAND, ItemStack.EMPTY);
+        if (client.gui.hud.isHidden() != oldHudHidden) {
+            client.gui.hud.toggle();
+        }
         client.options.setCameraType(oldCamera);
         client.options.guiScale().set(oldScale);
         client.options.chatVisibility().set(oldChat);

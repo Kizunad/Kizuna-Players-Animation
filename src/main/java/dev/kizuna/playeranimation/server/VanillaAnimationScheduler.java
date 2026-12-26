@@ -38,6 +38,8 @@ final class VanillaAnimationScheduler {
     private final Map<UUID, HoldState> crossbowHolds = new HashMap<>();
     private final Map<UUID, Vec3> previousPositions = new HashMap<>();
     private final Map<UUID, ReleaseTail> releases = new HashMap<>();
+    /** 通用使用剪辑上一次被物品自己的剪辑盖着是哪一刻。 */
+    private final Map<UUID, Long> genericUseCovered = new HashMap<>();
     private final Map<UUID, ClimbState> climbs = new HashMap<>();
     private final Map<UUID, SwimState> swims = new HashMap<>();
 
@@ -107,6 +109,9 @@ final class VanillaAnimationScheduler {
             return jumpLandingProgress(elapsed);
         }
     }
+
+    /** 物品自己的剪辑一段接一段时，中间空这么多刻以内仍算盖着。 */
+    private static final int COVER_GAP_TICKS = 3;
 
     private static final class AttackState {
         String action;
@@ -270,6 +275,7 @@ final class VanillaAnimationScheduler {
         releases.keySet().removeIf(id -> server.getPlayerList().getPlayer(id) == null);
         climbs.keySet().removeIf(id -> server.getPlayerList().getPlayer(id) == null);
         swims.keySet().removeIf(id -> server.getPlayerList().getPlayer(id) == null);
+        genericUseCovered.keySet().removeIf(id -> server.getPlayerList().getPlayer(id) == null);
     }
 
     void clear(UUID player) {
@@ -282,6 +288,7 @@ final class VanillaAnimationScheduler {
         releases.remove(player);
         climbs.remove(player);
         swims.remove(player);
+        genericUseCovered.remove(player);
     }
 
     void clear() {
@@ -294,6 +301,7 @@ final class VanillaAnimationScheduler {
         releases.clear();
         climbs.clear();
         swims.clear();
+        genericUseCovered.clear();
     }
 
     static float clampProgress(float value) {
@@ -454,7 +462,7 @@ final class VanillaAnimationScheduler {
             ItemStack stack = player.getUseItem();
             InteractionHand hand = player.getUsedItemHand();
             String action = armPoseAction(stack.getUseAnimation(), hand);
-            if (action != null) {
+            if (action != null && !coversGenericUse(player, action)) {
                 float progress = armPoseProgress(player, stack, action);
                 syncScrub(player, action, progress, desired);
             }
@@ -472,6 +480,25 @@ final class VanillaAnimationScheduler {
             scheduleHandSwingTail(player, desired);
             scheduleCrossbowHold(player, desired);
         }
+    }
+
+    /**
+     * 物品没有专属使用姿势时才用的通用剪辑，让位给物品自己那段。客户端把循环段一律垫在非循环段底下，
+     * 不让位的话，按住右键瞄准的循环会整段被「使用物品」盖住。
+     */
+    private boolean coversGenericUse(ServerPlayer player, String action) {
+        if (!action.startsWith("use_item")) {
+            return false;
+        }
+        UUID id = player.getUUID();
+        long now = player.level().getGameTime();
+        if (ServerPlayerAnimations.coversSwing(player, action)) {
+            genericUseCovered.put(id, now);
+            return true;
+        }
+        // 出手段到期、瞄准循环再接上，中间会空一两刻，这时露出通用剪辑手臂会抽一下。
+        Long covered = genericUseCovered.get(id);
+        return covered != null && now - covered <= COVER_GAP_TICKS;
     }
 
     private void armReleaseTail(ServerPlayer player, ItemStack stack, String action) {

@@ -244,6 +244,16 @@ def main() -> int:
     assert staff_gate(into_head, {"head": depth})["pass"], "和旧账一样深应放行"
     assert not staff_gate(into_head, {"head": depth - 0.5})["pass"], "比旧账更深应拒绝"
     assert not staff_gate(into_head, name="walk_test")["applicable"], "没登记持械的剪辑不查"
+    # 两手都拿东西的：左手那件离主手很远也要量到。把左上臂往身子里收，盾面、短刀扎进身子应拒绝，零姿态垂在身侧放行。
+    def two_hand_gate(name: str, angles: tuple[float, float, float]):
+        key = "animation.kizuna_players_animation.player." + name
+        animation = {"animation_length": 0.1, "hand": "main", "bones": {"l_upper_arm": {"rotation": {"0": list(angles)}}}}
+        sampler = AnimationSampler(model, {"animations": {key: animation}}, key)
+        return weapon_body_gates(sampler, sample_times(sampler))
+
+    for name in ("stance_shield_test", "stance_dual_test"):
+        assert two_hand_gate(name, (0.0, 0.0, 0.0))["pass"], name
+        assert not two_hand_gate(name, (0.0, 0.0, -30.0))["pass"], name + "：左手的东西进了身子应拒绝"
     # 拔、收剪辑只量兵器在手的时段：两秒长，兵器有一秒在头里。
     def marked_gate(name: str, inside: tuple[float, float], marker: dict[float, str]):
         key = "animation.kizuna_players_animation.player." + name

@@ -92,6 +92,7 @@ final class FamilyReviewRecording {
     private RemotePlayer subject;
     private int frame = -WARMUP_TICKS;
     private int saved;
+    private RecordingView before;
 
     private FamilyReviewRecording(Path directory, List<Clip> clips) {
         this.directory = directory;
@@ -137,6 +138,9 @@ final class FamilyReviewRecording {
                 client.level.removeEntity(subject.getId(), Entity.RemovalReason.DISCARDED);
                 subject = null;
             }
+            if (saved == total) {
+                before.restore(client);
+            }
             return saved == total;
         }
         if (frame >= 0) {
@@ -179,10 +183,7 @@ final class FamilyReviewRecording {
                 server.getCommands().performPrefixedCommand(source, command);
             }
         });
-        var hud = client.gui.hud;
-        if (!hud.isHidden()) {
-            hud.toggle();
-        }
+        before = RecordingView.hideHud(client);
         client.options.keyUp.setDown(false /* down */);
         client.player.setItemInHand(InteractionHand.MAIN_HAND, ItemStack.EMPTY);
         client.options.setCameraType(CameraType.FIRST_PERSON);

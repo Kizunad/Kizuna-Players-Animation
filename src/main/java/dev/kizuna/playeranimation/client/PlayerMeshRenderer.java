@@ -64,17 +64,23 @@ public final class PlayerMeshRenderer {
         boolean vanillaHands = firstPersonPass && FirstPersonBody.vanillaHands(player);
         // 原版双手都空时不进入持物层，穿戴动作手里的装备也随之不画。
         boolean emptyHands = state.rightHandItemStack.isEmpty() && state.leftHandItemStack.isEmpty();
+        // 这一趟不画手持物时（第一人称保留原版手、双手都空），也不叫人准备跟着手持物的画面。
+        HeldItemEffects.View view = null;
+        if (!vanillaHands && !emptyHands) {
+            view = firstPersonPass ? HeldItemEffects.View.FIRST_PERSON_BODY : HeldItemEffects.View.BODY;
+        }
+        EntityFrame.HeldItem right = heldItem(frame, player, HumanoidArm.RIGHT, state, view);
+        EntityFrame.HeldItem left = heldItem(frame, player, HumanoidArm.LEFT, state, view);
         EntityFrame.PlayerParts parts = new EntityFrame.PlayerParts(firstPersonPass, vanillaHands, hidden,
                 PlayerAnimationClient.PLAYBACK.shouldHideBoot(id, true),
                 PlayerAnimationClient.PLAYBACK.shouldHideBoot(id, false), emptyHands,
-                heldItem(frame, player, HumanoidArm.RIGHT, state.rightHandItemState, state),
-                heldItem(frame, player, HumanoidArm.LEFT, state.leftHandItemState, state));
+                right, left);
         EntityFrame extracted = EntityFrame.player(frame, parts);
         if (!firstPersonPass) {
             // 第一人称身体这一趟镜头就在身体里，风痕是糊在眼前的一大片（实拍试过），不画；破风声照响，由逻辑 tick 触发。
             extracted.trails(SwingTrails.observe(player, PlayerAnimationClient.PLAYBACK.player(id),
-                    PlayerPlayback.now(tickDelta), frame, !state.rightHandItemStack.isEmpty(),
-                    !state.leftHandItemStack.isEmpty()));
+                    PlayerPlayback.now(tickDelta), frame, SwingTrails.Hand.of(state.rightHandItemStack, right),
+                    SwingTrails.Hand.of(state.leftHandItemStack, left)));
         }
         return extracted;
     }
@@ -326,7 +332,11 @@ public final class PlayerMeshRenderer {
     }
 
     static EntityFrame.HeldItem heldItem(Frame frame, AbstractClientPlayer player, HumanoidArm arm,
-                                         ItemStackRenderState own, AvatarRenderState state) {
+                                         AvatarRenderState state, HeldItemEffects.View view) {
+        // 复用本帧已经提取的双手物品状态，使物品模型和矛动作使用同一份时间数据。view 为 null 时不准备附加画面。
+        boolean rightArm = arm == HumanoidArm.RIGHT;
+        ItemStackRenderState own = rightArm ? state.rightHandItemState : state.leftHandItemState;
+        ItemStack stack = rightArm ? state.rightHandItemStack : state.leftHandItemStack;
         double now = PlayerPlayback.now(0);
         // 穿戴动作需要暂时用装备物品替换当前手持物；装备来自物品栏时原手也可能并非空手。
         ItemStack equip = PlayerAnimationClient.PLAYBACK.equipItem(player.getUUID(), arm, now);
@@ -336,6 +346,7 @@ public final class PlayerMeshRenderer {
         }
         ItemStackRenderState rendered = own;
         if (!equip.isEmpty()) {
+            stack = equip;
             rendered = new ItemStackRenderState();
             Minecraft.getInstance().getItemModelResolver()
                     .updateForLiving(rendered, equip, displayContext(arm), player);
@@ -357,7 +368,8 @@ public final class PlayerMeshRenderer {
             var source = SpearItemTransforms.source(animation, arm, player.getMainArm(), now);
             itemTransform = SpearItemTransforms.apply(transform, state, arm, source);
         }
-        return new EntityFrame.HeldItem(rendered, itemTransform);
+        return new EntityFrame.HeldItem(rendered, itemTransform, view == null ? List.of()
+                : HeldItemEffects.prepare(player, arm, stack, itemTransform, displayContext(arm), view));
     }
 
     static ItemDisplayContext displayContext(HumanoidArm arm) {
@@ -402,13 +414,9 @@ public final class PlayerMeshRenderer {
 
     private static void firstPersonItems(Frame frame, AbstractClientPlayer player, AvatarRenderState state,
                                           ItemSubmission submission) {
-        // 复用本帧已经提取的双手物品状态，使物品模型和矛动作使用同一份时间数据。
         for (HumanoidArm arm : HumanoidArm.values()) {
-            ItemStackRenderState own = state.rightHandItemState;
-            if (arm == HumanoidArm.LEFT) {
-                own = state.leftHandItemState;
-            }
-            EntityFrame.HeldItem held = heldItem(frame, player, arm, own, state);
+            EntityFrame.HeldItem held = heldItem(frame, player, arm, state,
+                    HeldItemEffects.View.FIRST_PERSON_HANDS);
             if (held != null) {
                 held.submit(submission.matrices(), submission.collector(), submission.light(),
                         OverlayTexture.NO_OVERLAY, 0);

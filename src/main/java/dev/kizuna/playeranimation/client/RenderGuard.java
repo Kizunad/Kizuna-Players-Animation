@@ -92,16 +92,52 @@ public final class RenderGuard {
             }
             return body.get();
         } catch (RuntimeException failure) {
-            // PoseStack 按层复用 Pose 对象，进入时那一层的对象就是要回到的位置。
-            while (stack.last() != entered && !stack.isEmpty()) {
-                stack.popPose();
-            }
+            unwind(stack, entered);
             handle(entry, entityId, failure);
             if (sticky) {
                 STUCK.add(entityId);
             }
             return false;
         }
+    }
+
+    /**
+     * 附加画面（别的模组跟着手持物画的特效、风痕样式）：抛出时只丢掉这一样，实体照常按 PA 画，不记退回原版。
+     * stack 可以是 null（取样时没有）；开发和测试照旧抛。
+     */
+    static void aside(String entry, PoseStack stack, Runnable body) {
+        PoseStack.Pose entered = stack == null ? null : stack.last();
+        try {
+            body.run();
+        } catch (RuntimeException failure) {
+            if (stack != null) {
+                unwind(stack, entered);
+            }
+            if (strict()) {
+                throw failure;
+            }
+            String where = where(failure);
+            if (firstOfKind(failure, where)) {
+                PlayerAnimationClient.LOG.warn("附加画面 {} 出错，这一样不画，身体和物品照常；同类错误（{} @ {}）只提示这一次",
+                        entry, failure.getClass().getSimpleName(), where, failure);
+            }
+        }
+    }
+
+    private static void unwind(PoseStack stack, PoseStack.Pose entered) {
+        // PoseStack 按层复用 Pose 对象，进入时那一层的对象就是要回到的位置。
+        while (stack.last() != entered && !stack.isEmpty()) {
+            stack.popPose();
+        }
+    }
+
+    private static String where(RuntimeException failure) {
+        StackTraceElement[] trace = failure.getStackTrace();
+        return trace.length > 0 ? trace[0].toString() : "?";
+    }
+
+    private static boolean firstOfKind(RuntimeException failure, String where) {
+        return WARNED.add(failure.getClass().getName() + "@" + where);
     }
 
     /**
@@ -142,9 +178,8 @@ public final class RenderGuard {
             throw failure;
         }
         FAILED_AT.put(entityId, System.nanoTime());
-        StackTraceElement[] trace = failure.getStackTrace();
-        String where = trace.length > 0 ? trace[0].toString() : "?";
-        if (WARNED.add(failure.getClass().getName() + "@" + where)) {
+        String where = where(failure);
+        if (firstOfKind(failure, where)) {
             PlayerAnimationClient.LOG.warn("动画渲染入口 {} 出错，实体 {} 这一帧退回原版姿态；同类错误（{} @ {}）只提示这一次",
                     entry, entityId, failure.getClass().getSimpleName(), where, failure);
         }

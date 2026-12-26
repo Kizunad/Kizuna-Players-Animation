@@ -127,6 +127,11 @@ GROUPS: tuple[tuple[str, tuple[str, ...]], ...] = (
     ("sheath", ("iron_hoop_sheath_", "falling_star_sheath_", "baleful_star_sheath_", "tide_bone_sheath_", "hip_sheath_")),
     # 炼丹工序（掀盖、投药、掐诀控火、封炉、开炉取丹、出丹渣），玩家站在火盆上的一阶丹炉前。
     ("alchemy", ("alchemy_",)),
+    # 战斗架势变体（各种徒手架子、各类兵器和杂物的站姿）；要排在 combat 前面，不然 stance_ 归到那一组。
+    ("stance_unarmed", ("stance_unarmed_",)),
+    ("stance_blade", ("stance_sword_", "stance_saber_", "stance_heavy_", "stance_dual_", "stance_dagger_", "stance_shield_")),
+    ("stance_long", ("stance_spear_", "stance_staff_", "stance_bow_", "stance_crossbow_")),
+    ("stance_misc", ("stance_fan_", "stance_whip_", "stance_dart_", "stance_prop_")),
     ("combat", ("stance_", "dodge_", "block_one_hand", "block_two_hand", "guard_arms", "guard_weapon",
                 "technique_", "status_")),
 )

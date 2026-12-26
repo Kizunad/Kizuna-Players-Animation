@@ -23,6 +23,7 @@ import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.entity.HumanoidArm;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.item.ItemStack;
 import org.joml.Matrix4f;
 import org.joml.Vector3f;
 
@@ -39,18 +40,58 @@ public final class SwingTrails {
     /** 一条带子上的一处：两端的位置和它已经过去了多久（0 到 1，1 是该消失了）。 */
     public record Edge(Vector3f inner, Vector3f outer, float age) { }
 
-    /** 本帧要画的一条带子。 */
-    public record Ribbon(List<Edge> edges, boolean heavy, boolean weapon) { }
+    /** 本帧要画的一条带子；style 为 null 时用通用的样子。 */
+    public record Ribbon(List<Edge> edges, boolean heavy, boolean weapon, Style style) { }
+
+    /**
+     * 一件兵器自己的风痕样子。
+     *
+     * @param inner 带子靠里的一边，挂点坐标，格（{@link HeldItemEffects.Held#mount} 那个坐标系）
+     * @param outer 带子靠外的一边，同上
+     * @param color 刚划过处的颜色，0xRRGGBB
+     * @param tailColor 快消失处的颜色，0xRRGGBB
+     * @param seconds 划过之后留多久，秒
+     * @param everyone true 时不管 {@link #drawFor} 怎么定，谁挥都画
+     */
+    public record Style(Vector3f inner, Vector3f outer, int color, int tailColor, double seconds,
+                        boolean everyone) {
+        public Style {
+            // 坏数据在这里就拦下，不留到画的时候。
+            if (!inner.isFinite() || !outer.isFinite() || !(seconds > 0 && seconds <= MAX_SECONDS)) {
+                throw new IllegalArgumentException("风痕样式不对：" + inner + " " + outer + " " + seconds);
+            }
+            inner = new Vector3f(inner);
+            outer = new Vector3f(outer);
+        }
+    }
+
+    /**
+     * 按手里这件东西给样子；用通用的就返回空表。一件给几个就同时拖几道（比如分叉的刃，每锋一道）。
+     * 挥击期间每帧调用，同一件东西每次要给相等的样子，变了会断开重画。
+     */
+    @FunctionalInterface
+    public interface StyleSource {
+        List<Style> styles(LivingEntity entity, HumanoidArm arm, ItemStack stack);
+    }
+
+    /** 一只手：拿着什么、这一帧画在哪（没画时 mount 为 null）。 */
+    public record Hand(ItemStack stack, Matrix4f mount) {
+        static Hand of(ItemStack stack, EntityFrame.HeldItem held) {
+            return new Hand(stack, held == null ? null : held.transform());
+        }
+    }
 
     private enum Kind { WEAPON, HAND, FOOT }
 
-    private record Limb(Kind kind, boolean right) { }
+    /** strand：同一件兵器拖几道时的第几道，其余都是 0。 */
+    private record Limb(Kind kind, boolean right, int strand) { }
 
     private record Sample(double time, Vector3f inner, Vector3f outer) { }
 
     private static final class Track {
         final Deque<Sample> samples = new ArrayDeque<>();
         boolean heavy;
+        Style style;
     }
 
     private static final class State {
@@ -64,6 +105,8 @@ public final class SwingTrails {
     private static final Vector3f WEAPON_INNER = new Vector3f(0, 0.2f, 0.03f);
     private static final Vector3f WEAPON_OUTER = new Vector3f(0, 0.84f, -0.07f);
     private static final double WEAPON_SECONDS = 0.2;
+    /** 样式里残留时间的上限，秒：再长每帧要连的点就太多了。 */
+    private static final double MAX_SECONDS = 1;
     private static final double LIMB_SECONDS = 0.16;
     /** 拳脚风痕半宽，格。 */
     private static final float LIMB_HALF_WIDTH = 0.07f;
@@ -90,6 +133,8 @@ public final class SwingTrails {
     private static final Predicate<LivingEntity> EVERYONE = entity -> true;
     private static int trailColor = DEFAULT_TRAIL_COLOR;
     private static Predicate<LivingEntity> drawn = EVERYONE;
+    private static final StyleSource PLAIN = (entity, arm, stack) -> List.of();
+    private static StyleSource styles = PLAIN;
 
     private SwingTrails() {
         // 只有静态入口；状态按实体编号记，断线和换世界时清掉。
@@ -105,6 +150,11 @@ public final class SwingTrails {
         drawn = Objects.requireNonNull(whose, "whose");
     }
 
+    /** 换掉「哪件兵器的风痕长什么样」；null 恢复成都用通用的。出错时那一下用通用的样子。 */
+    public static void styleBy(StyleSource source) {
+        styles = source == null ? PLAIN : source;
+    }
+
     public static void setTrailColor(int rgb) {
         // 颜色来自已校验的式型提示；0 保留默认的云光白。
         trailColor = rgb == 0 ? DEFAULT_TRAIL_COLOR : rgb & 0xFFFFFF;
@@ -112,22 +162,54 @@ public final class SwingTrails {
 
     /** 取帧时调用：记下这一帧正在挥的部位，起挥的放一声，返回这一帧要画的带子。 */
     public static List<Ribbon> observe(LivingEntity entity, AnimationPlayer animation, double now,
-                                       PlayerMeshRenderer.Frame pose, boolean rightItem, boolean leftItem) {
+                                       PlayerMeshRenderer.Frame pose, Hand right, Hand left) {
         if (animation == null && !STATES.containsKey(entity.getId())) {
             return List.of();
         }
         State state = state(entity, now);
         boolean draw = drawn.test(entity);
         if (animation != null) {
-            swinging(animation, now, rightItem, leftItem, (limb, swing, key) -> {
+            swinging(animation, now, !right.stack().isEmpty(), !left.stack().isEmpty(), (limb, swing, key) -> {
                 sound(state, entity, limb, swing, key, now);
-                if (draw) {
-                    record(state, limb, swing.weight() == SwingWindow.Weight.HEAVY, now, pose);
+                Hand hand = limb.right() ? right : left;
+                boolean heavy = swing.weight() == SwingWindow.Weight.HEAVY;
+                List<Style> own = limb.kind() == Kind.WEAPON ? styles(entity, limb, hand) : List.of();
+                if (own.isEmpty() && draw) {
+                    record(track(state, limb, null /* style */, heavy), limb, now, pose, hand);
+                }
+                for (int strand = 0; strand < own.size(); strand++) {
+                    if (shown(draw, own.get(strand))) {
+                        Limb each = new Limb(limb.kind(), limb.right(), strand);
+                        record(track(state, each, own.get(strand), heavy), each, now, pose, hand);
+                    }
                 }
             });
         }
         // 不画的只出声：已记下的带子也不交出去。
-        return draw ? ribbons(state, now) : List.of();
+        return ribbons(state, now, draw);
+    }
+
+    private static boolean shown(boolean draw, Style style) {
+        return draw || style != null && style.everyone();
+    }
+
+    private static Track track(State state, Limb limb, Style style, boolean heavy) {
+        Track track = state.tracks.computeIfAbsent(limb, ignored -> new Track());
+        if (!Objects.equals(track.style, style)) {
+            // 换了兵器：旧的那条带子不和新的连在一起。
+            track.samples.clear();
+            track.style = style;
+        }
+        track.heavy = heavy;
+        return track;
+    }
+
+    private static List<Style> styles(LivingEntity entity, Limb limb, Hand hand) {
+        List<Style> found = new ArrayList<>();
+        HumanoidArm arm = limb.right() ? HumanoidArm.RIGHT : HumanoidArm.LEFT;
+        RenderGuard.aside("swing_trail_style", null, () ->
+                found.addAll(styles.styles(entity, arm, hand.stack())));
+        return found;
     }
 
     /**
@@ -203,7 +285,7 @@ public final class SwingTrails {
             case R_HAND, L_HAND -> Kind.HAND;
             case R_FOOT, L_FOOT -> Kind.FOOT;
         };
-        return new Limb(kind, right);
+        return new Limb(kind, right, 0 /* strand */);
     }
 
     private static boolean applies(Limb limb, boolean rightItem, boolean leftItem) {
@@ -216,9 +298,7 @@ public final class SwingTrails {
         };
     }
 
-    private static void record(State state, Limb limb, boolean heavy, double now, PlayerMeshRenderer.Frame pose) {
-        Track track = state.tracks.computeIfAbsent(limb, ignored -> new Track());
-        track.heavy = heavy;
+    private static void record(Track track, Limb limb, double now, PlayerMeshRenderer.Frame pose, Hand hand) {
         // 游戏暂停或冻结时时间不走，同一刻只记一次。
         if (!track.samples.isEmpty() && track.samples.getLast().time() >= now) {
             return;
@@ -230,8 +310,15 @@ public final class SwingTrails {
         switch (limb.kind()) {
             case WEAPON -> {
                 Matrix4f socket = Rig.itemTransform(skeleton, matrices, limb.right() ? BoneId.R_ITEM : BoneId.L_ITEM);
-                inner = socket.transformPosition(new Vector3f(WEAPON_INNER));
-                outer = socket.transformPosition(new Vector3f(WEAPON_OUTER));
+                if (track.style == null) {
+                    inner = socket.transformPosition(new Vector3f(WEAPON_INNER));
+                    outer = socket.transformPosition(new Vector3f(WEAPON_OUTER));
+                } else {
+                    // 有自己样子的兵器跟着它真正画出来的位置走（双手持、戳刺、离手都算在里面）。
+                    Matrix4f mount = hand.mount() == null ? socket : hand.mount();
+                    inner = mount.transformPosition(new Vector3f(track.style.inner()));
+                    outer = mount.transformPosition(new Vector3f(track.style.outer()));
+                }
             }
             case HAND -> {
                 outer = origin(pose, limb.right() ? BoneId.R_HAND : BoneId.L_HAND);
@@ -250,11 +337,18 @@ public final class SwingTrails {
         return Rig.itemTransform(pose.model().skeleton(), pose.matrices(), bone).transformPosition(new Vector3f());
     }
 
-    private static List<Ribbon> ribbons(State state, double now) {
+    private static List<Ribbon> ribbons(State state, double now, boolean draw) {
         List<Ribbon> ribbons = new ArrayList<>();
         for (var entry : state.tracks.entrySet()) {
             boolean weapon = entry.getKey().kind() == Kind.WEAPON;
+            Style style = entry.getValue().style;
+            if (!shown(draw, style)) {
+                continue;
+            }
             double life = weapon ? WEAPON_SECONDS : LIMB_SECONDS;
+            if (style != null) {
+                life = style.seconds();
+            }
             Deque<Sample> samples = entry.getValue().samples;
             while (!samples.isEmpty() && now - samples.getFirst().time() > life) {
                 samples.removeFirst();
@@ -264,11 +358,13 @@ public final class SwingTrails {
             }
             List<Edge> edges = edges(new ArrayList<>(samples), now, life);
             if (weapon) {
-                ribbons.add(new Ribbon(edges, entry.getValue().heavy, true /* weapon */));
+                ribbons.add(new Ribbon(edges, entry.getValue().heavy, true /* weapon */, style));
                 continue;
             }
-            ribbons.add(new Ribbon(streak(edges, false /* upright */), entry.getValue().heavy, false /* weapon */));
-            ribbons.add(new Ribbon(streak(edges, true /* upright */), entry.getValue().heavy, false /* weapon */));
+            ribbons.add(new Ribbon(streak(edges, false /* upright */), entry.getValue().heavy, false /* weapon */,
+                    null /* style */));
+            ribbons.add(new Ribbon(streak(edges, true /* upright */), entry.getValue().heavy, false /* weapon */,
+                    null /* style */));
         }
         return ribbons;
     }
@@ -356,16 +452,33 @@ public final class SwingTrails {
             Edge to = ribbon.edges().get(index + 1);
             float fromAlpha = strength * fade(from.age());
             float toAlpha = strength * fade(to.age());
+            int fromColor = color(ribbon.style(), from.age());
+            int toColor = color(ribbon.style(), to.age());
             // 两面都画：带子从哪边看都在。
-            vertex(buffer, pose, from.inner(), fromAlpha * inner);
-            vertex(buffer, pose, from.outer(), fromAlpha);
-            vertex(buffer, pose, to.outer(), toAlpha);
-            vertex(buffer, pose, to.inner(), toAlpha * inner);
-            vertex(buffer, pose, to.inner(), toAlpha * inner);
-            vertex(buffer, pose, to.outer(), toAlpha);
-            vertex(buffer, pose, from.outer(), fromAlpha);
-            vertex(buffer, pose, from.inner(), fromAlpha * inner);
+            vertex(buffer, pose, from.inner(), fromColor, fromAlpha * inner);
+            vertex(buffer, pose, from.outer(), fromColor, fromAlpha);
+            vertex(buffer, pose, to.outer(), toColor, toAlpha);
+            vertex(buffer, pose, to.inner(), toColor, toAlpha * inner);
+            vertex(buffer, pose, to.inner(), toColor, toAlpha * inner);
+            vertex(buffer, pose, to.outer(), toColor, toAlpha);
+            vertex(buffer, pose, from.outer(), fromColor, fromAlpha);
+            vertex(buffer, pose, from.inner(), fromColor, fromAlpha * inner);
         }
+    }
+
+    static int color(Style style, float age) {
+        // 有自己样子的从头色渐变到尾色，没有的整条用通用颜色。
+        if (style == null) {
+            return trailColor;
+        }
+        float amount = Math.clamp(age, 0, 1);
+        int mixed = 0;
+        for (int shift = 0; shift <= 16; shift += 8) {
+            int head = style.color() >> shift & COLOR;
+            int tail = style.tailColor() >> shift & COLOR;
+            mixed |= Math.round(head + (tail - head) * amount) << shift;
+        }
+        return mixed;
     }
 
     private static float fade(float age) {
@@ -373,10 +486,11 @@ public final class SwingTrails {
         return (float) Math.pow(Math.clamp(1 - age, 0, 1), FADE_POWER);
     }
 
-    private static void vertex(VertexConsumer buffer, PoseStack.Pose pose, Vector3f position, float alpha) {
-        int red = trailColor >> 16 & COLOR;
-        int green = trailColor >> 8 & COLOR;
-        int blue = trailColor & COLOR;
+    private static void vertex(VertexConsumer buffer, PoseStack.Pose pose, Vector3f position, int color,
+                               float alpha) {
+        int red = color >> 16 & COLOR;
+        int green = color >> 8 & COLOR;
+        int blue = color & COLOR;
         buffer.addVertex(pose, position.x, position.y, position.z)
                 .setColor(red, green, blue, Math.round(alpha * COLOR));
     }

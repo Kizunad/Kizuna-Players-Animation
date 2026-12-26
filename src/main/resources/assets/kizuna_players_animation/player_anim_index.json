@@ -69714,7 +69714,7 @@
           [
             0,
             [
-              0,
+              -2,
               -3,
               -10
             ]
@@ -69745,8 +69745,8 @@
             0,
             [
               0,
-              -3,
-              -10
+              1,
+              -8
             ]
           ]
         ]
@@ -69800,7 +69800,7 @@
           [
             0.4,
             [
-              0,
+              -2,
               -3,
               -10
             ]
@@ -69847,6 +69847,22 @@
             0,
             [
               0,
+              1,
+              -8
+            ]
+          ],
+          [
+            0.5,
+            [
+              0,
+              1,
+              -8
+            ]
+          ],
+          [
+            0.9,
+            [
+              -2,
               -3,
               -10
             ]
@@ -69888,9 +69904,17 @@
           [
             0,
             [
-              0,
+              -2,
               -3,
               -10
+            ]
+          ],
+          [
+            0.3,
+            [
+              0,
+              1,
+              -8
             ]
           ]
         ]
@@ -69936,7 +69960,7 @@
           [
             0,
             [
-              0,
+              -2,
               -3,
               -10
             ]
@@ -69990,7 +70014,7 @@
           [
             0,
             [
-              0,
+              -2,
               -3,
               -10
             ]
@@ -70643,9 +70667,9 @@
           [
             0.4,
             [
-              0,
-              2,
-              -5
+              -2,
+              3,
+              -6
             ]
           ]
         ]
@@ -70673,9 +70697,9 @@
           [
             0,
             [
-              0,
-              2,
-              -5
+              -2,
+              3,
+              -6
             ]
           ]
         ]
@@ -70719,9 +70743,9 @@
           [
             0,
             [
-              0,
-              2,
-              -5
+              -2,
+              3,
+              -6
             ]
           ]
         ]
@@ -70767,9 +70791,9 @@
           [
             0,
             [
-              0,
-              2,
-              -5
+              -2,
+              3,
+              -6
             ]
           ],
           [
@@ -80710,6 +80734,3222 @@
           2.85
         ]
       ]
+    },
+    {
+      "id": "stance_spear_level_enter",
+      "file": "animations/stance_spear_level_enter.animation.json",
+      "mask": "full",
+      "priority": 3,
+      "blend_in": 0.06,
+      "blend_out": 0.1,
+      "hand": "main",
+      "fpv": false,
+      "phases": [
+        [
+          0.0,
+          0.48
+        ]
+      ],
+      "unbalanced_windows": [
+        [
+          0.223,
+          0.443
+        ]
+      ]
+    },
+    {
+      "id": "stance_spear_level_exit",
+      "file": "animations/stance_spear_level_exit.animation.json",
+      "mask": "full",
+      "priority": 3,
+      "blend_in": 0.1,
+      "blend_out": 0.1,
+      "hand": "main",
+      "fpv": false,
+      "phases": [
+        [
+          0.0,
+          0.48
+        ]
+      ],
+      "unbalanced_windows": [
+        [
+          0.057,
+          0.277
+        ]
+      ]
+    },
+    {
+      "id": "stance_spear_level_idle",
+      "file": "animations/stance_spear_level_idle.animation.json",
+      "mask": "full",
+      "priority": 2,
+      "blend_in": 0.15,
+      "blend_out": 0.15,
+      "hand": "main",
+      "fpv": false
+    },
+    {
+      "id": "stance_spear_low_enter",
+      "file": "animations/stance_spear_low_enter.animation.json",
+      "mask": "full",
+      "priority": 3,
+      "blend_in": 0.06,
+      "blend_out": 0.1,
+      "hand": "main",
+      "fpv": false,
+      "phases": [
+        [
+          0.0,
+          0.48
+        ]
+      ],
+      "unbalanced_windows": [
+        [
+          0.24,
+          0.427
+        ]
+      ]
+    },
+    {
+      "id": "stance_spear_low_exit",
+      "file": "animations/stance_spear_low_exit.animation.json",
+      "mask": "full",
+      "priority": 3,
+      "blend_in": 0.1,
+      "blend_out": 0.1,
+      "hand": "main",
+      "fpv": false,
+      "phases": [
+        [
+          0.0,
+          0.48
+        ]
+      ],
+      "unbalanced_windows": [
+        [
+          0.073,
+          0.26
+        ]
+      ]
+    },
+    {
+      "id": "stance_spear_low_idle",
+      "file": "animations/stance_spear_low_idle.animation.json",
+      "mask": "full",
+      "priority": 2,
+      "blend_in": 0.15,
+      "blend_out": 0.15,
+      "hand": "main",
+      "fpv": false
+    },
+    {
+      "id": "stance_sword_high_enter",
+      "file": "animations/stance_sword_high_enter.animation.json",
+      "mask": "full",
+      "priority": 3,
+      "blend_in": 0.06,
+      "blend_out": 0.1,
+      "hand": "main",
+      "fpv": false,
+      "phases": [
+        [
+          0.0,
+          0.48
+        ]
+      ],
+      "unbalanced_windows": [
+        [
+          0.207,
+          0.443
+        ]
+      ]
+    },
+    {
+      "id": "stance_sword_high_exit",
+      "file": "animations/stance_sword_high_exit.animation.json",
+      "mask": "full",
+      "priority": 3,
+      "blend_in": 0.1,
+      "blend_out": 0.1,
+      "hand": "main",
+      "fpv": false,
+      "phases": [
+        [
+          0.0,
+          0.48
+        ]
+      ],
+      "unbalanced_windows": [
+        [
+          0.073,
+          0.277
+        ]
+      ]
+    },
+    {
+      "id": "stance_sword_high_idle",
+      "file": "animations/stance_sword_high_idle.animation.json",
+      "mask": "full",
+      "priority": 2,
+      "blend_in": 0.15,
+      "blend_out": 0.15,
+      "hand": "main",
+      "fpv": false
+    },
+    {
+      "id": "stance_sword_level_enter",
+      "file": "animations/stance_sword_level_enter.animation.json",
+      "mask": "full",
+      "priority": 3,
+      "blend_in": 0.06,
+      "blend_out": 0.1,
+      "hand": "main",
+      "fpv": false,
+      "phases": [
+        [
+          0.0,
+          0.48
+        ]
+      ],
+      "unbalanced_windows": [
+        [
+          0.223,
+          0.443
+        ]
+      ]
+    },
+    {
+      "id": "stance_sword_level_exit",
+      "file": "animations/stance_sword_level_exit.animation.json",
+      "mask": "full",
+      "priority": 3,
+      "blend_in": 0.1,
+      "blend_out": 0.1,
+      "hand": "main",
+      "fpv": false,
+      "phases": [
+        [
+          0.0,
+          0.48
+        ]
+      ],
+      "unbalanced_windows": [
+        [
+          0.057,
+          0.277
+        ]
+      ]
+    },
+    {
+      "id": "stance_sword_level_idle",
+      "file": "animations/stance_sword_level_idle.animation.json",
+      "mask": "full",
+      "priority": 2,
+      "blend_in": 0.15,
+      "blend_out": 0.15,
+      "hand": "main",
+      "fpv": false
+    },
+    {
+      "id": "stance_unarmed_ball_enter",
+      "file": "animations/stance_unarmed_ball_enter.animation.json",
+      "mask": "full",
+      "priority": 3,
+      "blend_in": 0.06,
+      "blend_out": 0.1,
+      "hand": "main",
+      "fpv": false,
+      "phases": [
+        [
+          0.0,
+          0.48
+        ]
+      ],
+      "unbalanced_windows": [
+        [
+          0.19,
+          0.227
+        ],
+        [
+          0.273,
+          0.443
+        ]
+      ]
+    },
+    {
+      "id": "stance_unarmed_ball_exit",
+      "file": "animations/stance_unarmed_ball_exit.animation.json",
+      "mask": "full",
+      "priority": 3,
+      "blend_in": 0.1,
+      "blend_out": 0.1,
+      "hand": "main",
+      "fpv": false,
+      "phases": [
+        [
+          0.0,
+          0.48
+        ]
+      ],
+      "unbalanced_windows": [
+        [
+          0.057,
+          0.21
+        ],
+        [
+          0.257,
+          0.31
+        ]
+      ]
+    },
+    {
+      "id": "stance_unarmed_ball_idle",
+      "file": "animations/stance_unarmed_ball_idle.animation.json",
+      "mask": "full",
+      "priority": 2,
+      "blend_in": 0.15,
+      "blend_out": 0.15,
+      "hand": "main",
+      "fpv": false
+    },
+    {
+      "id": "stance_unarmed_boxer_enter",
+      "file": "animations/stance_unarmed_boxer_enter.animation.json",
+      "mask": "full",
+      "priority": 3,
+      "blend_in": 0.06,
+      "blend_out": 0.1,
+      "hand": "main",
+      "fpv": false,
+      "phases": [
+        [
+          0.0,
+          0.48
+        ]
+      ],
+      "unbalanced_windows": [
+        [
+          0.257,
+          0.293
+        ],
+        [
+          0.39,
+          0.443
+        ]
+      ]
+    },
+    {
+      "id": "stance_unarmed_boxer_exit",
+      "file": "animations/stance_unarmed_boxer_exit.animation.json",
+      "mask": "full",
+      "priority": 3,
+      "blend_in": 0.1,
+      "blend_out": 0.1,
+      "hand": "main",
+      "fpv": false,
+      "phases": [
+        [
+          0.0,
+          0.48
+        ]
+      ],
+      "unbalanced_windows": [
+        [
+          0.057,
+          0.11
+        ]
+      ]
+    },
+    {
+      "id": "stance_unarmed_boxer_idle",
+      "file": "animations/stance_unarmed_boxer_idle.animation.json",
+      "mask": "full",
+      "priority": 2,
+      "blend_in": 0.15,
+      "blend_out": 0.15,
+      "hand": "main",
+      "fpv": false
+    },
+    {
+      "id": "stance_unarmed_bridge_enter",
+      "file": "animations/stance_unarmed_bridge_enter.animation.json",
+      "mask": "full",
+      "priority": 3,
+      "blend_in": 0.06,
+      "blend_out": 0.1,
+      "hand": "main",
+      "fpv": false,
+      "phases": [
+        [
+          0.0,
+          0.48
+        ]
+      ],
+      "unbalanced_windows": [
+        [
+          0.273,
+          0.443
+        ]
+      ]
+    },
+    {
+      "id": "stance_unarmed_bridge_exit",
+      "file": "animations/stance_unarmed_bridge_exit.animation.json",
+      "mask": "full",
+      "priority": 3,
+      "blend_in": 0.1,
+      "blend_out": 0.1,
+      "hand": "main",
+      "fpv": false,
+      "phases": [
+        [
+          0.0,
+          0.48
+        ]
+      ],
+      "unbalanced_windows": [
+        [
+          0.057,
+          0.227
+        ]
+      ]
+    },
+    {
+      "id": "stance_unarmed_bridge_idle",
+      "file": "animations/stance_unarmed_bridge_idle.animation.json",
+      "mask": "full",
+      "priority": 2,
+      "blend_in": 0.15,
+      "blend_out": 0.15,
+      "hand": "main",
+      "fpv": false
+    },
+    {
+      "id": "stance_unarmed_crane_enter",
+      "file": "animations/stance_unarmed_crane_enter.animation.json",
+      "mask": "full",
+      "priority": 3,
+      "blend_in": 0.06,
+      "blend_out": 0.1,
+      "hand": "main",
+      "fpv": false,
+      "phases": [
+        [
+          0.0,
+          0.48
+        ]
+      ]
+    },
+    {
+      "id": "stance_unarmed_crane_exit",
+      "file": "animations/stance_unarmed_crane_exit.animation.json",
+      "mask": "full",
+      "priority": 3,
+      "blend_in": 0.1,
+      "blend_out": 0.1,
+      "hand": "main",
+      "fpv": false,
+      "phases": [
+        [
+          0.0,
+          0.48
+        ]
+      ]
+    },
+    {
+      "id": "stance_unarmed_crane_idle",
+      "file": "animations/stance_unarmed_crane_idle.animation.json",
+      "mask": "full",
+      "priority": 2,
+      "blend_in": 0.15,
+      "blend_out": 0.15,
+      "hand": "main",
+      "fpv": false
+    },
+    {
+      "id": "stance_unarmed_drunk_enter",
+      "file": "animations/stance_unarmed_drunk_enter.animation.json",
+      "mask": "full",
+      "priority": 3,
+      "blend_in": 0.06,
+      "blend_out": 0.1,
+      "hand": "main",
+      "fpv": false,
+      "phases": [
+        [
+          0.0,
+          0.48
+        ]
+      ],
+      "unbalanced_windows": [
+        [
+          0.223,
+          0.443
+        ]
+      ]
+    },
+    {
+      "id": "stance_unarmed_drunk_exit",
+      "file": "animations/stance_unarmed_drunk_exit.animation.json",
+      "mask": "full",
+      "priority": 3,
+      "blend_in": 0.1,
+      "blend_out": 0.1,
+      "hand": "main",
+      "fpv": false,
+      "phases": [
+        [
+          0.0,
+          0.48
+        ]
+      ],
+      "unbalanced_windows": [
+        [
+          0.057,
+          0.277
+        ]
+      ]
+    },
+    {
+      "id": "stance_unarmed_drunk_idle",
+      "file": "animations/stance_unarmed_drunk_idle.animation.json",
+      "mask": "full",
+      "priority": 2,
+      "blend_in": 0.15,
+      "blend_out": 0.15,
+      "hand": "main",
+      "fpv": false
+    },
+    {
+      "id": "stance_unarmed_elbow_enter",
+      "file": "animations/stance_unarmed_elbow_enter.animation.json",
+      "mask": "full",
+      "priority": 3,
+      "blend_in": 0.06,
+      "blend_out": 0.1,
+      "hand": "main",
+      "fpv": false,
+      "phases": [
+        [
+          0.0,
+          0.48
+        ]
+      ],
+      "unbalanced_windows": [
+        [
+          0.24,
+          0.443
+        ]
+      ]
+    },
+    {
+      "id": "stance_unarmed_elbow_exit",
+      "file": "animations/stance_unarmed_elbow_exit.animation.json",
+      "mask": "full",
+      "priority": 3,
+      "blend_in": 0.1,
+      "blend_out": 0.1,
+      "hand": "main",
+      "fpv": false,
+      "phases": [
+        [
+          0.0,
+          0.48
+        ]
+      ],
+      "unbalanced_windows": [
+        [
+          0.057,
+          0.26
+        ]
+      ]
+    },
+    {
+      "id": "stance_unarmed_elbow_idle",
+      "file": "animations/stance_unarmed_elbow_idle.animation.json",
+      "mask": "full",
+      "priority": 2,
+      "blend_in": 0.15,
+      "blend_out": 0.15,
+      "hand": "main",
+      "fpv": false
+    },
+    {
+      "id": "stance_unarmed_longfist_enter",
+      "file": "animations/stance_unarmed_longfist_enter.animation.json",
+      "mask": "full",
+      "priority": 3,
+      "blend_in": 0.06,
+      "blend_out": 0.1,
+      "hand": "main",
+      "fpv": false,
+      "phases": [
+        [
+          0.0,
+          0.48
+        ]
+      ],
+      "unbalanced_windows": [
+        [
+          0.24,
+          0.443
+        ]
+      ]
+    },
+    {
+      "id": "stance_unarmed_longfist_exit",
+      "file": "animations/stance_unarmed_longfist_exit.animation.json",
+      "mask": "full",
+      "priority": 3,
+      "blend_in": 0.1,
+      "blend_out": 0.1,
+      "hand": "main",
+      "fpv": false,
+      "phases": [
+        [
+          0.0,
+          0.48
+        ]
+      ],
+      "unbalanced_windows": [
+        [
+          0.057,
+          0.26
+        ]
+      ]
+    },
+    {
+      "id": "stance_unarmed_longfist_idle",
+      "file": "animations/stance_unarmed_longfist_idle.animation.json",
+      "mask": "full",
+      "priority": 2,
+      "blend_in": 0.15,
+      "blend_out": 0.15,
+      "hand": "main",
+      "fpv": false
+    },
+    {
+      "id": "stance_unarmed_santi_enter",
+      "file": "animations/stance_unarmed_santi_enter.animation.json",
+      "mask": "full",
+      "priority": 3,
+      "blend_in": 0.06,
+      "blend_out": 0.1,
+      "hand": "main",
+      "fpv": false,
+      "phases": [
+        [
+          0.0,
+          0.48
+        ]
+      ],
+      "unbalanced_windows": [
+        [
+          0.223,
+          0.443
+        ]
+      ]
+    },
+    {
+      "id": "stance_unarmed_santi_exit",
+      "file": "animations/stance_unarmed_santi_exit.animation.json",
+      "mask": "full",
+      "priority": 3,
+      "blend_in": 0.1,
+      "blend_out": 0.1,
+      "hand": "main",
+      "fpv": false,
+      "phases": [
+        [
+          0.0,
+          0.48
+        ]
+      ],
+      "unbalanced_windows": [
+        [
+          0.057,
+          0.277
+        ]
+      ]
+    },
+    {
+      "id": "stance_unarmed_santi_idle",
+      "file": "animations/stance_unarmed_santi_idle.animation.json",
+      "mask": "full",
+      "priority": 2,
+      "blend_in": 0.15,
+      "blend_out": 0.15,
+      "hand": "main",
+      "fpv": false
+    },
+    {
+      "id": "stance_unarmed_snake_enter",
+      "file": "animations/stance_unarmed_snake_enter.animation.json",
+      "mask": "full",
+      "priority": 3,
+      "blend_in": 0.06,
+      "blend_out": 0.1,
+      "hand": "main",
+      "fpv": false,
+      "phases": [
+        [
+          0.0,
+          0.48
+        ]
+      ],
+      "unbalanced_windows": [
+        [
+          0.223,
+          0.443
+        ]
+      ]
+    },
+    {
+      "id": "stance_unarmed_snake_exit",
+      "file": "animations/stance_unarmed_snake_exit.animation.json",
+      "mask": "full",
+      "priority": 3,
+      "blend_in": 0.1,
+      "blend_out": 0.1,
+      "hand": "main",
+      "fpv": false,
+      "phases": [
+        [
+          0.0,
+          0.48
+        ]
+      ],
+      "unbalanced_windows": [
+        [
+          0.057,
+          0.277
+        ]
+      ]
+    },
+    {
+      "id": "stance_unarmed_snake_idle",
+      "file": "animations/stance_unarmed_snake_idle.animation.json",
+      "mask": "full",
+      "priority": 2,
+      "blend_in": 0.15,
+      "blend_out": 0.15,
+      "hand": "main",
+      "fpv": false
+    },
+    {
+      "id": "stance_unarmed_tiger_enter",
+      "file": "animations/stance_unarmed_tiger_enter.animation.json",
+      "mask": "full",
+      "priority": 3,
+      "blend_in": 0.06,
+      "blend_out": 0.1,
+      "hand": "main",
+      "fpv": false,
+      "phases": [
+        [
+          0.0,
+          0.48
+        ]
+      ],
+      "unbalanced_windows": [
+        [
+          0.24,
+          0.443
+        ]
+      ]
+    },
+    {
+      "id": "stance_unarmed_tiger_exit",
+      "file": "animations/stance_unarmed_tiger_exit.animation.json",
+      "mask": "full",
+      "priority": 3,
+      "blend_in": 0.1,
+      "blend_out": 0.1,
+      "hand": "main",
+      "fpv": false,
+      "phases": [
+        [
+          0.0,
+          0.48
+        ]
+      ],
+      "unbalanced_windows": [
+        [
+          0.057,
+          0.26
+        ]
+      ]
+    },
+    {
+      "id": "stance_unarmed_tiger_idle",
+      "file": "animations/stance_unarmed_tiger_idle.animation.json",
+      "mask": "full",
+      "priority": 2,
+      "blend_in": 0.15,
+      "blend_out": 0.15,
+      "hand": "main",
+      "fpv": false
+    },
+    {
+      "id": "stance_unarmed_beckon_enter",
+      "file": "animations/stance_unarmed_beckon_enter.animation.json",
+      "mask": "full",
+      "priority": 3,
+      "blend_in": 0.06,
+      "blend_out": 0.1,
+      "hand": "main",
+      "fpv": false,
+      "phases": [
+        [
+          0.0,
+          0.48
+        ]
+      ]
+    },
+    {
+      "id": "stance_unarmed_beckon_idle",
+      "file": "animations/stance_unarmed_beckon_idle.animation.json",
+      "mask": "full",
+      "priority": 2,
+      "blend_in": 0.15,
+      "blend_out": 0.15,
+      "hand": "main",
+      "fpv": false
+    },
+    {
+      "id": "stance_unarmed_beckon_exit",
+      "file": "animations/stance_unarmed_beckon_exit.animation.json",
+      "mask": "full",
+      "priority": 3,
+      "blend_in": 0.1,
+      "blend_out": 0.1,
+      "hand": "main",
+      "fpv": false,
+      "phases": [
+        [
+          0.0,
+          0.48
+        ]
+      ]
+    },
+    {
+      "id": "stance_unarmed_folded_enter",
+      "file": "animations/stance_unarmed_folded_enter.animation.json",
+      "mask": "full",
+      "priority": 3,
+      "blend_in": 0.06,
+      "blend_out": 0.1,
+      "hand": "main",
+      "fpv": false,
+      "phases": [
+        [
+          0.0,
+          0.48
+        ]
+      ],
+      "unbalanced_windows": [
+        [
+          0.34,
+          0.427
+        ]
+      ]
+    },
+    {
+      "id": "stance_unarmed_folded_idle",
+      "file": "animations/stance_unarmed_folded_idle.animation.json",
+      "mask": "full",
+      "priority": 2,
+      "blend_in": 0.15,
+      "blend_out": 0.15,
+      "hand": "main",
+      "fpv": false
+    },
+    {
+      "id": "stance_unarmed_folded_exit",
+      "file": "animations/stance_unarmed_folded_exit.animation.json",
+      "mask": "full",
+      "priority": 3,
+      "blend_in": 0.1,
+      "blend_out": 0.1,
+      "hand": "main",
+      "fpv": false,
+      "phases": [
+        [
+          0.0,
+          0.48
+        ]
+      ],
+      "unbalanced_windows": [
+        [
+          0.09,
+          0.127
+        ]
+      ]
+    },
+    {
+      "id": "stance_unarmed_beast_enter",
+      "file": "animations/stance_unarmed_beast_enter.animation.json",
+      "mask": "full",
+      "priority": 3,
+      "blend_in": 0.06,
+      "blend_out": 0.1,
+      "hand": "main",
+      "fpv": false,
+      "phases": [
+        [
+          0.0,
+          0.48
+        ]
+      ],
+      "unbalanced_windows": [
+        [
+          0.173,
+          0.26
+        ],
+        [
+          0.273,
+          0.443
+        ]
+      ]
+    },
+    {
+      "id": "stance_unarmed_beast_idle",
+      "file": "animations/stance_unarmed_beast_idle.animation.json",
+      "mask": "full",
+      "priority": 2,
+      "blend_in": 0.15,
+      "blend_out": 0.15,
+      "hand": "main",
+      "fpv": false
+    },
+    {
+      "id": "stance_unarmed_beast_exit",
+      "file": "animations/stance_unarmed_beast_exit.animation.json",
+      "mask": "full",
+      "priority": 3,
+      "blend_in": 0.1,
+      "blend_out": 0.1,
+      "hand": "main",
+      "fpv": false,
+      "phases": [
+        [
+          0.0,
+          0.48
+        ]
+      ],
+      "unbalanced_windows": [
+        [
+          0.057,
+          0.227
+        ],
+        [
+          0.24,
+          0.293
+        ]
+      ]
+    },
+    {
+      "id": "stance_unarmed_beast_walk",
+      "file": "animations/stance_unarmed_beast_walk.animation.json",
+      "mask": "full",
+      "priority": 2,
+      "blend_in": 0.15,
+      "blend_out": 0.15,
+      "hand": "main",
+      "fpv": false
+    },
+    {
+      "id": "stance_unarmed_beast_run",
+      "file": "animations/stance_unarmed_beast_run.animation.json",
+      "mask": "full",
+      "priority": 2,
+      "blend_in": 0.15,
+      "blend_out": 0.15,
+      "hand": "main",
+      "fpv": false
+    },
+    {
+      "id": "stance_unarmed_horse_enter",
+      "file": "animations/stance_unarmed_horse_enter.animation.json",
+      "mask": "full",
+      "priority": 3,
+      "blend_in": 0.06,
+      "blend_out": 0.1,
+      "hand": "main",
+      "fpv": false,
+      "phases": [
+        [
+          0.0,
+          0.48
+        ]
+      ],
+      "unbalanced_windows": [
+        [
+          0.173,
+          0.227
+        ],
+        [
+          0.273,
+          0.443
+        ]
+      ]
+    },
+    {
+      "id": "stance_unarmed_horse_idle",
+      "file": "animations/stance_unarmed_horse_idle.animation.json",
+      "mask": "full",
+      "priority": 2,
+      "blend_in": 0.15,
+      "blend_out": 0.15,
+      "hand": "main",
+      "fpv": false
+    },
+    {
+      "id": "stance_unarmed_horse_exit",
+      "file": "animations/stance_unarmed_horse_exit.animation.json",
+      "mask": "full",
+      "priority": 3,
+      "blend_in": 0.1,
+      "blend_out": 0.1,
+      "hand": "main",
+      "fpv": false,
+      "phases": [
+        [
+          0.0,
+          0.48
+        ]
+      ],
+      "unbalanced_windows": [
+        [
+          0.057,
+          0.227
+        ],
+        [
+          0.273,
+          0.327
+        ]
+      ]
+    },
+    {
+      "id": "stance_unarmed_grapple_enter",
+      "file": "animations/stance_unarmed_grapple_enter.animation.json",
+      "mask": "full",
+      "priority": 3,
+      "blend_in": 0.06,
+      "blend_out": 0.1,
+      "hand": "main",
+      "fpv": false,
+      "phases": [
+        [
+          0.0,
+          0.48
+        ]
+      ],
+      "unbalanced_windows": [
+        [
+          0.19,
+          0.243
+        ],
+        [
+          0.29,
+          0.427
+        ]
+      ]
+    },
+    {
+      "id": "stance_unarmed_grapple_idle",
+      "file": "animations/stance_unarmed_grapple_idle.animation.json",
+      "mask": "full",
+      "priority": 2,
+      "blend_in": 0.15,
+      "blend_out": 0.15,
+      "hand": "main",
+      "fpv": false
+    },
+    {
+      "id": "stance_unarmed_grapple_exit",
+      "file": "animations/stance_unarmed_grapple_exit.animation.json",
+      "mask": "full",
+      "priority": 3,
+      "blend_in": 0.1,
+      "blend_out": 0.1,
+      "hand": "main",
+      "fpv": false,
+      "phases": [
+        [
+          0.0,
+          0.48
+        ]
+      ],
+      "unbalanced_windows": [
+        [
+          0.057,
+          0.227
+        ],
+        [
+          0.257,
+          0.31
+        ]
+      ]
+    },
+    {
+      "id": "stance_unarmed_wounded_enter",
+      "file": "animations/stance_unarmed_wounded_enter.animation.json",
+      "mask": "full",
+      "priority": 3,
+      "blend_in": 0.06,
+      "blend_out": 0.1,
+      "hand": "main",
+      "fpv": false,
+      "phases": [
+        [
+          0.0,
+          0.48
+        ]
+      ],
+      "unbalanced_windows": [
+        [
+          0.273,
+          0.443
+        ]
+      ]
+    },
+    {
+      "id": "stance_unarmed_wounded_idle",
+      "file": "animations/stance_unarmed_wounded_idle.animation.json",
+      "mask": "full",
+      "priority": 2,
+      "blend_in": 0.15,
+      "blend_out": 0.15,
+      "hand": "main",
+      "fpv": false
+    },
+    {
+      "id": "stance_unarmed_wounded_exit",
+      "file": "animations/stance_unarmed_wounded_exit.animation.json",
+      "mask": "full",
+      "priority": 3,
+      "blend_in": 0.1,
+      "blend_out": 0.1,
+      "hand": "main",
+      "fpv": false,
+      "phases": [
+        [
+          0.0,
+          0.48
+        ]
+      ],
+      "unbalanced_windows": [
+        [
+          0.057,
+          0.227
+        ]
+      ]
+    },
+    {
+      "id": "stance_unarmed_brawler_enter",
+      "file": "animations/stance_unarmed_brawler_enter.animation.json",
+      "mask": "full",
+      "priority": 3,
+      "blend_in": 0.06,
+      "blend_out": 0.1,
+      "hand": "main",
+      "fpv": false,
+      "phases": [
+        [
+          0.0,
+          0.48
+        ]
+      ],
+      "unbalanced_windows": [
+        [
+          0.323,
+          0.427
+        ]
+      ]
+    },
+    {
+      "id": "stance_unarmed_brawler_idle",
+      "file": "animations/stance_unarmed_brawler_idle.animation.json",
+      "mask": "full",
+      "priority": 2,
+      "blend_in": 0.15,
+      "blend_out": 0.15,
+      "hand": "main",
+      "fpv": false
+    },
+    {
+      "id": "stance_unarmed_brawler_exit",
+      "file": "animations/stance_unarmed_brawler_exit.animation.json",
+      "mask": "full",
+      "priority": 3,
+      "blend_in": 0.1,
+      "blend_out": 0.1,
+      "hand": "main",
+      "fpv": false,
+      "phases": [
+        [
+          0.0,
+          0.48
+        ]
+      ],
+      "unbalanced_windows": [
+        [
+          0.073,
+          0.177
+        ]
+      ]
+    },
+    {
+      "id": "stance_unarmed_slant_enter",
+      "file": "animations/stance_unarmed_slant_enter.animation.json",
+      "mask": "full",
+      "priority": 3,
+      "blend_in": 0.06,
+      "blend_out": 0.1,
+      "hand": "main",
+      "fpv": false,
+      "phases": [
+        [
+          0.0,
+          0.48
+        ]
+      ],
+      "unbalanced_windows": [
+        [
+          0.273,
+          0.443
+        ]
+      ]
+    },
+    {
+      "id": "stance_unarmed_slant_idle",
+      "file": "animations/stance_unarmed_slant_idle.animation.json",
+      "mask": "full",
+      "priority": 2,
+      "blend_in": 0.15,
+      "blend_out": 0.15,
+      "hand": "main",
+      "fpv": false
+    },
+    {
+      "id": "stance_unarmed_slant_exit",
+      "file": "animations/stance_unarmed_slant_exit.animation.json",
+      "mask": "full",
+      "priority": 3,
+      "blend_in": 0.1,
+      "blend_out": 0.1,
+      "hand": "main",
+      "fpv": false,
+      "phases": [
+        [
+          0.0,
+          0.48
+        ]
+      ],
+      "unbalanced_windows": [
+        [
+          0.057,
+          0.227
+        ]
+      ]
+    },
+    {
+      "id": "stance_unarmed_palm_enter",
+      "file": "animations/stance_unarmed_palm_enter.animation.json",
+      "mask": "full",
+      "priority": 3,
+      "blend_in": 0.06,
+      "blend_out": 0.1,
+      "hand": "main",
+      "fpv": false,
+      "phases": [
+        [
+          0.0,
+          0.48
+        ]
+      ]
+    },
+    {
+      "id": "stance_unarmed_palm_exit",
+      "file": "animations/stance_unarmed_palm_exit.animation.json",
+      "mask": "full",
+      "priority": 3,
+      "blend_in": 0.1,
+      "blend_out": 0.1,
+      "hand": "main",
+      "fpv": false,
+      "phases": [
+        [
+          0.0,
+          0.48
+        ]
+      ]
+    },
+    {
+      "id": "stance_unarmed_palm_idle",
+      "file": "animations/stance_unarmed_palm_idle.animation.json",
+      "mask": "full",
+      "priority": 2,
+      "blend_in": 0.15,
+      "blend_out": 0.15,
+      "hand": "main",
+      "fpv": false
+    },
+    {
+      "id": "stance_unarmed_hidden_enter",
+      "file": "animations/stance_unarmed_hidden_enter.animation.json",
+      "mask": "full",
+      "priority": 3,
+      "blend_in": 0.06,
+      "blend_out": 0.1,
+      "hand": "main",
+      "fpv": false,
+      "phases": [
+        [
+          0.0,
+          0.48
+        ]
+      ],
+      "unbalanced_windows": [
+        [
+          0.24,
+          0.443
+        ]
+      ]
+    },
+    {
+      "id": "stance_unarmed_hidden_idle",
+      "file": "animations/stance_unarmed_hidden_idle.animation.json",
+      "mask": "full",
+      "priority": 2,
+      "blend_in": 0.15,
+      "blend_out": 0.15,
+      "hand": "main",
+      "fpv": false
+    },
+    {
+      "id": "stance_unarmed_hidden_exit",
+      "file": "animations/stance_unarmed_hidden_exit.animation.json",
+      "mask": "full",
+      "priority": 3,
+      "blend_in": 0.1,
+      "blend_out": 0.1,
+      "hand": "main",
+      "fpv": false,
+      "phases": [
+        [
+          0.0,
+          0.48
+        ]
+      ],
+      "unbalanced_windows": [
+        [
+          0.057,
+          0.26
+        ]
+      ]
+    },
+    {
+      "id": "stance_dagger_forward_enter",
+      "file": "animations/stance_dagger_forward_enter.animation.json",
+      "mask": "full",
+      "priority": 3,
+      "blend_in": 0.06,
+      "blend_out": 0.1,
+      "hand": "main",
+      "fpv": false,
+      "phases": [
+        [
+          0.0,
+          0.48
+        ]
+      ],
+      "unbalanced_windows": [
+        [
+          0.24,
+          0.443
+        ]
+      ]
+    },
+    {
+      "id": "stance_dagger_forward_exit",
+      "file": "animations/stance_dagger_forward_exit.animation.json",
+      "mask": "full",
+      "priority": 3,
+      "blend_in": 0.1,
+      "blend_out": 0.1,
+      "hand": "main",
+      "fpv": false,
+      "phases": [
+        [
+          0.0,
+          0.48
+        ]
+      ],
+      "unbalanced_windows": [
+        [
+          0.057,
+          0.26
+        ]
+      ]
+    },
+    {
+      "id": "stance_dagger_forward_idle",
+      "file": "animations/stance_dagger_forward_idle.animation.json",
+      "mask": "full",
+      "priority": 2,
+      "blend_in": 0.15,
+      "blend_out": 0.15,
+      "hand": "main",
+      "fpv": false
+    },
+    {
+      "id": "stance_dagger_reverse_enter",
+      "file": "animations/stance_dagger_reverse_enter.animation.json",
+      "mask": "full",
+      "priority": 3,
+      "blend_in": 0.06,
+      "blend_out": 0.1,
+      "hand": "main",
+      "fpv": false,
+      "phases": [
+        [
+          0.0,
+          0.48
+        ]
+      ],
+      "unbalanced_windows": [
+        [
+          0.39,
+          0.41
+        ]
+      ],
+      "item_rotation": [
+        [
+          0.05,
+          [
+            0,
+            0,
+            0
+          ]
+        ],
+        [
+          0.46,
+          [
+            180.0,
+            0.0,
+            0.0
+          ]
+        ]
+      ]
+    },
+    {
+      "id": "stance_dagger_reverse_exit",
+      "file": "animations/stance_dagger_reverse_exit.animation.json",
+      "mask": "full",
+      "priority": 3,
+      "blend_in": 0.1,
+      "blend_out": 0.1,
+      "hand": "main",
+      "fpv": false,
+      "phases": [
+        [
+          0.0,
+          0.48
+        ]
+      ],
+      "unbalanced_windows": [
+        [
+          0.09,
+          0.11
+        ]
+      ],
+      "item_rotation": [
+        [
+          0.04,
+          [
+            180.0,
+            0.0,
+            0.0
+          ]
+        ],
+        [
+          0.45,
+          [
+            0,
+            0,
+            0
+          ]
+        ]
+      ]
+    },
+    {
+      "id": "stance_dagger_reverse_idle",
+      "file": "animations/stance_dagger_reverse_idle.animation.json",
+      "mask": "full",
+      "priority": 2,
+      "blend_in": 0.15,
+      "blend_out": 0.15,
+      "hand": "main",
+      "fpv": false,
+      "item_rotation": [
+        [
+          0,
+          [
+            180.0,
+            0.0,
+            0.0
+          ]
+        ]
+      ]
+    },
+    {
+      "id": "stance_dual_cross_enter",
+      "file": "animations/stance_dual_cross_enter.animation.json",
+      "mask": "full",
+      "priority": 3,
+      "blend_in": 0.06,
+      "blend_out": 0.1,
+      "hand": "main",
+      "fpv": false,
+      "phases": [
+        [
+          0.0,
+          0.48
+        ]
+      ],
+      "unbalanced_windows": [
+        [
+          0.24,
+          0.443
+        ]
+      ]
+    },
+    {
+      "id": "stance_dual_cross_exit",
+      "file": "animations/stance_dual_cross_exit.animation.json",
+      "mask": "full",
+      "priority": 3,
+      "blend_in": 0.1,
+      "blend_out": 0.1,
+      "hand": "main",
+      "fpv": false,
+      "phases": [
+        [
+          0.0,
+          0.48
+        ]
+      ],
+      "unbalanced_windows": [
+        [
+          0.057,
+          0.26
+        ]
+      ]
+    },
+    {
+      "id": "stance_dual_cross_idle",
+      "file": "animations/stance_dual_cross_idle.animation.json",
+      "mask": "full",
+      "priority": 2,
+      "blend_in": 0.15,
+      "blend_out": 0.15,
+      "hand": "main",
+      "fpv": false
+    },
+    {
+      "id": "stance_dual_stagger_enter",
+      "file": "animations/stance_dual_stagger_enter.animation.json",
+      "mask": "full",
+      "priority": 3,
+      "blend_in": 0.06,
+      "blend_out": 0.1,
+      "hand": "main",
+      "fpv": false,
+      "phases": [
+        [
+          0.0,
+          0.48
+        ]
+      ],
+      "unbalanced_windows": [
+        [
+          0.223,
+          0.443
+        ]
+      ]
+    },
+    {
+      "id": "stance_dual_stagger_exit",
+      "file": "animations/stance_dual_stagger_exit.animation.json",
+      "mask": "full",
+      "priority": 3,
+      "blend_in": 0.1,
+      "blend_out": 0.1,
+      "hand": "main",
+      "fpv": false,
+      "phases": [
+        [
+          0.0,
+          0.48
+        ]
+      ],
+      "unbalanced_windows": [
+        [
+          0.057,
+          0.277
+        ]
+      ]
+    },
+    {
+      "id": "stance_dual_stagger_idle",
+      "file": "animations/stance_dual_stagger_idle.animation.json",
+      "mask": "full",
+      "priority": 2,
+      "blend_in": 0.15,
+      "blend_out": 0.15,
+      "hand": "main",
+      "fpv": false
+    },
+    {
+      "id": "stance_dual_wide_enter",
+      "file": "animations/stance_dual_wide_enter.animation.json",
+      "mask": "full",
+      "priority": 3,
+      "blend_in": 0.06,
+      "blend_out": 0.1,
+      "hand": "main",
+      "fpv": false,
+      "phases": [
+        [
+          0.0,
+          0.48
+        ]
+      ],
+      "unbalanced_windows": [
+        [
+          0.24,
+          0.443
+        ]
+      ]
+    },
+    {
+      "id": "stance_dual_wide_exit",
+      "file": "animations/stance_dual_wide_exit.animation.json",
+      "mask": "full",
+      "priority": 3,
+      "blend_in": 0.1,
+      "blend_out": 0.1,
+      "hand": "main",
+      "fpv": false,
+      "phases": [
+        [
+          0.0,
+          0.48
+        ]
+      ],
+      "unbalanced_windows": [
+        [
+          0.057,
+          0.26
+        ]
+      ]
+    },
+    {
+      "id": "stance_dual_wide_idle",
+      "file": "animations/stance_dual_wide_idle.animation.json",
+      "mask": "full",
+      "priority": 2,
+      "blend_in": 0.15,
+      "blend_out": 0.15,
+      "hand": "main",
+      "fpv": false
+    },
+    {
+      "id": "stance_heavy_overhead_enter",
+      "file": "animations/stance_heavy_overhead_enter.animation.json",
+      "mask": "full",
+      "priority": 3,
+      "blend_in": 0.06,
+      "blend_out": 0.1,
+      "hand": "main",
+      "fpv": false,
+      "phases": [
+        [
+          0.0,
+          0.48
+        ]
+      ],
+      "unbalanced_windows": [
+        [
+          0.273,
+          0.393
+        ]
+      ]
+    },
+    {
+      "id": "stance_heavy_overhead_exit",
+      "file": "animations/stance_heavy_overhead_exit.animation.json",
+      "mask": "full",
+      "priority": 3,
+      "blend_in": 0.1,
+      "blend_out": 0.1,
+      "hand": "main",
+      "fpv": false,
+      "phases": [
+        [
+          0.0,
+          0.48
+        ]
+      ],
+      "unbalanced_windows": [
+        [
+          0.107,
+          0.177
+        ]
+      ]
+    },
+    {
+      "id": "stance_heavy_overhead_idle",
+      "file": "animations/stance_heavy_overhead_idle.animation.json",
+      "mask": "full",
+      "priority": 2,
+      "blend_in": 0.15,
+      "blend_out": 0.15,
+      "hand": "main",
+      "fpv": false
+    },
+    {
+      "id": "stance_heavy_planted_enter",
+      "file": "animations/stance_heavy_planted_enter.animation.json",
+      "mask": "full",
+      "priority": 3,
+      "blend_in": 0.06,
+      "blend_out": 0.1,
+      "hand": "main",
+      "fpv": false,
+      "phases": [
+        [
+          0.0,
+          0.48
+        ]
+      ],
+      "unbalanced_windows": [
+        [
+          0.307,
+          0.41
+        ]
+      ]
+    },
+    {
+      "id": "stance_heavy_planted_exit",
+      "file": "animations/stance_heavy_planted_exit.animation.json",
+      "mask": "full",
+      "priority": 3,
+      "blend_in": 0.1,
+      "blend_out": 0.1,
+      "hand": "main",
+      "fpv": false,
+      "phases": [
+        [
+          0.0,
+          0.48
+        ]
+      ],
+      "unbalanced_windows": [
+        [
+          0.09,
+          0.193
+        ]
+      ]
+    },
+    {
+      "id": "stance_heavy_planted_idle",
+      "file": "animations/stance_heavy_planted_idle.animation.json",
+      "mask": "full",
+      "priority": 2,
+      "blend_in": 0.15,
+      "blend_out": 0.15,
+      "hand": "main",
+      "fpv": false
+    },
+    {
+      "id": "stance_heavy_shoulder_enter",
+      "file": "animations/stance_heavy_shoulder_enter.animation.json",
+      "mask": "full",
+      "priority": 3,
+      "blend_in": 0.06,
+      "blend_out": 0.1,
+      "hand": "main",
+      "fpv": false,
+      "phases": [
+        [
+          0.0,
+          0.48
+        ]
+      ]
+    },
+    {
+      "id": "stance_heavy_shoulder_exit",
+      "file": "animations/stance_heavy_shoulder_exit.animation.json",
+      "mask": "full",
+      "priority": 3,
+      "blend_in": 0.1,
+      "blend_out": 0.1,
+      "hand": "main",
+      "fpv": false,
+      "phases": [
+        [
+          0.0,
+          0.48
+        ]
+      ]
+    },
+    {
+      "id": "stance_heavy_shoulder_idle",
+      "file": "animations/stance_heavy_shoulder_idle.animation.json",
+      "mask": "full",
+      "priority": 2,
+      "blend_in": 0.15,
+      "blend_out": 0.15,
+      "hand": "main",
+      "fpv": false
+    },
+    {
+      "id": "stance_saber_cross_enter",
+      "file": "animations/stance_saber_cross_enter.animation.json",
+      "mask": "full",
+      "priority": 3,
+      "blend_in": 0.06,
+      "blend_out": 0.1,
+      "hand": "main",
+      "fpv": false,
+      "phases": [
+        [
+          0.0,
+          0.48
+        ]
+      ],
+      "unbalanced_windows": [
+        [
+          0.257,
+          0.443
+        ]
+      ]
+    },
+    {
+      "id": "stance_saber_cross_exit",
+      "file": "animations/stance_saber_cross_exit.animation.json",
+      "mask": "full",
+      "priority": 3,
+      "blend_in": 0.1,
+      "blend_out": 0.1,
+      "hand": "main",
+      "fpv": false,
+      "phases": [
+        [
+          0.0,
+          0.48
+        ]
+      ],
+      "unbalanced_windows": [
+        [
+          0.057,
+          0.243
+        ]
+      ]
+    },
+    {
+      "id": "stance_saber_cross_idle",
+      "file": "animations/stance_saber_cross_idle.animation.json",
+      "mask": "full",
+      "priority": 2,
+      "blend_in": 0.15,
+      "blend_out": 0.15,
+      "hand": "main",
+      "fpv": false
+    },
+    {
+      "id": "stance_saber_drag_enter",
+      "file": "animations/stance_saber_drag_enter.animation.json",
+      "mask": "full",
+      "priority": 3,
+      "blend_in": 0.06,
+      "blend_out": 0.1,
+      "hand": "main",
+      "fpv": false,
+      "phases": [
+        [
+          0.0,
+          0.48
+        ]
+      ],
+      "unbalanced_windows": [
+        [
+          0.257,
+          0.443
+        ]
+      ]
+    },
+    {
+      "id": "stance_saber_drag_exit",
+      "file": "animations/stance_saber_drag_exit.animation.json",
+      "mask": "full",
+      "priority": 3,
+      "blend_in": 0.1,
+      "blend_out": 0.1,
+      "hand": "main",
+      "fpv": false,
+      "phases": [
+        [
+          0.0,
+          0.48
+        ]
+      ],
+      "unbalanced_windows": [
+        [
+          0.057,
+          0.243
+        ]
+      ]
+    },
+    {
+      "id": "stance_saber_drag_idle",
+      "file": "animations/stance_saber_drag_idle.animation.json",
+      "mask": "full",
+      "priority": 2,
+      "blend_in": 0.15,
+      "blend_out": 0.15,
+      "hand": "main",
+      "fpv": false
+    },
+    {
+      "id": "stance_saber_high_enter",
+      "file": "animations/stance_saber_high_enter.animation.json",
+      "mask": "full",
+      "priority": 3,
+      "blend_in": 0.06,
+      "blend_out": 0.1,
+      "hand": "main",
+      "fpv": false,
+      "phases": [
+        [
+          0.0,
+          0.48
+        ]
+      ],
+      "unbalanced_windows": [
+        [
+          0.24,
+          0.427
+        ]
+      ]
+    },
+    {
+      "id": "stance_saber_high_exit",
+      "file": "animations/stance_saber_high_exit.animation.json",
+      "mask": "full",
+      "priority": 3,
+      "blend_in": 0.1,
+      "blend_out": 0.1,
+      "hand": "main",
+      "fpv": false,
+      "phases": [
+        [
+          0.0,
+          0.48
+        ]
+      ],
+      "unbalanced_windows": [
+        [
+          0.073,
+          0.26
+        ]
+      ]
+    },
+    {
+      "id": "stance_saber_high_idle",
+      "file": "animations/stance_saber_high_idle.animation.json",
+      "mask": "full",
+      "priority": 2,
+      "blend_in": 0.15,
+      "blend_out": 0.15,
+      "hand": "main",
+      "fpv": false
+    },
+    {
+      "id": "stance_shield_front_enter",
+      "file": "animations/stance_shield_front_enter.animation.json",
+      "mask": "full",
+      "priority": 3,
+      "blend_in": 0.06,
+      "blend_out": 0.1,
+      "hand": "main",
+      "fpv": false,
+      "phases": [
+        [
+          0.0,
+          0.48
+        ]
+      ],
+      "unbalanced_windows": [
+        [
+          0.223,
+          0.443
+        ]
+      ]
+    },
+    {
+      "id": "stance_shield_front_exit",
+      "file": "animations/stance_shield_front_exit.animation.json",
+      "mask": "full",
+      "priority": 3,
+      "blend_in": 0.1,
+      "blend_out": 0.1,
+      "hand": "main",
+      "fpv": false,
+      "phases": [
+        [
+          0.0,
+          0.48
+        ]
+      ],
+      "unbalanced_windows": [
+        [
+          0.057,
+          0.277
+        ]
+      ]
+    },
+    {
+      "id": "stance_shield_front_idle",
+      "file": "animations/stance_shield_front_idle.animation.json",
+      "mask": "full",
+      "priority": 2,
+      "blend_in": 0.15,
+      "blend_out": 0.15,
+      "hand": "main",
+      "fpv": false
+    },
+    {
+      "id": "stance_shield_open_enter",
+      "file": "animations/stance_shield_open_enter.animation.json",
+      "mask": "full",
+      "priority": 3,
+      "blend_in": 0.06,
+      "blend_out": 0.1,
+      "hand": "main",
+      "fpv": false,
+      "phases": [
+        [
+          0.0,
+          0.48
+        ]
+      ],
+      "unbalanced_windows": [
+        [
+          0.24,
+          0.427
+        ]
+      ]
+    },
+    {
+      "id": "stance_shield_open_exit",
+      "file": "animations/stance_shield_open_exit.animation.json",
+      "mask": "full",
+      "priority": 3,
+      "blend_in": 0.1,
+      "blend_out": 0.1,
+      "hand": "main",
+      "fpv": false,
+      "phases": [
+        [
+          0.0,
+          0.48
+        ]
+      ],
+      "unbalanced_windows": [
+        [
+          0.073,
+          0.26
+        ]
+      ]
+    },
+    {
+      "id": "stance_shield_open_idle",
+      "file": "animations/stance_shield_open_idle.animation.json",
+      "mask": "full",
+      "priority": 2,
+      "blend_in": 0.15,
+      "blend_out": 0.15,
+      "hand": "main",
+      "fpv": false
+    },
+    {
+      "id": "stance_sword_back_enter",
+      "file": "animations/stance_sword_back_enter.animation.json",
+      "mask": "full",
+      "priority": 3,
+      "blend_in": 0.06,
+      "blend_out": 0.1,
+      "hand": "main",
+      "fpv": false,
+      "phases": [
+        [
+          0.0,
+          0.48
+        ]
+      ],
+      "item_rotation": [
+        [
+          0.05,
+          [
+            0,
+            0,
+            0
+          ]
+        ],
+        [
+          0.46,
+          [
+            180.0,
+            0.0,
+            0.0
+          ]
+        ]
+      ]
+    },
+    {
+      "id": "stance_sword_back_exit",
+      "file": "animations/stance_sword_back_exit.animation.json",
+      "mask": "full",
+      "priority": 3,
+      "blend_in": 0.1,
+      "blend_out": 0.1,
+      "hand": "main",
+      "fpv": false,
+      "phases": [
+        [
+          0.0,
+          0.48
+        ]
+      ],
+      "item_rotation": [
+        [
+          0.04,
+          [
+            180.0,
+            0.0,
+            0.0
+          ]
+        ],
+        [
+          0.45,
+          [
+            0,
+            0,
+            0
+          ]
+        ]
+      ]
+    },
+    {
+      "id": "stance_sword_back_idle",
+      "file": "animations/stance_sword_back_idle.animation.json",
+      "mask": "full",
+      "priority": 2,
+      "blend_in": 0.15,
+      "blend_out": 0.15,
+      "hand": "main",
+      "fpv": false,
+      "item_rotation": [
+        [
+          0,
+          [
+            180.0,
+            0.0,
+            0.0
+          ]
+        ]
+      ]
+    },
+    {
+      "id": "stance_sword_low_enter",
+      "file": "animations/stance_sword_low_enter.animation.json",
+      "mask": "full",
+      "priority": 3,
+      "blend_in": 0.06,
+      "blend_out": 0.1,
+      "hand": "main",
+      "fpv": false,
+      "phases": [
+        [
+          0.0,
+          0.48
+        ]
+      ],
+      "unbalanced_windows": [
+        [
+          0.273,
+          0.41
+        ]
+      ]
+    },
+    {
+      "id": "stance_sword_low_exit",
+      "file": "animations/stance_sword_low_exit.animation.json",
+      "mask": "full",
+      "priority": 3,
+      "blend_in": 0.1,
+      "blend_out": 0.1,
+      "hand": "main",
+      "fpv": false,
+      "phases": [
+        [
+          0.0,
+          0.48
+        ]
+      ],
+      "unbalanced_windows": [
+        [
+          0.107,
+          0.177
+        ]
+      ]
+    },
+    {
+      "id": "stance_sword_low_idle",
+      "file": "animations/stance_sword_low_idle.animation.json",
+      "mask": "full",
+      "priority": 2,
+      "blend_in": 0.15,
+      "blend_out": 0.15,
+      "hand": "main",
+      "fpv": false
+    },
+    {
+      "id": "stance_bow_half_enter",
+      "file": "animations/stance_bow_half_enter.animation.json",
+      "mask": "full",
+      "priority": 3,
+      "blend_in": 0.06,
+      "blend_out": 0.1,
+      "hand": "main",
+      "fpv": false,
+      "phases": [
+        [
+          0.0,
+          0.48
+        ]
+      ],
+      "unbalanced_windows": [
+        [
+          0.273,
+          0.443
+        ]
+      ]
+    },
+    {
+      "id": "stance_bow_half_exit",
+      "file": "animations/stance_bow_half_exit.animation.json",
+      "mask": "full",
+      "priority": 3,
+      "blend_in": 0.1,
+      "blend_out": 0.1,
+      "hand": "main",
+      "fpv": false,
+      "phases": [
+        [
+          0.0,
+          0.48
+        ]
+      ],
+      "unbalanced_windows": [
+        [
+          0.057,
+          0.227
+        ]
+      ]
+    },
+    {
+      "id": "stance_bow_half_idle",
+      "file": "animations/stance_bow_half_idle.animation.json",
+      "mask": "full",
+      "priority": 2,
+      "blend_in": 0.15,
+      "blend_out": 0.15,
+      "hand": "main",
+      "fpv": false
+    },
+    {
+      "id": "stance_bow_low_enter",
+      "file": "animations/stance_bow_low_enter.animation.json",
+      "mask": "full",
+      "priority": 3,
+      "blend_in": 0.06,
+      "blend_out": 0.1,
+      "hand": "main",
+      "fpv": false,
+      "phases": [
+        [
+          0.0,
+          0.48
+        ]
+      ],
+      "unbalanced_windows": [
+        [
+          0.223,
+          0.26
+        ]
+      ]
+    },
+    {
+      "id": "stance_bow_low_exit",
+      "file": "animations/stance_bow_low_exit.animation.json",
+      "mask": "full",
+      "priority": 3,
+      "blend_in": 0.1,
+      "blend_out": 0.1,
+      "hand": "main",
+      "fpv": false,
+      "phases": [
+        [
+          0.0,
+          0.48
+        ]
+      ],
+      "unbalanced_windows": [
+        [
+          0.057,
+          0.077
+        ],
+        [
+          0.24,
+          0.277
+        ]
+      ]
+    },
+    {
+      "id": "stance_bow_low_idle",
+      "file": "animations/stance_bow_low_idle.animation.json",
+      "mask": "full",
+      "priority": 2,
+      "blend_in": 0.15,
+      "blend_out": 0.15,
+      "hand": "main",
+      "fpv": false
+    },
+    {
+      "id": "stance_crossbow_aim_enter",
+      "file": "animations/stance_crossbow_aim_enter.animation.json",
+      "mask": "full",
+      "priority": 3,
+      "blend_in": 0.06,
+      "blend_out": 0.1,
+      "hand": "main",
+      "fpv": false,
+      "phases": [
+        [
+          0.0,
+          0.48
+        ]
+      ],
+      "unbalanced_windows": [
+        [
+          0.223,
+          0.443
+        ]
+      ]
+    },
+    {
+      "id": "stance_crossbow_aim_exit",
+      "file": "animations/stance_crossbow_aim_exit.animation.json",
+      "mask": "full",
+      "priority": 3,
+      "blend_in": 0.1,
+      "blend_out": 0.1,
+      "hand": "main",
+      "fpv": false,
+      "phases": [
+        [
+          0.0,
+          0.48
+        ]
+      ],
+      "unbalanced_windows": [
+        [
+          0.073,
+          0.26
+        ]
+      ]
+    },
+    {
+      "id": "stance_crossbow_aim_idle",
+      "file": "animations/stance_crossbow_aim_idle.animation.json",
+      "mask": "full",
+      "priority": 2,
+      "blend_in": 0.15,
+      "blend_out": 0.15,
+      "hand": "main",
+      "fpv": false
+    },
+    {
+      "id": "stance_crossbow_low_enter",
+      "file": "animations/stance_crossbow_low_enter.animation.json",
+      "mask": "full",
+      "priority": 3,
+      "blend_in": 0.06,
+      "blend_out": 0.1,
+      "hand": "main",
+      "fpv": false,
+      "phases": [
+        [
+          0.0,
+          0.48
+        ]
+      ]
+    },
+    {
+      "id": "stance_crossbow_low_exit",
+      "file": "animations/stance_crossbow_low_exit.animation.json",
+      "mask": "full",
+      "priority": 3,
+      "blend_in": 0.1,
+      "blend_out": 0.1,
+      "hand": "main",
+      "fpv": false,
+      "phases": [
+        [
+          0.0,
+          0.48
+        ]
+      ]
+    },
+    {
+      "id": "stance_crossbow_low_idle",
+      "file": "animations/stance_crossbow_low_idle.animation.json",
+      "mask": "full",
+      "priority": 2,
+      "blend_in": 0.15,
+      "blend_out": 0.15,
+      "hand": "main",
+      "fpv": false
+    },
+    {
+      "id": "stance_dart_fingers_enter",
+      "file": "animations/stance_dart_fingers_enter.animation.json",
+      "mask": "full",
+      "priority": 3,
+      "blend_in": 0.06,
+      "blend_out": 0.1,
+      "hand": "main",
+      "fpv": false,
+      "phases": [
+        [
+          0.0,
+          0.48
+        ]
+      ],
+      "unbalanced_windows": [
+        [
+          0.223,
+          0.443
+        ]
+      ]
+    },
+    {
+      "id": "stance_dart_fingers_exit",
+      "file": "animations/stance_dart_fingers_exit.animation.json",
+      "mask": "full",
+      "priority": 3,
+      "blend_in": 0.1,
+      "blend_out": 0.1,
+      "hand": "main",
+      "fpv": false,
+      "phases": [
+        [
+          0.0,
+          0.48
+        ]
+      ],
+      "unbalanced_windows": [
+        [
+          0.057,
+          0.277
+        ]
+      ]
+    },
+    {
+      "id": "stance_dart_fingers_idle",
+      "file": "animations/stance_dart_fingers_idle.animation.json",
+      "mask": "full",
+      "priority": 2,
+      "blend_in": 0.15,
+      "blend_out": 0.15,
+      "hand": "main",
+      "fpv": false
+    },
+    {
+      "id": "stance_dart_sleeve_enter",
+      "file": "animations/stance_dart_sleeve_enter.animation.json",
+      "mask": "full",
+      "priority": 3,
+      "blend_in": 0.06,
+      "blend_out": 0.1,
+      "hand": "main",
+      "fpv": false,
+      "phases": [
+        [
+          0.0,
+          0.48
+        ]
+      ],
+      "unbalanced_windows": [
+        [
+          0.24,
+          0.293
+        ],
+        [
+          0.373,
+          0.427
+        ]
+      ]
+    },
+    {
+      "id": "stance_dart_sleeve_exit",
+      "file": "animations/stance_dart_sleeve_exit.animation.json",
+      "mask": "full",
+      "priority": 3,
+      "blend_in": 0.1,
+      "blend_out": 0.1,
+      "hand": "main",
+      "fpv": false,
+      "phases": [
+        [
+          0.0,
+          0.48
+        ]
+      ],
+      "unbalanced_windows": [
+        [
+          0.073,
+          0.16
+        ],
+        [
+          0.173,
+          0.26
+        ]
+      ]
+    },
+    {
+      "id": "stance_dart_sleeve_idle",
+      "file": "animations/stance_dart_sleeve_idle.animation.json",
+      "mask": "full",
+      "priority": 2,
+      "blend_in": 0.15,
+      "blend_out": 0.15,
+      "hand": "main",
+      "fpv": false
+    },
+    {
+      "id": "stance_fan_point_enter",
+      "file": "animations/stance_fan_point_enter.animation.json",
+      "mask": "full",
+      "priority": 3,
+      "blend_in": 0.06,
+      "blend_out": 0.1,
+      "hand": "main",
+      "fpv": false,
+      "phases": [
+        [
+          0.0,
+          0.48
+        ]
+      ],
+      "unbalanced_windows": [
+        [
+          0.24,
+          0.443
+        ]
+      ]
+    },
+    {
+      "id": "stance_fan_point_exit",
+      "file": "animations/stance_fan_point_exit.animation.json",
+      "mask": "full",
+      "priority": 3,
+      "blend_in": 0.1,
+      "blend_out": 0.1,
+      "hand": "main",
+      "fpv": false,
+      "phases": [
+        [
+          0.0,
+          0.48
+        ]
+      ],
+      "unbalanced_windows": [
+        [
+          0.057,
+          0.26
+        ]
+      ]
+    },
+    {
+      "id": "stance_fan_point_idle",
+      "file": "animations/stance_fan_point_idle.animation.json",
+      "mask": "full",
+      "priority": 2,
+      "blend_in": 0.15,
+      "blend_out": 0.15,
+      "hand": "main",
+      "fpv": false
+    },
+    {
+      "id": "stance_fan_veil_enter",
+      "file": "animations/stance_fan_veil_enter.animation.json",
+      "mask": "full",
+      "priority": 3,
+      "blend_in": 0.06,
+      "blend_out": 0.1,
+      "hand": "main",
+      "fpv": false,
+      "phases": [
+        [
+          0.0,
+          0.48
+        ]
+      ],
+      "unbalanced_windows": [
+        [
+          0.373,
+          0.41
+        ]
+      ]
+    },
+    {
+      "id": "stance_fan_veil_exit",
+      "file": "animations/stance_fan_veil_exit.animation.json",
+      "mask": "full",
+      "priority": 3,
+      "blend_in": 0.1,
+      "blend_out": 0.1,
+      "hand": "main",
+      "fpv": false,
+      "phases": [
+        [
+          0.0,
+          0.48
+        ]
+      ],
+      "unbalanced_windows": [
+        [
+          0.09,
+          0.127
+        ]
+      ]
+    },
+    {
+      "id": "stance_fan_veil_idle",
+      "file": "animations/stance_fan_veil_idle.animation.json",
+      "mask": "full",
+      "priority": 2,
+      "blend_in": 0.15,
+      "blend_out": 0.15,
+      "hand": "main",
+      "fpv": false
+    },
+    {
+      "id": "stance_prop_bench_enter",
+      "file": "animations/stance_prop_bench_enter.animation.json",
+      "mask": "full",
+      "priority": 3,
+      "blend_in": 0.06,
+      "blend_out": 0.1,
+      "hand": "main",
+      "fpv": false,
+      "phases": [
+        [
+          0.0,
+          0.48
+        ]
+      ],
+      "unbalanced_windows": [
+        [
+          0.24,
+          0.443
+        ]
+      ]
+    },
+    {
+      "id": "stance_prop_bench_exit",
+      "file": "animations/stance_prop_bench_exit.animation.json",
+      "mask": "full",
+      "priority": 3,
+      "blend_in": 0.1,
+      "blend_out": 0.1,
+      "hand": "main",
+      "fpv": false,
+      "phases": [
+        [
+          0.0,
+          0.48
+        ]
+      ],
+      "unbalanced_windows": [
+        [
+          0.057,
+          0.26
+        ]
+      ]
+    },
+    {
+      "id": "stance_prop_bench_idle",
+      "file": "animations/stance_prop_bench_idle.animation.json",
+      "mask": "full",
+      "priority": 2,
+      "blend_in": 0.15,
+      "blend_out": 0.15,
+      "hand": "main",
+      "fpv": false
+    },
+    {
+      "id": "stance_prop_gourd_enter",
+      "file": "animations/stance_prop_gourd_enter.animation.json",
+      "mask": "full",
+      "priority": 3,
+      "blend_in": 0.06,
+      "blend_out": 0.1,
+      "hand": "main",
+      "fpv": false,
+      "phases": [
+        [
+          0.0,
+          0.48
+        ]
+      ],
+      "unbalanced_windows": [
+        [
+          0.273,
+          0.427
+        ]
+      ]
+    },
+    {
+      "id": "stance_prop_gourd_exit",
+      "file": "animations/stance_prop_gourd_exit.animation.json",
+      "mask": "full",
+      "priority": 3,
+      "blend_in": 0.1,
+      "blend_out": 0.1,
+      "hand": "main",
+      "fpv": false,
+      "phases": [
+        [
+          0.0,
+          0.48
+        ]
+      ],
+      "unbalanced_windows": [
+        [
+          0.09,
+          0.21
+        ]
+      ]
+    },
+    {
+      "id": "stance_prop_gourd_idle",
+      "file": "animations/stance_prop_gourd_idle.animation.json",
+      "mask": "full",
+      "priority": 2,
+      "blend_in": 0.15,
+      "blend_out": 0.15,
+      "hand": "main",
+      "fpv": false
+    },
+    {
+      "id": "stance_prop_hoe_enter",
+      "file": "animations/stance_prop_hoe_enter.animation.json",
+      "mask": "full",
+      "priority": 3,
+      "blend_in": 0.06,
+      "blend_out": 0.1,
+      "hand": "main",
+      "fpv": false,
+      "phases": [
+        [
+          0.0,
+          0.48
+        ]
+      ],
+      "unbalanced_windows": [
+        [
+          0.24,
+          0.443
+        ]
+      ]
+    },
+    {
+      "id": "stance_prop_hoe_exit",
+      "file": "animations/stance_prop_hoe_exit.animation.json",
+      "mask": "full",
+      "priority": 3,
+      "blend_in": 0.1,
+      "blend_out": 0.1,
+      "hand": "main",
+      "fpv": false,
+      "phases": [
+        [
+          0.0,
+          0.48
+        ]
+      ],
+      "unbalanced_windows": [
+        [
+          0.057,
+          0.26
+        ]
+      ]
+    },
+    {
+      "id": "stance_prop_hoe_idle",
+      "file": "animations/stance_prop_hoe_idle.animation.json",
+      "mask": "full",
+      "priority": 2,
+      "blend_in": 0.15,
+      "blend_out": 0.15,
+      "hand": "main",
+      "fpv": false
+    },
+    {
+      "id": "stance_prop_lantern_enter",
+      "file": "animations/stance_prop_lantern_enter.animation.json",
+      "mask": "full",
+      "priority": 3,
+      "blend_in": 0.06,
+      "blend_out": 0.1,
+      "hand": "main",
+      "fpv": false,
+      "phases": [
+        [
+          0.0,
+          0.48
+        ]
+      ],
+      "unbalanced_windows": [
+        [
+          0.223,
+          0.443
+        ]
+      ]
+    },
+    {
+      "id": "stance_prop_lantern_exit",
+      "file": "animations/stance_prop_lantern_exit.animation.json",
+      "mask": "full",
+      "priority": 3,
+      "blend_in": 0.1,
+      "blend_out": 0.1,
+      "hand": "main",
+      "fpv": false,
+      "phases": [
+        [
+          0.0,
+          0.48
+        ]
+      ],
+      "unbalanced_windows": [
+        [
+          0.073,
+          0.177
+        ],
+        [
+          0.223,
+          0.26
+        ]
+      ]
+    },
+    {
+      "id": "stance_prop_lantern_idle",
+      "file": "animations/stance_prop_lantern_idle.animation.json",
+      "mask": "full",
+      "priority": 2,
+      "blend_in": 0.15,
+      "blend_out": 0.15,
+      "hand": "main",
+      "fpv": false
+    },
+    {
+      "id": "stance_spear_back_enter",
+      "file": "animations/stance_spear_back_enter.animation.json",
+      "mask": "full",
+      "priority": 3,
+      "blend_in": 0.06,
+      "blend_out": 0.1,
+      "hand": "main",
+      "fpv": false,
+      "phases": [
+        [
+          0.0,
+          0.48
+        ]
+      ],
+      "unbalanced_windows": [
+        [
+          0.24,
+          0.277
+        ],
+        [
+          0.357,
+          0.443
+        ]
+      ]
+    },
+    {
+      "id": "stance_spear_back_exit",
+      "file": "animations/stance_spear_back_exit.animation.json",
+      "mask": "full",
+      "priority": 3,
+      "blend_in": 0.1,
+      "blend_out": 0.1,
+      "hand": "main",
+      "fpv": false,
+      "phases": [
+        [
+          0.0,
+          0.48
+        ]
+      ],
+      "unbalanced_windows": [
+        [
+          0.057,
+          0.143
+        ],
+        [
+          0.223,
+          0.243
+        ]
+      ]
+    },
+    {
+      "id": "stance_spear_back_idle",
+      "file": "animations/stance_spear_back_idle.animation.json",
+      "mask": "full",
+      "priority": 2,
+      "blend_in": 0.15,
+      "blend_out": 0.15,
+      "hand": "main",
+      "fpv": false
+    },
+    {
+      "id": "stance_staff_armpit_enter",
+      "file": "animations/stance_staff_armpit_enter.animation.json",
+      "mask": "full",
+      "priority": 3,
+      "blend_in": 0.06,
+      "blend_out": 0.1,
+      "hand": "main",
+      "fpv": false,
+      "phases": [
+        [
+          0.0,
+          0.48
+        ]
+      ],
+      "unbalanced_windows": [
+        [
+          0.24,
+          0.443
+        ]
+      ]
+    },
+    {
+      "id": "stance_staff_armpit_exit",
+      "file": "animations/stance_staff_armpit_exit.animation.json",
+      "mask": "full",
+      "priority": 3,
+      "blend_in": 0.1,
+      "blend_out": 0.1,
+      "hand": "main",
+      "fpv": false,
+      "phases": [
+        [
+          0.0,
+          0.48
+        ]
+      ],
+      "unbalanced_windows": [
+        [
+          0.057,
+          0.26
+        ]
+      ]
+    },
+    {
+      "id": "stance_staff_armpit_idle",
+      "file": "animations/stance_staff_armpit_idle.animation.json",
+      "mask": "full",
+      "priority": 2,
+      "blend_in": 0.15,
+      "blend_out": 0.15,
+      "hand": "main",
+      "fpv": false
+    },
+    {
+      "id": "stance_staff_brow_enter",
+      "file": "animations/stance_staff_brow_enter.animation.json",
+      "mask": "full",
+      "priority": 3,
+      "blend_in": 0.06,
+      "blend_out": 0.1,
+      "hand": "main",
+      "fpv": false,
+      "phases": [
+        [
+          0.0,
+          0.48
+        ]
+      ]
+    },
+    {
+      "id": "stance_staff_brow_exit",
+      "file": "animations/stance_staff_brow_exit.animation.json",
+      "mask": "full",
+      "priority": 3,
+      "blend_in": 0.1,
+      "blend_out": 0.1,
+      "hand": "main",
+      "fpv": false,
+      "phases": [
+        [
+          0.0,
+          0.48
+        ]
+      ]
+    },
+    {
+      "id": "stance_staff_brow_idle",
+      "file": "animations/stance_staff_brow_idle.animation.json",
+      "mask": "full",
+      "priority": 2,
+      "blend_in": 0.15,
+      "blend_out": 0.15,
+      "hand": "main",
+      "fpv": false
+    },
+    {
+      "id": "stance_staff_shoulders_enter",
+      "file": "animations/stance_staff_shoulders_enter.animation.json",
+      "mask": "full",
+      "priority": 3,
+      "blend_in": 0.06,
+      "blend_out": 0.1,
+      "hand": "main",
+      "fpv": false,
+      "phases": [
+        [
+          0.0,
+          0.48
+        ]
+      ],
+      "unbalanced_windows": [
+        [
+          0.273,
+          0.293
+        ],
+        [
+          0.357,
+          0.427
+        ]
+      ]
+    },
+    {
+      "id": "stance_staff_shoulders_exit",
+      "file": "animations/stance_staff_shoulders_exit.animation.json",
+      "mask": "full",
+      "priority": 3,
+      "blend_in": 0.1,
+      "blend_out": 0.1,
+      "hand": "main",
+      "fpv": false,
+      "phases": [
+        [
+          0.0,
+          0.48
+        ]
+      ],
+      "unbalanced_windows": [
+        [
+          0.073,
+          0.227
+        ]
+      ]
+    },
+    {
+      "id": "stance_staff_shoulders_idle",
+      "file": "animations/stance_staff_shoulders_idle.animation.json",
+      "mask": "full",
+      "priority": 2,
+      "blend_in": 0.15,
+      "blend_out": 0.15,
+      "hand": "main",
+      "fpv": false
+    },
+    {
+      "id": "stance_whip_swing_enter",
+      "file": "animations/stance_whip_swing_enter.animation.json",
+      "mask": "full",
+      "priority": 3,
+      "blend_in": 0.06,
+      "blend_out": 0.1,
+      "hand": "main",
+      "fpv": false,
+      "phases": [
+        [
+          0.0,
+          0.48
+        ]
+      ],
+      "unbalanced_windows": [
+        [
+          0.29,
+          0.41
+        ]
+      ],
+      "item_rotation": [
+        [
+          0.05,
+          [
+            0,
+            0,
+            0
+          ]
+        ],
+        [
+          0.46,
+          [
+            0,
+            0,
+            150
+          ]
+        ]
+      ]
+    },
+    {
+      "id": "stance_whip_swing_exit",
+      "file": "animations/stance_whip_swing_exit.animation.json",
+      "mask": "full",
+      "priority": 3,
+      "blend_in": 0.1,
+      "blend_out": 0.1,
+      "hand": "main",
+      "fpv": false,
+      "phases": [
+        [
+          0.0,
+          0.48
+        ]
+      ],
+      "unbalanced_windows": [
+        [
+          0.09,
+          0.21
+        ]
+      ],
+      "item_rotation": [
+        [
+          0.04,
+          [
+            0,
+            0,
+            150
+          ]
+        ],
+        [
+          0.45,
+          [
+            0,
+            0,
+            0
+          ]
+        ]
+      ]
+    },
+    {
+      "id": "stance_whip_swing_idle",
+      "file": "animations/stance_whip_swing_idle.animation.json",
+      "mask": "full",
+      "priority": 2,
+      "blend_in": 0.15,
+      "blend_out": 0.15,
+      "hand": "main",
+      "fpv": false,
+      "item_rotation": [
+        [
+          0,
+          [
+            0,
+            0,
+            150
+          ]
+        ]
+      ]
+    },
+    {
+      "id": "stance_whip_wrap_enter",
+      "file": "animations/stance_whip_wrap_enter.animation.json",
+      "mask": "full",
+      "priority": 3,
+      "blend_in": 0.06,
+      "blend_out": 0.1,
+      "hand": "main",
+      "fpv": false,
+      "phases": [
+        [
+          0.0,
+          0.48
+        ]
+      ],
+      "unbalanced_windows": [
+        [
+          0.24,
+          0.443
+        ]
+      ]
+    },
+    {
+      "id": "stance_whip_wrap_exit",
+      "file": "animations/stance_whip_wrap_exit.animation.json",
+      "mask": "full",
+      "priority": 3,
+      "blend_in": 0.1,
+      "blend_out": 0.1,
+      "hand": "main",
+      "fpv": false,
+      "phases": [
+        [
+          0.0,
+          0.48
+        ]
+      ],
+      "unbalanced_windows": [
+        [
+          0.057,
+          0.26
+        ]
+      ]
+    },
+    {
+      "id": "stance_whip_wrap_idle",
+      "file": "animations/stance_whip_wrap_idle.animation.json",
+      "mask": "full",
+      "priority": 2,
+      "blend_in": 0.15,
+      "blend_out": 0.15,
+      "hand": "main",
+      "fpv": false
     }
   ]
 }

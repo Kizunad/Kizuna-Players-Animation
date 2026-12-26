@@ -34,7 +34,11 @@ public final class EntityFrame {
             RenderStateDataKey.create(() -> PlayerAnimationClient.ID + ":frame");
 
     /** 已解析好的手持物与挂点矩阵，矩阵在原版实体变换之内叠加。 */
-    public record HeldItem(ItemStackRenderState item, Matrix4f transform) {
+    public record HeldItem(ItemStackRenderState item, Matrix4f transform, List<HeldItemEffects.Drawing> effects) {
+        public HeldItem(ItemStackRenderState item, Matrix4f transform) {
+            this(item, transform, List.of());
+        }
+
         public void submit(PoseStack stack, SubmitNodeCollector collector, int light,
                            int overlay, int outlineColor) {
             stack.pushPose();
@@ -42,6 +46,7 @@ public final class EntityFrame {
             stack.last().pose().mul(transform);
             stack.last().normal().mul(new Matrix3f(transform));
             item.submit(stack, collector, light, overlay, outlineColor);
+            HeldItemEffects.submit(effects, stack, collector, light);
             stack.popPose();
         }
     }

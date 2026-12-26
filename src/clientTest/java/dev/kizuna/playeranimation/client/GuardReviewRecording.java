@@ -51,6 +51,7 @@ final class GuardReviewRecording {
     private RemotePlayer subject;
     private int frame = -WARMUP_TICKS;
     private int saved;
+    private RecordingView before;
 
     private GuardReviewRecording(Path directory, Shot[] shots, String guard) {
         this.directory = directory;
@@ -84,6 +85,9 @@ final class GuardReviewRecording {
         }
         int total = CLIP_TICKS * shots.length;
         if (frame >= total) {
+            if (saved == total) {
+                before.restore(client);
+            }
             return saved == total;
         }
         if (frame >= 0) {
@@ -119,10 +123,7 @@ final class GuardReviewRecording {
                 server.getCommands().performPrefixedCommand(source, command);
             }
         });
-        var hud = client.gui.hud;
-        if (!hud.isHidden()) {
-            hud.toggle();
-        }
+        before = RecordingView.hideHud(client);
         client.options.setCameraType(CameraType.THIRD_PERSON_FRONT);
     }
 

@@ -18,6 +18,7 @@ public final class EquipVisibilityClientRunner implements ClientModInitializer {
     private final EatViewProbe eatView = new EatViewProbe();
     private final SpearClickProbe spearClicks = new SpearClickProbe();
     private final SwingCoverProbe swingCover = new SwingCoverProbe();
+    private final HeldItemEffectsProbe heldEffects = new HeldItemEffectsProbe();
     private final RenderGuardProbe renderGuard = new RenderGuardProbe();
     private final MobRenderGuardProbe mobRenderGuard = new MobRenderGuardProbe();
 
@@ -40,6 +41,10 @@ public final class EquipVisibilityClientRunner implements ClientModInitializer {
             }
             // 式命中时的原版挥手：走真实发包逐刻取样，再在测试里断言。
             if (!swingCover.tick(client)) {
+                return;
+            }
+            // 手持物附加画面和兵器风痕样式：逐段换登记和镜头取样。
+            if (!heldEffects.tick(client)) {
                 return;
             }
             // 总兜底实拍：注入取样故障后玩家仍在画面上。
@@ -70,6 +75,7 @@ public final class EquipVisibilityClientRunner implements ClientModInitializer {
                         DiscoverySelectors.selectClass(WayfarerItemModelsClientTest.class),
                         DiscoverySelectors.selectClass(SpearClientTest.class),
                         DiscoverySelectors.selectClass(SwingCoverClientTest.class),
+                        DiscoverySelectors.selectClass(HeldItemEffectsClientTest.class),
                         DiscoverySelectors.selectClass(RenderGuardClientTest.class),
                         DiscoverySelectors.selectClass(ItemStatePropertyClientTest.class),
                         DiscoverySelectors.selectClass(EatViewClientTest.class),

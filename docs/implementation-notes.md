@@ -66,6 +66,22 @@ Bendy-Lib 的复制路径另核对本地 Maven 源码包 `io.github.kosmx.bendy-
 - 玩家持物在 `PlayerItemInHandLayer.submitArmWithItem` 入口按挂点矩阵提交；生物持物与补画盔甲在 `LivingEntityRenderer.submit` 判断本体可见性处提交。第一人称手臂在 `ItemInHandRenderer.submitHandsWithItems` 入口接管，全身第一人称见上文。
 - 26.2 原版对不剔除背面的实体与盔甲管线启用逐面光照（`PER_FACE_LIGHTING`），背面按反向法线取光；1.20.1 的背面沿用正面光照。PA 提交的顶点与法线与 1.20.1 相同，袖子内侧和纹饰弯折处的明暗差来自原版这一变化。
 
+### 给别的模组的两个渲染口子（2026-12-24）
+
+都在 `dev.kizuna.playeranimation.client`，只在客户端，PA 自己不知道谁在用。
+
+- **`HeldItemEffects.register(source)`**：手持物画出来时跟着再画点什么。取帧时每只手叫一次 `prepare(Held)`
+  （实体、左右手、物品、挂点矩阵、哪种画面、动画时钟），返回的 `Drawing` 在物品提交之后紧接着提交，
+  那时 `PoseStack` 已在挂点上。三种画面都有：从外面看、第一人称全身、第一人称只画手（含原版的手）。
+  没有 PA 帧的实体不叫。
+- **`SwingTrails.styleBy(source)`**：按手里的东西给风痕样子（刃根刃尖、头尾颜色、残留时间、是否谁挥都画），
+  返回空表就用通用的，给几个就同时拖几道（分叉的刃每锋一道）。`everyone` 为真时不受 `drawFor` 管。
+- 两处的坐标都是挂点坐标，不含物品自己的 display 变换，要用的一方自己叠上。
+- 挂点矩阵只有一处算（`PlayerMeshRenderer.heldItem`、`MobAnimationRenderer.item`），物品、附加画面和有样式的风痕
+  共用。以后要让兵器离手，只改这两处。
+- 出错只丢附加的那一样，身体和物品照常画，不把实体退回原版（`RenderGuard.aside`）。
+  `submitCustomGeometry` 里的绘制回调不在这层兜底内。
+
 ## 已发现并处理的边界
 
 - 左右镜像需要交换骨名，并反转位移 X 和旋转 Y/Z；直接把旋转 X 反号会改变前后弯曲。

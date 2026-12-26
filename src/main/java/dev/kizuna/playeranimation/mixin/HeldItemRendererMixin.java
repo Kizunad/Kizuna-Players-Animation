@@ -2,11 +2,15 @@ package dev.kizuna.playeranimation.mixin;
 
 import com.mojang.blaze3d.vertex.PoseStack;
 import dev.kizuna.playeranimation.client.FirstPersonBody;
+import dev.kizuna.playeranimation.client.HeldItemEffects;
 import dev.kizuna.playeranimation.client.PlayerMeshRenderer;
 import dev.kizuna.playeranimation.client.RenderGuard;
 import net.minecraft.client.player.LocalPlayer;
 import net.minecraft.client.renderer.ItemInHandRenderer;
 import net.minecraft.client.renderer.SubmitNodeCollector;
+import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.item.ItemDisplayContext;
+import net.minecraft.world.item.ItemStack;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
@@ -14,6 +18,17 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
 @Mixin(ItemInHandRenderer.class)
 public abstract class HeldItemRendererMixin {
+    @Inject(method = "renderItem(Lnet/minecraft/world/entity/LivingEntity;Lnet/minecraft/world/item/ItemStack;"
+            + "Lnet/minecraft/world/item/ItemDisplayContext;Lcom/mojang/blaze3d/vertex/PoseStack;"
+            + "Lnet/minecraft/client/renderer/SubmitNodeCollector;I)V", at = @At("TAIL"))
+    private void kpa$heldEffects(LivingEntity entity, ItemStack stack, ItemDisplayContext context, PoseStack matrices,
+                                 SubmitNodeCollector collector, int light, CallbackInfo callback) {
+        // 原版的第一人称手：物品刚提交完，PoseStack 还在挂点上。
+        if (context.firstPerson()) {
+            HeldItemEffects.vanillaHand(entity, stack, context, matrices, collector, light);
+        }
+    }
+
     @Inject(method = "submitHandsWithItems(FLcom/mojang/blaze3d/vertex/PoseStack;"
             + "Lnet/minecraft/client/renderer/SubmitNodeCollector;Lnet/minecraft/client/player/LocalPlayer;I)V",
             at = @At("HEAD"), cancellable = true)

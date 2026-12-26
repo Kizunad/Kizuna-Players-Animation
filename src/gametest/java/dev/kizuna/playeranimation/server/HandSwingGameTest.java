@@ -74,6 +74,35 @@ public final class HandSwingGameTest {
         context.succeed();
     }
 
+    @GameTest
+    public void heldUseYieldsToTheItemsOwnLoop(GameTestHelper context) throws ReflectiveOperationException {
+        // 按住右键瞄暗器：瞄准是循环段，客户端把它垫在非循环段底下，通用的「使用物品」一登记就整段盖住它。
+        var server = context.getLevel().getServer();
+        var player = context.makeMockServerPlayerInLevel();
+        var scheduler = new VanillaAnimationScheduler();
+        try {
+            player.setGameMode(GameType.SURVIVAL);
+            // 收纳袋和暗器一样没有专属使用姿势，走通用剪辑。
+            player.setItemInHand(InteractionHand.MAIN_HAND, new ItemStack(Items.BUNDLE));
+            player.startUsingItem(InteractionHand.MAIN_HAND);
+            context.assertTrue(player.isUsingItem(), "没有在按住使用");
+            scheduler.tick(server);
+            context.assertTrue(actions(player).equals(List.of("use_item")), "没有专属剪辑时实际 " + actions(player));
+            for (String clip : List.of("sleeve_arrow_aim", "plum_dart_cock")) {
+                ServerPlayerAnimations.play(player, clip);
+                scheduler.tick(server);
+                context.assertTrue(actions(player).equals(List.of(clip)), "瞄着时实际 " + actions(player));
+                ServerPlayerAnimations.stop(player, clip);
+                scheduler.tick(server);
+                context.assertTrue(actions(player).isEmpty(), "换段的空档露出 " + actions(player));
+            }
+        } finally {
+            ServerPlayerAnimations.stopAll(player);
+            server.getPlayerList().remove(player);
+        }
+        context.succeed();
+    }
+
     private static void assertCovered(GameTestHelper context, InteractionHand hand, Item weapon, String clip)
             throws ReflectiveOperationException {
         // 同一个调度器连跑：剪辑在播时挥、剪辑停掉后同一下还没挥完、挥完以后再挥一下。

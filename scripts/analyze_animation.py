@@ -71,6 +71,18 @@ WEAPON_SHAPES: dict[str, dict[str, Any]] = {
     "staff": {"line": ((0.0, 2.0, 13.8), (0.0, 2.0, -17.8))},
     "spear": {"line": ((0.0, 2.0, 16.6), (0.0, 2.0, -20.6))},
     "mace": {"line": ((0.0, 2.7, 5.8), (0.0, -0.8, -14.5)), "head": ((0.0, 0.1, -9.3), (0.0, -0.8, -14.5), 2.6)},
+    # 短兵照最长的护手双刀量；盾是左手外侧的一面圆板（藤牌：半径 7.4、离手 0.5～4.5），按板面取点，不是中心线。
+    "dagger": {"line": ((0.0, 2.9, 7.7), (0.0, -0.8, -12.0))},
+    "shield": {"plate": ((0.5, 2.5, 4.5), (0.0, 0.0, 2.0), 7.4)},
+    # 以下几种按各仓正式手持模型（第三人称 display）在挂点局部的实际伸展量出，同类取最长的一件。
+    "bow": {"line": ((-1.9, -0.6, 15.2), (3.4, 1.6, -11.6))},
+    "crossbow": {"line": ((1.1, 6.1, 0.0), (-4.4, -9.6, 0.0))},
+    "fan": {"line": ((0.0, 2.7, 5.6), (0.0, -0.9, -8.6))},
+    "whip": {"line": ((0.0, 3.2, 12.2), (0.0, -2.1, -15.9))},
+    "hoe": {"line": ((0.0, 2.4, 3.6), (0.0, -2.5, -10.6))},
+    "lantern": {"line": ((-0.2, 1.1, 3.9), (2.3, -5.5, -6.3))},
+    "gourd": {"line": ((0.0, 1.0, 1.4), (0.0, 1.0, -7.4))},
+    "bench": {"line": ((-1.2, 0.0, 0.0), (12.4, 0.0, 0.0))},
 }
 # 剪辑 ID 前缀 → 拿的兵器；先写的先认。新的持械剪辑族必须在这里登记，否则量不到。弓弩、三叉戟的握姿各异，不在内。
 WEAPON_PREFIXES: tuple[tuple[str, str], ...] = (
@@ -99,7 +111,16 @@ WEAPON_PREFIXES: tuple[tuple[str, str], ...] = (
     ("player_burial_dig", "sword"),
     # 四只鞘的拔、收。
     ("iron_hoop_sheath_", "sword"), ("falling_star_sheath_", "sword"), ("baleful_star_sheath_", "sword"), ("tide_bone_sheath_", "sword"),
+    # 战斗架势变体：按手里拿的类别登记（docs/animation-specs/PROGRESS-stance-variants.md）。
+    ("stance_sword_", "sword"), ("stance_saber_", "sword"), ("stance_heavy_", "mace"),
+    ("stance_dual_", "dagger"), ("stance_dagger_", "dagger"), ("stance_shield_", "sword"),
+    # 战斗架势变体：按手里拿的类别登记。暗器两种（袖箭绑在小臂上、镖捏在指间）比手还短，不量。
+    ("stance_spear_", "spear"), ("stance_staff_", "staff"), ("stance_bow_", "bow"), ("stance_crossbow_", "crossbow"),
+    ("stance_fan_", "fan"), ("stance_whip_", "whip"), ("stance_prop_lantern_", "lantern"), ("stance_prop_gourd_", "gourd"),
+    ("stance_prop_hoe_", "hoe"), ("stance_prop_bench_", "bench"),
 )
+# 两只手都拿着东西的剪辑族：前缀 → 另一只手里的东西，同一道门一起量。
+OFFHAND_PREFIXES: tuple[tuple[str, str], ...] = (("stance_dual_", "dagger"), ("stance_shield_", "shield"))
 WEAPON_BODY_TOLERANCE_PX = 1.0
 WEAPON_SAMPLE_STEP_PX = 0.5
 # 拔、收剪辑里兵器不是全程在手：到手、离手的时刻就是剪辑 timeline 的 equip / release，游戏里换手读的是同一处（Quickbar 的 DrawClip）。
@@ -269,9 +290,20 @@ CALM_LOOP_IDS = {f"calm_{pose}{suffix}"
 # 踮脚：脚跟抬起来、前掌着地，踝本来就要升高，拿踝点量会把抬脚跟当成滑脚。
 # 这几段改量脚尖前沿着地那条边的左右、前后位移（踝点那一路不看前后，这里要看），阈值不变。
 TIPTOE_IDS = {f"idle_onlook_crane{part}{suffix}" for part in ("", "_enter", "_exit") for suffix in ("", ROBED_SUFFIX)}
+# 战斗架势变体的待机循环：两脚钉在地上，查陷地、滑脚和重心。逐个列名，新变体必须加进来，不然循环段不查脚。
+STANCE_VARIANT_LOOP_IDS = {f"stance_{name}_idle" for name in (
+    "spear_level", "spear_low", "sword_high", "sword_level", "unarmed_ball", "unarmed_boxer", "unarmed_bridge",
+    "unarmed_crane", "unarmed_drunk", "unarmed_elbow", "unarmed_longfist", "unarmed_santi", "unarmed_snake", "unarmed_tiger",
+    "unarmed_beckon", "unarmed_folded", "unarmed_beast", "unarmed_horse", "unarmed_grapple", "unarmed_wounded", "unarmed_brawler",
+    "unarmed_slant", "unarmed_palm", "unarmed_hidden", "dagger_forward", "dagger_reverse", "dual_cross", "dual_stagger",
+    "dual_wide", "heavy_overhead", "heavy_planted", "heavy_shoulder", "saber_cross", "saber_drag", "saber_high",
+    "shield_front", "shield_open", "sword_back", "sword_low", "bow_half", "bow_low", "crossbow_aim",
+    "crossbow_low", "dart_fingers", "dart_sleeve", "fan_point", "fan_veil", "prop_bench", "prop_gourd",
+    "prop_hoe", "prop_lantern", "spear_back", "staff_armpit", "staff_brow", "staff_shoulders", "whip_swing",
+    "whip_wrap")}
 # 尸修拜月、掐的保持循环同样两脚锁定。
 STANDING_LOOP_IDS = ({"sleeve_arrow_ready", "sleeve_arrow_aim", "plum_dart_aim", "plum_dart_cock", "iron_lotus_aim", "locust_stone_aim", "sleeve_arrow_ready_off", "sleeve_arrow_aim_off", "sneak", "stance_idle", "undead_moon_bow_hold", "undead_throttle_hold"} | IDLE_LOOP_IDS
-                     | CALM_LOOP_IDS)
+                     | CALM_LOOP_IDS | STANCE_VARIANT_LOOP_IDS)
 # 坐地与蹲：凡是最低点贴地的骨都算支撑（臀、袍子、大腿、小腿、撑地的手），重心投影落在这些接地点的
 # 包围盒加支撑余量内；坐着的帧不查脚滑，改查臀在着地期间不滑。
 # 算命人生火是单膝跪地（右膝、小腿着地承重），也按触地即支撑查。
@@ -279,6 +311,7 @@ STANDING_LOOP_IDS = ({"sleeve_arrow_ready", "sleeve_arrow_aim", "plum_dart_aim",
 GROUND_SUPPORT_PREFIXES = (
                            # 大头目认输：右膝跪地，膝和小腿承重，同求饶。
                            "gesture_fort_chief_yield",
+                           "stance_unarmed_beast",  # 低伏扑击：右手撑地承重。
                            "gesture_react_plead", "campfire_", "idle_squat", "idle_meiwang_fireside", *MEIWANG_SEATED_GESTURES,
                            "idle_seer_divine", *SEER_SEATED_GESTURES, "gesture_seer_kindle",
                            "idle_read_ground", "gesture_spine_tap",
@@ -316,7 +349,9 @@ GAIT_IDS = {"walk", "run", "sneak_walk", "stance_walk_forward", "stance_walk_bac
             # 0.1.2 拄拐走路：原地循环，宿主按水平距离推进度。
             "medical_crutch_walk_left", "medical_crutch_walk_right",
             # 0.1.3 镖队商人牵着骡子走。
-            "idle_passer_convoy_lead"}
+            "idle_passer_convoy_lead",
+            # 战斗架势·低伏扑击：手脚并用的爬行，现成的架势步子对不上，自己一套。
+            "stance_unarmed_beast_walk", "stance_unarmed_beast_run"}
 # 侧滑步的支撑脚沿 X 后移，循环支撑检查改查 X 向速度。
 LATERAL_GAIT_IDS = {"stance_walk_left", "stance_walk_right"}
 # 失衡窗口（索引字段 unbalanced_windows）：验收规则允许闪避类写明失衡，窗口内不查重心投影。
@@ -365,7 +400,11 @@ UNBALANCED_WINDOW_PREFIXES = (
                               "idle_fei_wipe_sword_", "idle_fei_solo_sword_", "idle_clerk_abacus_", "idle_clerk_ledger_",
                               # 埋人立碑：起手开脚、收手并脚、蹲下起身、立牌上步，亲友上前和退回，都是单脚撑的那一下。
                               "player_burial_", "gesture_burial_",
-                              "frog_jump", "step_up", "high_knee_breath")
+                              "frog_jump", "step_up", "high_knee_breath",
+                              # 战斗架势变体的进入、退出：两脚一先一后挪位，单脚撑的那一下重心在迈出的脚那边。
+                              "stance_unarmed_", "stance_sword_", "stance_saber_", "stance_heavy_", "stance_dual_", "stance_dagger_", "stance_shield_",
+                              "stance_spear_", "stance_staff_", "stance_bow_", "stance_crossbow_", "stance_fan_",
+                              "stance_whip_", "stance_dart_", "stance_prop_")
 # 爆发窗口（索引字段 burst_windows）开放给闪避、轻步与撞门的后脚蹬伸、弓梢的前脚蹬地后撤
 # （每段至多一段、≤ 0.08 s）。
 BURST_WINDOW_PREFIXES = ("dodge_", "technique_dash_", "door_breaker_ram", "wayfarer_bow_strike")
@@ -1332,7 +1371,18 @@ def weapon_held_window(sampler: AnimationSampler) -> tuple[float, float]:
     return 0.0, math.inf
 
 
-def _weapon_points(origin: Vec, shape: dict[str, Any]) -> list[Vec]:
+def _plate_points(origin: Vec, plate: tuple, outward: float) -> list[Vec]:
+    """盾面：手外侧一块圆板，里、中、外三层，每像素一点（只取两层会把 4 像素厚的躯干夹在中间漏掉）。outward 是手背朝外那一侧的 X 正负。"""
+    layers, center, radius = plate
+    reach = range(-math.floor(radius), math.floor(radius) + 1)
+    return [(origin[0] + outward * layer, origin[1] + center[1] + y, origin[2] + center[2] + z)
+            for layer in layers for y in reach for z in reach if y * y + z * z <= radius * radius]
+
+
+def _weapon_points(origin: Vec, shape: dict[str, Any], outward: float = 1.0) -> list[Vec]:
+    if "plate" in shape:
+        return _plate_points(origin, shape["plate"], outward)
+
     def along(start: Vec, end: Vec) -> list[Vec]:
         count = max(1, math.ceil(math.dist(start, end) / WEAPON_SAMPLE_STEP_PX))
         return [tuple(origin[k] + start[k] + (end[k] - start[k]) * i / count for k in range(3)) for i in range(count + 1)]
@@ -1355,7 +1405,11 @@ def weapon_body_gates(sampler: AnimationSampler, times: list[float], known_px: d
     if weapon is None:
         return {"pass": True, "applicable": False, "reason": "不是登记过的持械剪辑"}
     socket = f"{'l' if animation_id.removesuffix(ROBED_SUFFIX).endswith('_off') else 'r'}_item"
-    points = _weapon_points(sampler.model.origins[socket], WEAPON_SHAPES[weapon])
+    held = [(socket, _weapon_points(sampler.model.origins[socket], WEAPON_SHAPES[weapon]))]
+    offhand = next((shape for prefix, shape in OFFHAND_PREFIXES if animation_id.startswith(prefix)), None)
+    if offhand is not None:
+        other = "r_item" if socket == "l_item" else "l_item"
+        held.append((other, _weapon_points(sampler.model.origins[other], WEAPON_SHAPES[offhand], 1.0 if other == "l_item" else -1.0)))
     boxes: list[tuple[str, dict[str, Any]]] = []
     for element in sampler.model.elements:
         bone = sampler.model.element_bones.get(element.get("uuid"))
@@ -1368,7 +1422,7 @@ def weapon_body_gates(sampler: AnimationSampler, times: list[float], known_px: d
         if not held_from - WEAPON_HELD_MARGIN_S <= time <= held_to + WEAPON_HELD_MARGIN_S:
             continue
         world, _ = sampler.forward_kinematics(time)
-        placed = [world[socket].point(point) for point in points]
+        placed = [world[bone].point(point) for bone, points in held for point in points]
         for bone, element in boxes:
             center, axes, half = _cube_obb(world[bone], element)
             depth = max(min(half[k] - abs(_dot(axes[k], sub(point, center))) for k in range(3)) for point in placed)
@@ -1381,7 +1435,7 @@ def weapon_body_gates(sampler: AnimationSampler, times: list[float], known_px: d
                 else:
                     runs.append([time, time])
     known = known_px or {}
-    failures = [f"{weapon} 穿 {bone} {depth['depth_px']:.2f}px，最深在 {depth['time_s']:.2f}s"
+    failures = [f"{weapon if offhand is None else weapon + '＋' + offhand} 穿 {bone} {depth['depth_px']:.2f}px，最深在 {depth['time_s']:.2f}s"
                 for bone, depth in deepest.items()
                 if depth["depth_px"] > max(WEAPON_BODY_TOLERANCE_PX, known.get(bone, 0.0) + 0.05)]
     return {"pass": not failures, "applicable": True,

@@ -9,8 +9,9 @@ import dev.kizuna.playeranimation.model.Rig;
 import dev.kizuna.playeranimation.model.RigLayout;
 import dev.kizuna.playeranimation.model.SkinnedMesh;
 import dev.kizuna.playeranimation.model.Vec3;
-import java.util.ArrayList;
 import java.util.List;
+import java.util.Objects;
+import java.util.stream.Stream;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.model.EntityModel;
 import net.minecraft.client.model.HumanoidModel;
@@ -67,16 +68,17 @@ public final class MobAnimationRenderer {
         if (!(vanilla instanceof HumanoidModel<?>)) {
             armor = armorState(entity, state, tickDelta);
         }
-        EntityFrame frame = EntityFrame.mob(pose, new EntityFrame.MobParts(model.overlay(),
-                items(entity, pose, state), armor));
+        // 原版会按举斧、交叉臂等状态跳过持物，这里始终从同帧 PA 手骨绘制双手。
+        EntityFrame.HeldItem right = item(entity, HumanoidArm.RIGHT, pose, state);
+        EntityFrame.HeldItem left = item(entity, HumanoidArm.LEFT, pose, state);
+        List<EntityFrame.HeldItem> items = Stream.of(left, right).filter(Objects::nonNull).toList();
+        EntityFrame frame = EntityFrame.mob(pose, new EntityFrame.MobParts(model.overlay(), items, armor));
         if (armor != null) {
             armor.setData(EntityFrame.KEY, frame);
         }
-        boolean mainRight = entity.getMainArm() == HumanoidArm.RIGHT;
-        boolean mainItem = !entity.getMainHandItem().isEmpty();
-        boolean offItem = !entity.getOffhandItem().isEmpty();
         frame.trails(SwingTrails.observe(entity, PlayerAnimationClient.PLAYBACK.entity(entity.getId()),
-                PlayerPlayback.now(tickDelta), pose, mainRight ? mainItem : offItem, mainRight ? offItem : mainItem));
+                PlayerPlayback.now(tickDelta), pose, SwingTrails.Hand.of(stack(entity, HumanoidArm.RIGHT), right),
+                SwingTrails.Hand.of(stack(entity, HumanoidArm.LEFT), left)));
         return frame;
     }
 
@@ -147,26 +149,14 @@ public final class MobAnimationRenderer {
         ((EntityModel<LivingEntityRenderState>) vanilla).setupAnim(state);
     }
 
-    private static List<EntityFrame.HeldItem> items(LivingEntity entity, PlayerMeshRenderer.Frame pose,
-                                                   LivingEntityRenderState state) {
-        // 原版会按举斧、交叉臂等状态跳过持物，这里始终从同帧 PA 手骨绘制双手。
-        List<EntityFrame.HeldItem> items = new ArrayList<>();
-        for (HumanoidArm arm : HumanoidArm.values()) {
-            EntityFrame.HeldItem item = item(entity, arm, pose, state);
-            if (item != null) {
-                items.add(item);
-            }
-        }
-        return List.copyOf(items);
+    private static ItemStack stack(LivingEntity entity, HumanoidArm arm) {
+        return arm == entity.getMainArm() ? entity.getMainHandItem() : entity.getOffhandItem();
     }
 
     private static EntityFrame.HeldItem item(LivingEntity entity, HumanoidArm arm, PlayerMeshRenderer.Frame pose,
                                              LivingEntityRenderState state) {
         // 左右手保持原版物品展示模式，具体位置由独立 item 骨提供。
-        ItemStack stack = entity.getMainHandItem();
-        if (arm != entity.getMainArm()) {
-            stack = entity.getOffhandItem();
-        }
+        ItemStack stack = stack(entity, arm);
         if (stack.isEmpty()) {
             return null;
         }
@@ -176,10 +166,11 @@ public final class MobAnimationRenderer {
         BoneId socket = arm == HumanoidArm.RIGHT ? BoneId.R_ITEM : BoneId.L_ITEM;
         Matrix4f transform = Rig.itemTransform(pose.model().skeleton(), pose.matrices(), socket);
         if (state instanceof ArmedEntityRenderState armed) {
-            Matrix4f itemTransform = SpearItemTransforms.apply(transform, armed, arm, spearSource(entity, arm));
-            return new EntityFrame.HeldItem(item, itemTransform);
+            transform = SpearItemTransforms.apply(transform, armed, arm, spearSource(entity, arm));
         }
-        return new EntityFrame.HeldItem(item, transform);
+        return new EntityFrame.HeldItem(item, transform,
+                HeldItemEffects.prepare(entity, arm, stack, transform, PlayerMeshRenderer.displayContext(arm),
+                        HeldItemEffects.View.BODY));
     }
 
     private static SpearItemTransforms.PoseSource spearSource(LivingEntity entity, HumanoidArm arm) {
