@@ -19,7 +19,7 @@
 | `gesture_guan_correct_stance` | 点拨步子 | 2.25 s（45 刻） | 右脚 0.70 s 挪出去，1.02 s、1.34 s 脚尖各点一下，1.84 s 收；右手 0.70 s 起指着地上 |
 | `gesture_guan_receive_blade` | 接剑 | 1.25 s（25 刻） | `hit` 0.45 s 两指贴上剑脊，0.68 s 带到右外侧 |
 | `gesture_guan_slow_palm` | 慢推一掌 | 1.75 s（35 刻） | 左脚 0.56 s 上、1.54 s 收；`hit` 1.05 s 掌到胸口的高度 |
-| `gesture_guan_give_copy` | 给抄本 | 3.0 s（60 刻） | `equip` 0.80 s（第 16 刻）册子出怀，`release` 2.45 s（第 49 刻）左手递出松手 |
+| `gesture_guan_give_copy` | 给抄本 | 3.0 s（60 刻） | `equip` 0.80 s（第 16 刻）册子出怀，拿在右手；1.00 s（第 20 刻）换到左手；`release` 2.45 s（第 49 刻）左手递出松手 |
 | `gesture_guan_hang_plate` | 挂名牌 | 3.5 s（70 刻） | 左脚 0.66 s 上、2.32 s 收；`release` 1.30 s（第 26 刻）牌挂上钉，离地约 1.95 格 |
 | `gesture_guan_farewell_pupil` | 送客 | 2.5 s（50 刻） | 右脚 0.66 s 撤、2.36 s 收；0.92 s 手引到位，1.54 s 低头道别 |
 | `gesture_steward_address` | 执事问话 | 2.5 s（50 刻） | 先抱拳欠身，再两手一摊等回话 |
@@ -28,5 +28,7 @@
 | `pupil_offer_incense` | 弟子上香 | 5.0 s（100 刻） | 1.32 s 到 1.70 s 举香过额，2.30 s 到 2.52 s 躬身，左脚 3.30 s 上、4.34 s 收，`release` 3.72 s（第 74 刻）插稳松手 |
 
 门禁走默认判据，没有加窗口，也没有放宽阈值；`idle_guan_watch` 登记在 `IDLE_LOOP_IDS`，循环段也查脚底和重心。
+
+给抄本的册子到左手以后要平放在掌上，右手才抹得到封面：物品的 `thirdperson_lefthand` 写 rotation `[0, -90, 0]`、translation `[-2.6, 0, 0]`、scale `0.55`。用原版缺省摆法，册子会竖在掌外。
 
 上香的香细长，右手竖着握；松手那一刻手在身前约 13 像素、离地约 14 像素（模型像素，16 像素一格），香炉口照这个位置摆。

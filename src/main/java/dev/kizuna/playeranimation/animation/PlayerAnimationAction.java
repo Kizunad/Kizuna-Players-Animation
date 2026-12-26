@@ -715,6 +715,31 @@ public enum PlayerAnimationAction {
      */
     HAMMER_ZHENQI_CHAIN("hammer_zhenqi_chain", 88),
     HAMMER_ZHENQI_CHAIN_OFF("hammer_zhenqi_chain_off", 88),
+    /** 截脉指「真炁篇」3.9 秒，空手，前后手不分副手版。0.5、1.15、1.8、2.05 四下向前，2.95 转身点向身后。 */
+    SEAL_ZHENQI_CHAIN("seal_zhenqi_chain", 78),
+    /** 藏鸩爪「真炁篇」3.8 秒，空手，六下。 */
+    VENOM_ZHENQI_CHAIN("venom_zhenqi_chain", 76),
+    /** 千里腿「真炁篇」4.3 秒，六下，每一腿都是单脚撑。 */
+    LEGWORK_ZHENQI_CHAIN("legwork_zhenqi_chain", 86),
+    /** 行矢「真炁篇」5.2 秒，持弓：连珠 0.9、1.4、1.9，回马 2.9（动 root），满月 4.35。左手持弓播 _off（左右镜像）。 */
+    WAYFARER_ZHENQI_CHAIN("wayfarer_zhenqi_chain", 104),
+    WAYFARER_ZHENQI_CHAIN_OFF("wayfarer_zhenqi_chain_off", 104),
+    /**
+     * 山寨大头目流火雁翎刀四式（NPC 用，单手刀，左手持刀播 _off，左右镜像）：劈柴第 11 刻到位、燎草第 9 刻（半跪扫腿）、
+     * 甩火第 13 刻（转身一圈，动 root）、挑炭第 10 刻。首尾都是战斗架势。
+     */
+    EMBER_CHOP("ember_chop", 26),
+    EMBER_CHOP_OFF("ember_chop_off", 26),
+    EMBER_SWEEP("ember_sweep", 24),
+    EMBER_SWEEP_OFF("ember_sweep_off", 24),
+    EMBER_SPIN("ember_spin", 30),
+    EMBER_SPIN_OFF("ember_spin_off", 30),
+    EMBER_UPCUT("ember_upcut", 25),
+    EMBER_UPCUT_OFF("ember_upcut_off", 25),
+    /** 寒玉洞练功的人三掌（NPC 用，空手，没有 _off）：推冰第 12 刻双掌到底，压雪第 14 刻右掌按下，拂霜第 8 刻左手背横甩。 */
+    ICE_SIT_PUSH("ice_sit_push", 28),
+    ICE_SIT_PRESS("ice_sit_press", 30),
+    ICE_SIT_BACKHAND("ice_sit_backhand", 24),
     /**
      * 炼丹工序（Brewing 一阶丹炉，人站在火盆前 0.8 格）：掀炉盖 30 刻（第 17 刻盖离炉口）、投药 24 刻（第 14 刻药落炉，
      * 首尾站姿，连投接自己）、掐诀控火文火/武火各 40 刻（火档切换时播一次；推到点：文火第 27 刻、武火第 21 刻）、

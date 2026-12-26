@@ -673,6 +673,13 @@ class AnimationSetContractTest {
                 "ferry_zhenqi_chain", "ferry_zhenqi_chain_off",
                 "gate_zhenqi_chain", "gate_zhenqi_chain_off",
                 "through_zhenqi_chain", "hammer_zhenqi_chain", "hammer_zhenqi_chain_off",
+                // 神兵三个人物（0.1.2）：大头目四式和应战、认输，练功的人三掌，费听潮解剑、交剑，玩家骨架。
+                "ember_chop", "ember_chop_off", "ember_sweep", "ember_sweep_off",
+                "ember_spin", "ember_spin_off", "ember_upcut", "ember_upcut_off",
+                "ice_sit_push", "ice_sit_press", "ice_sit_backhand", "gesture_fort_chief_accept",
+                "gesture_fort_chief_yield", "gesture_fei_tingchao_lay_sword", "gesture_fei_tingchao_yield_sword",
+                "seal_zhenqi_chain", "venom_zhenqi_chain", "legwork_zhenqi_chain",
+                "wayfarer_zhenqi_chain", "wayfarer_zhenqi_chain_off",
                 // 炼丹工序：掀盖、投药、掐诀控火（文、武）、封炉、开炉取丹、出丹渣。
                 "alchemy_lid_open", "alchemy_feed", "alchemy_fire_seal_wen", "alchemy_fire_seal_wu",
                 "alchemy_lid_close", "alchemy_pill_take", "alchemy_fail",
@@ -719,7 +726,16 @@ class AnimationSetContractTest {
                 "gesture_fugitive_leave", "gesture_runner_greet", "gesture_runner_check_proof",
                 "gesture_runner_pay", "gesture_runner_check_captive", "gesture_runner_take_chain",
                 "player_take_notice", "player_compare_notice", "player_present_proof",
+                // 埋人立碑：玩家动土、收遗物、立牌，亲友道谢、接遗物、质问，玩家骨架。
+                "player_burial_dig_enter", "player_burial_dig", "player_burial_dig_exit",
+                "player_burial_take_relic", "player_burial_set_marker", "gesture_burial_thanks",
+                "gesture_burial_receive", "gesture_burial_confront",
                 // 江湖往来（搭话）：公共交谈池的招呼、告辞（玩家版和村民骨架版），玩家自己的打招呼、告辞（空手、拿着东西）。
+                // 日常公用：放下、拾取、递、接，玩家版和 _robed。
+                "gesture_common_set_down", "gesture_common_pick_up",
+                "gesture_common_give", "gesture_common_take",
+                "gesture_common_set_down_robed", "gesture_common_pick_up_robed",
+                "gesture_common_give_robed", "gesture_common_take_robed",
                 "gesture_social_greet_nod", "gesture_social_greet_nod_off", "gesture_social_greet_palm",
                 "gesture_social_greet_palm_off", "gesture_social_farewell_bow", "gesture_social_farewell_wave",
                 "gesture_social_farewell_wave_off", "gesture_social_greet_nod_robed", "gesture_social_greet_nod_off_robed",

@@ -47,6 +47,12 @@ class UpperWhileMovingTest {
             "sleeve_arrow_raise_off", "sleeve_arrow_ready_off", "sleeve_arrow_level_off", "sleeve_arrow_aim_off",
             "sleeve_arrow_fire_off", "sleeve_arrow_snap_off", "sleeve_arrow_ease_off", "sleeve_arrow_lower_off",
             "draw_dart_pouch");
+    private static final Set<String> DIVINE_NPC_IDS = Set.of(
+            "ember_chop", "ember_chop_off",
+            "ember_sweep", "ember_sweep_off",
+            "ember_spin", "ember_spin_off",
+            "ember_upcut", "ember_upcut_off",
+            "ice_sit_push", "ice_sit_press", "ice_sit_backhand");
     private static final Set<String> ACCESSORY_DRAW_IDS = Set.of("draw_sword_case", "draw_bow", "draw_crossbow",
             "draw_tool_roll", "draw_food_pouch", "draw_medicine_case", "draw_spear_strap",
             "draw_tool_roll_beside", "draw_food_pouch_beside");
@@ -330,6 +336,8 @@ class UpperWhileMovingTest {
         expected.addAll(ACCESSORY_DRAW_IDS);
         // 暗器 33 段（袖箭、梅花镖、铁莲子、飞蝗石、镖囊取镖）：站着整段生效，走动中只取上身。
         expected.addAll(HIDDEN_WEAPON_IDS);
+        // 大头目四式、练功的人三掌：站着整段生效，走动中只取上身。
+        expected.addAll(DIVINE_NPC_IDS);
         assertEquals(expected, flagged);
         for (String id : expected) {
             assertTrue(SwingProbe.entry(id).upperWhileMoving(), id);

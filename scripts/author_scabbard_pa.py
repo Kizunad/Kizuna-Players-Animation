@@ -635,7 +635,7 @@ def index_entries() -> list[dict]:
         {"id": "grave_scabbard_draw", "mask": "full", "upper_while_moving": True, "priority": 18, "blend_in": 0.06, "blend_out": 0.15,
          "hand": "main", "fpv": False,
          "phases": [{"id": "unsheathe", "start": 0.50, "end": 0.70, "chain": ARM_CHAIN_R}]},
-        {"id": "whetstone_grind", "mask": "full", "upper_while_moving": True, "priority": 14, "blend_in": 0.12, "blend_out": 0.2,
+        {"id": "whetstone_grind", "mask": "full", "upper_while_moving": True, "priority": 19, "blend_in": 0.12, "blend_out": 0.2,
          "hand": "main", "fpv": False},
         {"id": "whetstone_slip", "mask": "full", "upper_while_moving": True, "priority": 16, "blend_in": 0.08, "blend_out": 0.2,
          "hand": "main", "fpv": False,

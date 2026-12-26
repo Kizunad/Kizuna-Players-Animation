@@ -42,8 +42,11 @@ classic 的动画不放在一个 `.bbmodel` 里，按模组分在 `models/player
 | `npc_gestures.bbmodel` | `gesture_talk_`、`gesture_rumor_`、`gesture_peddler_`、`gesture_grave_friend_`、`gesture_fate_teller_`、`gesture_escort_`、`gesture_ring_patron_`、`gesture_bequest_`、`gesture_frantic_fellow_`、`gesture_guan_bosheng_`、`gesture_jiang_zhaoyan_`、`gesture_ye_tingjiang_`（生人说话、传话、给卷的一次性手势；每个角色自己的剪辑） |
 | `whispers.bbmodel` | `gesture_whisper_`（两个路人凑近窃窃私语：夸、闲话、惧怕三组的说和听，偷看玩家两段，散开两段；玩家版和 `_robed`，见[窃窃私语](animation-specs/PROGRESS-whispers.md)） |
 | `social.bbmodel` | `gesture_social_`（没名没姓的 NPC 公共「交谈」手势：招呼、打量、见兵器一缩、告辞、扭头不理、指路；玩家版和 `_robed`）、`social_`（玩家自己的打招呼、告辞），见[江湖往来](animation-specs/PROGRESS-social.md) |
+| `common.bbmodel` | `gesture_common_`（日常公用：放下、拾取、递、接，各处共用；玩家版和 `_robed`），见[日常公用四段](animation-specs/PROGRESS-common.md) |
 | `smith.bbmodel` | `idle_smith_`、`gesture_smith_`（铁匠：砧上磨刀、砧上锻打的进出和循环，接过看刃、对光看刃、倒柄递还；玩家版和 `_robed`），见[铁匠](animation-specs/PROGRESS-smith.md) |
 | `bounty.bbmodel` | `idle_fugitive_`、`gesture_fugitive_`（逃犯）、`gesture_runner_`（差人）、`player_take_notice`、`player_compare_notice`、`player_present_proof`（玩家揭榜文、举榜比对、交信物），见[揭榜](animation-specs/PROGRESS-bounty.md) |
+| `divine_npc.bbmodel` | `ember_chop`、`ember_sweep`、`ember_spin`、`ember_upcut`（山寨大头目流火四式，各带 `_off`）、`gesture_fort_chief_`（应战、认输）、`ice_sit_`（寒玉洞练功的人三掌）、`gesture_fei_tingchao_lay_sword`、`gesture_fei_tingchao_yield_sword`（费听潮解剑、交剑），只做玩家骨架，见[神兵三个人物](animation-specs/PROGRESS-divine-npc.md) |
+| `burial.bbmodel` | `player_burial_`（玩家动土的起手、循环、收手，收遗物、立牌）、`gesture_burial_`（亲友作揖道谢、接过遗物、质问），见[埋人立碑](animation-specs/PROGRESS-burial.md) |
 | `lots.bbmodel` | `lots_`（求签：土地庙神龛前上香、摇签筒，玩家专用，见[求签](animation-specs/PROGRESS-lots.md)） |
 | `move.bbmodel` | `move_`（移动：滑铲贴地、攀沿扒沿，玩家专用，位移由程序给，见[移动](animation-specs/PROGRESS-move.md)） |
 | `vehicle.bbmodel` | `vehicle_raft_`（竹筏撑篙）、`vehicle_boat_`（渔船双桨）、`vehicle_crossbow_help_`、`vehicle_crossbow_wait_`（床弩左右帮手推绞盘、站着等，见[床弩帮手](animation-specs/PROGRESS-vehicle-help.md)）、`vehicle_crossbow_`（床弩瞄准、绞弦、装弩枪、击发），只做玩家骨架，见[车船器械](animation-specs/PROGRESS-vehicle.md) |

@@ -245,6 +245,7 @@ class SwingWindowsContractTest {
             BATCH_A_OFF_PARTS.put(id, List.of("off"));
         }
     }
+    private static final List<String> EMBER_FORMS = List.of("ember_chop", "ember_sweep", "ember_spin", "ember_upcut");
     private static final double EXTENT_SPEED = 4;
     private static final double QUALIFY_SPEED = 6;
     private static final double HEAVY_SPEED = 12;
@@ -382,8 +383,20 @@ class SwingWindowsContractTest {
         for (String move : FIST_MOVES) {
             clips.put("villager_" + move, List.of("r_hand", "l_hand"));
         }
+        // 山寨大头目流火四式、寒玉洞练功的人三掌：只在打击窗里量（phases 是错峰用的窗，甩火那段不在刀到的时刻）。
+        for (String id : EMBER_FORMS) {
+            clips.put(id, List.of("main"));
+            clips.put(id + "_off", List.of("off"));
+        }
+        clips.put("ice_sit_push", List.of("r_hand"));
+        clips.put("ice_sit_press", List.of("r_hand"));
+        clips.put("ice_sit_backhand", List.of("l_hand"));
         // 透腑四掌：一条剪辑六记，左右手都有，没有 _off；同样只在发力段量。
         clips.put("through_zhenqi_chain", List.of("r_hand", "l_hand"));
+        // 截脉指、藏鸩爪的真炁连招同上；千里腿的量两只脚。
+        clips.put("seal_zhenqi_chain", List.of("r_hand", "l_hand"));
+        clips.put("venom_zhenqi_chain", List.of("r_hand", "l_hand"));
+        clips.put("legwork_zhenqi_chain", List.of("r_foot", "l_foot"));
         clips.put("quanjiao_zhiquan", List.of("r_hand"));
         clips.put("quanjiao_zhiquan_off", List.of("l_hand"));
         clips.put("quanjiao_baiquan", List.of("r_hand"));
@@ -464,6 +477,10 @@ class SwingWindowsContractTest {
             boolean batchA = BATCH_A.contains(id.endsWith("_off") ? id.substring(0, id.length() - 4) : id);
             if (batchA || id.startsWith(SWORD_PREFIX) || id.startsWith("yunxi_") || id.startsWith("changbing_") || id.startsWith("taiji_") || id.startsWith("through_")) {
                 keepStrikePhases(speeds, strikePhases(id), entry.blendIn());
+            }
+            if (id.startsWith("ice_sit_") || EMBER_FORMS.contains(id.replace("_off", ""))) {
+                var impact = SwingProbe.raw(id).getAsJsonArray("impact_window");
+                keepStrikePhases(speeds, List.of(new double[] {impact.get(0).getAsDouble(), impact.get(1).getAsDouble()}), entry.blendIn());
             }
             if (id.startsWith("dao_")) {
                 keepStrikePhases(speeds, strikePhases(id), entry.blendIn());

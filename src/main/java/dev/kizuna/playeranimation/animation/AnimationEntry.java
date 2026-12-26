@@ -446,6 +446,12 @@ public record AnimationEntry(String id, String file, Mask mask, int priority, fl
                 "gun_liao_dianjian", "gun_liao_dianjian_off",
                 "gun_chuo_daoba", "gun_chuo_daoba_off",
                 "undead_corpse_venom",
+                // 山寨大头目流火四式、寒玉洞练功的人三掌：出手段各一窗。
+                "ember_chop", "ember_chop_off",
+                "ember_sweep", "ember_sweep_off",
+                "ember_spin", "ember_spin_off",
+                "ember_upcut", "ember_upcut_off",
+                "ice_sit_push", "ice_sit_press", "ice_sit_backhand",
                 // 真炁功法两条连招（苇间五剑、重脊四刀），每击一段窗口。
                 "weijian_zhenqi_chain", "weijian_zhenqi_chain_off",
                 "saber_zhenqi_chain", "saber_zhenqi_chain_off",
@@ -457,6 +463,8 @@ public record AnimationEntry(String id, String file, Mask mask, int priority, fl
                 "through_zhenqi_chain",
                 // 崩岳四锤：点胸、钩盾、崩地、旋锤各一窗。
                 "hammer_zhenqi_chain", "hammer_zhenqi_chain_off",
+                // 截脉指、藏鸩爪、千里腿的真炁连招：每一下各一窗。
+                "seal_zhenqi_chain", "venom_zhenqi_chain", "legwork_zhenqi_chain",
                 // 练身卷蛙跳：蹬地起跳、落地压下各一窗。
                 "frog_jump",
                 "sleeve_arrow_fire", "sleeve_arrow_snap", "plum_dart_throw", "plum_dart_toss", "plum_dart_fan",

@@ -44171,8 +44171,8 @@
             "l_forearm",
             "l_hand"
           ],
-          "start": 2.08,
-          "end": 2.44
+          "start": 2.05,
+          "end": 2.65
         }
       ]
     },
@@ -77518,6 +77518,3197 @@
             "l_hand"
           ]
         }
+      ]
+    },
+    {
+      "id": "ember_chop",
+      "file": "animations/ember_chop.animation.json",
+      "mask": "full",
+      "priority": 24,
+      "blend_in": 0.1,
+      "blend_out": 0.25,
+      "fpv": false,
+      "hand": "main",
+      "phases": [
+        {
+          "id": "strike",
+          "start": 0.29,
+          "end": 0.53,
+          "chain": [
+            "pelvis",
+            "waist",
+            "chest",
+            "r_upper_arm",
+            "r_forearm",
+            "r_hand"
+          ]
+        }
+      ],
+      "impact_window": [
+        0.29,
+        0.63
+      ],
+      "unbalanced_windows": [
+        [
+          0.16,
+          0.56
+        ],
+        [
+          0.76,
+          1.2
+        ]
+      ],
+      "upper_while_moving": true,
+      "swings": [
+        {
+          "start": 0.3,
+          "end": 0.58,
+          "part": "main",
+          "weight": "heavy"
+        }
+      ]
+    },
+    {
+      "id": "ember_chop_off",
+      "file": "animations/ember_chop_off.animation.json",
+      "mask": "full",
+      "priority": 24,
+      "blend_in": 0.1,
+      "blend_out": 0.25,
+      "fpv": false,
+      "hand": "off",
+      "phases": [
+        {
+          "id": "strike",
+          "start": 0.29,
+          "end": 0.53,
+          "chain": [
+            "pelvis",
+            "waist",
+            "chest",
+            "l_upper_arm",
+            "l_forearm",
+            "l_hand"
+          ]
+        }
+      ],
+      "impact_window": [
+        0.29,
+        0.63
+      ],
+      "unbalanced_windows": [
+        [
+          0.16,
+          0.56
+        ],
+        [
+          0.76,
+          1.2
+        ]
+      ],
+      "upper_while_moving": true,
+      "swings": [
+        {
+          "start": 0.3,
+          "end": 0.58,
+          "part": "off",
+          "weight": "heavy"
+        }
+      ]
+    },
+    {
+      "id": "ember_sweep",
+      "file": "animations/ember_sweep.animation.json",
+      "mask": "full",
+      "priority": 24,
+      "blend_in": 0.1,
+      "blend_out": 0.25,
+      "fpv": false,
+      "hand": "main",
+      "phases": [
+        {
+          "id": "strike",
+          "start": 0.363,
+          "end": 0.58,
+          "chain": [
+            "pelvis",
+            "waist",
+            "chest",
+            "r_upper_arm",
+            "r_forearm",
+            "r_hand"
+          ]
+        }
+      ],
+      "impact_window": [
+        0.23,
+        0.58
+      ],
+      "unbalanced_windows": [
+        [
+          0.0,
+          0.3
+        ],
+        [
+          0.7,
+          1.08
+        ]
+      ],
+      "upper_while_moving": true,
+      "swings": [
+        {
+          "start": 0.23,
+          "end": 0.58,
+          "part": "main",
+          "weight": "heavy"
+        }
+      ]
+    },
+    {
+      "id": "ember_sweep_off",
+      "file": "animations/ember_sweep_off.animation.json",
+      "mask": "full",
+      "priority": 24,
+      "blend_in": 0.1,
+      "blend_out": 0.25,
+      "fpv": false,
+      "hand": "off",
+      "phases": [
+        {
+          "id": "strike",
+          "start": 0.363,
+          "end": 0.58,
+          "chain": [
+            "pelvis",
+            "waist",
+            "chest",
+            "l_upper_arm",
+            "l_forearm",
+            "l_hand"
+          ]
+        }
+      ],
+      "impact_window": [
+        0.23,
+        0.58
+      ],
+      "unbalanced_windows": [
+        [
+          0.0,
+          0.3
+        ],
+        [
+          0.7,
+          1.08
+        ]
+      ],
+      "upper_while_moving": true,
+      "swings": [
+        {
+          "start": 0.23,
+          "end": 0.58,
+          "part": "off",
+          "weight": "heavy"
+        }
+      ]
+    },
+    {
+      "id": "ember_spin",
+      "file": "animations/ember_spin.animation.json",
+      "mask": "full",
+      "priority": 24,
+      "blend_in": 0.1,
+      "blend_out": 0.25,
+      "fpv": false,
+      "hand": "main",
+      "phases": [
+        {
+          "id": "strike",
+          "start": 0.177,
+          "end": 0.393,
+          "chain": [
+            "pelvis",
+            "waist",
+            "chest",
+            "r_upper_arm",
+            "r_forearm",
+            "r_hand"
+          ]
+        }
+      ],
+      "impact_window": [
+        0.31,
+        0.66
+      ],
+      "unbalanced_windows": [
+        [
+          0.06,
+          0.92
+        ],
+        [
+          0.96,
+          1.34
+        ]
+      ],
+      "upper_while_moving": true,
+      "swings": [
+        {
+          "start": 0.32,
+          "end": 0.67,
+          "part": "main",
+          "weight": "heavy"
+        }
+      ]
+    },
+    {
+      "id": "ember_spin_off",
+      "file": "animations/ember_spin_off.animation.json",
+      "mask": "full",
+      "priority": 24,
+      "blend_in": 0.1,
+      "blend_out": 0.25,
+      "fpv": false,
+      "hand": "off",
+      "phases": [
+        {
+          "id": "strike",
+          "start": 0.177,
+          "end": 0.393,
+          "chain": [
+            "pelvis",
+            "waist",
+            "chest",
+            "l_upper_arm",
+            "l_forearm",
+            "l_hand"
+          ]
+        }
+      ],
+      "impact_window": [
+        0.31,
+        0.66
+      ],
+      "unbalanced_windows": [
+        [
+          0.06,
+          0.92
+        ],
+        [
+          0.96,
+          1.34
+        ]
+      ],
+      "upper_while_moving": true,
+      "swings": [
+        {
+          "start": 0.32,
+          "end": 0.67,
+          "part": "off",
+          "weight": "heavy"
+        }
+      ]
+    },
+    {
+      "id": "ember_upcut",
+      "file": "animations/ember_upcut.animation.json",
+      "mask": "full",
+      "priority": 24,
+      "blend_in": 0.1,
+      "blend_out": 0.25,
+      "fpv": false,
+      "hand": "main",
+      "phases": [
+        {
+          "id": "strike",
+          "start": 0.433,
+          "end": 0.64,
+          "chain": [
+            "pelvis",
+            "waist",
+            "chest",
+            "r_upper_arm",
+            "r_forearm",
+            "r_hand"
+          ]
+        }
+      ],
+      "impact_window": [
+        0.3,
+        0.64
+      ],
+      "unbalanced_windows": [
+        [
+          0.08,
+          0.5
+        ],
+        [
+          0.84,
+          1.24
+        ]
+      ],
+      "upper_while_moving": true,
+      "swings": [
+        {
+          "start": 0.3,
+          "end": 0.65,
+          "part": "main",
+          "weight": "heavy"
+        }
+      ]
+    },
+    {
+      "id": "ember_upcut_off",
+      "file": "animations/ember_upcut_off.animation.json",
+      "mask": "full",
+      "priority": 24,
+      "blend_in": 0.1,
+      "blend_out": 0.25,
+      "fpv": false,
+      "hand": "off",
+      "phases": [
+        {
+          "id": "strike",
+          "start": 0.433,
+          "end": 0.64,
+          "chain": [
+            "pelvis",
+            "waist",
+            "chest",
+            "l_upper_arm",
+            "l_forearm",
+            "l_hand"
+          ]
+        }
+      ],
+      "impact_window": [
+        0.3,
+        0.64
+      ],
+      "unbalanced_windows": [
+        [
+          0.08,
+          0.5
+        ],
+        [
+          0.84,
+          1.24
+        ]
+      ],
+      "upper_while_moving": true,
+      "swings": [
+        {
+          "start": 0.3,
+          "end": 0.65,
+          "part": "off",
+          "weight": "heavy"
+        }
+      ]
+    },
+    {
+      "id": "ice_sit_push",
+      "file": "animations/ice_sit_push.animation.json",
+      "mask": "full",
+      "priority": 24,
+      "blend_in": 0.1,
+      "blend_out": 0.25,
+      "fpv": false,
+      "hand": "main",
+      "phases": [
+        {
+          "id": "strike",
+          "start": 0.413,
+          "end": 0.65,
+          "chain": [
+            "pelvis",
+            "waist",
+            "chest",
+            "r_upper_arm",
+            "r_forearm",
+            "r_hand"
+          ]
+        }
+      ],
+      "impact_window": [
+        0.38,
+        0.65
+      ],
+      "upper_while_moving": true
+    },
+    {
+      "id": "ice_sit_press",
+      "file": "animations/ice_sit_press.animation.json",
+      "mask": "full",
+      "priority": 24,
+      "blend_in": 0.1,
+      "blend_out": 0.25,
+      "fpv": false,
+      "hand": "main",
+      "phases": [
+        {
+          "id": "strike",
+          "start": 0.58,
+          "end": 0.82,
+          "chain": [
+            "pelvis",
+            "waist",
+            "chest",
+            "r_upper_arm",
+            "r_forearm",
+            "r_hand"
+          ]
+        }
+      ],
+      "impact_window": [
+        0.48,
+        0.82
+      ],
+      "upper_while_moving": true
+    },
+    {
+      "id": "ice_sit_backhand",
+      "file": "animations/ice_sit_backhand.animation.json",
+      "mask": "full",
+      "priority": 24,
+      "blend_in": 0.1,
+      "blend_out": 0.25,
+      "fpv": false,
+      "hand": "main",
+      "phases": [
+        {
+          "id": "strike",
+          "start": 0.393,
+          "end": 0.6,
+          "chain": [
+            "pelvis",
+            "waist",
+            "chest",
+            "l_upper_arm",
+            "l_forearm",
+            "l_hand"
+          ]
+        }
+      ],
+      "impact_window": [
+        0.16,
+        0.5
+      ],
+      "upper_while_moving": true
+    },
+    {
+      "id": "gesture_fort_chief_accept",
+      "file": "animations/gesture_fort_chief_accept.animation.json",
+      "mask": "full",
+      "priority": 6,
+      "blend_in": 0.1,
+      "blend_out": 0.15,
+      "hand": "main",
+      "fpv": false,
+      "phases": [
+        {
+          "id": "body",
+          "chain": [
+            "pelvis",
+            "waist",
+            "chest"
+          ],
+          "start": 0.16,
+          "end": 0.6
+        },
+        {
+          "id": "arm",
+          "chain": [
+            "r_upper_arm",
+            "r_forearm",
+            "r_hand"
+          ],
+          "start": 0.18,
+          "end": 0.6
+        }
+      ],
+      "unbalanced_windows": [
+        [
+          0.1,
+          0.5
+        ],
+        [
+          1.24,
+          1.92
+        ]
+      ]
+    },
+    {
+      "id": "gesture_fort_chief_yield",
+      "file": "animations/gesture_fort_chief_yield.animation.json",
+      "mask": "full",
+      "priority": 6,
+      "blend_in": 0.1,
+      "blend_out": 0.15,
+      "hand": "main",
+      "fpv": false,
+      "phases": [
+        {
+          "id": "body",
+          "chain": [
+            "pelvis",
+            "waist",
+            "chest"
+          ],
+          "start": 1.6,
+          "end": 2.02
+        },
+        {
+          "id": "arm",
+          "chain": [
+            "r_upper_arm",
+            "r_forearm",
+            "r_hand"
+          ],
+          "start": 1.6,
+          "end": 2.02
+        }
+      ],
+      "unbalanced_windows": [
+        [
+          0.16,
+          0.62
+        ],
+        [
+          2.66,
+          3.76
+        ]
+      ]
+    },
+    {
+      "id": "gesture_fei_tingchao_lay_sword",
+      "file": "animations/gesture_fei_tingchao_lay_sword.animation.json",
+      "mask": "full",
+      "priority": 6,
+      "blend_in": 0.1,
+      "blend_out": 0.15,
+      "hand": "main",
+      "fpv": false,
+      "phases": [
+        {
+          "id": "body",
+          "chain": [
+            "pelvis",
+            "waist",
+            "chest"
+          ],
+          "start": 0.9,
+          "end": 1.24
+        },
+        {
+          "id": "arm",
+          "chain": [
+            "r_upper_arm",
+            "r_forearm",
+            "r_hand"
+          ],
+          "start": 0.88,
+          "end": 1.24
+        }
+      ]
+    },
+    {
+      "id": "gesture_fei_tingchao_yield_sword",
+      "file": "animations/gesture_fei_tingchao_yield_sword.animation.json",
+      "mask": "full",
+      "priority": 6,
+      "blend_in": 0.1,
+      "blend_out": 0.15,
+      "hand": "main",
+      "fpv": false,
+      "phases": [
+        {
+          "id": "body",
+          "chain": [
+            "pelvis",
+            "waist",
+            "chest"
+          ],
+          "start": 0.96,
+          "end": 1.42
+        },
+        {
+          "id": "arm",
+          "chain": [
+            "r_upper_arm",
+            "r_forearm",
+            "r_hand"
+          ],
+          "start": 0.96,
+          "end": 1.42
+        }
+      ],
+      "unbalanced_windows": [
+        [
+          1.66,
+          2.02
+        ],
+        [
+          2.3,
+          2.7
+        ]
+      ]
+    },
+    {
+      "id": "gesture_common_set_down",
+      "file": "animations/gesture_common_set_down.animation.json",
+      "mask": "full",
+      "priority": 6,
+      "blend_in": 0.12,
+      "blend_out": 0.15,
+      "hand": "main",
+      "fpv": false,
+      "phases": [
+        {
+          "id": "body",
+          "chain": [
+            "pelvis",
+            "waist",
+            "chest"
+          ],
+          "start": 0.16,
+          "end": 0.7
+        },
+        {
+          "id": "arm",
+          "chain": [
+            "r_upper_arm",
+            "r_forearm",
+            "r_hand"
+          ],
+          "start": 0.16,
+          "end": 0.7
+        }
+      ]
+    },
+    {
+      "id": "gesture_common_pick_up",
+      "file": "animations/gesture_common_pick_up.animation.json",
+      "mask": "full",
+      "priority": 6,
+      "blend_in": 0.12,
+      "blend_out": 0.15,
+      "hand": "main",
+      "fpv": false,
+      "phases": [
+        {
+          "id": "body",
+          "chain": [
+            "pelvis",
+            "waist",
+            "chest"
+          ],
+          "start": 0.14,
+          "end": 0.64
+        },
+        {
+          "id": "arm",
+          "chain": [
+            "r_upper_arm",
+            "r_forearm",
+            "r_hand"
+          ],
+          "start": 0.16,
+          "end": 0.66
+        }
+      ],
+      "unbalanced_windows": [
+        [
+          0.04,
+          0.46
+        ],
+        [
+          1.0,
+          1.48
+        ]
+      ]
+    },
+    {
+      "id": "gesture_common_give",
+      "file": "animations/gesture_common_give.animation.json",
+      "mask": "full",
+      "priority": 6,
+      "blend_in": 0.12,
+      "blend_out": 0.15,
+      "hand": "main",
+      "fpv": false,
+      "phases": [
+        {
+          "id": "body",
+          "chain": [
+            "pelvis",
+            "waist",
+            "chest"
+          ],
+          "start": 0.18,
+          "end": 0.62
+        },
+        {
+          "id": "arm",
+          "chain": [
+            "r_upper_arm",
+            "r_forearm",
+            "r_hand"
+          ],
+          "start": 0.2,
+          "end": 0.64
+        }
+      ]
+    },
+    {
+      "id": "gesture_common_take",
+      "file": "animations/gesture_common_take.animation.json",
+      "mask": "full",
+      "priority": 6,
+      "blend_in": 0.12,
+      "blend_out": 0.15,
+      "hand": "main",
+      "fpv": false,
+      "phases": [
+        {
+          "id": "body",
+          "chain": [
+            "pelvis",
+            "waist",
+            "chest"
+          ],
+          "start": 0.3,
+          "end": 0.94
+        },
+        {
+          "id": "arm",
+          "chain": [
+            "r_upper_arm",
+            "r_forearm",
+            "r_hand"
+          ],
+          "start": 0.32,
+          "end": 0.94
+        }
+      ],
+      "unbalanced_windows": [
+        [
+          0.24,
+          0.72
+        ],
+        [
+          1.22,
+          1.7
+        ]
+      ]
+    },
+    {
+      "id": "gesture_common_set_down_robed",
+      "file": "animations/gesture_common_set_down_robed.animation.json",
+      "mask": "full",
+      "priority": 6,
+      "blend_in": 0.12,
+      "blend_out": 0.15,
+      "hand": "main",
+      "fpv": false,
+      "phases": [
+        {
+          "id": "body",
+          "chain": [
+            "pelvis",
+            "waist",
+            "chest"
+          ],
+          "start": 0.16,
+          "end": 0.7
+        },
+        {
+          "id": "arm",
+          "chain": [
+            "r_upper_arm",
+            "r_forearm",
+            "r_hand"
+          ],
+          "start": 0.16,
+          "end": 0.7
+        }
+      ]
+    },
+    {
+      "id": "gesture_common_pick_up_robed",
+      "file": "animations/gesture_common_pick_up_robed.animation.json",
+      "mask": "full",
+      "priority": 6,
+      "blend_in": 0.12,
+      "blend_out": 0.15,
+      "hand": "main",
+      "fpv": false,
+      "phases": [
+        {
+          "id": "body",
+          "chain": [
+            "pelvis",
+            "waist",
+            "chest"
+          ],
+          "start": 0.14,
+          "end": 0.64
+        },
+        {
+          "id": "arm",
+          "chain": [
+            "r_upper_arm",
+            "r_forearm",
+            "r_hand"
+          ],
+          "start": 0.16,
+          "end": 0.66
+        }
+      ],
+      "unbalanced_windows": [
+        [
+          0.04,
+          0.46
+        ],
+        [
+          1.0,
+          1.48
+        ]
+      ]
+    },
+    {
+      "id": "gesture_common_give_robed",
+      "file": "animations/gesture_common_give_robed.animation.json",
+      "mask": "full",
+      "priority": 6,
+      "blend_in": 0.12,
+      "blend_out": 0.15,
+      "hand": "main",
+      "fpv": false,
+      "phases": [
+        {
+          "id": "body",
+          "chain": [
+            "pelvis",
+            "waist",
+            "chest"
+          ],
+          "start": 0.18,
+          "end": 0.62
+        },
+        {
+          "id": "arm",
+          "chain": [
+            "r_upper_arm",
+            "r_forearm",
+            "r_hand"
+          ],
+          "start": 0.2,
+          "end": 0.64
+        }
+      ]
+    },
+    {
+      "id": "gesture_common_take_robed",
+      "file": "animations/gesture_common_take_robed.animation.json",
+      "mask": "full",
+      "priority": 6,
+      "blend_in": 0.12,
+      "blend_out": 0.15,
+      "hand": "main",
+      "fpv": false,
+      "phases": [
+        {
+          "id": "body",
+          "chain": [
+            "pelvis",
+            "waist",
+            "chest"
+          ],
+          "start": 0.3,
+          "end": 0.94
+        },
+        {
+          "id": "arm",
+          "chain": [
+            "r_upper_arm",
+            "r_forearm",
+            "r_hand"
+          ],
+          "start": 0.32,
+          "end": 0.94
+        }
+      ],
+      "unbalanced_windows": [
+        [
+          0.24,
+          0.72
+        ],
+        [
+          1.22,
+          1.7
+        ]
+      ]
+    },
+    {
+      "id": "seal_zhenqi_chain",
+      "file": "animations/seal_zhenqi_chain.animation.json",
+      "mask": "full",
+      "priority": 24,
+      "blend_in": 0.1,
+      "blend_out": 0.25,
+      "fpv": false,
+      "hand": "main",
+      "phases": [
+        {
+          "id": "shoulder_tap",
+          "start": 0.34,
+          "end": 0.5,
+          "chain": [
+            "pelvis",
+            "waist",
+            "chest",
+            "r_upper_arm",
+            "r_forearm",
+            "r_hand"
+          ]
+        },
+        {
+          "id": "knee_tap",
+          "start": 0.97,
+          "end": 1.15,
+          "chain": [
+            "pelvis",
+            "waist",
+            "chest",
+            "l_upper_arm",
+            "l_forearm",
+            "l_hand"
+          ]
+        },
+        {
+          "id": "chest_seal",
+          "start": 1.64,
+          "end": 1.8,
+          "chain": [
+            "pelvis",
+            "waist",
+            "chest",
+            "l_upper_arm",
+            "l_forearm",
+            "l_hand"
+          ]
+        },
+        {
+          "id": "rib_seal",
+          "start": 1.89,
+          "end": 2.05,
+          "chain": [
+            "pelvis",
+            "waist",
+            "chest",
+            "r_upper_arm",
+            "r_forearm",
+            "r_hand"
+          ]
+        },
+        {
+          "id": "back_seal",
+          "start": 2.77,
+          "end": 2.95,
+          "chain": [
+            "pelvis",
+            "waist",
+            "chest",
+            "r_upper_arm",
+            "r_forearm",
+            "r_hand"
+          ]
+        }
+      ],
+      "impact_window": [
+        [
+          0.34,
+          0.55
+        ],
+        [
+          0.95,
+          1.2
+        ],
+        [
+          1.62,
+          1.85
+        ],
+        [
+          1.87,
+          2.1
+        ],
+        [
+          2.75,
+          3.0
+        ]
+      ],
+      "unbalanced_windows": [
+        [
+          0.0,
+          1.0
+        ],
+        [
+          1.4,
+          3.9
+        ]
+      ],
+      "swings": [
+        {
+          "start": 0.3,
+          "end": 0.4,
+          "part": "r_hand",
+          "weight": "light"
+        },
+        {
+          "start": 0.3,
+          "end": 0.4,
+          "part": "l_hand",
+          "weight": "light"
+        },
+        {
+          "start": 1.63,
+          "end": 1.72,
+          "part": "l_hand",
+          "weight": "light"
+        },
+        {
+          "start": 1.82,
+          "end": 1.93,
+          "part": "r_hand",
+          "weight": "light"
+        },
+        {
+          "start": 1.85,
+          "end": 1.98,
+          "part": "l_hand",
+          "weight": "light"
+        },
+        {
+          "start": 2.75,
+          "end": 2.85,
+          "part": "l_hand",
+          "weight": "light"
+        },
+        {
+          "start": 3.17,
+          "end": 3.32,
+          "part": "l_hand",
+          "weight": "light"
+        },
+        {
+          "start": 3.18,
+          "end": 3.52,
+          "part": "r_hand",
+          "weight": "light"
+        }
+      ]
+    },
+    {
+      "id": "venom_zhenqi_chain",
+      "file": "animations/venom_zhenqi_chain.animation.json",
+      "mask": "full",
+      "priority": 24,
+      "blend_in": 0.1,
+      "blend_out": 0.25,
+      "fpv": false,
+      "hand": "main",
+      "phases": [
+        {
+          "id": "face_rake",
+          "start": 0.38,
+          "end": 0.55,
+          "chain": [
+            "pelvis",
+            "waist",
+            "chest",
+            "r_upper_arm",
+            "r_forearm",
+            "r_hand"
+          ]
+        },
+        {
+          "id": "gut_dig",
+          "start": 1.0,
+          "end": 1.2,
+          "chain": [
+            "pelvis",
+            "waist",
+            "chest",
+            "l_upper_arm",
+            "l_forearm",
+            "l_hand"
+          ]
+        },
+        {
+          "id": "wrist_scratch",
+          "start": 1.5,
+          "end": 1.7,
+          "chain": [
+            "pelvis",
+            "waist",
+            "chest",
+            "l_upper_arm",
+            "l_forearm",
+            "l_hand"
+          ]
+        },
+        {
+          "id": "rake_one",
+          "start": 2.42,
+          "end": 2.6,
+          "chain": [
+            "pelvis",
+            "waist",
+            "chest",
+            "r_upper_arm",
+            "r_forearm",
+            "r_hand"
+          ]
+        },
+        {
+          "id": "rake_two",
+          "start": 2.64,
+          "end": 2.8,
+          "chain": [
+            "pelvis",
+            "waist",
+            "chest",
+            "l_upper_arm",
+            "l_forearm",
+            "l_hand"
+          ]
+        },
+        {
+          "id": "rake_three",
+          "start": 2.89,
+          "end": 3.05,
+          "chain": [
+            "pelvis",
+            "waist",
+            "chest",
+            "r_upper_arm",
+            "r_forearm",
+            "r_hand"
+          ]
+        }
+      ],
+      "impact_window": [
+        [
+          0.36,
+          0.6
+        ],
+        [
+          1.0,
+          1.25
+        ],
+        [
+          1.55,
+          1.9
+        ],
+        [
+          2.42,
+          2.67
+        ],
+        [
+          2.68,
+          2.9
+        ],
+        [
+          2.91,
+          3.1
+        ]
+      ],
+      "unbalanced_windows": [
+        [
+          0.0,
+          3.8
+        ]
+      ],
+      "swings": [
+        {
+          "start": 0.33,
+          "end": 0.47,
+          "part": "r_hand",
+          "weight": "light"
+        },
+        {
+          "start": 0.35,
+          "end": 0.45,
+          "part": "l_hand",
+          "weight": "light"
+        },
+        {
+          "start": 0.98,
+          "end": 1.1,
+          "part": "l_hand",
+          "weight": "light"
+        },
+        {
+          "start": 2.35,
+          "end": 2.48,
+          "part": "r_hand",
+          "weight": "light"
+        },
+        {
+          "start": 2.62,
+          "end": 2.7,
+          "part": "l_hand",
+          "weight": "light"
+        },
+        {
+          "start": 2.75,
+          "end": 2.95,
+          "part": "r_hand",
+          "weight": "light"
+        },
+        {
+          "start": 2.87,
+          "end": 3.02,
+          "part": "l_hand",
+          "weight": "light"
+        }
+      ]
+    },
+    {
+      "id": "legwork_zhenqi_chain",
+      "file": "animations/legwork_zhenqi_chain.animation.json",
+      "mask": "full",
+      "priority": 24,
+      "blend_in": 0.1,
+      "blend_out": 0.25,
+      "fpv": false,
+      "hand": "main",
+      "phases": [
+        {
+          "id": "snap",
+          "start": 0.28,
+          "end": 0.45,
+          "chain": [
+            "pelvis",
+            "l_thigh",
+            "l_shin",
+            "l_foot"
+          ]
+        },
+        {
+          "id": "whip",
+          "start": 0.95,
+          "end": 1.15,
+          "chain": [
+            "pelvis",
+            "r_thigh",
+            "r_shin",
+            "r_foot"
+          ]
+        },
+        {
+          "id": "low",
+          "start": 1.63,
+          "end": 1.75,
+          "chain": [
+            "pelvis",
+            "l_thigh",
+            "l_shin",
+            "l_foot"
+          ]
+        },
+        {
+          "id": "mid",
+          "start": 1.9,
+          "end": 2.05,
+          "chain": [
+            "pelvis",
+            "l_thigh",
+            "l_shin",
+            "l_foot"
+          ]
+        },
+        {
+          "id": "high",
+          "start": 2.22,
+          "end": 2.4,
+          "chain": [
+            "pelvis",
+            "l_thigh",
+            "l_shin",
+            "l_foot"
+          ]
+        },
+        {
+          "id": "axe",
+          "start": 3.14,
+          "end": 3.3,
+          "chain": [
+            "pelvis",
+            "r_thigh",
+            "r_shin",
+            "r_foot"
+          ]
+        }
+      ],
+      "impact_window": [
+        [
+          0.27,
+          0.62
+        ],
+        [
+          0.9,
+          1.38
+        ],
+        [
+          1.62,
+          1.87
+        ],
+        [
+          1.88,
+          2.185
+        ],
+        [
+          2.19,
+          2.72
+        ],
+        [
+          3.13,
+          3.55
+        ]
+      ],
+      "unbalanced_windows": [
+        [
+          0.05,
+          4.1
+        ]
+      ],
+      "swings": [
+        {
+          "start": 0.95,
+          "end": 1.38,
+          "part": "r_foot",
+          "weight": "light"
+        },
+        {
+          "start": 1.8,
+          "end": 2.18,
+          "part": "l_foot",
+          "weight": "light"
+        },
+        {
+          "start": 2.27,
+          "end": 2.62,
+          "part": "l_foot",
+          "weight": "light"
+        },
+        {
+          "start": 2.72,
+          "end": 3.0,
+          "part": "r_foot",
+          "weight": "light"
+        },
+        {
+          "start": 3.15,
+          "end": 3.27,
+          "part": "r_foot",
+          "weight": "light"
+        }
+      ]
+    },
+    {
+      "id": "wayfarer_zhenqi_chain",
+      "file": "animations/wayfarer_zhenqi_chain.animation.json",
+      "mask": "full",
+      "priority": 24,
+      "blend_in": 0.1,
+      "blend_out": 0.25,
+      "fpv": false,
+      "hand": "main",
+      "phases": [
+        {
+          "id": "draw_1",
+          "start": 0.62,
+          "end": 0.86,
+          "chain": [
+            "l_upper_arm",
+            "l_forearm",
+            "l_hand"
+          ]
+        },
+        {
+          "id": "draw_2",
+          "start": 1.125,
+          "end": 1.35,
+          "chain": [
+            "l_upper_arm",
+            "l_forearm",
+            "l_hand"
+          ]
+        },
+        {
+          "id": "draw_3",
+          "start": 1.625,
+          "end": 1.85,
+          "chain": [
+            "l_upper_arm",
+            "l_forearm",
+            "l_hand"
+          ]
+        },
+        {
+          "id": "draw_4",
+          "start": 2.66,
+          "end": 2.86,
+          "chain": [
+            "l_upper_arm",
+            "l_forearm",
+            "l_hand"
+          ]
+        },
+        {
+          "id": "draw_5",
+          "start": 3.56,
+          "end": 4.04,
+          "chain": [
+            "l_upper_arm",
+            "l_forearm",
+            "l_hand"
+          ]
+        }
+      ],
+      "unbalanced_windows": [
+        [
+          0.14,
+          0.7
+        ],
+        [
+          1.9,
+          3.55
+        ],
+        [
+          4.68,
+          5.2
+        ]
+      ],
+      "aim_windows": [
+        {
+          "start": 0.6,
+          "end": 1.95,
+          "mode": "pitch"
+        },
+        {
+          "start": 2.7,
+          "end": 3.0,
+          "mode": "pitch"
+        },
+        {
+          "start": 3.6,
+          "end": 4.7,
+          "mode": "pitch"
+        }
+      ],
+      "item_states": {
+        "pulling": [
+          [
+            0.0,
+            0
+          ],
+          [
+            0.6,
+            1
+          ],
+          [
+            0.9,
+            0
+          ],
+          [
+            1.1,
+            1
+          ],
+          [
+            1.4,
+            0
+          ],
+          [
+            1.6,
+            1
+          ],
+          [
+            1.9,
+            0
+          ],
+          [
+            2.64,
+            1
+          ],
+          [
+            2.9,
+            0
+          ],
+          [
+            3.54,
+            1
+          ],
+          [
+            4.35,
+            0
+          ]
+        ],
+        "pull": [
+          [
+            0.62,
+            0
+          ],
+          [
+            0.84,
+            0.8
+          ],
+          [
+            0.9,
+            0.8
+          ],
+          [
+            1.125,
+            0
+          ],
+          [
+            1.325,
+            0.8
+          ],
+          [
+            1.4,
+            0.8
+          ],
+          [
+            1.625,
+            0
+          ],
+          [
+            1.825,
+            0.8
+          ],
+          [
+            1.9,
+            0.8
+          ],
+          [
+            2.66,
+            0
+          ],
+          [
+            2.84,
+            0.8
+          ],
+          [
+            2.9,
+            0.8
+          ],
+          [
+            3.56,
+            0
+          ],
+          [
+            4.02,
+            1
+          ]
+        ]
+      }
+    },
+    {
+      "id": "wayfarer_zhenqi_chain_off",
+      "file": "animations/wayfarer_zhenqi_chain_off.animation.json",
+      "mask": "full",
+      "priority": 24,
+      "blend_in": 0.1,
+      "blend_out": 0.25,
+      "fpv": false,
+      "hand": "off",
+      "phases": [
+        {
+          "id": "draw_1",
+          "start": 0.62,
+          "end": 0.86,
+          "chain": [
+            "r_upper_arm",
+            "r_forearm",
+            "r_hand"
+          ]
+        },
+        {
+          "id": "draw_2",
+          "start": 1.125,
+          "end": 1.35,
+          "chain": [
+            "r_upper_arm",
+            "r_forearm",
+            "r_hand"
+          ]
+        },
+        {
+          "id": "draw_3",
+          "start": 1.625,
+          "end": 1.85,
+          "chain": [
+            "r_upper_arm",
+            "r_forearm",
+            "r_hand"
+          ]
+        },
+        {
+          "id": "draw_4",
+          "start": 2.66,
+          "end": 2.86,
+          "chain": [
+            "r_upper_arm",
+            "r_forearm",
+            "r_hand"
+          ]
+        },
+        {
+          "id": "draw_5",
+          "start": 3.56,
+          "end": 4.04,
+          "chain": [
+            "r_upper_arm",
+            "r_forearm",
+            "r_hand"
+          ]
+        }
+      ],
+      "unbalanced_windows": [
+        [
+          0.14,
+          0.7
+        ],
+        [
+          1.9,
+          3.55
+        ],
+        [
+          4.68,
+          5.2
+        ]
+      ],
+      "aim_windows": [
+        {
+          "start": 0.6,
+          "end": 1.95,
+          "mode": "pitch"
+        },
+        {
+          "start": 2.7,
+          "end": 3.0,
+          "mode": "pitch"
+        },
+        {
+          "start": 3.6,
+          "end": 4.7,
+          "mode": "pitch"
+        }
+      ],
+      "item_states": {
+        "pulling": [
+          [
+            0.0,
+            0
+          ],
+          [
+            0.6,
+            1
+          ],
+          [
+            0.9,
+            0
+          ],
+          [
+            1.1,
+            1
+          ],
+          [
+            1.4,
+            0
+          ],
+          [
+            1.6,
+            1
+          ],
+          [
+            1.9,
+            0
+          ],
+          [
+            2.64,
+            1
+          ],
+          [
+            2.9,
+            0
+          ],
+          [
+            3.54,
+            1
+          ],
+          [
+            4.35,
+            0
+          ]
+        ],
+        "pull": [
+          [
+            0.62,
+            0
+          ],
+          [
+            0.84,
+            0.8
+          ],
+          [
+            0.9,
+            0.8
+          ],
+          [
+            1.125,
+            0
+          ],
+          [
+            1.325,
+            0.8
+          ],
+          [
+            1.4,
+            0.8
+          ],
+          [
+            1.625,
+            0
+          ],
+          [
+            1.825,
+            0.8
+          ],
+          [
+            1.9,
+            0.8
+          ],
+          [
+            2.66,
+            0
+          ],
+          [
+            2.84,
+            0.8
+          ],
+          [
+            2.9,
+            0.8
+          ],
+          [
+            3.56,
+            0
+          ],
+          [
+            4.02,
+            1
+          ]
+        ]
+      }
+    },
+    {
+      "id": "player_burial_dig_enter",
+      "file": "animations/player_burial_dig_enter.animation.json",
+      "mask": "full",
+      "priority": 24,
+      "blend_in": 0.1,
+      "blend_out": 0.2,
+      "hand": "main",
+      "fpv": true,
+      "phases": [
+        {
+          "id": "body",
+          "chain": [
+            "pelvis",
+            "waist",
+            "chest"
+          ],
+          "start": 0.16,
+          "end": 0.72
+        },
+        {
+          "id": "arm",
+          "chain": [
+            "r_upper_arm",
+            "r_forearm",
+            "r_hand"
+          ],
+          "start": 0.16,
+          "end": 0.74
+        }
+      ],
+      "item_rotation": [
+        [
+          0.0833,
+          [
+            0.0,
+            0.0,
+            0.0
+          ]
+        ],
+        [
+          0.1,
+          [
+            0.0,
+            0.0,
+            0.0
+          ]
+        ],
+        [
+          0.1167,
+          [
+            0.09,
+            0.0,
+            0.0
+          ]
+        ],
+        [
+          0.1333,
+          [
+            0.66,
+            0.0,
+            0.0
+          ]
+        ],
+        [
+          0.15,
+          [
+            2.1,
+            0.0,
+            0.0
+          ]
+        ],
+        [
+          0.1667,
+          [
+            4.66,
+            0.0,
+            0.0
+          ]
+        ],
+        [
+          0.1833,
+          [
+            8.51,
+            0.0,
+            0.0
+          ]
+        ],
+        [
+          0.2,
+          [
+            13.7,
+            0.0,
+            0.0
+          ]
+        ],
+        [
+          0.2167,
+          [
+            20.24,
+            0.0,
+            0.0
+          ]
+        ],
+        [
+          0.2333,
+          [
+            28.04,
+            0.0,
+            0.0
+          ]
+        ],
+        [
+          0.25,
+          [
+            36.95,
+            0.0,
+            0.0
+          ]
+        ],
+        [
+          0.2667,
+          [
+            46.8,
+            0.0,
+            0.0
+          ]
+        ],
+        [
+          0.2833,
+          [
+            57.33,
+            0.0,
+            0.0
+          ]
+        ],
+        [
+          0.3,
+          [
+            68.31,
+            0.0,
+            0.0
+          ]
+        ],
+        [
+          0.3167,
+          [
+            79.46,
+            0.0,
+            0.0
+          ]
+        ],
+        [
+          0.3333,
+          [
+            90.5,
+            0.0,
+            0.0
+          ]
+        ],
+        [
+          0.35,
+          [
+            101.14,
+            0.0,
+            0.0
+          ]
+        ],
+        [
+          0.3667,
+          [
+            111.14,
+            0.0,
+            0.0
+          ]
+        ],
+        [
+          0.3833,
+          [
+            120.26,
+            0.0,
+            0.0
+          ]
+        ],
+        [
+          0.4,
+          [
+            128.29,
+            0.0,
+            0.0
+          ]
+        ],
+        [
+          0.4167,
+          [
+            135.09,
+            0.0,
+            0.0
+          ]
+        ],
+        [
+          0.4333,
+          [
+            140.56,
+            0.0,
+            0.0
+          ]
+        ],
+        [
+          0.45,
+          [
+            144.68,
+            0.0,
+            0.0
+          ]
+        ],
+        [
+          0.4667,
+          [
+            147.48,
+            0.0,
+            0.0
+          ]
+        ],
+        [
+          0.4833,
+          [
+            149.13,
+            0.0,
+            0.0
+          ]
+        ],
+        [
+          0.5,
+          [
+            149.85,
+            0.0,
+            0.0
+          ]
+        ],
+        [
+          0.5167,
+          [
+            150.0,
+            0.0,
+            0.0
+          ]
+        ]
+      ],
+      "item_offset": [
+        [
+          0.0833,
+          [
+            0.0,
+            0.0,
+            0.0
+          ]
+        ],
+        [
+          0.1,
+          [
+            0.0,
+            0.0,
+            -0.009
+          ]
+        ],
+        [
+          0.1167,
+          [
+            0.0,
+            -0.003,
+            -0.051
+          ]
+        ],
+        [
+          0.1333,
+          [
+            0.0,
+            -0.025,
+            -0.13
+          ]
+        ],
+        [
+          0.15,
+          [
+            0.0,
+            -0.083,
+            -0.244
+          ]
+        ],
+        [
+          0.1667,
+          [
+            0.0,
+            -0.199,
+            -0.38
+          ]
+        ],
+        [
+          0.1833,
+          [
+            0.0,
+            -0.393,
+            -0.517
+          ]
+        ],
+        [
+          0.2,
+          [
+            0.0,
+            -0.684,
+            -0.624
+          ]
+        ],
+        [
+          0.2167,
+          [
+            0.0,
+            -1.079,
+            -0.657
+          ]
+        ],
+        [
+          0.2333,
+          [
+            0.0,
+            -1.567,
+            -0.567
+          ]
+        ],
+        [
+          0.25,
+          [
+            0.0,
+            -2.112,
+            -0.307
+          ]
+        ],
+        [
+          0.2667,
+          [
+            0.0,
+            -2.655,
+            0.155
+          ]
+        ],
+        [
+          0.2833,
+          [
+            0.0,
+            -3.117,
+            0.822
+          ]
+        ],
+        [
+          0.3,
+          [
+            0.0,
+            -3.42,
+            1.658
+          ]
+        ],
+        [
+          0.3167,
+          [
+            0.0,
+            -3.509,
+            2.594
+          ]
+        ],
+        [
+          0.3333,
+          [
+            0.0,
+            -3.365,
+            3.542
+          ]
+        ],
+        [
+          0.35,
+          [
+            0.0,
+            -3.016,
+            4.419
+          ]
+        ],
+        [
+          0.3667,
+          [
+            0.0,
+            -2.529,
+            5.167
+          ]
+        ],
+        [
+          0.3833,
+          [
+            0.0,
+            -1.976,
+            5.765
+          ]
+        ],
+        [
+          0.4,
+          [
+            0.0,
+            -1.416,
+            6.214
+          ]
+        ],
+        [
+          0.4167,
+          [
+            0.0,
+            -0.897,
+            6.529
+          ]
+        ],
+        [
+          0.4333,
+          [
+            0.0,
+            -0.454,
+            6.737
+          ]
+        ],
+        [
+          0.45,
+          [
+            0.0,
+            -0.109,
+            6.865
+          ]
+        ],
+        [
+          0.4667,
+          [
+            0.0,
+            0.131,
+            6.938
+          ]
+        ],
+        [
+          0.4833,
+          [
+            0.0,
+            0.273,
+            6.975
+          ]
+        ],
+        [
+          0.5,
+          [
+            0.0,
+            0.336,
+            6.99
+          ]
+        ],
+        [
+          0.5167,
+          [
+            0.0,
+            0.349,
+            6.994
+          ]
+        ]
+      ],
+      "unbalanced_windows": [
+        [
+          0.16,
+          0.34
+        ],
+        [
+          0.46,
+          0.64
+        ]
+      ]
+    },
+    {
+      "id": "player_burial_dig",
+      "file": "animations/player_burial_dig.animation.json",
+      "mask": "full",
+      "priority": 24,
+      "blend_in": 0.2,
+      "blend_out": 0.15,
+      "hand": "main",
+      "fpv": true,
+      "item_rotation": [
+        [
+          0.0,
+          [
+            150.0,
+            0.0,
+            0.0
+          ]
+        ],
+        [
+          1.22,
+          [
+            150.0,
+            0.0,
+            0.0
+          ]
+        ],
+        [
+          1.55,
+          [
+            163.9,
+            -25.66,
+            -56.31
+          ]
+        ],
+        [
+          1.74,
+          [
+            163.9,
+            -25.66,
+            -56.31
+          ]
+        ],
+        [
+          2.1,
+          [
+            150.0,
+            0.0,
+            0.0
+          ]
+        ]
+      ],
+      "item_offset": [
+        [
+          0.0,
+          [
+            0.0,
+            0.349,
+            6.994
+          ]
+        ],
+        [
+          1.22,
+          [
+            0.0,
+            0.349,
+            6.994
+          ]
+        ],
+        [
+          1.55,
+          [
+            -2.299,
+            1.2,
+            7.485
+          ]
+        ],
+        [
+          1.74,
+          [
+            -2.299,
+            1.2,
+            7.485
+          ]
+        ],
+        [
+          2.1,
+          [
+            0.0,
+            0.349,
+            6.994
+          ]
+        ]
+      ]
+    },
+    {
+      "id": "player_burial_dig_exit",
+      "file": "animations/player_burial_dig_exit.animation.json",
+      "mask": "full",
+      "priority": 24,
+      "blend_in": 0.1,
+      "blend_out": 0.2,
+      "hand": "main",
+      "fpv": true,
+      "phases": [
+        {
+          "id": "body",
+          "chain": [
+            "pelvis",
+            "waist",
+            "chest"
+          ],
+          "start": 0.18,
+          "end": 0.9
+        },
+        {
+          "id": "arm",
+          "chain": [
+            "r_upper_arm",
+            "r_forearm",
+            "r_hand"
+          ],
+          "start": 0.18,
+          "end": 0.92
+        }
+      ],
+      "item_rotation": [
+        [
+          0.4,
+          [
+            150.0,
+            0.0,
+            0.0
+          ]
+        ],
+        [
+          0.4167,
+          [
+            149.96,
+            0.0,
+            0.0
+          ]
+        ],
+        [
+          0.4333,
+          [
+            149.7,
+            0.0,
+            0.0
+          ]
+        ],
+        [
+          0.45,
+          [
+            149.02,
+            0.0,
+            0.0
+          ]
+        ],
+        [
+          0.4667,
+          [
+            147.79,
+            0.0,
+            0.0
+          ]
+        ],
+        [
+          0.4833,
+          [
+            145.9,
+            0.0,
+            0.0
+          ]
+        ],
+        [
+          0.5,
+          [
+            143.26,
+            0.0,
+            0.0
+          ]
+        ],
+        [
+          0.5167,
+          [
+            139.85,
+            0.0,
+            0.0
+          ]
+        ],
+        [
+          0.5333,
+          [
+            135.65,
+            0.0,
+            0.0
+          ]
+        ],
+        [
+          0.55,
+          [
+            130.66,
+            0.0,
+            0.0
+          ]
+        ],
+        [
+          0.5667,
+          [
+            124.93,
+            0.0,
+            0.0
+          ]
+        ],
+        [
+          0.5833,
+          [
+            118.52,
+            0.0,
+            0.0
+          ]
+        ],
+        [
+          0.6,
+          [
+            111.49,
+            0.0,
+            0.0
+          ]
+        ],
+        [
+          0.6167,
+          [
+            103.95,
+            0.0,
+            0.0
+          ]
+        ],
+        [
+          0.6333,
+          [
+            95.98,
+            0.0,
+            0.0
+          ]
+        ],
+        [
+          0.65,
+          [
+            87.71,
+            0.0,
+            0.0
+          ]
+        ],
+        [
+          0.6667,
+          [
+            79.26,
+            0.0,
+            0.0
+          ]
+        ],
+        [
+          0.6833,
+          [
+            70.74,
+            0.0,
+            0.0
+          ]
+        ],
+        [
+          0.7,
+          [
+            62.29,
+            0.0,
+            0.0
+          ]
+        ],
+        [
+          0.7167,
+          [
+            54.02,
+            0.0,
+            0.0
+          ]
+        ],
+        [
+          0.7333,
+          [
+            46.05,
+            0.0,
+            0.0
+          ]
+        ],
+        [
+          0.75,
+          [
+            38.51,
+            0.0,
+            0.0
+          ]
+        ],
+        [
+          0.7667,
+          [
+            31.48,
+            0.0,
+            0.0
+          ]
+        ],
+        [
+          0.7833,
+          [
+            25.07,
+            0.0,
+            0.0
+          ]
+        ],
+        [
+          0.8,
+          [
+            19.34,
+            0.0,
+            0.0
+          ]
+        ],
+        [
+          0.8167,
+          [
+            14.35,
+            0.0,
+            0.0
+          ]
+        ],
+        [
+          0.8333,
+          [
+            10.15,
+            0.0,
+            0.0
+          ]
+        ],
+        [
+          0.85,
+          [
+            6.74,
+            0.0,
+            0.0
+          ]
+        ],
+        [
+          0.8667,
+          [
+            4.1,
+            0.0,
+            0.0
+          ]
+        ],
+        [
+          0.8833,
+          [
+            2.21,
+            0.0,
+            0.0
+          ]
+        ],
+        [
+          0.9,
+          [
+            0.98,
+            0.0,
+            0.0
+          ]
+        ],
+        [
+          0.9167,
+          [
+            0.3,
+            0.0,
+            0.0
+          ]
+        ],
+        [
+          0.9333,
+          [
+            0.04,
+            0.0,
+            0.0
+          ]
+        ],
+        [
+          0.95,
+          [
+            0.0,
+            0.0,
+            0.0
+          ]
+        ],
+        [
+          0.9667,
+          [
+            0.0,
+            0.0,
+            0.0
+          ]
+        ],
+        [
+          0.9833,
+          [
+            0.0,
+            0.0,
+            0.0
+          ]
+        ],
+        [
+          1.0,
+          [
+            0.0,
+            0.0,
+            0.0
+          ]
+        ]
+      ],
+      "item_offset": [
+        [
+          0.4,
+          [
+            0.0,
+            0.349,
+            6.994
+          ]
+        ],
+        [
+          0.4167,
+          [
+            0.0,
+            0.346,
+            6.993
+          ]
+        ],
+        [
+          0.4333,
+          [
+            0.0,
+            0.323,
+            6.987
+          ]
+        ],
+        [
+          0.45,
+          [
+            0.0,
+            0.264,
+            6.973
+          ]
+        ],
+        [
+          0.4667,
+          [
+            0.0,
+            0.157,
+            6.945
+          ]
+        ],
+        [
+          0.4833,
+          [
+            0.0,
+            -0.005,
+            6.898
+          ]
+        ],
+        [
+          0.5,
+          [
+            0.0,
+            -0.229,
+            6.824
+          ]
+        ],
+        [
+          0.5167,
+          [
+            0.0,
+            -0.513,
+            6.713
+          ]
+        ],
+        [
+          0.5333,
+          [
+            0.0,
+            -0.853,
+            6.552
+          ]
+        ],
+        [
+          0.55,
+          [
+            0.0,
+            -1.24,
+            6.331
+          ]
+        ],
+        [
+          0.5667,
+          [
+            0.0,
+            -1.658,
+            6.036
+          ]
+        ],
+        [
+          0.5833,
+          [
+            0.0,
+            -2.089,
+            5.657
+          ]
+        ],
+        [
+          0.6,
+          [
+            0.0,
+            -2.51,
+            5.191
+          ]
+        ],
+        [
+          0.6167,
+          [
+            0.0,
+            -2.892,
+            4.636
+          ]
+        ],
+        [
+          0.6333,
+          [
+            0.0,
+            -3.202,
+            4.001
+          ]
+        ],
+        [
+          0.65,
+          [
+            0.0,
+            -3.409,
+            3.305
+          ]
+        ],
+        [
+          0.6667,
+          [
+            0.0,
+            -3.493,
+            2.58
+          ]
+        ],
+        [
+          0.6833,
+          [
+            0.0,
+            -3.444,
+            1.862
+          ]
+        ],
+        [
+          0.7,
+          [
+            0.0,
+            -3.27,
+            1.189
+          ]
+        ],
+        [
+          0.7167,
+          [
+            0.0,
+            -2.989,
+            0.594
+          ]
+        ],
+        [
+          0.7333,
+          [
+            0.0,
+            -2.631,
+            0.102
+          ]
+        ],
+        [
+          0.75,
+          [
+            0.0,
+            -2.228,
+            -0.276
+          ]
+        ],
+        [
+          0.7667,
+          [
+            0.0,
+            -1.813,
+            -0.538
+          ]
+        ],
+        [
+          0.7833,
+          [
+            0.0,
+            -1.416,
+            -0.694
+          ]
+        ],
+        [
+          0.8,
+          [
+            0.0,
+            -1.058,
+            -0.759
+          ]
+        ],
+        [
+          0.8167,
+          [
+            0.0,
+            -0.753,
+            -0.752
+          ]
+        ],
+        [
+          0.8333,
+          [
+            0.0,
+            -0.506,
+            -0.694
+          ]
+        ],
+        [
+          0.85,
+          [
+            0.0,
+            -0.318,
+            -0.603
+          ]
+        ],
+        [
+          0.8667,
+          [
+            0.0,
+            -0.183,
+            -0.495
+          ]
+        ],
+        [
+          0.8833,
+          [
+            0.0,
+            -0.093,
+            -0.382
+          ]
+        ],
+        [
+          0.9,
+          [
+            0.0,
+            -0.039,
+            -0.274
+          ]
+        ],
+        [
+          0.9167,
+          [
+            0.0,
+            -0.012,
+            -0.179
+          ]
+        ],
+        [
+          0.9333,
+          [
+            0.0,
+            -0.001,
+            -0.102
+          ]
+        ],
+        [
+          0.95,
+          [
+            0.0,
+            0.0,
+            -0.047
+          ]
+        ],
+        [
+          0.9667,
+          [
+            0.0,
+            0.0,
+            -0.015
+          ]
+        ],
+        [
+          0.9833,
+          [
+            0.0,
+            0.0,
+            -0.002
+          ]
+        ],
+        [
+          1.0,
+          [
+            0.0,
+            0.0,
+            0.0
+          ]
+        ]
+      ],
+      "unbalanced_windows": [
+        [
+          0.3,
+          0.45
+        ],
+        [
+          0.65,
+          0.8
+        ]
+      ]
+    },
+    {
+      "id": "player_burial_take_relic",
+      "file": "animations/player_burial_take_relic.animation.json",
+      "mask": "full",
+      "priority": 24,
+      "blend_in": 0.1,
+      "blend_out": 0.2,
+      "hand": "main",
+      "fpv": true,
+      "phases": [
+        {
+          "id": "body",
+          "chain": [
+            "pelvis",
+            "waist",
+            "chest"
+          ],
+          "start": 0.22,
+          "end": 0.95
+        },
+        {
+          "id": "arm",
+          "chain": [
+            "r_upper_arm",
+            "r_forearm",
+            "r_hand"
+          ],
+          "start": 1.45,
+          "end": 2.4
+        }
+      ]
+    },
+    {
+      "id": "player_burial_set_marker",
+      "file": "animations/player_burial_set_marker.animation.json",
+      "mask": "full",
+      "priority": 24,
+      "blend_in": 0.1,
+      "blend_out": 0.2,
+      "hand": "main",
+      "fpv": true,
+      "phases": [
+        {
+          "id": "body",
+          "chain": [
+            "pelvis",
+            "waist",
+            "chest"
+          ],
+          "start": 0.65,
+          "end": 0.95
+        },
+        {
+          "id": "arm",
+          "chain": [
+            "r_upper_arm",
+            "r_forearm",
+            "r_hand"
+          ],
+          "start": 1.62,
+          "end": 1.9
+        }
+      ],
+      "unbalanced_windows": [
+        [
+          0.2,
+          0.34
+        ],
+        [
+          0.48,
+          0.69
+        ],
+        [
+          2.71,
+          2.89
+        ],
+        [
+          3.0,
+          3.15
+        ]
+      ]
+    },
+    {
+      "id": "gesture_burial_thanks",
+      "file": "animations/gesture_burial_thanks.animation.json",
+      "mask": "full",
+      "priority": 6,
+      "blend_in": 0.1,
+      "blend_out": 0.15,
+      "hand": "main",
+      "fpv": false,
+      "phases": [
+        {
+          "id": "body",
+          "chain": [
+            "pelvis",
+            "waist",
+            "chest"
+          ],
+          "start": 1.18,
+          "end": 1.75
+        },
+        {
+          "id": "arm",
+          "chain": [
+            "r_upper_arm",
+            "r_forearm",
+            "r_hand"
+          ],
+          "start": 0.24,
+          "end": 1.08
+        }
+      ]
+    },
+    {
+      "id": "gesture_burial_receive",
+      "file": "animations/gesture_burial_receive.animation.json",
+      "mask": "full",
+      "priority": 6,
+      "blend_in": 0.1,
+      "blend_out": 0.15,
+      "hand": "main",
+      "fpv": false,
+      "phases": [
+        {
+          "id": "body",
+          "chain": [
+            "pelvis",
+            "waist",
+            "chest"
+          ],
+          "start": 0.68,
+          "end": 1.12
+        },
+        {
+          "id": "arm",
+          "chain": [
+            "r_upper_arm",
+            "r_forearm",
+            "r_hand"
+          ],
+          "start": 0.35,
+          "end": 1.15
+        }
+      ]
+    },
+    {
+      "id": "gesture_burial_confront",
+      "file": "animations/gesture_burial_confront.animation.json",
+      "mask": "full",
+      "priority": 6,
+      "blend_in": 0.1,
+      "blend_out": 0.15,
+      "hand": "main",
+      "fpv": false,
+      "phases": [
+        {
+          "id": "body",
+          "chain": [
+            "pelvis",
+            "waist",
+            "chest"
+          ],
+          "start": 1.05,
+          "end": 1.45
+        },
+        {
+          "id": "arm",
+          "chain": [
+            "r_upper_arm",
+            "r_forearm",
+            "r_hand"
+          ],
+          "start": 0.84,
+          "end": 1.6
+        }
+      ],
+      "unbalanced_windows": [
+        [
+          0.41,
+          0.67
+        ],
+        [
+          2.61,
+          2.85
+        ]
       ]
     }
   ]

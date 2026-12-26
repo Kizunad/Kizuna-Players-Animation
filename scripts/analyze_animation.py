@@ -62,6 +62,10 @@ MIN_MULTI_AXIS_BONES = 3
 # 兵器在挂点局部的几何（像素，主手、副手同一套）：柄尾、尖端两点连成中心线，锤另有锤头方块。
 # 数值由原版模型的第三人称 display 经 Rig.itemTransform 换算；只量中心线，不算兵器自身的粗细。
 WEAPON_SHAPES: dict[str, dict[str, Any]] = {
+    # 流火雁翎刀按实物模型的第三人称 display 量：柄尾到刀尖。
+    "flowing_ember": {"line": ((0.0, 3.0, 9.3), (0.0, 0.4, -19.6))},
+    # 坠星长剑同上。
+    "falling_star": {"line": ((0.0, 3.0, 10.4), (0.0, -2.6, -21.2))},
     "sword": {"line": ((0.0, 2.0, 4.9), (0.0, -1.2, -13.5))},
     "axe": {"line": ((0.0, 2.0, 4.9), (0.0, -1.2, -13.5))},
     "staff": {"line": ((0.0, 2.0, 13.8), (0.0, 2.0, -17.8))},
@@ -70,6 +74,9 @@ WEAPON_SHAPES: dict[str, dict[str, Any]] = {
 }
 # 剪辑 ID 前缀 → 拿的兵器；先写的先认。新的持械剪辑族必须在这里登记，否则量不到。弓弩、三叉戟的握姿各异，不在内。
 WEAPON_PREFIXES: tuple[tuple[str, str], ...] = (
+    # 山寨大头目拿流火，费听潮拿坠星；ember_ 四式写全名，炽焰呼吸也用 ember_ 开头。
+    ("ember_chop", "flowing_ember"), ("ember_sweep", "flowing_ember"), ("ember_spin", "flowing_ember"), ("ember_upcut", "flowing_ember"), ("gesture_fort_chief_", "flowing_ember"),
+    ("gesture_fei_tingchao_lay_sword", "falling_star"), ("gesture_fei_tingchao_yield_sword", "falling_star"),
     ("gate_", "staff"), ("gun_", "staff"),
     ("ferry_", "spear"), ("changbing_", "spear"), ("spear_", "spear"),
     ("hammer_", "mace"), ("chui_", "mace"),
@@ -88,6 +95,8 @@ WEAPON_PREFIXES: tuple[tuple[str, str], ...] = (
     ("idle_bandit_whet", "sword"), ("idle_avenger_hilt", "sword"),
     # 费听潮拭剑、走剑，手里是原版铁剑。
     ("idle_fei_", "sword"),
+    # 埋人立碑：动土三段手里是锹，按剑形量。
+    ("player_burial_dig", "sword"),
     # 四只鞘的拔、收。
     ("iron_hoop_sheath_", "sword"), ("falling_star_sheath_", "sword"), ("baleful_star_sheath_", "sword"), ("tide_bone_sheath_", "sword"),
 )
@@ -97,6 +106,8 @@ WEAPON_SAMPLE_STEP_PX = 0.5
 # 只认这两种后缀：别的剪辑的 release 是放箭、撒东西，不是兵器离手。游戏按整刻换手，两边各多量一刻。
 WEAPON_HELD_MARKERS = (("_draw", "equip"), ("_stow", "release"))
 WEAPON_HELD_MARGIN_S = 0.05
+# 把兵器交出去的手势：松手那一刻（timeline 的 release）起兵器不在手里。
+WEAPON_HANDOVER_IDS = {"gesture_fei_tingchao_yield_sword", "gesture_fort_chief_yield"}
 
 
 YUNXI_IDS = {"yunxi_" + move + hand for move in
@@ -248,6 +259,8 @@ IDLE_LOOP_IDS = {f"idle_{pose}{suffix}"
     "idle_onlook_tense", "idle_onlook_tense_robed",
     # 江湖榜席主的活计：压腿、撑篙、理缆绳、试掌，都站着，两脚不离地。
     "idle_he_leg_press", "idle_ye_pole_punt", "idle_ye_coil_rope", "idle_guan_palm_post",
+    # 埋人立碑的动土：两脚扎开站定，铲土、撂土、拍坟头都不挪脚。
+    "player_burial_dig",
 }
 # 生人平和待机的站姿循环（垂手站和五种站姿）同样两脚着地，换脚、踱步不滑。
 CALM_LOOP_IDS = {f"calm_{pose}{suffix}"
@@ -263,7 +276,10 @@ STANDING_LOOP_IDS = ({"sleeve_arrow_ready", "sleeve_arrow_aim", "plum_dart_aim",
 # 包围盒加支撑余量内；坐着的帧不查脚滑，改查臀在着地期间不滑。
 # 算命人生火是单膝跪地（右膝、小腿着地承重），也按触地即支撑查。
 # 求饶是右膝跪地（膝、小腿着地承重），同算命人生火按触地即支撑查；护物求饶站着，不在这里。
-GROUND_SUPPORT_PREFIXES = ("gesture_react_plead", "campfire_", "idle_squat", "idle_meiwang_fireside", *MEIWANG_SEATED_GESTURES,
+GROUND_SUPPORT_PREFIXES = (
+                           # 大头目认输：右膝跪地，膝和小腿承重，同求饶。
+                           "gesture_fort_chief_yield",
+                           "gesture_react_plead", "campfire_", "idle_squat", "idle_meiwang_fireside", *MEIWANG_SEATED_GESTURES,
                            "idle_seer_divine", *SEER_SEATED_GESTURES, "gesture_seer_kindle",
                            "idle_read_ground", "gesture_spine_tap",
                            # 0.1.2 带伤赶路的坐地裹伤：坐着那段靠胯和大腿着地。
@@ -277,7 +293,9 @@ GROUND_SUPPORT_PREFIXES = ("gesture_react_plead", "campfire_", "idle_squat", "id
                            # 0.1.2 滑铲贴地的循环：臀、大腿外侧、脚跟和撑地的手着地。
                            "move_slide",
                            # 揭榜的逃犯：蹲着啃干粮，双膝跪地撑手等发落，以及从这两个姿势起落的几段。
-                           "idle_fugitive_", "gesture_fugitive_")
+                           "idle_fugitive_", "gesture_fugitive_",
+                           # 埋人立碑的收遗物：蹲到席边单膝着地，膝和小腿也是支撑面。
+                           "player_burial_take_relic")
 SEAT_BONES = ("pelvis", "r_thigh", "l_thigh")
 # 位移由程序给的移动过渡段：着地的脚跟着地面往后走，原地看就是滑，不查脚滑和重心，只查全身不穿地。
 TRAVEL_GROUND_IDS = {"move_slide_enter", "move_slide_exit", "move_roll"}
@@ -309,7 +327,13 @@ LATERAL_GAIT_IDS = {"stance_walk_left", "stance_walk_right"}
 # （docs/animation-specs/PROGRESS-wayfarer.md C4、C9、C10）。袖手拳背摔转身、回身时右脚离地垫步，各有一段只有左脚着地
 # （docs/animation-specs/villager_shoulder_throw.md 第 3 节）。
 # 挨打反应（惊慌撤步、拔兵器撤步、空手上步）是挨打后的踉跄，迈步那一段单脚撑、重心往迈出的脚上倒（docs/animation-specs/PROGRESS-npc-react.md）。
-UNBALANCED_WINDOW_PREFIXES = ("idle_smith_", "gesture_fugitive_", "gesture_runner_", "sleeve_arrow_", "plum_dart_", "iron_lotus_", "locust_stone_", "draw_dart_pouch", "gesture_react_", "dodge_", "xunxi_", "technique_dash_", "gun_pi_tuishao", "gun_sao_zhuankua", "gun_chuo_chouba", "gun_wuhua_suibu", "gun_cheng_chenggao", "gun_wuhua_celun", "gun_wuhua_xuanding", "gun_liao_fenshui", "gun_xuan_dutou", "gun_tui_dengbu", "gun_bo_lizhu", "gun_chu_chenxi", "gun_pi_fengpai", "gun_chuo_tuibu", "gun_chuo_dianxi", "gun_liao_dianjian", "gun_chuo_daoba", "quanjiao_zhua_banzhua", "quanjiao_zhua_guadi", "quanjiao_dian_chuxiu", "quanjiao_zhua_fumian", "quanjiao_zhua_yangshou", "quanjiao_zhua_hekou", "quanjiao_zhua_raowan", "quanjiao_baiquan_luannao", "quanjiao_zhua_chenjian", "quanjiao_zhua_ningwan", "quanjiao_zhua_jiuling", "quanjiao_dian_ningzhi", "quanjiao_dian_tanzhi", "quanjiao_tuizhang_fubing", "quanjiao_dian_xunbi", "quanjiao_dian_ningqi", "quanjiao_dian_shanbei", "quanjiao_dian_kouding", "quanjiao_dian_dianjian", "quanjiao_dian_chuoxi", "quanjiao_dian_shuanglian", "quanjiao_dian_jiebei", "quanjiao_dian_yuesuo", "quanjiao_tuizhang_tiexiong", "quanjiao_tuizhang_shuangan", "quanjiao_pizhang_pailei", "quanjiao_tuizhang_fanan", "quanjiao_tuizhang_hezhang", "quanjiao_baiquan_sanzhuang", "dao_houliao_dicao", "dao_pumo_fanmo", "dao_puliao_tiaohou", "quanjiao_dian_zuanye", "quanjiao_zhiquan_daofu", "quanjiao_zhiquan_chonghe", "quanjiao_baiquan_hengbai", "dao_pumo_beipai", "dao_xiepi_yaza", "dao_tiedi_huansao", "dao_cebai_jiehou", "dao_puliao_kangzhuang", "dao_dinghuan", "changbing_chuo_dianxi", "changbing_tiao_shudun", "changbing_chuo_suohou", "changbing_huishen_chema", "changbing_sao_tiedi", "changbing_lun", "changbing_chuo_huagan", "changbing_chuo_tabu", "changbing_chuo_huidian", "door_breaker_cleave", "door_breaker_ram", "door_breaker_hook",
+UNBALANCED_WINDOW_PREFIXES = (
+                              # 神兵三个人物：四式踏前、撤步半跪、转身一圈，应战换架、认输落膝起身、交剑退半步，挪脚那一段重心出脚。
+                              "ember_chop", "ember_sweep", "ember_spin", "ember_upcut", "gesture_fort_chief_",
+                              "gesture_fei_tingchao_yield_sword",
+                              # 日常公用：拾取、接东西上半步再收脚，挪脚那一段重心出脚。
+                              "gesture_common_pick_up", "gesture_common_take",
+                              "idle_smith_", "gesture_fugitive_", "gesture_runner_", "sleeve_arrow_", "plum_dart_", "iron_lotus_", "locust_stone_", "draw_dart_pouch", "gesture_react_", "dodge_", "xunxi_", "technique_dash_", "gun_pi_tuishao", "gun_sao_zhuankua", "gun_chuo_chouba", "gun_wuhua_suibu", "gun_cheng_chenggao", "gun_wuhua_celun", "gun_wuhua_xuanding", "gun_liao_fenshui", "gun_xuan_dutou", "gun_tui_dengbu", "gun_bo_lizhu", "gun_chu_chenxi", "gun_pi_fengpai", "gun_chuo_tuibu", "gun_chuo_dianxi", "gun_liao_dianjian", "gun_chuo_daoba", "quanjiao_zhua_banzhua", "quanjiao_zhua_guadi", "quanjiao_dian_chuxiu", "quanjiao_zhua_fumian", "quanjiao_zhua_yangshou", "quanjiao_zhua_hekou", "quanjiao_zhua_raowan", "quanjiao_baiquan_luannao", "quanjiao_zhua_chenjian", "quanjiao_zhua_ningwan", "quanjiao_zhua_jiuling", "quanjiao_dian_ningzhi", "quanjiao_dian_tanzhi", "quanjiao_tuizhang_fubing", "quanjiao_dian_xunbi", "quanjiao_dian_ningqi", "quanjiao_dian_shanbei", "quanjiao_dian_kouding", "quanjiao_dian_dianjian", "quanjiao_dian_chuoxi", "quanjiao_dian_shuanglian", "quanjiao_dian_jiebei", "quanjiao_dian_yuesuo", "quanjiao_tuizhang_tiexiong", "quanjiao_tuizhang_shuangan", "quanjiao_pizhang_pailei", "quanjiao_tuizhang_fanan", "quanjiao_tuizhang_hezhang", "quanjiao_baiquan_sanzhuang", "dao_houliao_dicao", "dao_pumo_fanmo", "dao_puliao_tiaohou", "quanjiao_dian_zuanye", "quanjiao_zhiquan_daofu", "quanjiao_zhiquan_chonghe", "quanjiao_baiquan_hengbai", "dao_pumo_beipai", "dao_xiepi_yaza", "dao_tiedi_huansao", "dao_cebai_jiehou", "dao_puliao_kangzhuang", "dao_dinghuan", "changbing_chuo_dianxi", "changbing_tiao_shudun", "changbing_chuo_suohou", "changbing_huishen_chema", "changbing_sao_tiedi", "changbing_lun", "changbing_chuo_huagan", "changbing_chuo_tabu", "changbing_chuo_huidian", "door_breaker_cleave", "door_breaker_ram", "door_breaker_hook",
                               "door_breaker_sweep", "door_breaker_close", "door_breaker_chain", "door_breaker_finale",
                               "peddler_", "wayfarer_", "quanjiao_", "evoker_earth_legs", "evoker_water_return", "wj_", "chui_", "dao_",
                               "villager_shoulder_throw", "yunxi_wind_thrust", "changbing_", "yunxi_twin_pearls", "yunxi_shadow_return", "taiji_",
@@ -323,6 +347,8 @@ UNBALANCED_WINDOW_PREFIXES = ("idle_smith_", "gesture_fugitive_", "gesture_runne
                               "gate_zhenqi_",
                               # 透腑四掌：让步、落膝、三桩；崩岳四锤：上步、旋锤转身一圈。
                               "through_zhenqi_", "hammer_zhenqi_",
+                              # 截脉指、藏鸩爪：上步和转身；千里腿：每一腿单脚撑。弓的那条归 wayfarer_。
+                              "seal_zhenqi_", "venom_zhenqi_", "legwork_zhenqi_",
                               # 神兵待机：换步、收脚。四只鞘的拔收：撤步、收脚。
                               "weaponidle_", "iron_hoop_sheath_", "baleful_star_sheath_", "tide_bone_sheath_",
                               # 0.1.2 炼丹工序：掀盖后右脚撤半步、出丹渣退一步、武火开马步和收脚，挪脚那一段重心出脚。
@@ -337,6 +363,8 @@ UNBALANCED_WINDOW_PREFIXES = ("idle_smith_", "gesture_fugitive_", "gesture_runne
                               # 0.1.2 江湖榜席主、渡口账房的活计：进、出时两脚依次挪位，压腿换边时挪脚，都是单脚撑的那一下。
                               "idle_he_leg_press", "idle_ye_pole_punt_", "idle_ye_coil_rope_", "idle_guan_palm_post_",
                               "idle_fei_wipe_sword_", "idle_fei_solo_sword_", "idle_clerk_abacus_", "idle_clerk_ledger_",
+                              # 埋人立碑：起手开脚、收手并脚、蹲下起身、立牌上步，亲友上前和退回，都是单脚撑的那一下。
+                              "player_burial_", "gesture_burial_",
                               "frog_jump", "step_up", "high_knee_breath")
 # 爆发窗口（索引字段 burst_windows）开放给闪避、轻步与撞门的后脚蹬伸、弓梢的前脚蹬地后撤
 # （每段至多一段、≤ 0.08 s）。
@@ -357,6 +385,12 @@ LOOK_LAYER_SYMMETRY_TOLERANCE_DEG = 0.05
 # piglin_sword_spring_back.md 第 5 节）；绕不声明。
 # 尸修尸毒的斜抓超过一次性动作上限（docs/animation-specs/undead_corpse_venom.md 第 5 节）。
 IMPACT_WINDOW_IDS = {"undead_corpse_venom",
+                     # 山寨大头目流火四式、寒玉洞练功的人三掌：出手段各一窗（≤ 0.35 s）。
+                     "ember_chop", "ember_chop_off",
+                     "ember_sweep", "ember_sweep_off",
+                     "ember_spin", "ember_spin_off",
+                     "ember_upcut", "ember_upcut_off",
+                     "ice_sit_push", "ice_sit_press", "ice_sit_backhand",
                      # 暗器出手：袖箭压腕弹起、甩镖弹指都在一两刻里走完（≤ 0.25 s）。
                      "sleeve_arrow_fire", "sleeve_arrow_snap", "plum_dart_throw", "plum_dart_toss", "plum_dart_fan",
                      "iron_lotus_flick", "locust_stone_hurl", "sleeve_arrow_fire_off", "sleeve_arrow_snap_off",
@@ -365,6 +399,7 @@ IMPACT_WINDOW_IDS = {"undead_corpse_venom",
                      "ferry_zhenqi_chain", "ferry_zhenqi_chain_off",
                      "gate_zhenqi_chain", "gate_zhenqi_chain_off", "through_zhenqi_chain",
                      "hammer_zhenqi_chain", "hammer_zhenqi_chain_off",
+                     "seal_zhenqi_chain", "venom_zhenqi_chain", "legwork_zhenqi_chain",
                      # 练身卷蛙跳：蹬地起跳（两臂前上甩）、落地压下各一窗。
                      "frog_jump",
                      "gun_pi_tuishao", "gun_pi_tuishao_off",
@@ -1286,6 +1321,10 @@ def weapon_of(animation_id: str) -> str | None:
 def weapon_held_window(sampler: AnimationSampler) -> tuple[float, float]:
     """兵器画在手里的时段；不是拔、收剪辑，或者没有标记，就是全程。"""
     animation_id = sampler.key.rsplit(".", 1)[-1].removesuffix(ROBED_SUFFIX).removesuffix("_off")
+    if animation_id in WEAPON_HANDOVER_IDS:
+        moment = _timeline_time(sampler, "release")
+        assert moment is not None, f"{animation_id} 缺 release 标记"
+        return 0.0, moment
     for suffix, marker in WEAPON_HELD_MARKERS:
         moment = _timeline_time(sampler, marker) if animation_id.endswith(suffix) else None
         if moment is not None:

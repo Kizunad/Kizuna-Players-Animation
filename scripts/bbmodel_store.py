@@ -51,6 +51,8 @@ GROUPS: tuple[tuple[str, tuple[str, ...]], ...] = (
     ("npc_react", ("gesture_react_",)),
     # 江湖往来（搭话）：没名没姓的 NPC 公共「交谈」手势，和玩家自己的打招呼、告辞（0.1.2）。
     ("social", ("gesture_social_", "social_")),
+    # 日常公用：放下、拾取、递、接，谁都能播（玩家版和 _robed）。
+    ("common", ("gesture_common_",)),
     # 求签：神龛前上香、摇签筒（0.1.2，玩家专用）。
     ("lots", ("lots_",)),
     # 移动（0.1.2 一档）：滑铲贴地、攀沿扒沿，位移由程序给。
@@ -67,6 +69,12 @@ GROUPS: tuple[tuple[str, tuple[str, ...]], ...] = (
     # 揭榜：逃犯和差人的手势、活计，玩家揭榜文、比对、交信物；要排在 npc_poses 前面，不然 idle_fugitive_ 归到那一组。
     ("bounty", ("idle_fugitive_", "gesture_fugitive_", "gesture_runner_", "player_take_notice", "player_compare_notice",
                 "player_present_proof")),
+    # 神兵三个人物：山寨大头目四式和应战、认输，费听潮解剑、交剑，寒玉洞练功的人三掌；要排在 npc_gestures 前面，
+    # 费听潮赠卷的 gesture_fei_tingchao_scroll 仍归那一组，所以他这两段写全名。
+    ("divine_npc", ("ember_chop", "ember_sweep", "ember_spin", "ember_upcut", "ice_sit_", "gesture_fort_chief_",
+                    "gesture_fei_tingchao_lay_sword", "gesture_fei_tingchao_yield_sword")),
+    # 埋人立碑：玩家动土（起手、循环、收手）、收遗物、立牌；亲友作揖道谢、接过遗物、质问。
+    ("burial", ("player_burial_", "gesture_burial_")),
     ("npc_poses", ("campfire_", "idle_", "gesture_meiwang_", "gesture_seer_",
                    # 子夜鬼市四个摊主的手势，跟各自的活计放一起。
                    "gesture_sleeve_pinch", "gesture_spine_tap", "gesture_sigh_count", "gesture_condition")),
@@ -112,7 +120,7 @@ GROUPS: tuple[tuple[str, tuple[str, ...]], ...] = (
     ("suxi", ("suxi_",)),
     # 真炁功法：一套几式连成一条剪辑（苇间五剑、重脊四刀），整套转身动 root。
     ("zhenqi", ("weijian_zhenqi_", "saber_zhenqi_", "ferry_zhenqi_", "gate_zhenqi_", "through_zhenqi_",
-                "hammer_zhenqi_")),
+                "hammer_zhenqi_", "seal_zhenqi_", "venom_zhenqi_", "legwork_zhenqi_")),
     # 神兵待机（0.1.2）：把玩、有灵、练功。
     ("weaponidle", ("weaponidle_",)),
     # 鞘（0.1.2）：四只鞘各自的拔、收，腰上共用的系鞘、解鞘。
