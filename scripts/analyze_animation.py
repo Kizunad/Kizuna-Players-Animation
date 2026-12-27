@@ -62,6 +62,8 @@ MIN_MULTI_AXIS_BONES = 3
 # 兵器在挂点局部的几何（像素，主手、副手同一套）：柄尾、尖端两点连成中心线，锤另有锤头方块。
 # 数值由原版模型的第三人称 display 经 Rig.itemTransform 换算；只量中心线，不算兵器自身的粗细。
 WEAPON_SHAPES: dict[str, dict[str, Any]] = {
+    # 坑边来的人那把长铁钳：约 1 格长，右手握在后半截。
+    "tongs": {"line": ((0.0, 2.0, 3.0), (0.0, -0.8, -14.0))},
     # 流火雁翎刀按实物模型的第三人称 display 量：柄尾到刀尖。
     "flowing_ember": {"line": ((0.0, 3.0, 9.3), (0.0, 0.4, -19.6))},
     # 坠星长剑同上。
@@ -90,6 +92,9 @@ WEAPON_SHAPES: dict[str, dict[str, Any]] = {
 }
 # 剪辑 ID 前缀 → 拿的兵器；先写的先认。新的持械剪辑族必须在这里登记，否则量不到。弓弩、三叉戟的握姿各异，不在内。
 WEAPON_PREFIXES: tuple[tuple[str, str], ...] = (
+    ("gesture_treasure_ungird", "sword"), ("gesture_treasure_hand_sword", "sword"),      # 连鞘剑，握在左手
+    # 宿敌手里夺来的那件按剑量（长枪另量过，见 PROGRESS-progress-a.md）；坑边来的人的长铁钳。
+    ("gesture_passer_nemesis_heft", "sword"), ("gesture_passer_nemesis_brandish", "sword"), ("gesture_passer_nemesis_claim", "sword"), ("gesture_passer_nemesis_yield", "sword"), ("gesture_passer_nemesis_offer", "sword"), ("gesture_passer_seeker_tongs", "tongs"), ("gesture_passer_seeker_shade", "tongs"), ("gesture_passer_seeker_test_heat", "tongs"),
     # 大头目右手一直拿着刀。
     ("idle_outlaw_", "sword"), ("gesture_outlaw_", "sword"),
     # 拔惊蛰：剑拔出石头以后在右手里。
@@ -139,7 +144,7 @@ WEAPON_SAMPLE_STEP_PX = 0.5
 WEAPON_HELD_MARKERS = (("_draw", "equip"), ("_stow", "release"))
 WEAPON_HELD_MARGIN_S = 0.05
 # 把兵器交出去的手势：松手那一刻（timeline 的 release）起兵器不在手里。
-WEAPON_HANDOVER_IDS = {"gesture_fei_tingchao_yield_sword", "gesture_fort_chief_yield"}
+WEAPON_HANDOVER_IDS = {"gesture_passer_nemesis_yield", "gesture_passer_nemesis_offer", "gesture_fei_tingchao_yield_sword", "gesture_fort_chief_yield"}
 
 
 YUNXI_IDS = {"yunxi_" + move + hand for move in
@@ -165,6 +170,7 @@ REUSE_FIX_IDS = {"illager_evoker_fangs", "illager_evoker_summon", "illager_evoke
                  "rival_guard_lower", "merchant_hand_over", "suxi_enter",
                  "xunxi_side_step_left", "xunxi_side_step_right", "xunxi_side_step_left_off", "xunxi_side_step_right_off"}
 FULL_BODY_IDS = {
+    "slip_left", "slip_right", "slip_back_left", "slip_back_right", "slip_forward", "slip_duck", "move_slide_hop",
     *GOLEM_IDS,
     *YUNXI_IDS,
     *UNDEAD_IDS,
@@ -274,7 +280,7 @@ GRIP_IDS = {
 
 # 跃步与 jump 同类：整段在空中，着地口径由原型自查的脚底高度代替（docs/animation-specs/technique_leap.md 第 9 节）。
 # 二段跳整段在空中；失速下沉是脚下一空往水里沉（0.1.2 轻功，docs/animation-specs/qinggong_air_step.md、qinggong_water_sink.md）。
-NON_STANDING_IDS = {"move_ledge_climb", "move_slide_jump", "move_wall_run_up", "meditate", "jump", "technique_leap", "qinggong_wall_kick", "qinggong_wall_climb", "qinggong_air_step", "qinggong_water_sink", "qinggong_wall_run_right", "qinggong_wall_run_left", "qinggong_wall_climb_fast", "qinggong_glide_open", "qinggong_glide", "climb", "swim", "ride", "sleep", "elytra"}
+NON_STANDING_IDS = {"move_ledge_climb", "move_ledge_hang_one", "move_slide_jump", "move_wall_run_up", "meditate", "jump", "technique_leap", "qinggong_wall_kick", "qinggong_wall_climb", "qinggong_air_step", "qinggong_water_sink", "qinggong_wall_run_right", "qinggong_wall_run_left", "qinggong_wall_climb_fast", "qinggong_glide_open", "qinggong_glide", "climb", "swim", "ride", "sleep", "elytra"}
 # 站立循环：静止潜行双脚全程锁定，循环动作也要检查脚底、滑动与重心。
 # 村民骨架版剪辑以这个后缀结尾，只在 --robed 给的几何上量（docs/animation-specs/PROGRESS-npc-poses.md 第 2 节）。
 ROBED_SUFFIX = "_robed"
@@ -324,6 +330,8 @@ STANDING_LOOP_IDS = ({"rattan_shield_hold", "rattan_shield_hold_off", "sleeve_ar
 # 算命人生火是单膝跪地（右膝、小腿着地承重），也按触地即支撑查。
 # 求饶是右膝跪地（膝、小腿着地承重），同算命人生火按触地即支撑查；护物求饶站着，不在这里。
 GROUND_SUPPORT_PREFIXES = (
+                           # 看香头跪坐；宿敌认栽、奉还单膝跪着：膝和小腿也是支撑面。
+                           "idle_incense_gaze", "gesture_passer_nemesis_yield", "gesture_passer_nemesis_offer",
                            # 揭榜的大头目、盗墓贼：坐着磨刀、扶刀单膝跪、蹲着翻土、跪地抱头，以及从这些姿势起落的几段。
                            "idle_outlaw_", "gesture_outlaw_", "idle_grave_robber_", "gesture_grave_robber_",
                            # 守霜信的人盘腿坐着，臀和腿着地，起身从坐着起；拔惊蛰弓步俯身，前脚掌、后脚尖撑着地。
@@ -338,6 +346,8 @@ GROUND_SUPPORT_PREFIXES = (
                            "gesture_passer_wounded_dress",
                            # 0.1.2 重做的腿上包扎、上夹板：右膝跪地，膝和小腿也是支撑面。
                            "medical_wrap_leg", "medical_splint_leg",
+                           # 自己治伤：坐地给手臂上夹板、单膝跪着缠躯干、从坐蹲跪的半道撑地站起来，臀、膝、小腿和撑地的手着地。
+                           "medical_splint_arm_seated", "medical_wrap_torso_kneeling", "medical_drop_and_rise",
                            # 姜照砚坐石闭目：坐着，臀、大腿和盘着的那条腿着地；坐下、起身也按触地即支撑查。
                            "idle_jiang_sit_rock",
                            # 柴房旅人捆着手：抱膝坐地，臀和两脚着地。
@@ -350,10 +360,11 @@ GROUND_SUPPORT_PREFIXES = (
                            "player_burial_take_relic")
 SEAT_BONES = ("pelvis", "r_thigh", "l_thigh")
 # 位移由程序给的移动过渡段：着地的脚跟着地面往后走，原地看就是滑，不查脚滑和重心，只查全身不穿地。
-TRAVEL_GROUND_IDS = {"move_slide_enter", "move_slide_exit", "move_roll"}
+TRAVEL_GROUND_IDS = {"move_slide_enter", "move_slide_exit", "move_roll", "move_slide_hop", "slip_left", "slip_right", "slip_back_left", "slip_back_right", "slip_forward"}
 # 时长由位移程序定死的极短全身动作（翻上沿 6 刻、身子同时被抬起 1.4 格）：手脚钉在世界里，关节转速由位移决定，
 # 按移动循环的上限查，不按一次性动作的 720°/s。只给这一类，别的剪辑不许进来凑数。
-SHORT_TRAVEL_IDS = {"move_ledge_climb", "move_roll", "move_slide_jump", "move_wall_run_up"}
+# 让身里挪步的五段（第 1–5 刻挪完）、铲过坎（9 刻，身子升半格）同属这一类；低头不挪位置，不在内。
+SHORT_TRAVEL_IDS = {"move_ledge_climb", "move_roll", "move_slide_jump", "move_wall_run_up", "move_slide_hop", "slip_left", "slip_right", "slip_back_left", "slip_back_right", "slip_forward"}
 # 要从矮洞下过的剪辑：全身（不计膨胀）离地不超过这么高（格）。玩家模型 16 像素 = 0.9375 格。
 CEILING_BLOCKS = {"move_slide": 0.95}
 BLOCKS_PER_PX = 0.9375 / 16
@@ -384,6 +395,8 @@ LATERAL_GAIT_IDS = {"stance_walk_left", "stance_walk_right"}
 UNBALANCED_WINDOW_PREFIXES = ("gesture_client_entrust", "gesture_robber_", "gesture_steward_assign_crate", "gesture_steward_strike_name", "gesture_outlaw_", "gesture_grave_robber_", "idle_grave_robber_cower", "gesture_frost_keeper_",
                               # 藤牌：举牌、挨打、放下时重心出脚。
                               "rattan_shield_",
+                              # 坑边来的人、宿敌、宝物有主：上步、收步、起跪，挪脚那一段重心出脚。
+                              "gesture_passer_seeker_", "gesture_passer_nemesis_", "player_filch_", "gesture_treasure_",
                               # 神兵三个人物：四式踏前、撤步半跪、转身一圈，应战换架、认输落膝起身、交剑退半步，挪脚那一段重心出脚。
                               "ember_chop", "ember_sweep", "ember_spin", "ember_upcut", "gesture_fort_chief_",
                               "gesture_fei_tingchao_yield_sword",
@@ -421,6 +434,9 @@ UNBALANCED_WINDOW_PREFIXES = ("gesture_client_entrust", "gesture_robber_", "gest
                               # 0.1.2 江湖榜席主、渡口账房的活计：进、出时两脚依次挪位，压腿换边时挪脚，都是单脚撑的那一下。
                               "idle_he_leg_press", "idle_ye_pole_punt_", "idle_ye_coil_rope_", "idle_guan_palm_post_",
                               "idle_fei_wipe_sword_", "idle_fei_solo_sword_", "idle_clerk_abacus_", "idle_clerk_ledger_",
+                              # 自己治伤：坐下、跪下、起身时两脚依次挪位，都是单脚撑、重心往后落的那一下。
+                              "medical_wrap_leg_seated", "medical_splint_leg_seated", "medical_splint_arm_seated", "medical_wrap_arm_crouched",
+                              "medical_wrap_torso_kneeling", "medical_look_out",
                               # 埋人立碑：起手开脚、收手并脚、蹲下起身、立牌上步，亲友上前和退回，都是单脚撑的那一下。
                               "player_burial_", "gesture_burial_",
                               "frog_jump", "step_up", "high_knee_breath",
@@ -1380,9 +1396,17 @@ def weapon_of(animation_id: str) -> str | None:
     return next((weapon for prefix, weapon in WEAPON_PREFIXES if animation_id.startswith(prefix)), None)
 
 
+# 不带 _off、兵器却握在左手的剪辑。
+LEFT_HAND_WEAPON_IDS = {"gesture_treasure_ungird", "gesture_treasure_hand_sword", "gesture_passer_seeker_test_heat"}
+
+
 def weapon_held_window(sampler: AnimationSampler) -> tuple[float, float]:
     """兵器画在手里的时段；不是拔、收剪辑，或者没有标记，就是全程。"""
     animation_id = sampler.key.rsplit(".", 1)[-1].removesuffix(ROBED_SUFFIX).removesuffix("_off")
+    if animation_id == "gesture_passer_nemesis_claim":      # 地上那件攥到手里才算
+        return _timeline_time(sampler, "grab"), math.inf
+    if animation_id == "gesture_treasure_ungird":           # 解开带扣，连鞘剑才到手里
+        return _timeline_time(sampler, "grab"), math.inf
     if animation_id in WEAPON_HANDOVER_IDS:
         moment = _timeline_time(sampler, "release")
         assert moment is not None, f"{animation_id} 缺 release 标记"
@@ -1428,7 +1452,7 @@ def weapon_body_gates(sampler: AnimationSampler, times: list[float], known_px: d
     weapon = weapon_of(animation_id)
     if weapon is None:
         return {"pass": True, "applicable": False, "reason": "不是登记过的持械剪辑"}
-    socket = f"{'l' if animation_id.removesuffix(ROBED_SUFFIX).endswith('_off') else 'r'}_item"
+    socket = f"{'l' if animation_id.removesuffix(ROBED_SUFFIX).endswith('_off') or animation_id.removesuffix(ROBED_SUFFIX) in LEFT_HAND_WEAPON_IDS else 'r'}_item"
     held = [(socket, _weapon_points(sampler.model.origins[socket], WEAPON_SHAPES[weapon]))]
     offhand = next((shape for prefix, shape in OFFHAND_PREFIXES if animation_id.startswith(prefix)), None)
     if offhand is not None:

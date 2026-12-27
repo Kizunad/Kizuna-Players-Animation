@@ -89,12 +89,8 @@ public final class SwingTrails {
     private record Limb(Kind kind, boolean right, int strand) { }
 
     private record Sample(double time, Vector3f inner, Vector3f outer) {
-        TrailCurve.Point innerPoint() {
-            return new TrailCurve.Point(time, inner);
-        }
-
-        TrailCurve.Point outerPoint() {
-            return new TrailCurve.Point(time, outer);
+        boolean near(Sample other) {
+            return inner.distance(other.inner) < STILL && outer.distance(other.outer) < STILL;
         }
     }
 
@@ -116,6 +112,8 @@ public final class SwingTrails {
     private static final List<TagKey<Item>> EDGED = List.of(meridian("kind/cutting"), meridian("kind/piercing"),
             ItemTags.SWORDS, ItemTags.AXES, ItemTags.SPEARS, meridian("sabers"));
     private static final double WEAPON_SECONDS = 0.2;
+    /** 里外两头都没走出这么远就算停在原处，格。 */
+    private static final float STILL = 0.04f;
     /** 样式里残留时间的上限，秒：再长每帧要连的点就太多了。 */
     private static final double MAX_SECONDS = 1;
     private static final double LIMB_SECONDS = 0.16;
@@ -124,8 +122,10 @@ public final class SwingTrails {
     private static final float STILL_SQUARED = 1.0e-8f;
     private static final float NEARLY_VERTICAL = 0.9f;
     private static final double REPEAT_GAP_SECONDS = 0.1;
-    /** 相邻两处之间再插几段，转弯处是弧不是折线。 */
-    private static final int SUBDIVISIONS = 4;
+    /** 相邻两处之间按外端走过的距离分段，每段最多这么长（格），画面帧率低时弧也是圆的。 */
+    private static final float PIECE = 0.12f;
+    /** 相邻两处之间最多分几段。 */
+    private static final int MAX_PIECES = 16;
     private static final float HEAVY_ALPHA = 0.6f;
     private static final float LIGHT_ALPHA = 0.38f;
     /** 带子靠里一侧淡到这么多，看起来是刃尖在发亮。 */
@@ -353,7 +353,15 @@ public final class SwingTrails {
                 inner = outer;
             }
         }
-        track.samples.addLast(new Sample(now, inner, outer));
+        Sample tip = new Sample(now, inner, outer);
+        if (track.samples.size() > 1) {
+            // 招式进度晚到一点，兵器就在原地停一下，几处取样叠在一起会亮出一道；最前头那处还没走开就挪它，不添新的。
+            Sample last = track.samples.removeLast();
+            if (!last.near(track.samples.getLast())) {
+                track.samples.addLast(last);
+            }
+        }
+        track.samples.addLast(tip);
     }
 
     private static TagKey<Item> meridian(String path) {
@@ -390,7 +398,7 @@ public final class SwingTrails {
             }
             // 有自己样子的兵器照样式画，不分刃器钝器。
             boolean blunt = weapon && style == null && entry.getValue().blunt;
-            List<Edge> edges = edges(new ArrayList<>(samples), now, life, blunt);
+            List<Edge> edges = edges(new ArrayList<>(samples), now, life);
             if (weapon) {
                 ribbons.add(new Ribbon(edges, entry.getValue().heavy, true /* weapon */, style, blunt));
                 continue;
@@ -403,29 +411,21 @@ public final class SwingTrails {
         return ribbons;
     }
 
-    private static List<Edge> edges(List<Sample> samples, double now, double life, boolean blunt) {
+    private static List<Edge> edges(List<Sample> samples, double now, double life) {
         // 相邻两处之间按样条插几段；两头没有邻居时拿自己顶替。
-        // 钝器的弧光淡，折一下就看得见，按取样时刻弯；刃器和拳脚还是原来的弯法。
         List<Edge> edges = new ArrayList<>();
         for (int index = 0; index + 1 < samples.size(); index++) {
             Sample before = samples.get(Math.max(0, index - 1));
             Sample from = samples.get(index);
             Sample to = samples.get(index + 1);
             Sample after = samples.get(Math.min(samples.size() - 1, index + 2));
-            for (int step = 0; step < SUBDIVISIONS; step++) {
-                float amount = step / (float) SUBDIVISIONS;
+            int pieces = Math.clamp((int) Math.ceil(from.outer().distance(to.outer()) / PIECE), 1, MAX_PIECES);
+            for (int step = 0; step < pieces; step++) {
+                float amount = step / (float) pieces;
                 double time = from.time() + (to.time() - from.time()) * amount;
                 float age = (float) ((now - time) / life);
-                if (blunt) {
-                    edges.add(new Edge(
-                            TrailCurve.at(before.innerPoint(), from.innerPoint(), to.innerPoint(), after.innerPoint(),
-                                    amount),
-                            TrailCurve.at(before.outerPoint(), from.outerPoint(), to.outerPoint(), after.outerPoint(),
-                                    amount), age));
-                    continue;
-                }
-                edges.add(new Edge(spline(before.inner(), from.inner(), to.inner(), after.inner(), amount),
-                        spline(before.outer(), from.outer(), to.outer(), after.outer(), amount), age));
+                edges.add(new Edge(TrailCurve.at(before.inner(), from.inner(), to.inner(), after.inner(), amount),
+                        TrailCurve.at(before.outer(), from.outer(), to.outer(), after.outer(), amount), age));
             }
         }
         Sample last = samples.getLast();
@@ -456,22 +456,6 @@ public final class SwingTrails {
             edges.add(new Edge(new Vector3f(center).sub(half), new Vector3f(center).add(half), path.get(index).age()));
         }
         return edges;
-    }
-
-    private static Vector3f spline(Vector3f before, Vector3f from, Vector3f to, Vector3f after, float amount) {
-        // Catmull-Rom：经过 from 和 to，弯向前后两处。
-        float squared = amount * amount;
-        float cubed = squared * amount;
-        return new Vector3f(
-                spline(before.x, from.x, to.x, after.x, amount, squared, cubed),
-                spline(before.y, from.y, to.y, after.y, amount, squared, cubed),
-                spline(before.z, from.z, to.z, after.z, amount, squared, cubed));
-    }
-
-    private static float spline(float before, float from, float to, float after, float amount, float squared,
-                                float cubed) {
-        return 0.5f * (2 * from + (to - before) * amount + (2 * before - 5 * from + 4 * to - after) * squared
-                + (3 * from - before - 3 * to + after) * cubed);
     }
 
     /** 提交时调用：已经在原版实体变换之内。 */

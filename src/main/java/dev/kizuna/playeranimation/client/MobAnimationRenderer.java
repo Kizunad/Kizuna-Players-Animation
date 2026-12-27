@@ -158,6 +158,7 @@ public final class MobAnimationRenderer {
                                              LivingEntityRenderState state) {
         // 左右手保持原版物品展示模式，具体位置由独立 item 骨提供。
         ItemStack stack = stack(entity, arm);
+        stack = MobHeldItems.shown(entity, arm, stack);
         if (stack.isEmpty()) {
             return null;
         }

@@ -14,7 +14,8 @@
 - common_pool：用户允许共用的日常动作池（吃喝、坐卧、走跑跳游攀、拾放、开关门箱、挨打倒地、翻书看卷），按 ID 前缀列，
   池内的剪辑被谁用、和谁相似都不报，单列在报告里。
 - beast_pool：兽类的日常池。species 按骨架列物种，actions 列动作；同一套骨架的两个物种，同一个日常动作（走跑、落地、受击、倒毙）
-  可以相似，左右受击算一个动作。rig_actions 是只给某套骨架加的（鸟在空中的扇翅、滑翔、受击、坠落）。站相、招式、叫声这些认得出是哪种兽的动作不在池里，照查。
+  可以相似，左右受击算一个动作。breeds 是同一物种的不同个体（各匹马）：体形不同，同一个动作按自己的骨架另解一份，
+  <个体>_<动作> 一律当成 <物种>_<动作> 来比，同名的算一族；和别的动作、别的物种照查。rig_actions 是只给某套骨架加的（鸟在空中的扇翅、滑翔、受击、坠落）。站相、招式、叫声这些认得出是哪种兽的动作不在池里，照查。
 - pairs：逐对放行的（写清理由，例如同一动作族按参数出的高低变体）。
 
 用法：python3 scripts/check_clip_reuse.py [--books DIR …] [--substitutes FILE] [--threshold 1.5] [--json]
@@ -132,8 +133,19 @@ def in_pool(clip_id: str, pool: list[str]) -> bool:
     return any(clip_id == p or clip_id.startswith(p) for p in pool)
 
 
+def species_name(clip_id: str, rig: str, pool: dict) -> str:
+    """同一物种不同个体的剪辑换成物种的名字：nag_buck → horse_buck。只认登记过的个体、只在兽骨架上。"""
+    if rig == "beast":
+        for species, breeds in pool.get("breeds", {}).items():
+            for breed in breeds:
+                if clip_id.startswith(breed + "_"):
+                    return species + clip_id[len(breed):]
+    return clip_id
+
+
 def beast_action(clip_id: str, rig: str, pool: dict) -> tuple[str, str] | None:
     """兽类日常池里的剪辑拆成（物种，动作）；不在池里返回 None。物种只在它自己那套骨架的名单里认。"""
+    clip_id = species_name(clip_id, rig, pool)
     actions = [*pool.get("actions", []), *pool.get("rig_actions", {}).get(rig, [])]
     for species in pool.get("species", {}).get(rig, []):
         if clip_id.startswith(species + "_") and (action := clip_id[len(species) + 1:]) in actions:
@@ -264,9 +276,12 @@ def main() -> int:
 
     violations, pooled, pending = [], [], []
 
+    def named(clip_id: str) -> str:
+        return species_name(clip_id, clips[clip_id]["rig"] if clip_id in clips else "", beasts)
+
     def report(kind: str, ids: list[str], detail: str) -> None:
         item = {"kind": kind, "ids": ids, "detail": detail}
-        if all(in_pool(i, pool) for i in ids if i in clips) or tuple(sorted(ids)) in allowed_pairs \
+        if all(in_pool(i, pool) for i in ids if i in clips) or tuple(sorted(map(named, ids))) in allowed_pairs \
                 or in_beast_pool(ids, clips, beasts):
             pooled.append(item)
         elif any(family(i, suffixes) in pending_ids for i in ids):
@@ -292,12 +307,12 @@ def main() -> int:
     for a, b, d, how, ratio in near_pairs(clips, args.threshold, args.review):
         if tuple(sorted((a, b))) in exact:
             continue
-        if family(a, suffixes) == family(b, suffixes):
+        if family(named(a), suffixes) == family(named(b), suffixes):
             continue
         detail = f"{how}后均方根差 {d:.2f}°，占动作幅度 {ratio:.0%}"
         if d < args.threshold or ratio < args.relative:
             report("近似重复", [a, b], detail)
-        elif tuple(sorted((a, b))) not in allowed_pairs and not in_beast_pool([a, b], clips, beasts):
+        elif tuple(sorted((named(a), named(b)))) not in allowed_pairs and not in_beast_pool([a, b], clips, beasts):
             review.append({"kind": "待人看", "ids": [a, b], "detail": detail})
 
     if args.books:

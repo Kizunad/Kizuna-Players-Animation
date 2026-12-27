@@ -481,6 +481,11 @@ public record AnimationEntry(String id, String file, Mask mask, int priority, fl
                 "bear_slam",
                 // 马科后踢。
                 "horse_kick", "donkey_kick", "mule_kick",
+                // 各匹马自己的后踢起。
+                "aijiao_kick", "bailong_kick", "dayuan_kick", "dian_kick",
+                "dilu_kick", "jueying_kick", "mongol_kick", "wuzhui_kick",
+                "yema_mu_kick", "zhuifeng_kick",
+                // 各匹马自己的后踢止。
                 // 鹰、金雕（飞禽骨架）：抓、啄。
                 "eagle_strike", "eagle_peck", "golden_eagle_strike", "golden_eagle_peck",
                 // 蛇（蛇骨架）：扑咬、扫尾。

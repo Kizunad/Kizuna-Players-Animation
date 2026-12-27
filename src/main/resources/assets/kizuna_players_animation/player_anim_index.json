@@ -135398,6 +135398,6219 @@
         ]
       ],
       "upper_while_moving": true
+    },
+    {
+      "id": "alchemy_lid_raise",
+      "file": "animations/alchemy_lid_raise.animation.json",
+      "mask": "full",
+      "priority": 24,
+      "blend_in": 0.1,
+      "blend_out": 0.25,
+      "hand": "main",
+      "fpv": false,
+      "phases": [
+        {
+          "id": "lift",
+          "start": 0.28,
+          "end": 0.85,
+          "chain": [
+            "pelvis",
+            "waist",
+            "chest"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "alchemy_lid_lower",
+      "file": "animations/alchemy_lid_lower.animation.json",
+      "mask": "full",
+      "priority": 24,
+      "blend_in": 0.1,
+      "blend_out": 0.25,
+      "hand": "main",
+      "fpv": false,
+      "phases": [
+        {
+          "id": "press",
+          "start": 0.5,
+          "end": 1.0,
+          "chain": [
+            "pelvis",
+            "waist",
+            "chest"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "alchemy_ding_take",
+      "file": "animations/alchemy_ding_take.animation.json",
+      "mask": "full",
+      "priority": 24,
+      "blend_in": 0.1,
+      "blend_out": 0.25,
+      "hand": "main",
+      "fpv": false,
+      "phases": [
+        {
+          "id": "dip",
+          "start": 0.7,
+          "end": 0.85,
+          "chain": [
+            "pelvis",
+            "waist",
+            "chest"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "alchemy_ding_fail",
+      "file": "animations/alchemy_ding_fail.animation.json",
+      "mask": "full",
+      "priority": 24,
+      "blend_in": 0.1,
+      "blend_out": 0.25,
+      "hand": "main",
+      "fpv": false,
+      "phases": [
+        {
+          "id": "cough",
+          "start": 0.62,
+          "end": 0.84,
+          "chain": [
+            "pelvis",
+            "waist",
+            "chest"
+          ]
+        }
+      ],
+      "unbalanced_windows": [
+        [
+          0.88,
+          1.26
+        ]
+      ]
+    },
+    {
+      "id": "slip_left",
+      "file": "animations/slip_left.animation.json",
+      "mask": "full",
+      "priority": 16,
+      "blend_in": 0.05,
+      "blend_out": 0.15,
+      "hand": "main",
+      "fpv": false,
+      "phases": [
+        {
+          "id": "body",
+          "chain": [
+            "pelvis",
+            "waist",
+            "chest"
+          ],
+          "start": 0.05,
+          "end": 0.3
+        },
+        {
+          "id": "arm",
+          "chain": [
+            "r_upper_arm",
+            "r_forearm",
+            "r_hand"
+          ],
+          "start": 0.06,
+          "end": 0.34
+        }
+      ]
+    },
+    {
+      "id": "slip_right",
+      "file": "animations/slip_right.animation.json",
+      "mask": "full",
+      "priority": 16,
+      "blend_in": 0.05,
+      "blend_out": 0.15,
+      "hand": "main",
+      "fpv": false,
+      "phases": [
+        {
+          "id": "body",
+          "chain": [
+            "pelvis",
+            "waist",
+            "chest"
+          ],
+          "start": 0.05,
+          "end": 0.3
+        },
+        {
+          "id": "arm",
+          "chain": [
+            "r_upper_arm",
+            "r_forearm",
+            "r_hand"
+          ],
+          "start": 0.06,
+          "end": 0.34
+        }
+      ]
+    },
+    {
+      "id": "move_slide_hop",
+      "file": "animations/move_slide_hop.animation.json",
+      "mask": "full",
+      "priority": 24,
+      "blend_in": 0.05,
+      "blend_out": 0.05,
+      "hand": "main",
+      "fpv": true,
+      "phases": [
+        {
+          "id": "body",
+          "chain": [
+            "pelvis",
+            "waist",
+            "chest"
+          ],
+          "start": 0.04,
+          "end": 0.32
+        },
+        {
+          "id": "arm",
+          "chain": [
+            "r_upper_arm",
+            "r_forearm",
+            "r_hand"
+          ],
+          "start": 0.05,
+          "end": 0.25
+        }
+      ]
+    },
+    {
+      "id": "slip_back_left",
+      "file": "animations/slip_back_left.animation.json",
+      "mask": "full",
+      "priority": 16,
+      "blend_in": 0.05,
+      "blend_out": 0.15,
+      "hand": "main",
+      "fpv": false,
+      "phases": [
+        {
+          "id": "body",
+          "chain": [
+            "pelvis",
+            "waist",
+            "chest"
+          ],
+          "start": 0.05,
+          "end": 0.3
+        },
+        {
+          "id": "arm",
+          "chain": [
+            "r_upper_arm",
+            "r_forearm",
+            "r_hand"
+          ],
+          "start": 0.06,
+          "end": 0.34
+        }
+      ]
+    },
+    {
+      "id": "slip_back_right",
+      "file": "animations/slip_back_right.animation.json",
+      "mask": "full",
+      "priority": 16,
+      "blend_in": 0.05,
+      "blend_out": 0.15,
+      "hand": "main",
+      "fpv": false,
+      "phases": [
+        {
+          "id": "body",
+          "chain": [
+            "pelvis",
+            "waist",
+            "chest"
+          ],
+          "start": 0.05,
+          "end": 0.33
+        },
+        {
+          "id": "arm",
+          "chain": [
+            "r_upper_arm",
+            "r_forearm",
+            "r_hand"
+          ],
+          "start": 0.06,
+          "end": 0.36
+        }
+      ]
+    },
+    {
+      "id": "slip_forward",
+      "file": "animations/slip_forward.animation.json",
+      "mask": "full",
+      "priority": 16,
+      "blend_in": 0.05,
+      "blend_out": 0.15,
+      "hand": "main",
+      "fpv": false,
+      "phases": [
+        {
+          "id": "body",
+          "chain": [
+            "pelvis",
+            "waist",
+            "chest"
+          ],
+          "start": 0.05,
+          "end": 0.28
+        },
+        {
+          "id": "arm",
+          "chain": [
+            "r_upper_arm",
+            "r_forearm",
+            "r_hand"
+          ],
+          "start": 0.06,
+          "end": 0.34
+        }
+      ]
+    },
+    {
+      "id": "slip_duck",
+      "file": "animations/slip_duck.animation.json",
+      "mask": "full",
+      "priority": 16,
+      "blend_in": 0.05,
+      "blend_out": 0.15,
+      "hand": "main",
+      "fpv": false,
+      "phases": [
+        {
+          "id": "body",
+          "chain": [
+            "pelvis",
+            "waist",
+            "chest"
+          ],
+          "start": 0.06,
+          "end": 0.32
+        },
+        {
+          "id": "arm",
+          "chain": [
+            "r_upper_arm",
+            "r_forearm",
+            "r_hand"
+          ],
+          "start": 0.07,
+          "end": 0.36
+        }
+      ]
+    },
+    {
+      "id": "move_ledge_hang_one",
+      "file": "animations/move_ledge_hang_one.animation.json",
+      "mask": "full",
+      "priority": 24,
+      "blend_in": 0.15,
+      "blend_out": 0.1,
+      "hand": "main",
+      "fpv": true
+    },
+    {
+      "id": "idle_incense_gaze",
+      "file": "animations/idle_incense_gaze.animation.json",
+      "mask": "full",
+      "priority": 6,
+      "blend_in": 0.35,
+      "blend_out": 0.3,
+      "hand": "main",
+      "fpv": false
+    },
+    {
+      "id": "player_filch_waist",
+      "file": "animations/player_filch_waist.animation.json",
+      "mask": "full",
+      "priority": 6,
+      "blend_in": 0.12,
+      "blend_out": 0.15,
+      "hand": "main",
+      "fpv": false,
+      "phases": [
+        {
+          "id": "body",
+          "chain": [
+            "pelvis",
+            "waist",
+            "chest"
+          ],
+          "start": 0.42,
+          "end": 1.04
+        },
+        {
+          "id": "arm",
+          "chain": [
+            "r_upper_arm",
+            "r_forearm",
+            "r_hand"
+          ],
+          "start": 0.853,
+          "end": 1.12
+        }
+      ],
+      "unbalanced_windows": [
+        [
+          0.38,
+          0.86
+        ],
+        [
+          1.36,
+          1.78
+        ]
+      ]
+    },
+    {
+      "id": "player_filch_caught",
+      "file": "animations/player_filch_caught.animation.json",
+      "mask": "full",
+      "priority": 6,
+      "blend_in": 0.12,
+      "blend_out": 0.15,
+      "hand": "main",
+      "fpv": false,
+      "phases": [
+        {
+          "id": "body",
+          "chain": [
+            "pelvis",
+            "waist",
+            "chest"
+          ],
+          "start": 0.98,
+          "end": 1.24
+        },
+        {
+          "id": "arm",
+          "chain": [
+            "r_upper_arm",
+            "r_forearm",
+            "r_hand"
+          ],
+          "start": 1.0,
+          "end": 1.24
+        }
+      ],
+      "unbalanced_windows": [
+        [
+          0.0,
+          0.4
+        ],
+        [
+          0.96,
+          1.95
+        ]
+      ]
+    },
+    {
+      "id": "gesture_treasure_ungird",
+      "file": "animations/gesture_treasure_ungird.animation.json",
+      "mask": "full",
+      "priority": 6,
+      "blend_in": 0.12,
+      "blend_out": 0.15,
+      "hand": "main",
+      "fpv": false,
+      "phases": [
+        {
+          "id": "body",
+          "chain": [
+            "pelvis",
+            "waist",
+            "chest"
+          ],
+          "start": 0.22,
+          "end": 0.6
+        },
+        {
+          "id": "arm",
+          "chain": [
+            "r_upper_arm",
+            "r_forearm",
+            "r_hand"
+          ],
+          "start": 0.26,
+          "end": 0.9
+        }
+      ]
+    },
+    {
+      "id": "gesture_treasure_hand_sword",
+      "file": "animations/gesture_treasure_hand_sword.animation.json",
+      "mask": "full",
+      "priority": 6,
+      "blend_in": 0.12,
+      "blend_out": 0.15,
+      "hand": "main",
+      "fpv": false,
+      "phases": [
+        {
+          "id": "body",
+          "chain": [
+            "pelvis",
+            "waist",
+            "chest"
+          ],
+          "start": 0.5,
+          "end": 0.92
+        },
+        {
+          "id": "l_arm",
+          "chain": [
+            "l_upper_arm",
+            "l_forearm",
+            "l_hand"
+          ],
+          "start": 0.5,
+          "end": 0.92
+        }
+      ],
+      "unbalanced_windows": [
+        [
+          0.42,
+          0.9
+        ],
+        [
+          1.56,
+          2.02
+        ]
+      ]
+    },
+    {
+      "id": "gesture_treasure_hand_vial",
+      "file": "animations/gesture_treasure_hand_vial.animation.json",
+      "mask": "full",
+      "priority": 6,
+      "blend_in": 0.12,
+      "blend_out": 0.15,
+      "hand": "main",
+      "fpv": false,
+      "phases": [
+        {
+          "id": "body",
+          "chain": [
+            "pelvis",
+            "waist",
+            "chest"
+          ],
+          "start": 1.34,
+          "end": 1.94
+        },
+        {
+          "id": "arm",
+          "chain": [
+            "r_upper_arm",
+            "r_forearm",
+            "r_hand"
+          ],
+          "start": 0.62,
+          "end": 0.98
+        }
+      ]
+    },
+    {
+      "id": "gesture_passer_seeker_shade",
+      "file": "animations/gesture_passer_seeker_shade.animation.json",
+      "mask": "full",
+      "priority": 6,
+      "blend_in": 0.12,
+      "blend_out": 0.15,
+      "hand": "main",
+      "fpv": false,
+      "phases": [
+        {
+          "id": "body",
+          "chain": [
+            "pelvis",
+            "waist",
+            "chest"
+          ],
+          "start": 0.24,
+          "end": 0.74
+        },
+        {
+          "id": "l_arm",
+          "chain": [
+            "l_upper_arm",
+            "l_forearm",
+            "l_hand"
+          ],
+          "start": 0.24,
+          "end": 0.76
+        }
+      ],
+      "unbalanced_windows": [
+        [
+          0.24,
+          0.66
+        ],
+        [
+          2.36,
+          2.8
+        ]
+      ]
+    },
+    {
+      "id": "gesture_passer_seeker_tongs",
+      "file": "animations/gesture_passer_seeker_tongs.animation.json",
+      "mask": "full",
+      "priority": 6,
+      "blend_in": 0.12,
+      "blend_out": 0.15,
+      "hand": "main",
+      "fpv": false,
+      "phases": [
+        {
+          "id": "body",
+          "chain": [
+            "pelvis",
+            "waist",
+            "chest"
+          ],
+          "start": 1.54,
+          "end": 2.16
+        },
+        {
+          "id": "arm",
+          "chain": [
+            "r_upper_arm",
+            "r_forearm",
+            "r_hand"
+          ],
+          "start": 1.54,
+          "end": 2.16
+        }
+      ],
+      "unbalanced_windows": [
+        [
+          0.36,
+          1.0
+        ],
+        [
+          3.36,
+          4.08
+        ]
+      ]
+    },
+    {
+      "id": "gesture_passer_nemesis_claim",
+      "file": "animations/gesture_passer_nemesis_claim.animation.json",
+      "mask": "full",
+      "priority": 6,
+      "blend_in": 0.12,
+      "blend_out": 0.15,
+      "hand": "main",
+      "fpv": false,
+      "phases": [
+        {
+          "id": "body",
+          "chain": [
+            "pelvis",
+            "waist",
+            "chest"
+          ],
+          "start": 0.46,
+          "end": 1.14
+        },
+        {
+          "id": "arm",
+          "chain": [
+            "r_upper_arm",
+            "r_forearm",
+            "r_hand"
+          ],
+          "start": 1.28,
+          "end": 1.833
+        }
+      ],
+      "unbalanced_windows": [
+        [
+          0.46,
+          1.06
+        ],
+        [
+          1.46,
+          2.1
+        ]
+      ]
+    },
+    {
+      "id": "gesture_passer_nemesis_heft",
+      "file": "animations/gesture_passer_nemesis_heft.animation.json",
+      "mask": "full",
+      "priority": 6,
+      "blend_in": 0.12,
+      "blend_out": 0.15,
+      "hand": "main",
+      "fpv": false,
+      "phases": [
+        {
+          "id": "body",
+          "chain": [
+            "pelvis",
+            "waist",
+            "chest"
+          ],
+          "start": 0.22,
+          "end": 0.6
+        },
+        {
+          "id": "arm",
+          "chain": [
+            "r_upper_arm",
+            "r_forearm",
+            "r_hand"
+          ],
+          "start": 0.24,
+          "end": 0.6
+        }
+      ]
+    },
+    {
+      "id": "gesture_passer_nemesis_brandish",
+      "file": "animations/gesture_passer_nemesis_brandish.animation.json",
+      "mask": "full",
+      "priority": 6,
+      "blend_in": 0.12,
+      "blend_out": 0.15,
+      "hand": "main",
+      "fpv": false,
+      "phases": [
+        {
+          "id": "body",
+          "chain": [
+            "pelvis",
+            "waist",
+            "chest"
+          ],
+          "start": 0.24,
+          "end": 0.66
+        },
+        {
+          "id": "l_arm",
+          "chain": [
+            "l_upper_arm",
+            "l_forearm",
+            "l_hand"
+          ],
+          "start": 0.88,
+          "end": 1.44
+        }
+      ],
+      "unbalanced_windows": [
+        [
+          0.24,
+          0.66
+        ],
+        [
+          2.06,
+          2.5
+        ]
+      ]
+    },
+    {
+      "id": "gesture_passer_nemesis_yield",
+      "file": "animations/gesture_passer_nemesis_yield.animation.json",
+      "mask": "full",
+      "priority": 6,
+      "blend_in": 0.12,
+      "blend_out": 0.15,
+      "hand": "main",
+      "fpv": false,
+      "phases": [
+        {
+          "id": "body",
+          "chain": [
+            "pelvis",
+            "waist",
+            "chest"
+          ],
+          "start": 1.047,
+          "end": 1.38
+        },
+        {
+          "id": "arm",
+          "chain": [
+            "r_upper_arm",
+            "r_forearm",
+            "r_hand"
+          ],
+          "start": 0.913,
+          "end": 1.38
+        }
+      ],
+      "unbalanced_windows": [
+        [
+          0.04,
+          0.8
+        ]
+      ]
+    },
+    {
+      "id": "gesture_passer_seeker_test_heat",
+      "file": "animations/gesture_passer_seeker_test_heat.animation.json",
+      "mask": "full",
+      "priority": 6,
+      "blend_in": 0.12,
+      "blend_out": 0.15,
+      "hand": "main",
+      "fpv": false,
+      "phases": [
+        {
+          "id": "body",
+          "chain": [
+            "pelvis",
+            "waist",
+            "chest"
+          ],
+          "start": 1.66,
+          "end": 1.98
+        },
+        {
+          "id": "arm",
+          "chain": [
+            "r_upper_arm",
+            "r_forearm",
+            "r_hand"
+          ],
+          "start": 0.52,
+          "end": 1.107
+        }
+      ]
+    },
+    {
+      "id": "gesture_passer_nemesis_offer",
+      "file": "animations/gesture_passer_nemesis_offer.animation.json",
+      "mask": "full",
+      "priority": 6,
+      "blend_in": 0.12,
+      "blend_out": 0.15,
+      "hand": "main",
+      "fpv": false,
+      "phases": [
+        {
+          "id": "body",
+          "chain": [
+            "pelvis",
+            "waist",
+            "chest"
+          ],
+          "start": 0.58,
+          "end": 1.1
+        }
+      ],
+      "unbalanced_windows": [
+        [
+          2.66,
+          3.72
+        ]
+      ]
+    },
+    {
+      "id": "medical_look_out",
+      "file": "animations/medical_look_out.animation.json",
+      "mask": "full",
+      "priority": 19,
+      "blend_in": 0.2,
+      "blend_out": 0.25,
+      "hand": "main",
+      "fpv": false,
+      "phases": [
+        {
+          "id": "body",
+          "chain": [
+            "pelvis",
+            "waist",
+            "chest"
+          ],
+          "start": 0.12,
+          "end": 0.52
+        },
+        {
+          "id": "arm",
+          "chain": [
+            "r_upper_arm",
+            "r_forearm",
+            "r_hand"
+          ],
+          "start": 0.22,
+          "end": 0.44
+        }
+      ],
+      "unbalanced_windows": [
+        [
+          0.12,
+          0.42
+        ],
+        [
+          1.02,
+          1.34
+        ]
+      ]
+    },
+    {
+      "id": "medical_look_out_robed",
+      "file": "animations/medical_look_out_robed.animation.json",
+      "mask": "full",
+      "priority": 19,
+      "blend_in": 0.2,
+      "blend_out": 0.25,
+      "hand": "main",
+      "fpv": false,
+      "phases": [
+        {
+          "id": "body",
+          "chain": [
+            "pelvis",
+            "waist",
+            "chest"
+          ],
+          "start": 0.12,
+          "end": 0.52
+        },
+        {
+          "id": "arm",
+          "chain": [
+            "r_upper_arm",
+            "r_forearm",
+            "r_hand"
+          ],
+          "start": 0.12,
+          "end": 0.44
+        }
+      ],
+      "unbalanced_windows": [
+        [
+          0.12,
+          0.42
+        ],
+        [
+          1.02,
+          1.34
+        ]
+      ]
+    },
+    {
+      "id": "medical_drop_and_rise",
+      "file": "animations/medical_drop_and_rise.animation.json",
+      "mask": "full",
+      "priority": 19,
+      "blend_in": 0.08,
+      "blend_out": 0.12,
+      "hand": "main",
+      "fpv": false,
+      "phases": [
+        {
+          "id": "body",
+          "chain": [
+            "pelvis",
+            "waist",
+            "chest"
+          ],
+          "start": 0.08,
+          "end": 0.44
+        },
+        {
+          "id": "arm",
+          "chain": [
+            "r_upper_arm",
+            "r_forearm",
+            "r_hand"
+          ],
+          "start": 0.127,
+          "end": 0.467
+        }
+      ]
+    },
+    {
+      "id": "medical_drop_and_rise_robed",
+      "file": "animations/medical_drop_and_rise_robed.animation.json",
+      "mask": "full",
+      "priority": 19,
+      "blend_in": 0.08,
+      "blend_out": 0.12,
+      "hand": "main",
+      "fpv": false,
+      "phases": [
+        {
+          "id": "body",
+          "chain": [
+            "pelvis",
+            "waist",
+            "chest"
+          ],
+          "start": 0.08,
+          "end": 0.44
+        },
+        {
+          "id": "arm",
+          "chain": [
+            "r_upper_arm",
+            "r_forearm",
+            "r_hand"
+          ],
+          "start": 0.06,
+          "end": 0.467
+        }
+      ]
+    },
+    {
+      "id": "medical_wrap_leg_seated",
+      "file": "animations/medical_wrap_leg_seated.animation.json",
+      "mask": "full",
+      "priority": 19,
+      "blend_in": 0.2,
+      "blend_out": 0.25,
+      "hand": "main",
+      "fpv": false,
+      "phases": [
+        {
+          "id": "body",
+          "chain": [
+            "pelvis",
+            "waist",
+            "chest"
+          ],
+          "start": 0.387,
+          "end": 0.76
+        },
+        {
+          "id": "arm",
+          "chain": [
+            "r_upper_arm",
+            "r_forearm",
+            "r_hand"
+          ],
+          "start": 0.887,
+          "end": 1.113
+        }
+      ],
+      "unbalanced_windows": [
+        [
+          0.2,
+          0.62
+        ],
+        [
+          2.3,
+          2.8
+        ]
+      ]
+    },
+    {
+      "id": "medicine_swallow",
+      "file": "animations/medicine_swallow.animation.json",
+      "mask": "full",
+      "priority": 19,
+      "blend_in": 0.2,
+      "blend_out": 0.25,
+      "hand": "main",
+      "fpv": false,
+      "phases": [
+        {
+          "id": "body",
+          "chain": [
+            "pelvis",
+            "waist",
+            "chest"
+          ],
+          "start": 0.4,
+          "end": 0.8
+        },
+        {
+          "id": "arm",
+          "chain": [
+            "r_upper_arm",
+            "r_forearm",
+            "r_hand"
+          ],
+          "start": 0.12,
+          "end": 0.6
+        }
+      ]
+    },
+    {
+      "id": "medical_wrap_arm_crouched",
+      "file": "animations/medical_wrap_arm_crouched.animation.json",
+      "mask": "full",
+      "priority": 19,
+      "blend_in": 0.2,
+      "blend_out": 0.25,
+      "hand": "main",
+      "fpv": false,
+      "phases": [
+        {
+          "id": "body",
+          "chain": [
+            "pelvis",
+            "waist",
+            "chest"
+          ],
+          "start": 0.13,
+          "end": 0.64
+        },
+        {
+          "id": "arm",
+          "chain": [
+            "r_upper_arm",
+            "r_forearm",
+            "r_hand"
+          ],
+          "start": 0.2,
+          "end": 0.707
+        }
+      ],
+      "unbalanced_windows": [
+        [
+          0.08,
+          0.6
+        ],
+        [
+          2.4,
+          2.92
+        ]
+      ]
+    },
+    {
+      "id": "medical_wrap_torso_kneeling",
+      "file": "animations/medical_wrap_torso_kneeling.animation.json",
+      "mask": "full",
+      "priority": 19,
+      "blend_in": 0.2,
+      "blend_out": 0.25,
+      "hand": "main",
+      "fpv": false,
+      "phases": [
+        {
+          "id": "body",
+          "chain": [
+            "pelvis",
+            "waist",
+            "chest"
+          ],
+          "start": 0.097,
+          "end": 0.64
+        },
+        {
+          "id": "arm",
+          "chain": [
+            "r_upper_arm",
+            "r_forearm",
+            "r_hand"
+          ],
+          "start": 0.653,
+          "end": 1.167
+        }
+      ],
+      "unbalanced_windows": [
+        [
+          0.08,
+          0.62
+        ],
+        [
+          2.32,
+          2.92
+        ]
+      ]
+    },
+    {
+      "id": "eat_robed",
+      "file": "animations/eat_robed.animation.json",
+      "mask": "full",
+      "priority": 19,
+      "blend_in": 0.2,
+      "blend_out": 0.25,
+      "hand": "main",
+      "fpv": false,
+      "phases": [
+        {
+          "id": "body",
+          "chain": [
+            "pelvis",
+            "waist",
+            "chest"
+          ],
+          "start": 0.087,
+          "end": 0.46
+        },
+        {
+          "id": "arm",
+          "chain": [
+            "r_upper_arm",
+            "r_forearm",
+            "r_hand"
+          ],
+          "start": 0.12,
+          "end": 0.44
+        }
+      ]
+    },
+    {
+      "id": "medical_wrap_arm_crouched_off",
+      "file": "animations/medical_wrap_arm_crouched_off.animation.json",
+      "mask": "full",
+      "priority": 19,
+      "blend_in": 0.2,
+      "blend_out": 0.25,
+      "hand": "off",
+      "fpv": false,
+      "phases": [
+        {
+          "id": "body",
+          "chain": [
+            "pelvis",
+            "waist",
+            "chest"
+          ],
+          "start": 0.13,
+          "end": 0.64
+        },
+        {
+          "id": "l_arm",
+          "chain": [
+            "l_upper_arm",
+            "l_forearm",
+            "l_hand"
+          ],
+          "start": 0.2,
+          "end": 0.84
+        }
+      ],
+      "unbalanced_windows": [
+        [
+          0.08,
+          0.6
+        ],
+        [
+          2.4,
+          2.92
+        ]
+      ]
+    },
+    {
+      "id": "medical_wrap_leg_seated_off",
+      "file": "animations/medical_wrap_leg_seated_off.animation.json",
+      "mask": "full",
+      "priority": 19,
+      "blend_in": 0.2,
+      "blend_out": 0.25,
+      "hand": "off",
+      "fpv": false,
+      "phases": [
+        {
+          "id": "body",
+          "chain": [
+            "pelvis",
+            "waist",
+            "chest"
+          ],
+          "start": 0.387,
+          "end": 0.76
+        },
+        {
+          "id": "l_arm",
+          "chain": [
+            "l_upper_arm",
+            "l_forearm",
+            "l_hand"
+          ],
+          "start": 0.887,
+          "end": 1.113
+        }
+      ],
+      "unbalanced_windows": [
+        [
+          0.08,
+          0.86
+        ],
+        [
+          2.1,
+          2.95
+        ]
+      ]
+    },
+    {
+      "id": "drink_robed",
+      "file": "animations/drink_robed.animation.json",
+      "mask": "full",
+      "priority": 19,
+      "blend_in": 0.2,
+      "blend_out": 0.25,
+      "hand": "main",
+      "fpv": false,
+      "phases": [
+        {
+          "id": "body",
+          "chain": [
+            "pelvis",
+            "waist",
+            "chest"
+          ],
+          "start": 0.12,
+          "end": 0.62
+        },
+        {
+          "id": "arm",
+          "chain": [
+            "r_upper_arm",
+            "r_forearm",
+            "r_hand"
+          ],
+          "start": 0.12,
+          "end": 0.6
+        }
+      ]
+    },
+    {
+      "id": "medical_splint_arm_seated",
+      "file": "animations/medical_splint_arm_seated.animation.json",
+      "mask": "full",
+      "priority": 19,
+      "blend_in": 0.2,
+      "blend_out": 0.25,
+      "hand": "main",
+      "fpv": false,
+      "phases": [
+        {
+          "id": "body",
+          "chain": [
+            "pelvis",
+            "waist",
+            "chest"
+          ],
+          "start": 0.473,
+          "end": 0.9
+        },
+        {
+          "id": "arm",
+          "chain": [
+            "r_upper_arm",
+            "r_forearm",
+            "r_hand"
+          ],
+          "start": 0.62,
+          "end": 0.873
+        }
+      ],
+      "unbalanced_windows": [
+        [
+          0.14,
+          0.8
+        ],
+        [
+          2.94,
+          3.84
+        ]
+      ]
+    },
+    {
+      "id": "medical_splint_arm_seated_off",
+      "file": "animations/medical_splint_arm_seated_off.animation.json",
+      "mask": "full",
+      "priority": 19,
+      "blend_in": 0.2,
+      "blend_out": 0.25,
+      "hand": "off",
+      "fpv": false,
+      "phases": [
+        {
+          "id": "body",
+          "chain": [
+            "pelvis",
+            "waist",
+            "chest"
+          ],
+          "start": 0.473,
+          "end": 0.9
+        },
+        {
+          "id": "l_arm",
+          "chain": [
+            "l_upper_arm",
+            "l_forearm",
+            "l_hand"
+          ],
+          "start": 0.62,
+          "end": 1.107
+        }
+      ],
+      "unbalanced_windows": [
+        [
+          0.14,
+          0.8
+        ],
+        [
+          2.94,
+          3.84
+        ]
+      ]
+    },
+    {
+      "id": "medical_wrap_leg_seated_robed",
+      "file": "animations/medical_wrap_leg_seated_robed.animation.json",
+      "mask": "full",
+      "priority": 19,
+      "blend_in": 0.2,
+      "blend_out": 0.25,
+      "hand": "main",
+      "fpv": false,
+      "phases": [
+        {
+          "id": "body",
+          "chain": [
+            "pelvis",
+            "waist",
+            "chest"
+          ],
+          "start": 0.12,
+          "end": 0.64
+        },
+        {
+          "id": "arm",
+          "chain": [
+            "r_upper_arm",
+            "r_forearm",
+            "r_hand"
+          ],
+          "start": 0.58,
+          "end": 0.92
+        }
+      ],
+      "unbalanced_windows": [
+        [
+          0.05,
+          0.8
+        ],
+        [
+          2.08,
+          2.98
+        ]
+      ]
+    },
+    {
+      "id": "medical_wrap_leg_seated_off_robed",
+      "file": "animations/medical_wrap_leg_seated_off_robed.animation.json",
+      "mask": "full",
+      "priority": 19,
+      "blend_in": 0.2,
+      "blend_out": 0.25,
+      "hand": "off",
+      "fpv": false,
+      "phases": [
+        {
+          "id": "body",
+          "chain": [
+            "pelvis",
+            "waist",
+            "chest"
+          ],
+          "start": 0.12,
+          "end": 0.64
+        },
+        {
+          "id": "l_arm",
+          "chain": [
+            "l_upper_arm",
+            "l_forearm",
+            "l_hand"
+          ],
+          "start": 0.58,
+          "end": 0.92
+        }
+      ],
+      "unbalanced_windows": [
+        [
+          0.05,
+          0.8
+        ],
+        [
+          2.08,
+          2.98
+        ]
+      ]
+    },
+    {
+      "id": "medical_splint_leg_seated_robed",
+      "file": "animations/medical_splint_leg_seated_robed.animation.json",
+      "mask": "full",
+      "priority": 19,
+      "blend_in": 0.2,
+      "blend_out": 0.25,
+      "hand": "main",
+      "fpv": false,
+      "phases": [
+        {
+          "id": "body",
+          "chain": [
+            "pelvis",
+            "waist",
+            "chest"
+          ],
+          "start": 0.12,
+          "end": 0.64
+        },
+        {
+          "id": "arm",
+          "chain": [
+            "r_upper_arm",
+            "r_forearm",
+            "r_hand"
+          ],
+          "start": 0.58,
+          "end": 0.953
+        }
+      ],
+      "unbalanced_windows": [
+        [
+          0.05,
+          0.8
+        ],
+        [
+          3.08,
+          3.98
+        ]
+      ]
+    },
+    {
+      "id": "medical_splint_leg_seated_off_robed",
+      "file": "animations/medical_splint_leg_seated_off_robed.animation.json",
+      "mask": "full",
+      "priority": 19,
+      "blend_in": 0.2,
+      "blend_out": 0.25,
+      "hand": "off",
+      "fpv": false,
+      "phases": [
+        {
+          "id": "body",
+          "chain": [
+            "pelvis",
+            "waist",
+            "chest"
+          ],
+          "start": 0.12,
+          "end": 0.64
+        },
+        {
+          "id": "l_arm",
+          "chain": [
+            "l_upper_arm",
+            "l_forearm",
+            "l_hand"
+          ],
+          "start": 0.58,
+          "end": 0.92
+        }
+      ],
+      "unbalanced_windows": [
+        [
+          0.05,
+          0.8
+        ],
+        [
+          3.08,
+          3.98
+        ]
+      ]
+    },
+    {
+      "id": "medical_salve_arm_robed",
+      "file": "animations/medical_salve_arm_robed.animation.json",
+      "mask": "full",
+      "priority": 19,
+      "blend_in": 0.2,
+      "blend_out": 0.25,
+      "hand": "main",
+      "fpv": false,
+      "phases": [
+        {
+          "id": "body",
+          "chain": [
+            "pelvis",
+            "waist",
+            "chest"
+          ],
+          "start": 0.12,
+          "end": 0.7
+        },
+        {
+          "id": "arm",
+          "chain": [
+            "r_upper_arm",
+            "r_forearm",
+            "r_hand"
+          ],
+          "start": 0.1,
+          "end": 0.5
+        }
+      ]
+    },
+    {
+      "id": "medical_salve_torso_robed",
+      "file": "animations/medical_salve_torso_robed.animation.json",
+      "mask": "full",
+      "priority": 19,
+      "blend_in": 0.2,
+      "blend_out": 0.25,
+      "hand": "main",
+      "fpv": false,
+      "phases": [
+        {
+          "id": "body",
+          "chain": [
+            "pelvis",
+            "waist",
+            "chest"
+          ],
+          "start": 0.12,
+          "end": 0.7
+        },
+        {
+          "id": "arm",
+          "chain": [
+            "r_upper_arm",
+            "r_forearm",
+            "r_hand"
+          ],
+          "start": 0.1,
+          "end": 0.5
+        }
+      ]
+    },
+    {
+      "id": "medical_splint_leg_seated",
+      "file": "animations/medical_splint_leg_seated.animation.json",
+      "mask": "full",
+      "priority": 19,
+      "blend_in": 0.2,
+      "blend_out": 0.25,
+      "hand": "main",
+      "fpv": false,
+      "phases": [
+        {
+          "id": "body",
+          "chain": [
+            "pelvis",
+            "waist",
+            "chest"
+          ],
+          "start": 0.44,
+          "end": 0.88
+        },
+        {
+          "id": "arm",
+          "chain": [
+            "r_upper_arm",
+            "r_forearm",
+            "r_hand"
+          ],
+          "start": 0.887,
+          "end": 1.12
+        }
+      ],
+      "unbalanced_windows": [
+        [
+          0.1,
+          0.8
+        ],
+        [
+          2.98,
+          3.86
+        ]
+      ]
+    },
+    {
+      "id": "medical_splint_leg_seated_off",
+      "file": "animations/medical_splint_leg_seated_off.animation.json",
+      "mask": "full",
+      "priority": 19,
+      "blend_in": 0.2,
+      "blend_out": 0.25,
+      "hand": "off",
+      "fpv": false,
+      "phases": [
+        {
+          "id": "body",
+          "chain": [
+            "pelvis",
+            "waist",
+            "chest"
+          ],
+          "start": 0.44,
+          "end": 0.88
+        },
+        {
+          "id": "l_arm",
+          "chain": [
+            "l_upper_arm",
+            "l_forearm",
+            "l_hand"
+          ],
+          "start": 0.987,
+          "end": 1.187
+        }
+      ],
+      "unbalanced_windows": [
+        [
+          0.1,
+          0.8
+        ],
+        [
+          2.98,
+          3.86
+        ]
+      ]
+    },
+    {
+      "id": "horse_halt",
+      "file": "animations/horse_halt.animation.json",
+      "mask": "full",
+      "priority": 20,
+      "blend_in": 0.08,
+      "blend_out": 0.2,
+      "hand": "none",
+      "fpv": false,
+      "rig": "beast",
+      "rig_model": "zaohong",
+      "airborne_windows": [
+        [
+          0,
+          0.19
+        ]
+      ],
+      "unbalanced_windows": [
+        [
+          0.17,
+          0.36
+        ]
+      ]
+    },
+    {
+      "id": "horse_neigh",
+      "file": "animations/horse_neigh.animation.json",
+      "mask": "full",
+      "priority": 10,
+      "blend_in": 0.2,
+      "blend_out": 0.25,
+      "hand": "none",
+      "fpv": false,
+      "rig": "beast",
+      "rig_model": "zaohong"
+    },
+    {
+      "id": "horse_spook_l",
+      "file": "animations/horse_spook_l.animation.json",
+      "mask": "full",
+      "priority": 26,
+      "blend_in": 0.04,
+      "blend_out": 0.2,
+      "hand": "none",
+      "fpv": false,
+      "rig": "beast",
+      "rig_model": "zaohong",
+      "reaction": "hit",
+      "airborne_windows": [
+        [
+          0.2,
+          0.4
+        ]
+      ],
+      "unbalanced_windows": [
+        [
+          0.12,
+          0.24
+        ],
+        [
+          0.36,
+          0.56
+        ]
+      ],
+      "burst_windows": [
+        [
+          0.02,
+          0.1
+        ]
+      ]
+    },
+    {
+      "id": "horse_spook_r",
+      "file": "animations/horse_spook_r.animation.json",
+      "mask": "full",
+      "priority": 26,
+      "blend_in": 0.04,
+      "blend_out": 0.2,
+      "hand": "none",
+      "fpv": false,
+      "rig": "beast",
+      "rig_model": "zaohong",
+      "reaction": "hit",
+      "airborne_windows": [
+        [
+          0.2,
+          0.4
+        ]
+      ],
+      "unbalanced_windows": [
+        [
+          0.12,
+          0.24
+        ],
+        [
+          0.36,
+          0.56
+        ]
+      ],
+      "burst_windows": [
+        [
+          0.02,
+          0.1
+        ]
+      ]
+    },
+    {
+      "id": "horse_buck",
+      "file": "animations/horse_buck.animation.json",
+      "mask": "full",
+      "priority": 24,
+      "blend_in": 0.1,
+      "blend_out": 0.2,
+      "hand": "none",
+      "fpv": false,
+      "rig": "beast",
+      "rig_model": "zaohong",
+      "airborne_windows": [
+        [
+          0.2,
+          0.74
+        ],
+        [
+          1.36,
+          1.58
+        ]
+      ],
+      "unbalanced_windows": [
+        [
+          1.07,
+          1.37
+        ],
+        [
+          1.56,
+          1.86
+        ]
+      ]
+    },
+    {
+      "id": "horse_collapse",
+      "file": "animations/horse_collapse.animation.json",
+      "mask": "full",
+      "priority": 60,
+      "blend_in": 0.08,
+      "blend_out": 0.2,
+      "hand": "none",
+      "fpv": false,
+      "rig": "beast",
+      "rig_model": "zaohong",
+      "fall_window": [
+        0.98,
+        1.78
+      ]
+    },
+    {
+      "id": "horse_collapse_lie",
+      "file": "animations/horse_collapse_lie.animation.json",
+      "mask": "full",
+      "priority": 60,
+      "blend_in": 0.15,
+      "blend_out": 0.2,
+      "hand": "none",
+      "fpv": false,
+      "rig": "beast",
+      "rig_model": "zaohong",
+      "lying_window": [
+        0,
+        3.0
+      ]
+    },
+    {
+      "id": "horse_collapse_rise",
+      "file": "animations/horse_collapse_rise.animation.json",
+      "mask": "full",
+      "priority": 60,
+      "blend_in": 0.1,
+      "blend_out": 0.25,
+      "hand": "none",
+      "fpv": false,
+      "rig": "beast",
+      "rig_model": "zaohong",
+      "lying_window": [
+        0,
+        1.31
+      ],
+      "unbalanced_windows": [
+        [
+          0.4,
+          0.7
+        ],
+        [
+          1.31,
+          1.61
+        ]
+      ]
+    },
+    {
+      "id": "aijiao_graze",
+      "file": "animations/aijiao_graze.animation.json",
+      "mask": "full",
+      "priority": 0,
+      "blend_in": 0.45,
+      "blend_out": 0.4,
+      "hand": "none",
+      "fpv": false,
+      "rig": "beast",
+      "rig_model": "aijiao"
+    },
+    {
+      "id": "aijiao_walk",
+      "file": "animations/aijiao_walk.animation.json",
+      "mask": "full",
+      "priority": 0,
+      "blend_in": 0.2,
+      "blend_out": 0.2,
+      "hand": "none",
+      "fpv": false,
+      "rig": "beast",
+      "rig_model": "aijiao",
+      "ground_speed_px_s": 17.4
+    },
+    {
+      "id": "aijiao_trot",
+      "file": "animations/aijiao_trot.animation.json",
+      "mask": "full",
+      "priority": 0,
+      "blend_in": 0.18,
+      "blend_out": 0.18,
+      "hand": "none",
+      "fpv": false,
+      "rig": "beast",
+      "rig_model": "aijiao",
+      "ground_speed_px_s": 36.0,
+      "airborne_windows": [
+        [
+          0.0181,
+          0.189
+        ],
+        [
+          0.3681,
+          0.539
+        ]
+      ]
+    },
+    {
+      "id": "aijiao_run",
+      "file": "animations/aijiao_run.animation.json",
+      "mask": "full",
+      "priority": 0,
+      "blend_in": 0.15,
+      "blend_out": 0.15,
+      "hand": "none",
+      "fpv": false,
+      "rig": "beast",
+      "rig_model": "aijiao",
+      "ground_speed_px_s": 83.0,
+      "airborne_windows": [
+        [
+          0.0517,
+          0.275
+        ]
+      ]
+    },
+    {
+      "id": "aijiao_kick",
+      "file": "animations/aijiao_kick.animation.json",
+      "mask": "full",
+      "priority": 24,
+      "blend_in": 0.06,
+      "blend_out": 0.2,
+      "hand": "none",
+      "fpv": false,
+      "rig": "beast",
+      "rig_model": "aijiao",
+      "unbalanced_windows": [
+        [
+          0.2,
+          0.46
+        ],
+        [
+          0.64,
+          0.94
+        ]
+      ],
+      "impact_window": [
+        0.42,
+        0.66
+      ],
+      "burst_windows": [
+        [
+          0.34,
+          0.42
+        ]
+      ]
+    },
+    {
+      "id": "aijiao_land",
+      "file": "animations/aijiao_land.animation.json",
+      "mask": "full",
+      "priority": 24,
+      "blend_in": 0.05,
+      "blend_out": 0.2,
+      "hand": "none",
+      "fpv": false,
+      "rig": "beast",
+      "rig_model": "aijiao",
+      "airborne_windows": [
+        [
+          0,
+          0.1
+        ]
+      ],
+      "unbalanced_windows": [
+        [
+          0.06,
+          0.26
+        ]
+      ]
+    },
+    {
+      "id": "aijiao_hurt_l",
+      "file": "animations/aijiao_hurt_l.animation.json",
+      "mask": "full",
+      "priority": 30,
+      "blend_in": 0.04,
+      "blend_out": 0.15,
+      "hand": "none",
+      "fpv": false,
+      "rig": "beast",
+      "rig_model": "aijiao",
+      "reaction": "hit",
+      "burst_windows": [
+        [
+          0.02,
+          0.1
+        ]
+      ]
+    },
+    {
+      "id": "aijiao_hurt_r",
+      "file": "animations/aijiao_hurt_r.animation.json",
+      "mask": "full",
+      "priority": 30,
+      "blend_in": 0.04,
+      "blend_out": 0.15,
+      "hand": "none",
+      "fpv": false,
+      "rig": "beast",
+      "rig_model": "aijiao",
+      "reaction": "hit",
+      "burst_windows": [
+        [
+          0.02,
+          0.1
+        ]
+      ]
+    },
+    {
+      "id": "aijiao_death",
+      "file": "animations/aijiao_death.animation.json",
+      "mask": "full",
+      "priority": 100,
+      "blend_in": 0.06,
+      "blend_out": 0.2,
+      "hand": "none",
+      "fpv": false,
+      "rig": "beast",
+      "rig_model": "aijiao",
+      "fall_window": [
+        0.62,
+        1.4
+      ]
+    },
+    {
+      "id": "aijiao_halt",
+      "file": "animations/aijiao_halt.animation.json",
+      "mask": "full",
+      "priority": 20,
+      "blend_in": 0.08,
+      "blend_out": 0.2,
+      "hand": "none",
+      "fpv": false,
+      "rig": "beast",
+      "rig_model": "aijiao",
+      "airborne_windows": [
+        [
+          0,
+          0.19
+        ]
+      ],
+      "unbalanced_windows": [
+        [
+          0.17,
+          0.36
+        ]
+      ]
+    },
+    {
+      "id": "aijiao_spook_l",
+      "file": "animations/aijiao_spook_l.animation.json",
+      "mask": "full",
+      "priority": 26,
+      "blend_in": 0.04,
+      "blend_out": 0.2,
+      "hand": "none",
+      "fpv": false,
+      "rig": "beast",
+      "rig_model": "aijiao",
+      "reaction": "hit",
+      "airborne_windows": [
+        [
+          0.2,
+          0.4
+        ]
+      ],
+      "unbalanced_windows": [
+        [
+          0.12,
+          0.24
+        ],
+        [
+          0.36,
+          0.56
+        ]
+      ],
+      "burst_windows": [
+        [
+          0.02,
+          0.1
+        ]
+      ]
+    },
+    {
+      "id": "aijiao_spook_r",
+      "file": "animations/aijiao_spook_r.animation.json",
+      "mask": "full",
+      "priority": 26,
+      "blend_in": 0.04,
+      "blend_out": 0.2,
+      "hand": "none",
+      "fpv": false,
+      "rig": "beast",
+      "rig_model": "aijiao",
+      "reaction": "hit",
+      "airborne_windows": [
+        [
+          0.2,
+          0.4
+        ]
+      ],
+      "unbalanced_windows": [
+        [
+          0.12,
+          0.24
+        ],
+        [
+          0.36,
+          0.56
+        ]
+      ],
+      "burst_windows": [
+        [
+          0.02,
+          0.1
+        ]
+      ]
+    },
+    {
+      "id": "aijiao_buck",
+      "file": "animations/aijiao_buck.animation.json",
+      "mask": "full",
+      "priority": 24,
+      "blend_in": 0.1,
+      "blend_out": 0.2,
+      "hand": "none",
+      "fpv": false,
+      "rig": "beast",
+      "rig_model": "aijiao",
+      "airborne_windows": [
+        [
+          0.2,
+          0.74
+        ],
+        [
+          1.36,
+          1.58
+        ]
+      ],
+      "unbalanced_windows": [
+        [
+          1.07,
+          1.37
+        ],
+        [
+          1.56,
+          1.86
+        ]
+      ]
+    },
+    {
+      "id": "bailong_walk",
+      "file": "animations/bailong_walk.animation.json",
+      "mask": "full",
+      "priority": 0,
+      "blend_in": 0.2,
+      "blend_out": 0.2,
+      "hand": "none",
+      "fpv": false,
+      "rig": "beast",
+      "rig_model": "bailong",
+      "ground_speed_px_s": 17.4
+    },
+    {
+      "id": "bailong_trot",
+      "file": "animations/bailong_trot.animation.json",
+      "mask": "full",
+      "priority": 0,
+      "blend_in": 0.18,
+      "blend_out": 0.18,
+      "hand": "none",
+      "fpv": false,
+      "rig": "beast",
+      "rig_model": "bailong",
+      "ground_speed_px_s": 36.0,
+      "airborne_windows": [
+        [
+          0.0181,
+          0.189
+        ],
+        [
+          0.3681,
+          0.539
+        ]
+      ]
+    },
+    {
+      "id": "bailong_kick",
+      "file": "animations/bailong_kick.animation.json",
+      "mask": "full",
+      "priority": 24,
+      "blend_in": 0.06,
+      "blend_out": 0.2,
+      "hand": "none",
+      "fpv": false,
+      "rig": "beast",
+      "rig_model": "bailong",
+      "unbalanced_windows": [
+        [
+          0.2,
+          0.46
+        ],
+        [
+          0.64,
+          0.94
+        ]
+      ],
+      "impact_window": [
+        0.42,
+        0.66
+      ],
+      "burst_windows": [
+        [
+          0.34,
+          0.42
+        ]
+      ]
+    },
+    {
+      "id": "bailong_hurt_l",
+      "file": "animations/bailong_hurt_l.animation.json",
+      "mask": "full",
+      "priority": 30,
+      "blend_in": 0.04,
+      "blend_out": 0.15,
+      "hand": "none",
+      "fpv": false,
+      "rig": "beast",
+      "rig_model": "bailong",
+      "reaction": "hit",
+      "burst_windows": [
+        [
+          0.02,
+          0.1
+        ]
+      ]
+    },
+    {
+      "id": "bailong_halt",
+      "file": "animations/bailong_halt.animation.json",
+      "mask": "full",
+      "priority": 20,
+      "blend_in": 0.08,
+      "blend_out": 0.2,
+      "hand": "none",
+      "fpv": false,
+      "rig": "beast",
+      "rig_model": "bailong",
+      "airborne_windows": [
+        [
+          0,
+          0.19
+        ]
+      ],
+      "unbalanced_windows": [
+        [
+          0.17,
+          0.36
+        ]
+      ]
+    },
+    {
+      "id": "bailong_spook_r",
+      "file": "animations/bailong_spook_r.animation.json",
+      "mask": "full",
+      "priority": 26,
+      "blend_in": 0.04,
+      "blend_out": 0.2,
+      "hand": "none",
+      "fpv": false,
+      "rig": "beast",
+      "rig_model": "bailong",
+      "reaction": "hit",
+      "airborne_windows": [
+        [
+          0.2,
+          0.4
+        ]
+      ],
+      "unbalanced_windows": [
+        [
+          0.12,
+          0.24
+        ],
+        [
+          0.36,
+          0.56
+        ]
+      ],
+      "burst_windows": [
+        [
+          0.02,
+          0.1
+        ]
+      ]
+    },
+    {
+      "id": "bailong_buck",
+      "file": "animations/bailong_buck.animation.json",
+      "mask": "full",
+      "priority": 24,
+      "blend_in": 0.1,
+      "blend_out": 0.2,
+      "hand": "none",
+      "fpv": false,
+      "rig": "beast",
+      "rig_model": "bailong",
+      "airborne_windows": [
+        [
+          0.2,
+          0.74
+        ],
+        [
+          1.36,
+          1.58
+        ]
+      ],
+      "unbalanced_windows": [
+        [
+          1.07,
+          1.37
+        ],
+        [
+          1.56,
+          1.86
+        ]
+      ]
+    },
+    {
+      "id": "bailong_collapse",
+      "file": "animations/bailong_collapse.animation.json",
+      "mask": "full",
+      "priority": 60,
+      "blend_in": 0.08,
+      "blend_out": 0.2,
+      "hand": "none",
+      "fpv": false,
+      "rig": "beast",
+      "rig_model": "bailong",
+      "fall_window": [
+        0.98,
+        1.78
+      ]
+    },
+    {
+      "id": "bailong_collapse_lie",
+      "file": "animations/bailong_collapse_lie.animation.json",
+      "mask": "full",
+      "priority": 60,
+      "blend_in": 0.15,
+      "blend_out": 0.2,
+      "hand": "none",
+      "fpv": false,
+      "rig": "beast",
+      "rig_model": "bailong",
+      "lying_window": [
+        0,
+        3.0
+      ]
+    },
+    {
+      "id": "bailong_collapse_rise",
+      "file": "animations/bailong_collapse_rise.animation.json",
+      "mask": "full",
+      "priority": 60,
+      "blend_in": 0.1,
+      "blend_out": 0.25,
+      "hand": "none",
+      "fpv": false,
+      "rig": "beast",
+      "rig_model": "bailong",
+      "lying_window": [
+        0,
+        1.31
+      ],
+      "unbalanced_windows": [
+        [
+          0.4,
+          0.7
+        ],
+        [
+          1.31,
+          1.61
+        ]
+      ]
+    },
+    {
+      "id": "chitu_spook_l",
+      "file": "animations/chitu_spook_l.animation.json",
+      "mask": "full",
+      "priority": 26,
+      "blend_in": 0.04,
+      "blend_out": 0.2,
+      "hand": "none",
+      "fpv": false,
+      "rig": "beast",
+      "rig_model": "chitu",
+      "reaction": "hit",
+      "airborne_windows": [
+        [
+          0.2,
+          0.4
+        ]
+      ],
+      "unbalanced_windows": [
+        [
+          0.12,
+          0.24
+        ],
+        [
+          0.36,
+          0.56
+        ]
+      ],
+      "burst_windows": [
+        [
+          0.02,
+          0.1
+        ]
+      ]
+    },
+    {
+      "id": "chitu_spook_r",
+      "file": "animations/chitu_spook_r.animation.json",
+      "mask": "full",
+      "priority": 26,
+      "blend_in": 0.04,
+      "blend_out": 0.2,
+      "hand": "none",
+      "fpv": false,
+      "rig": "beast",
+      "rig_model": "chitu",
+      "reaction": "hit",
+      "airborne_windows": [
+        [
+          0.2,
+          0.4
+        ]
+      ],
+      "unbalanced_windows": [
+        [
+          0.12,
+          0.24
+        ],
+        [
+          0.36,
+          0.56
+        ]
+      ],
+      "burst_windows": [
+        [
+          0.02,
+          0.1
+        ]
+      ]
+    },
+    {
+      "id": "chitu_collapse",
+      "file": "animations/chitu_collapse.animation.json",
+      "mask": "full",
+      "priority": 60,
+      "blend_in": 0.08,
+      "blend_out": 0.2,
+      "hand": "none",
+      "fpv": false,
+      "rig": "beast",
+      "rig_model": "chitu",
+      "fall_window": [
+        0.98,
+        1.78
+      ]
+    },
+    {
+      "id": "chitu_collapse_rise",
+      "file": "animations/chitu_collapse_rise.animation.json",
+      "mask": "full",
+      "priority": 60,
+      "blend_in": 0.1,
+      "blend_out": 0.25,
+      "hand": "none",
+      "fpv": false,
+      "rig": "beast",
+      "rig_model": "chitu",
+      "lying_window": [
+        0,
+        1.31
+      ],
+      "unbalanced_windows": [
+        [
+          0.4,
+          0.7
+        ],
+        [
+          1.31,
+          1.61
+        ]
+      ]
+    },
+    {
+      "id": "dayuan_kick",
+      "file": "animations/dayuan_kick.animation.json",
+      "mask": "full",
+      "priority": 24,
+      "blend_in": 0.06,
+      "blend_out": 0.2,
+      "hand": "none",
+      "fpv": false,
+      "rig": "beast",
+      "rig_model": "dayuan",
+      "unbalanced_windows": [
+        [
+          0.2,
+          0.46
+        ],
+        [
+          0.64,
+          0.94
+        ]
+      ],
+      "impact_window": [
+        0.42,
+        0.66
+      ],
+      "burst_windows": [
+        [
+          0.34,
+          0.42
+        ]
+      ]
+    },
+    {
+      "id": "dayuan_death",
+      "file": "animations/dayuan_death.animation.json",
+      "mask": "full",
+      "priority": 100,
+      "blend_in": 0.06,
+      "blend_out": 0.2,
+      "hand": "none",
+      "fpv": false,
+      "rig": "beast",
+      "rig_model": "dayuan",
+      "fall_window": [
+        0.62,
+        1.4
+      ]
+    },
+    {
+      "id": "dayuan_halt",
+      "file": "animations/dayuan_halt.animation.json",
+      "mask": "full",
+      "priority": 20,
+      "blend_in": 0.08,
+      "blend_out": 0.2,
+      "hand": "none",
+      "fpv": false,
+      "rig": "beast",
+      "rig_model": "dayuan",
+      "airborne_windows": [
+        [
+          0,
+          0.19
+        ]
+      ],
+      "unbalanced_windows": [
+        [
+          0.17,
+          0.36
+        ]
+      ]
+    },
+    {
+      "id": "dayuan_collapse_lie",
+      "file": "animations/dayuan_collapse_lie.animation.json",
+      "mask": "full",
+      "priority": 60,
+      "blend_in": 0.15,
+      "blend_out": 0.2,
+      "hand": "none",
+      "fpv": false,
+      "rig": "beast",
+      "rig_model": "dayuan",
+      "lying_window": [
+        0,
+        3.0
+      ]
+    },
+    {
+      "id": "dayuan_collapse_rise",
+      "file": "animations/dayuan_collapse_rise.animation.json",
+      "mask": "full",
+      "priority": 60,
+      "blend_in": 0.1,
+      "blend_out": 0.25,
+      "hand": "none",
+      "fpv": false,
+      "rig": "beast",
+      "rig_model": "dayuan",
+      "lying_window": [
+        0,
+        1.31
+      ],
+      "unbalanced_windows": [
+        [
+          0.4,
+          0.7
+        ],
+        [
+          1.31,
+          1.61
+        ]
+      ]
+    },
+    {
+      "id": "dian_walk",
+      "file": "animations/dian_walk.animation.json",
+      "mask": "full",
+      "priority": 0,
+      "blend_in": 0.2,
+      "blend_out": 0.2,
+      "hand": "none",
+      "fpv": false,
+      "rig": "beast",
+      "rig_model": "dian",
+      "ground_speed_px_s": 17.4
+    },
+    {
+      "id": "dian_trot",
+      "file": "animations/dian_trot.animation.json",
+      "mask": "full",
+      "priority": 0,
+      "blend_in": 0.18,
+      "blend_out": 0.18,
+      "hand": "none",
+      "fpv": false,
+      "rig": "beast",
+      "rig_model": "dian",
+      "ground_speed_px_s": 36.0,
+      "airborne_windows": [
+        [
+          0.0181,
+          0.189
+        ],
+        [
+          0.3681,
+          0.539
+        ]
+      ]
+    },
+    {
+      "id": "dian_run",
+      "file": "animations/dian_run.animation.json",
+      "mask": "full",
+      "priority": 0,
+      "blend_in": 0.15,
+      "blend_out": 0.15,
+      "hand": "none",
+      "fpv": false,
+      "rig": "beast",
+      "rig_model": "dian",
+      "ground_speed_px_s": 83.0,
+      "airborne_windows": [
+        [
+          0.0517,
+          0.275
+        ]
+      ]
+    },
+    {
+      "id": "dian_kick",
+      "file": "animations/dian_kick.animation.json",
+      "mask": "full",
+      "priority": 24,
+      "blend_in": 0.06,
+      "blend_out": 0.2,
+      "hand": "none",
+      "fpv": false,
+      "rig": "beast",
+      "rig_model": "dian",
+      "unbalanced_windows": [
+        [
+          0.2,
+          0.46
+        ],
+        [
+          0.64,
+          0.94
+        ]
+      ],
+      "impact_window": [
+        0.42,
+        0.66
+      ],
+      "burst_windows": [
+        [
+          0.34,
+          0.42
+        ]
+      ]
+    },
+    {
+      "id": "dian_buck",
+      "file": "animations/dian_buck.animation.json",
+      "mask": "full",
+      "priority": 24,
+      "blend_in": 0.1,
+      "blend_out": 0.2,
+      "hand": "none",
+      "fpv": false,
+      "rig": "beast",
+      "rig_model": "dian",
+      "airborne_windows": [
+        [
+          0.2,
+          0.74
+        ],
+        [
+          1.36,
+          1.58
+        ]
+      ],
+      "unbalanced_windows": [
+        [
+          1.07,
+          1.37
+        ],
+        [
+          1.56,
+          1.86
+        ]
+      ]
+    },
+    {
+      "id": "dian_collapse",
+      "file": "animations/dian_collapse.animation.json",
+      "mask": "full",
+      "priority": 60,
+      "blend_in": 0.08,
+      "blend_out": 0.2,
+      "hand": "none",
+      "fpv": false,
+      "rig": "beast",
+      "rig_model": "dian",
+      "fall_window": [
+        0.98,
+        1.78
+      ]
+    },
+    {
+      "id": "dian_collapse_rise",
+      "file": "animations/dian_collapse_rise.animation.json",
+      "mask": "full",
+      "priority": 60,
+      "blend_in": 0.1,
+      "blend_out": 0.25,
+      "hand": "none",
+      "fpv": false,
+      "rig": "beast",
+      "rig_model": "dian",
+      "lying_window": [
+        0,
+        1.31
+      ],
+      "unbalanced_windows": [
+        [
+          0.4,
+          0.7
+        ],
+        [
+          1.31,
+          1.61
+        ]
+      ]
+    },
+    {
+      "id": "dilu_walk",
+      "file": "animations/dilu_walk.animation.json",
+      "mask": "full",
+      "priority": 0,
+      "blend_in": 0.2,
+      "blend_out": 0.2,
+      "hand": "none",
+      "fpv": false,
+      "rig": "beast",
+      "rig_model": "dilu",
+      "ground_speed_px_s": 17.4
+    },
+    {
+      "id": "dilu_trot",
+      "file": "animations/dilu_trot.animation.json",
+      "mask": "full",
+      "priority": 0,
+      "blend_in": 0.18,
+      "blend_out": 0.18,
+      "hand": "none",
+      "fpv": false,
+      "rig": "beast",
+      "rig_model": "dilu",
+      "ground_speed_px_s": 36.0,
+      "airborne_windows": [
+        [
+          0.0181,
+          0.189
+        ],
+        [
+          0.3681,
+          0.539
+        ]
+      ]
+    },
+    {
+      "id": "dilu_run",
+      "file": "animations/dilu_run.animation.json",
+      "mask": "full",
+      "priority": 0,
+      "blend_in": 0.15,
+      "blend_out": 0.15,
+      "hand": "none",
+      "fpv": false,
+      "rig": "beast",
+      "rig_model": "dilu",
+      "ground_speed_px_s": 83.0,
+      "airborne_windows": [
+        [
+          0.0517,
+          0.275
+        ]
+      ]
+    },
+    {
+      "id": "dilu_kick",
+      "file": "animations/dilu_kick.animation.json",
+      "mask": "full",
+      "priority": 24,
+      "blend_in": 0.06,
+      "blend_out": 0.2,
+      "hand": "none",
+      "fpv": false,
+      "rig": "beast",
+      "rig_model": "dilu",
+      "unbalanced_windows": [
+        [
+          0.2,
+          0.46
+        ],
+        [
+          0.64,
+          0.94
+        ]
+      ],
+      "impact_window": [
+        0.42,
+        0.66
+      ],
+      "burst_windows": [
+        [
+          0.34,
+          0.42
+        ]
+      ]
+    },
+    {
+      "id": "dilu_hurt_r",
+      "file": "animations/dilu_hurt_r.animation.json",
+      "mask": "full",
+      "priority": 30,
+      "blend_in": 0.04,
+      "blend_out": 0.15,
+      "hand": "none",
+      "fpv": false,
+      "rig": "beast",
+      "rig_model": "dilu",
+      "reaction": "hit",
+      "burst_windows": [
+        [
+          0.02,
+          0.1
+        ]
+      ]
+    },
+    {
+      "id": "dilu_death",
+      "file": "animations/dilu_death.animation.json",
+      "mask": "full",
+      "priority": 100,
+      "blend_in": 0.06,
+      "blend_out": 0.2,
+      "hand": "none",
+      "fpv": false,
+      "rig": "beast",
+      "rig_model": "dilu",
+      "fall_window": [
+        0.62,
+        1.4
+      ]
+    },
+    {
+      "id": "dilu_spook_l",
+      "file": "animations/dilu_spook_l.animation.json",
+      "mask": "full",
+      "priority": 26,
+      "blend_in": 0.04,
+      "blend_out": 0.2,
+      "hand": "none",
+      "fpv": false,
+      "rig": "beast",
+      "rig_model": "dilu",
+      "reaction": "hit",
+      "airborne_windows": [
+        [
+          0.2,
+          0.4
+        ]
+      ],
+      "unbalanced_windows": [
+        [
+          0.12,
+          0.24
+        ],
+        [
+          0.36,
+          0.56
+        ]
+      ],
+      "burst_windows": [
+        [
+          0.02,
+          0.1
+        ]
+      ]
+    },
+    {
+      "id": "dilu_collapse",
+      "file": "animations/dilu_collapse.animation.json",
+      "mask": "full",
+      "priority": 60,
+      "blend_in": 0.08,
+      "blend_out": 0.2,
+      "hand": "none",
+      "fpv": false,
+      "rig": "beast",
+      "rig_model": "dilu",
+      "fall_window": [
+        0.98,
+        1.78
+      ]
+    },
+    {
+      "id": "dilu_collapse_lie",
+      "file": "animations/dilu_collapse_lie.animation.json",
+      "mask": "full",
+      "priority": 60,
+      "blend_in": 0.15,
+      "blend_out": 0.2,
+      "hand": "none",
+      "fpv": false,
+      "rig": "beast",
+      "rig_model": "dilu",
+      "lying_window": [
+        0,
+        3.0
+      ]
+    },
+    {
+      "id": "dilu_collapse_rise",
+      "file": "animations/dilu_collapse_rise.animation.json",
+      "mask": "full",
+      "priority": 60,
+      "blend_in": 0.1,
+      "blend_out": 0.25,
+      "hand": "none",
+      "fpv": false,
+      "rig": "beast",
+      "rig_model": "dilu",
+      "lying_window": [
+        0,
+        1.31
+      ],
+      "unbalanced_windows": [
+        [
+          0.4,
+          0.7
+        ],
+        [
+          1.31,
+          1.61
+        ]
+      ]
+    },
+    {
+      "id": "foal_walk",
+      "file": "animations/foal_walk.animation.json",
+      "mask": "full",
+      "priority": 0,
+      "blend_in": 0.2,
+      "blend_out": 0.2,
+      "hand": "none",
+      "fpv": false,
+      "rig": "beast",
+      "rig_model": "foal",
+      "ground_speed_px_s": 17.4
+    },
+    {
+      "id": "foal_hurt_r",
+      "file": "animations/foal_hurt_r.animation.json",
+      "mask": "full",
+      "priority": 30,
+      "blend_in": 0.04,
+      "blend_out": 0.15,
+      "hand": "none",
+      "fpv": false,
+      "rig": "beast",
+      "rig_model": "foal",
+      "reaction": "hit",
+      "burst_windows": [
+        [
+          0.02,
+          0.1
+        ]
+      ]
+    },
+    {
+      "id": "foal_death",
+      "file": "animations/foal_death.animation.json",
+      "mask": "full",
+      "priority": 100,
+      "blend_in": 0.06,
+      "blend_out": 0.2,
+      "hand": "none",
+      "fpv": false,
+      "rig": "beast",
+      "rig_model": "foal",
+      "fall_window": [
+        0.62,
+        1.4
+      ]
+    },
+    {
+      "id": "foal_halt",
+      "file": "animations/foal_halt.animation.json",
+      "mask": "full",
+      "priority": 20,
+      "blend_in": 0.08,
+      "blend_out": 0.2,
+      "hand": "none",
+      "fpv": false,
+      "rig": "beast",
+      "rig_model": "foal",
+      "airborne_windows": [
+        [
+          0,
+          0.19
+        ]
+      ],
+      "unbalanced_windows": [
+        [
+          0.17,
+          0.36
+        ]
+      ]
+    },
+    {
+      "id": "foal_buck",
+      "file": "animations/foal_buck.animation.json",
+      "mask": "full",
+      "priority": 24,
+      "blend_in": 0.1,
+      "blend_out": 0.2,
+      "hand": "none",
+      "fpv": false,
+      "rig": "beast",
+      "rig_model": "foal",
+      "airborne_windows": [
+        [
+          0.2,
+          0.74
+        ],
+        [
+          1.36,
+          1.58
+        ]
+      ],
+      "unbalanced_windows": [
+        [
+          1.07,
+          1.37
+        ],
+        [
+          1.56,
+          1.86
+        ]
+      ]
+    },
+    {
+      "id": "heizong_hurt_r",
+      "file": "animations/heizong_hurt_r.animation.json",
+      "mask": "full",
+      "priority": 30,
+      "blend_in": 0.04,
+      "blend_out": 0.15,
+      "hand": "none",
+      "fpv": false,
+      "rig": "beast",
+      "rig_model": "heizong",
+      "reaction": "hit",
+      "burst_windows": [
+        [
+          0.02,
+          0.1
+        ]
+      ]
+    },
+    {
+      "id": "heizong_death",
+      "file": "animations/heizong_death.animation.json",
+      "mask": "full",
+      "priority": 100,
+      "blend_in": 0.06,
+      "blend_out": 0.2,
+      "hand": "none",
+      "fpv": false,
+      "rig": "beast",
+      "rig_model": "heizong",
+      "fall_window": [
+        0.62,
+        1.4
+      ]
+    },
+    {
+      "id": "heizong_spook_r",
+      "file": "animations/heizong_spook_r.animation.json",
+      "mask": "full",
+      "priority": 26,
+      "blend_in": 0.04,
+      "blend_out": 0.2,
+      "hand": "none",
+      "fpv": false,
+      "rig": "beast",
+      "rig_model": "heizong",
+      "reaction": "hit",
+      "airborne_windows": [
+        [
+          0.2,
+          0.4
+        ]
+      ],
+      "unbalanced_windows": [
+        [
+          0.12,
+          0.24
+        ],
+        [
+          0.36,
+          0.56
+        ]
+      ],
+      "burst_windows": [
+        [
+          0.02,
+          0.1
+        ]
+      ]
+    },
+    {
+      "id": "heizong_buck",
+      "file": "animations/heizong_buck.animation.json",
+      "mask": "full",
+      "priority": 24,
+      "blend_in": 0.1,
+      "blend_out": 0.2,
+      "hand": "none",
+      "fpv": false,
+      "rig": "beast",
+      "rig_model": "heizong",
+      "airborne_windows": [
+        [
+          0.2,
+          0.74
+        ],
+        [
+          1.36,
+          1.58
+        ]
+      ],
+      "unbalanced_windows": [
+        [
+          1.07,
+          1.37
+        ],
+        [
+          1.56,
+          1.86
+        ]
+      ]
+    },
+    {
+      "id": "heizong_collapse",
+      "file": "animations/heizong_collapse.animation.json",
+      "mask": "full",
+      "priority": 60,
+      "blend_in": 0.08,
+      "blend_out": 0.2,
+      "hand": "none",
+      "fpv": false,
+      "rig": "beast",
+      "rig_model": "heizong",
+      "fall_window": [
+        0.98,
+        1.78
+      ]
+    },
+    {
+      "id": "heizong_collapse_lie",
+      "file": "animations/heizong_collapse_lie.animation.json",
+      "mask": "full",
+      "priority": 60,
+      "blend_in": 0.15,
+      "blend_out": 0.2,
+      "hand": "none",
+      "fpv": false,
+      "rig": "beast",
+      "rig_model": "heizong",
+      "lying_window": [
+        0,
+        3.0
+      ]
+    },
+    {
+      "id": "heizong_collapse_rise",
+      "file": "animations/heizong_collapse_rise.animation.json",
+      "mask": "full",
+      "priority": 60,
+      "blend_in": 0.1,
+      "blend_out": 0.25,
+      "hand": "none",
+      "fpv": false,
+      "rig": "beast",
+      "rig_model": "heizong",
+      "lying_window": [
+        0,
+        1.31
+      ],
+      "unbalanced_windows": [
+        [
+          0.4,
+          0.7
+        ],
+        [
+          1.31,
+          1.61
+        ]
+      ]
+    },
+    {
+      "id": "hequ_walk",
+      "file": "animations/hequ_walk.animation.json",
+      "mask": "full",
+      "priority": 0,
+      "blend_in": 0.2,
+      "blend_out": 0.2,
+      "hand": "none",
+      "fpv": false,
+      "rig": "beast",
+      "rig_model": "hequ",
+      "ground_speed_px_s": 17.4
+    },
+    {
+      "id": "hequ_trot",
+      "file": "animations/hequ_trot.animation.json",
+      "mask": "full",
+      "priority": 0,
+      "blend_in": 0.18,
+      "blend_out": 0.18,
+      "hand": "none",
+      "fpv": false,
+      "rig": "beast",
+      "rig_model": "hequ",
+      "ground_speed_px_s": 36.0,
+      "airborne_windows": [
+        [
+          0.0181,
+          0.189
+        ],
+        [
+          0.3681,
+          0.539
+        ]
+      ]
+    },
+    {
+      "id": "hequ_run",
+      "file": "animations/hequ_run.animation.json",
+      "mask": "full",
+      "priority": 0,
+      "blend_in": 0.15,
+      "blend_out": 0.15,
+      "hand": "none",
+      "fpv": false,
+      "rig": "beast",
+      "rig_model": "hequ",
+      "ground_speed_px_s": 83.0,
+      "airborne_windows": [
+        [
+          0.0517,
+          0.275
+        ]
+      ]
+    },
+    {
+      "id": "hequ_hurt_r",
+      "file": "animations/hequ_hurt_r.animation.json",
+      "mask": "full",
+      "priority": 30,
+      "blend_in": 0.04,
+      "blend_out": 0.15,
+      "hand": "none",
+      "fpv": false,
+      "rig": "beast",
+      "rig_model": "hequ",
+      "reaction": "hit",
+      "burst_windows": [
+        [
+          0.02,
+          0.1
+        ]
+      ]
+    },
+    {
+      "id": "hequ_halt",
+      "file": "animations/hequ_halt.animation.json",
+      "mask": "full",
+      "priority": 20,
+      "blend_in": 0.08,
+      "blend_out": 0.2,
+      "hand": "none",
+      "fpv": false,
+      "rig": "beast",
+      "rig_model": "hequ",
+      "airborne_windows": [
+        [
+          0,
+          0.19
+        ]
+      ],
+      "unbalanced_windows": [
+        [
+          0.17,
+          0.36
+        ]
+      ]
+    },
+    {
+      "id": "hequ_buck",
+      "file": "animations/hequ_buck.animation.json",
+      "mask": "full",
+      "priority": 24,
+      "blend_in": 0.1,
+      "blend_out": 0.2,
+      "hand": "none",
+      "fpv": false,
+      "rig": "beast",
+      "rig_model": "hequ",
+      "airborne_windows": [
+        [
+          0.2,
+          0.74
+        ],
+        [
+          1.36,
+          1.58
+        ]
+      ],
+      "unbalanced_windows": [
+        [
+          1.07,
+          1.37
+        ],
+        [
+          1.56,
+          1.86
+        ]
+      ]
+    },
+    {
+      "id": "hequ_collapse",
+      "file": "animations/hequ_collapse.animation.json",
+      "mask": "full",
+      "priority": 60,
+      "blend_in": 0.08,
+      "blend_out": 0.2,
+      "hand": "none",
+      "fpv": false,
+      "rig": "beast",
+      "rig_model": "hequ",
+      "fall_window": [
+        0.98,
+        1.78
+      ]
+    },
+    {
+      "id": "hequ_collapse_rise",
+      "file": "animations/hequ_collapse_rise.animation.json",
+      "mask": "full",
+      "priority": 60,
+      "blend_in": 0.1,
+      "blend_out": 0.25,
+      "hand": "none",
+      "fpv": false,
+      "rig": "beast",
+      "rig_model": "hequ",
+      "lying_window": [
+        0,
+        1.31
+      ],
+      "unbalanced_windows": [
+        [
+          0.4,
+          0.7
+        ],
+        [
+          1.31,
+          1.61
+        ]
+      ]
+    },
+    {
+      "id": "huangbiao_death",
+      "file": "animations/huangbiao_death.animation.json",
+      "mask": "full",
+      "priority": 100,
+      "blend_in": 0.06,
+      "blend_out": 0.2,
+      "hand": "none",
+      "fpv": false,
+      "rig": "beast",
+      "rig_model": "huangbiao",
+      "fall_window": [
+        0.62,
+        1.4
+      ]
+    },
+    {
+      "id": "huangbiao_halt",
+      "file": "animations/huangbiao_halt.animation.json",
+      "mask": "full",
+      "priority": 20,
+      "blend_in": 0.08,
+      "blend_out": 0.2,
+      "hand": "none",
+      "fpv": false,
+      "rig": "beast",
+      "rig_model": "huangbiao",
+      "airborne_windows": [
+        [
+          0,
+          0.19
+        ]
+      ],
+      "unbalanced_windows": [
+        [
+          0.17,
+          0.36
+        ]
+      ]
+    },
+    {
+      "id": "huangbiao_spook_r",
+      "file": "animations/huangbiao_spook_r.animation.json",
+      "mask": "full",
+      "priority": 26,
+      "blend_in": 0.04,
+      "blend_out": 0.2,
+      "hand": "none",
+      "fpv": false,
+      "rig": "beast",
+      "rig_model": "huangbiao",
+      "reaction": "hit",
+      "airborne_windows": [
+        [
+          0.2,
+          0.4
+        ]
+      ],
+      "unbalanced_windows": [
+        [
+          0.12,
+          0.24
+        ],
+        [
+          0.36,
+          0.56
+        ]
+      ],
+      "burst_windows": [
+        [
+          0.02,
+          0.1
+        ]
+      ]
+    },
+    {
+      "id": "huangbiao_buck",
+      "file": "animations/huangbiao_buck.animation.json",
+      "mask": "full",
+      "priority": 24,
+      "blend_in": 0.1,
+      "blend_out": 0.2,
+      "hand": "none",
+      "fpv": false,
+      "rig": "beast",
+      "rig_model": "huangbiao",
+      "airborne_windows": [
+        [
+          0.2,
+          0.74
+        ],
+        [
+          1.36,
+          1.58
+        ]
+      ],
+      "unbalanced_windows": [
+        [
+          1.07,
+          1.37
+        ],
+        [
+          1.56,
+          1.86
+        ]
+      ]
+    },
+    {
+      "id": "huangbiao_collapse",
+      "file": "animations/huangbiao_collapse.animation.json",
+      "mask": "full",
+      "priority": 60,
+      "blend_in": 0.08,
+      "blend_out": 0.2,
+      "hand": "none",
+      "fpv": false,
+      "rig": "beast",
+      "rig_model": "huangbiao",
+      "fall_window": [
+        0.98,
+        1.78
+      ]
+    },
+    {
+      "id": "huangbiao_collapse_lie",
+      "file": "animations/huangbiao_collapse_lie.animation.json",
+      "mask": "full",
+      "priority": 60,
+      "blend_in": 0.15,
+      "blend_out": 0.2,
+      "hand": "none",
+      "fpv": false,
+      "rig": "beast",
+      "rig_model": "huangbiao",
+      "lying_window": [
+        0,
+        3.0
+      ]
+    },
+    {
+      "id": "huangbiao_collapse_rise",
+      "file": "animations/huangbiao_collapse_rise.animation.json",
+      "mask": "full",
+      "priority": 60,
+      "blend_in": 0.1,
+      "blend_out": 0.25,
+      "hand": "none",
+      "fpv": false,
+      "rig": "beast",
+      "rig_model": "huangbiao",
+      "lying_window": [
+        0,
+        1.31
+      ],
+      "unbalanced_windows": [
+        [
+          0.4,
+          0.7
+        ],
+        [
+          1.31,
+          1.61
+        ]
+      ]
+    },
+    {
+      "id": "huangmao_walk",
+      "file": "animations/huangmao_walk.animation.json",
+      "mask": "full",
+      "priority": 0,
+      "blend_in": 0.2,
+      "blend_out": 0.2,
+      "hand": "none",
+      "fpv": false,
+      "rig": "beast",
+      "rig_model": "huangmao",
+      "ground_speed_px_s": 17.4
+    },
+    {
+      "id": "huangmao_halt",
+      "file": "animations/huangmao_halt.animation.json",
+      "mask": "full",
+      "priority": 20,
+      "blend_in": 0.08,
+      "blend_out": 0.2,
+      "hand": "none",
+      "fpv": false,
+      "rig": "beast",
+      "rig_model": "huangmao",
+      "airborne_windows": [
+        [
+          0,
+          0.19
+        ]
+      ],
+      "unbalanced_windows": [
+        [
+          0.17,
+          0.36
+        ]
+      ]
+    },
+    {
+      "id": "huangmao_buck",
+      "file": "animations/huangmao_buck.animation.json",
+      "mask": "full",
+      "priority": 24,
+      "blend_in": 0.1,
+      "blend_out": 0.2,
+      "hand": "none",
+      "fpv": false,
+      "rig": "beast",
+      "rig_model": "huangmao",
+      "airborne_windows": [
+        [
+          0.2,
+          0.74
+        ],
+        [
+          1.36,
+          1.58
+        ]
+      ],
+      "unbalanced_windows": [
+        [
+          1.07,
+          1.37
+        ],
+        [
+          1.56,
+          1.86
+        ]
+      ]
+    },
+    {
+      "id": "huangmao_collapse_rise",
+      "file": "animations/huangmao_collapse_rise.animation.json",
+      "mask": "full",
+      "priority": 60,
+      "blend_in": 0.1,
+      "blend_out": 0.25,
+      "hand": "none",
+      "fpv": false,
+      "rig": "beast",
+      "rig_model": "huangmao",
+      "lying_window": [
+        0,
+        1.31
+      ],
+      "unbalanced_windows": [
+        [
+          0.4,
+          0.7
+        ],
+        [
+          1.31,
+          1.61
+        ]
+      ]
+    },
+    {
+      "id": "jueying_trot",
+      "file": "animations/jueying_trot.animation.json",
+      "mask": "full",
+      "priority": 0,
+      "blend_in": 0.18,
+      "blend_out": 0.18,
+      "hand": "none",
+      "fpv": false,
+      "rig": "beast",
+      "rig_model": "jueying",
+      "ground_speed_px_s": 36.0,
+      "airborne_windows": [
+        [
+          0.0181,
+          0.189
+        ],
+        [
+          0.3681,
+          0.539
+        ]
+      ]
+    },
+    {
+      "id": "jueying_kick",
+      "file": "animations/jueying_kick.animation.json",
+      "mask": "full",
+      "priority": 24,
+      "blend_in": 0.06,
+      "blend_out": 0.2,
+      "hand": "none",
+      "fpv": false,
+      "rig": "beast",
+      "rig_model": "jueying",
+      "unbalanced_windows": [
+        [
+          0.2,
+          0.46
+        ],
+        [
+          0.64,
+          0.94
+        ]
+      ],
+      "impact_window": [
+        0.42,
+        0.66
+      ],
+      "burst_windows": [
+        [
+          0.34,
+          0.42
+        ]
+      ]
+    },
+    {
+      "id": "jueying_hurt_r",
+      "file": "animations/jueying_hurt_r.animation.json",
+      "mask": "full",
+      "priority": 30,
+      "blend_in": 0.04,
+      "blend_out": 0.15,
+      "hand": "none",
+      "fpv": false,
+      "rig": "beast",
+      "rig_model": "jueying",
+      "reaction": "hit",
+      "burst_windows": [
+        [
+          0.02,
+          0.1
+        ]
+      ]
+    },
+    {
+      "id": "jueying_death",
+      "file": "animations/jueying_death.animation.json",
+      "mask": "full",
+      "priority": 100,
+      "blend_in": 0.06,
+      "blend_out": 0.2,
+      "hand": "none",
+      "fpv": false,
+      "rig": "beast",
+      "rig_model": "jueying",
+      "fall_window": [
+        0.62,
+        1.4
+      ]
+    },
+    {
+      "id": "jueying_collapse_lie",
+      "file": "animations/jueying_collapse_lie.animation.json",
+      "mask": "full",
+      "priority": 60,
+      "blend_in": 0.15,
+      "blend_out": 0.2,
+      "hand": "none",
+      "fpv": false,
+      "rig": "beast",
+      "rig_model": "jueying",
+      "lying_window": [
+        0,
+        3.0
+      ]
+    },
+    {
+      "id": "jueying_collapse_rise",
+      "file": "animations/jueying_collapse_rise.animation.json",
+      "mask": "full",
+      "priority": 60,
+      "blend_in": 0.1,
+      "blend_out": 0.25,
+      "hand": "none",
+      "fpv": false,
+      "rig": "beast",
+      "rig_model": "jueying",
+      "lying_window": [
+        0,
+        1.31
+      ],
+      "unbalanced_windows": [
+        [
+          0.4,
+          0.7
+        ],
+        [
+          1.31,
+          1.61
+        ]
+      ]
+    },
+    {
+      "id": "junma_walk",
+      "file": "animations/junma_walk.animation.json",
+      "mask": "full",
+      "priority": 0,
+      "blend_in": 0.2,
+      "blend_out": 0.2,
+      "hand": "none",
+      "fpv": false,
+      "rig": "beast",
+      "rig_model": "junma",
+      "ground_speed_px_s": 17.4
+    },
+    {
+      "id": "junma_trot",
+      "file": "animations/junma_trot.animation.json",
+      "mask": "full",
+      "priority": 0,
+      "blend_in": 0.18,
+      "blend_out": 0.18,
+      "hand": "none",
+      "fpv": false,
+      "rig": "beast",
+      "rig_model": "junma",
+      "ground_speed_px_s": 36.0,
+      "airborne_windows": [
+        [
+          0.0181,
+          0.189
+        ],
+        [
+          0.3681,
+          0.539
+        ]
+      ]
+    },
+    {
+      "id": "junma_run",
+      "file": "animations/junma_run.animation.json",
+      "mask": "full",
+      "priority": 0,
+      "blend_in": 0.15,
+      "blend_out": 0.15,
+      "hand": "none",
+      "fpv": false,
+      "rig": "beast",
+      "rig_model": "junma",
+      "ground_speed_px_s": 83.0,
+      "airborne_windows": [
+        [
+          0.0517,
+          0.275
+        ]
+      ]
+    },
+    {
+      "id": "junma_buck",
+      "file": "animations/junma_buck.animation.json",
+      "mask": "full",
+      "priority": 24,
+      "blend_in": 0.1,
+      "blend_out": 0.2,
+      "hand": "none",
+      "fpv": false,
+      "rig": "beast",
+      "rig_model": "junma",
+      "airborne_windows": [
+        [
+          0.2,
+          0.74
+        ],
+        [
+          1.36,
+          1.58
+        ]
+      ],
+      "unbalanced_windows": [
+        [
+          1.07,
+          1.37
+        ],
+        [
+          1.56,
+          1.86
+        ]
+      ]
+    },
+    {
+      "id": "junma_collapse",
+      "file": "animations/junma_collapse.animation.json",
+      "mask": "full",
+      "priority": 60,
+      "blend_in": 0.08,
+      "blend_out": 0.2,
+      "hand": "none",
+      "fpv": false,
+      "rig": "beast",
+      "rig_model": "junma",
+      "fall_window": [
+        0.98,
+        1.78
+      ]
+    },
+    {
+      "id": "junma_collapse_rise",
+      "file": "animations/junma_collapse_rise.animation.json",
+      "mask": "full",
+      "priority": 60,
+      "blend_in": 0.1,
+      "blend_out": 0.25,
+      "hand": "none",
+      "fpv": false,
+      "rig": "beast",
+      "rig_model": "junma",
+      "lying_window": [
+        0,
+        1.31
+      ],
+      "unbalanced_windows": [
+        [
+          0.4,
+          0.7
+        ],
+        [
+          1.31,
+          1.61
+        ]
+      ]
+    },
+    {
+      "id": "mongol_walk",
+      "file": "animations/mongol_walk.animation.json",
+      "mask": "full",
+      "priority": 0,
+      "blend_in": 0.2,
+      "blend_out": 0.2,
+      "hand": "none",
+      "fpv": false,
+      "rig": "beast",
+      "rig_model": "mongol",
+      "ground_speed_px_s": 17.4
+    },
+    {
+      "id": "mongol_trot",
+      "file": "animations/mongol_trot.animation.json",
+      "mask": "full",
+      "priority": 0,
+      "blend_in": 0.18,
+      "blend_out": 0.18,
+      "hand": "none",
+      "fpv": false,
+      "rig": "beast",
+      "rig_model": "mongol",
+      "ground_speed_px_s": 36.0,
+      "airborne_windows": [
+        [
+          0.0181,
+          0.189
+        ],
+        [
+          0.3681,
+          0.539
+        ]
+      ]
+    },
+    {
+      "id": "mongol_run",
+      "file": "animations/mongol_run.animation.json",
+      "mask": "full",
+      "priority": 0,
+      "blend_in": 0.15,
+      "blend_out": 0.15,
+      "hand": "none",
+      "fpv": false,
+      "rig": "beast",
+      "rig_model": "mongol",
+      "ground_speed_px_s": 83.0,
+      "airborne_windows": [
+        [
+          0.0517,
+          0.275
+        ]
+      ]
+    },
+    {
+      "id": "mongol_rear",
+      "file": "animations/mongol_rear.animation.json",
+      "mask": "full",
+      "priority": 24,
+      "blend_in": 0.1,
+      "blend_out": 0.25,
+      "hand": "none",
+      "fpv": false,
+      "rig": "beast",
+      "rig_model": "mongol",
+      "unbalanced_windows": [
+        [
+          0.5,
+          0.8
+        ],
+        [
+          1.27,
+          1.57
+        ]
+      ]
+    },
+    {
+      "id": "mongol_kick",
+      "file": "animations/mongol_kick.animation.json",
+      "mask": "full",
+      "priority": 24,
+      "blend_in": 0.06,
+      "blend_out": 0.2,
+      "hand": "none",
+      "fpv": false,
+      "rig": "beast",
+      "rig_model": "mongol",
+      "unbalanced_windows": [
+        [
+          0.2,
+          0.46
+        ],
+        [
+          0.64,
+          0.94
+        ]
+      ],
+      "impact_window": [
+        0.42,
+        0.66
+      ],
+      "burst_windows": [
+        [
+          0.34,
+          0.42
+        ]
+      ]
+    },
+    {
+      "id": "mongol_land",
+      "file": "animations/mongol_land.animation.json",
+      "mask": "full",
+      "priority": 24,
+      "blend_in": 0.05,
+      "blend_out": 0.2,
+      "hand": "none",
+      "fpv": false,
+      "rig": "beast",
+      "rig_model": "mongol",
+      "airborne_windows": [
+        [
+          0,
+          0.1
+        ]
+      ],
+      "unbalanced_windows": [
+        [
+          0.06,
+          0.26
+        ]
+      ]
+    },
+    {
+      "id": "mongol_hurt_l",
+      "file": "animations/mongol_hurt_l.animation.json",
+      "mask": "full",
+      "priority": 30,
+      "blend_in": 0.04,
+      "blend_out": 0.15,
+      "hand": "none",
+      "fpv": false,
+      "rig": "beast",
+      "rig_model": "mongol",
+      "reaction": "hit",
+      "burst_windows": [
+        [
+          0.02,
+          0.1
+        ]
+      ]
+    },
+    {
+      "id": "mongol_hurt_r",
+      "file": "animations/mongol_hurt_r.animation.json",
+      "mask": "full",
+      "priority": 30,
+      "blend_in": 0.04,
+      "blend_out": 0.15,
+      "hand": "none",
+      "fpv": false,
+      "rig": "beast",
+      "rig_model": "mongol",
+      "reaction": "hit",
+      "burst_windows": [
+        [
+          0.02,
+          0.1
+        ]
+      ]
+    },
+    {
+      "id": "mongol_death",
+      "file": "animations/mongol_death.animation.json",
+      "mask": "full",
+      "priority": 100,
+      "blend_in": 0.06,
+      "blend_out": 0.2,
+      "hand": "none",
+      "fpv": false,
+      "rig": "beast",
+      "rig_model": "mongol",
+      "fall_window": [
+        0.62,
+        1.4
+      ]
+    },
+    {
+      "id": "mongol_halt",
+      "file": "animations/mongol_halt.animation.json",
+      "mask": "full",
+      "priority": 20,
+      "blend_in": 0.08,
+      "blend_out": 0.2,
+      "hand": "none",
+      "fpv": false,
+      "rig": "beast",
+      "rig_model": "mongol",
+      "airborne_windows": [
+        [
+          0,
+          0.19
+        ]
+      ],
+      "unbalanced_windows": [
+        [
+          0.17,
+          0.36
+        ]
+      ]
+    },
+    {
+      "id": "mongol_spook_l",
+      "file": "animations/mongol_spook_l.animation.json",
+      "mask": "full",
+      "priority": 26,
+      "blend_in": 0.04,
+      "blend_out": 0.2,
+      "hand": "none",
+      "fpv": false,
+      "rig": "beast",
+      "rig_model": "mongol",
+      "reaction": "hit",
+      "airborne_windows": [
+        [
+          0.2,
+          0.4
+        ]
+      ],
+      "unbalanced_windows": [
+        [
+          0.12,
+          0.24
+        ],
+        [
+          0.36,
+          0.56
+        ]
+      ],
+      "burst_windows": [
+        [
+          0.02,
+          0.1
+        ]
+      ]
+    },
+    {
+      "id": "mongol_spook_r",
+      "file": "animations/mongol_spook_r.animation.json",
+      "mask": "full",
+      "priority": 26,
+      "blend_in": 0.04,
+      "blend_out": 0.2,
+      "hand": "none",
+      "fpv": false,
+      "rig": "beast",
+      "rig_model": "mongol",
+      "reaction": "hit",
+      "airborne_windows": [
+        [
+          0.2,
+          0.4
+        ]
+      ],
+      "unbalanced_windows": [
+        [
+          0.12,
+          0.24
+        ],
+        [
+          0.36,
+          0.56
+        ]
+      ],
+      "burst_windows": [
+        [
+          0.02,
+          0.1
+        ]
+      ]
+    },
+    {
+      "id": "mongol_buck",
+      "file": "animations/mongol_buck.animation.json",
+      "mask": "full",
+      "priority": 24,
+      "blend_in": 0.1,
+      "blend_out": 0.2,
+      "hand": "none",
+      "fpv": false,
+      "rig": "beast",
+      "rig_model": "mongol",
+      "airborne_windows": [
+        [
+          0.2,
+          0.74
+        ],
+        [
+          1.36,
+          1.58
+        ]
+      ],
+      "unbalanced_windows": [
+        [
+          1.07,
+          1.37
+        ],
+        [
+          1.56,
+          1.86
+        ]
+      ]
+    },
+    {
+      "id": "mongol_collapse",
+      "file": "animations/mongol_collapse.animation.json",
+      "mask": "full",
+      "priority": 60,
+      "blend_in": 0.08,
+      "blend_out": 0.2,
+      "hand": "none",
+      "fpv": false,
+      "rig": "beast",
+      "rig_model": "mongol",
+      "fall_window": [
+        0.98,
+        1.78
+      ]
+    },
+    {
+      "id": "mongol_collapse_lie",
+      "file": "animations/mongol_collapse_lie.animation.json",
+      "mask": "full",
+      "priority": 60,
+      "blend_in": 0.15,
+      "blend_out": 0.2,
+      "hand": "none",
+      "fpv": false,
+      "rig": "beast",
+      "rig_model": "mongol",
+      "lying_window": [
+        0,
+        3.0
+      ]
+    },
+    {
+      "id": "mongol_collapse_rise",
+      "file": "animations/mongol_collapse_rise.animation.json",
+      "mask": "full",
+      "priority": 60,
+      "blend_in": 0.1,
+      "blend_out": 0.25,
+      "hand": "none",
+      "fpv": false,
+      "rig": "beast",
+      "rig_model": "mongol",
+      "lying_window": [
+        0,
+        1.31
+      ],
+      "unbalanced_windows": [
+        [
+          0.4,
+          0.7
+        ],
+        [
+          1.31,
+          1.61
+        ]
+      ]
+    },
+    {
+      "id": "nag_rear",
+      "file": "animations/nag_rear.animation.json",
+      "mask": "full",
+      "priority": 24,
+      "blend_in": 0.1,
+      "blend_out": 0.25,
+      "hand": "none",
+      "fpv": false,
+      "rig": "beast",
+      "rig_model": "nag",
+      "unbalanced_windows": [
+        [
+          0.5,
+          0.8
+        ],
+        [
+          1.27,
+          1.57
+        ]
+      ]
+    },
+    {
+      "id": "nag_death",
+      "file": "animations/nag_death.animation.json",
+      "mask": "full",
+      "priority": 100,
+      "blend_in": 0.06,
+      "blend_out": 0.2,
+      "hand": "none",
+      "fpv": false,
+      "rig": "beast",
+      "rig_model": "nag",
+      "fall_window": [
+        0.62,
+        1.4
+      ]
+    },
+    {
+      "id": "nag_halt",
+      "file": "animations/nag_halt.animation.json",
+      "mask": "full",
+      "priority": 20,
+      "blend_in": 0.08,
+      "blend_out": 0.2,
+      "hand": "none",
+      "fpv": false,
+      "rig": "beast",
+      "rig_model": "nag",
+      "airborne_windows": [
+        [
+          0,
+          0.19
+        ]
+      ],
+      "unbalanced_windows": [
+        [
+          0.17,
+          0.36
+        ]
+      ]
+    },
+    {
+      "id": "nag_buck",
+      "file": "animations/nag_buck.animation.json",
+      "mask": "full",
+      "priority": 24,
+      "blend_in": 0.1,
+      "blend_out": 0.2,
+      "hand": "none",
+      "fpv": false,
+      "rig": "beast",
+      "rig_model": "nag",
+      "airborne_windows": [
+        [
+          0.2,
+          0.74
+        ],
+        [
+          1.36,
+          1.58
+        ]
+      ],
+      "unbalanced_windows": [
+        [
+          1.07,
+          1.37
+        ],
+        [
+          1.56,
+          1.86
+        ]
+      ]
+    },
+    {
+      "id": "nag_collapse_lie",
+      "file": "animations/nag_collapse_lie.animation.json",
+      "mask": "full",
+      "priority": 60,
+      "blend_in": 0.15,
+      "blend_out": 0.2,
+      "hand": "none",
+      "fpv": false,
+      "rig": "beast",
+      "rig_model": "nag",
+      "lying_window": [
+        0,
+        3.0
+      ]
+    },
+    {
+      "id": "nag_collapse_rise",
+      "file": "animations/nag_collapse_rise.animation.json",
+      "mask": "full",
+      "priority": 60,
+      "blend_in": 0.1,
+      "blend_out": 0.25,
+      "hand": "none",
+      "fpv": false,
+      "rig": "beast",
+      "rig_model": "nag",
+      "lying_window": [
+        0,
+        1.31
+      ],
+      "unbalanced_windows": [
+        [
+          0.4,
+          0.7
+        ],
+        [
+          1.31,
+          1.61
+        ]
+      ]
+    },
+    {
+      "id": "qingcong_death",
+      "file": "animations/qingcong_death.animation.json",
+      "mask": "full",
+      "priority": 100,
+      "blend_in": 0.06,
+      "blend_out": 0.2,
+      "hand": "none",
+      "fpv": false,
+      "rig": "beast",
+      "rig_model": "qingcong",
+      "fall_window": [
+        0.62,
+        1.4
+      ]
+    },
+    {
+      "id": "qingcong_collapse",
+      "file": "animations/qingcong_collapse.animation.json",
+      "mask": "full",
+      "priority": 60,
+      "blend_in": 0.08,
+      "blend_out": 0.2,
+      "hand": "none",
+      "fpv": false,
+      "rig": "beast",
+      "rig_model": "qingcong",
+      "fall_window": [
+        0.98,
+        1.78
+      ]
+    },
+    {
+      "id": "qingcong_collapse_lie",
+      "file": "animations/qingcong_collapse_lie.animation.json",
+      "mask": "full",
+      "priority": 60,
+      "blend_in": 0.15,
+      "blend_out": 0.2,
+      "hand": "none",
+      "fpv": false,
+      "rig": "beast",
+      "rig_model": "qingcong",
+      "lying_window": [
+        0,
+        3.0
+      ]
+    },
+    {
+      "id": "qingcong_collapse_rise",
+      "file": "animations/qingcong_collapse_rise.animation.json",
+      "mask": "full",
+      "priority": 60,
+      "blend_in": 0.1,
+      "blend_out": 0.25,
+      "hand": "none",
+      "fpv": false,
+      "rig": "beast",
+      "rig_model": "qingcong",
+      "lying_window": [
+        0,
+        1.31
+      ],
+      "unbalanced_windows": [
+        [
+          0.4,
+          0.7
+        ],
+        [
+          1.31,
+          1.61
+        ]
+      ]
+    },
+    {
+      "id": "sichuan_walk",
+      "file": "animations/sichuan_walk.animation.json",
+      "mask": "full",
+      "priority": 0,
+      "blend_in": 0.2,
+      "blend_out": 0.2,
+      "hand": "none",
+      "fpv": false,
+      "rig": "beast",
+      "rig_model": "sichuan",
+      "ground_speed_px_s": 17.4
+    },
+    {
+      "id": "sichuan_trot",
+      "file": "animations/sichuan_trot.animation.json",
+      "mask": "full",
+      "priority": 0,
+      "blend_in": 0.18,
+      "blend_out": 0.18,
+      "hand": "none",
+      "fpv": false,
+      "rig": "beast",
+      "rig_model": "sichuan",
+      "ground_speed_px_s": 36.0,
+      "airborne_windows": [
+        [
+          0.0181,
+          0.189
+        ],
+        [
+          0.3681,
+          0.539
+        ]
+      ]
+    },
+    {
+      "id": "sichuan_run",
+      "file": "animations/sichuan_run.animation.json",
+      "mask": "full",
+      "priority": 0,
+      "blend_in": 0.15,
+      "blend_out": 0.15,
+      "hand": "none",
+      "fpv": false,
+      "rig": "beast",
+      "rig_model": "sichuan",
+      "ground_speed_px_s": 83.0,
+      "airborne_windows": [
+        [
+          0.0517,
+          0.275
+        ]
+      ]
+    },
+    {
+      "id": "sichuan_hurt_r",
+      "file": "animations/sichuan_hurt_r.animation.json",
+      "mask": "full",
+      "priority": 30,
+      "blend_in": 0.04,
+      "blend_out": 0.15,
+      "hand": "none",
+      "fpv": false,
+      "rig": "beast",
+      "rig_model": "sichuan",
+      "reaction": "hit",
+      "burst_windows": [
+        [
+          0.02,
+          0.1
+        ]
+      ]
+    },
+    {
+      "id": "sichuan_death",
+      "file": "animations/sichuan_death.animation.json",
+      "mask": "full",
+      "priority": 100,
+      "blend_in": 0.06,
+      "blend_out": 0.2,
+      "hand": "none",
+      "fpv": false,
+      "rig": "beast",
+      "rig_model": "sichuan",
+      "fall_window": [
+        0.62,
+        1.4
+      ]
+    },
+    {
+      "id": "sichuan_buck",
+      "file": "animations/sichuan_buck.animation.json",
+      "mask": "full",
+      "priority": 24,
+      "blend_in": 0.1,
+      "blend_out": 0.2,
+      "hand": "none",
+      "fpv": false,
+      "rig": "beast",
+      "rig_model": "sichuan",
+      "airborne_windows": [
+        [
+          0.2,
+          0.74
+        ],
+        [
+          1.36,
+          1.58
+        ]
+      ],
+      "unbalanced_windows": [
+        [
+          1.07,
+          1.37
+        ],
+        [
+          1.56,
+          1.86
+        ]
+      ]
+    },
+    {
+      "id": "sichuan_collapse",
+      "file": "animations/sichuan_collapse.animation.json",
+      "mask": "full",
+      "priority": 60,
+      "blend_in": 0.08,
+      "blend_out": 0.2,
+      "hand": "none",
+      "fpv": false,
+      "rig": "beast",
+      "rig_model": "sichuan",
+      "fall_window": [
+        0.98,
+        1.78
+      ]
+    },
+    {
+      "id": "sichuan_collapse_lie",
+      "file": "animations/sichuan_collapse_lie.animation.json",
+      "mask": "full",
+      "priority": 60,
+      "blend_in": 0.15,
+      "blend_out": 0.2,
+      "hand": "none",
+      "fpv": false,
+      "rig": "beast",
+      "rig_model": "sichuan",
+      "lying_window": [
+        0,
+        3.0
+      ]
+    },
+    {
+      "id": "sichuan_collapse_rise",
+      "file": "animations/sichuan_collapse_rise.animation.json",
+      "mask": "full",
+      "priority": 60,
+      "blend_in": 0.1,
+      "blend_out": 0.25,
+      "hand": "none",
+      "fpv": false,
+      "rig": "beast",
+      "rig_model": "sichuan",
+      "lying_window": [
+        0,
+        1.31
+      ],
+      "unbalanced_windows": [
+        [
+          0.4,
+          0.7
+        ],
+        [
+          1.31,
+          1.61
+        ]
+      ]
+    },
+    {
+      "id": "taxue_walk",
+      "file": "animations/taxue_walk.animation.json",
+      "mask": "full",
+      "priority": 0,
+      "blend_in": 0.2,
+      "blend_out": 0.2,
+      "hand": "none",
+      "fpv": false,
+      "rig": "beast",
+      "rig_model": "taxue",
+      "ground_speed_px_s": 17.4
+    },
+    {
+      "id": "taxue_trot",
+      "file": "animations/taxue_trot.animation.json",
+      "mask": "full",
+      "priority": 0,
+      "blend_in": 0.18,
+      "blend_out": 0.18,
+      "hand": "none",
+      "fpv": false,
+      "rig": "beast",
+      "rig_model": "taxue",
+      "ground_speed_px_s": 36.0,
+      "airborne_windows": [
+        [
+          0.0181,
+          0.189
+        ],
+        [
+          0.3681,
+          0.539
+        ]
+      ]
+    },
+    {
+      "id": "taxue_neigh",
+      "file": "animations/taxue_neigh.animation.json",
+      "mask": "full",
+      "priority": 10,
+      "blend_in": 0.2,
+      "blend_out": 0.25,
+      "hand": "none",
+      "fpv": false,
+      "rig": "beast",
+      "rig_model": "taxue"
+    },
+    {
+      "id": "taxue_spook_l",
+      "file": "animations/taxue_spook_l.animation.json",
+      "mask": "full",
+      "priority": 26,
+      "blend_in": 0.04,
+      "blend_out": 0.2,
+      "hand": "none",
+      "fpv": false,
+      "rig": "beast",
+      "rig_model": "taxue",
+      "reaction": "hit",
+      "airborne_windows": [
+        [
+          0.2,
+          0.4
+        ]
+      ],
+      "unbalanced_windows": [
+        [
+          0.12,
+          0.24
+        ],
+        [
+          0.36,
+          0.56
+        ]
+      ],
+      "burst_windows": [
+        [
+          0.02,
+          0.1
+        ]
+      ]
+    },
+    {
+      "id": "taxue_spook_r",
+      "file": "animations/taxue_spook_r.animation.json",
+      "mask": "full",
+      "priority": 26,
+      "blend_in": 0.04,
+      "blend_out": 0.2,
+      "hand": "none",
+      "fpv": false,
+      "rig": "beast",
+      "rig_model": "taxue",
+      "reaction": "hit",
+      "airborne_windows": [
+        [
+          0.2,
+          0.4
+        ]
+      ],
+      "unbalanced_windows": [
+        [
+          0.12,
+          0.24
+        ],
+        [
+          0.36,
+          0.56
+        ]
+      ],
+      "burst_windows": [
+        [
+          0.02,
+          0.1
+        ]
+      ]
+    },
+    {
+      "id": "taxue_collapse_lie",
+      "file": "animations/taxue_collapse_lie.animation.json",
+      "mask": "full",
+      "priority": 60,
+      "blend_in": 0.15,
+      "blend_out": 0.2,
+      "hand": "none",
+      "fpv": false,
+      "rig": "beast",
+      "rig_model": "taxue",
+      "lying_window": [
+        0,
+        3.0
+      ]
+    },
+    {
+      "id": "taxue_collapse_rise",
+      "file": "animations/taxue_collapse_rise.animation.json",
+      "mask": "full",
+      "priority": 60,
+      "blend_in": 0.1,
+      "blend_out": 0.25,
+      "hand": "none",
+      "fpv": false,
+      "rig": "beast",
+      "rig_model": "taxue",
+      "lying_window": [
+        0,
+        1.31
+      ],
+      "unbalanced_windows": [
+        [
+          0.4,
+          0.7
+        ],
+        [
+          1.31,
+          1.61
+        ]
+      ]
+    },
+    {
+      "id": "wuzhui_graze",
+      "file": "animations/wuzhui_graze.animation.json",
+      "mask": "full",
+      "priority": 0,
+      "blend_in": 0.45,
+      "blend_out": 0.4,
+      "hand": "none",
+      "fpv": false,
+      "rig": "beast",
+      "rig_model": "wuzhui"
+    },
+    {
+      "id": "wuzhui_walk",
+      "file": "animations/wuzhui_walk.animation.json",
+      "mask": "full",
+      "priority": 0,
+      "blend_in": 0.2,
+      "blend_out": 0.2,
+      "hand": "none",
+      "fpv": false,
+      "rig": "beast",
+      "rig_model": "wuzhui",
+      "ground_speed_px_s": 17.4
+    },
+    {
+      "id": "wuzhui_trot",
+      "file": "animations/wuzhui_trot.animation.json",
+      "mask": "full",
+      "priority": 0,
+      "blend_in": 0.18,
+      "blend_out": 0.18,
+      "hand": "none",
+      "fpv": false,
+      "rig": "beast",
+      "rig_model": "wuzhui",
+      "ground_speed_px_s": 36.0,
+      "airborne_windows": [
+        [
+          0.0181,
+          0.189
+        ],
+        [
+          0.3681,
+          0.539
+        ]
+      ]
+    },
+    {
+      "id": "wuzhui_run",
+      "file": "animations/wuzhui_run.animation.json",
+      "mask": "full",
+      "priority": 0,
+      "blend_in": 0.15,
+      "blend_out": 0.15,
+      "hand": "none",
+      "fpv": false,
+      "rig": "beast",
+      "rig_model": "wuzhui",
+      "ground_speed_px_s": 83.0,
+      "airborne_windows": [
+        [
+          0.0517,
+          0.275
+        ]
+      ]
+    },
+    {
+      "id": "wuzhui_kick",
+      "file": "animations/wuzhui_kick.animation.json",
+      "mask": "full",
+      "priority": 24,
+      "blend_in": 0.06,
+      "blend_out": 0.2,
+      "hand": "none",
+      "fpv": false,
+      "rig": "beast",
+      "rig_model": "wuzhui",
+      "unbalanced_windows": [
+        [
+          0.2,
+          0.46
+        ],
+        [
+          0.64,
+          0.94
+        ]
+      ],
+      "impact_window": [
+        0.42,
+        0.66
+      ],
+      "burst_windows": [
+        [
+          0.34,
+          0.42
+        ]
+      ]
+    },
+    {
+      "id": "wuzhui_hurt_l",
+      "file": "animations/wuzhui_hurt_l.animation.json",
+      "mask": "full",
+      "priority": 30,
+      "blend_in": 0.04,
+      "blend_out": 0.15,
+      "hand": "none",
+      "fpv": false,
+      "rig": "beast",
+      "rig_model": "wuzhui",
+      "reaction": "hit",
+      "burst_windows": [
+        [
+          0.02,
+          0.1
+        ]
+      ]
+    },
+    {
+      "id": "wuzhui_hurt_r",
+      "file": "animations/wuzhui_hurt_r.animation.json",
+      "mask": "full",
+      "priority": 30,
+      "blend_in": 0.04,
+      "blend_out": 0.15,
+      "hand": "none",
+      "fpv": false,
+      "rig": "beast",
+      "rig_model": "wuzhui",
+      "reaction": "hit",
+      "burst_windows": [
+        [
+          0.02,
+          0.1
+        ]
+      ]
+    },
+    {
+      "id": "wuzhui_death",
+      "file": "animations/wuzhui_death.animation.json",
+      "mask": "full",
+      "priority": 100,
+      "blend_in": 0.06,
+      "blend_out": 0.2,
+      "hand": "none",
+      "fpv": false,
+      "rig": "beast",
+      "rig_model": "wuzhui",
+      "fall_window": [
+        0.62,
+        1.4
+      ]
+    },
+    {
+      "id": "wuzhui_spook_l",
+      "file": "animations/wuzhui_spook_l.animation.json",
+      "mask": "full",
+      "priority": 26,
+      "blend_in": 0.04,
+      "blend_out": 0.2,
+      "hand": "none",
+      "fpv": false,
+      "rig": "beast",
+      "rig_model": "wuzhui",
+      "reaction": "hit",
+      "airborne_windows": [
+        [
+          0.2,
+          0.4
+        ]
+      ],
+      "unbalanced_windows": [
+        [
+          0.12,
+          0.24
+        ],
+        [
+          0.36,
+          0.56
+        ]
+      ],
+      "burst_windows": [
+        [
+          0.02,
+          0.1
+        ]
+      ]
+    },
+    {
+      "id": "wuzhui_buck",
+      "file": "animations/wuzhui_buck.animation.json",
+      "mask": "full",
+      "priority": 24,
+      "blend_in": 0.1,
+      "blend_out": 0.2,
+      "hand": "none",
+      "fpv": false,
+      "rig": "beast",
+      "rig_model": "wuzhui",
+      "airborne_windows": [
+        [
+          0.2,
+          0.74
+        ],
+        [
+          1.36,
+          1.58
+        ]
+      ],
+      "unbalanced_windows": [
+        [
+          1.07,
+          1.37
+        ],
+        [
+          1.56,
+          1.86
+        ]
+      ]
+    },
+    {
+      "id": "wuzhui_collapse",
+      "file": "animations/wuzhui_collapse.animation.json",
+      "mask": "full",
+      "priority": 60,
+      "blend_in": 0.08,
+      "blend_out": 0.2,
+      "hand": "none",
+      "fpv": false,
+      "rig": "beast",
+      "rig_model": "wuzhui",
+      "fall_window": [
+        0.98,
+        1.78
+      ]
+    },
+    {
+      "id": "wuzhui_collapse_lie",
+      "file": "animations/wuzhui_collapse_lie.animation.json",
+      "mask": "full",
+      "priority": 60,
+      "blend_in": 0.15,
+      "blend_out": 0.2,
+      "hand": "none",
+      "fpv": false,
+      "rig": "beast",
+      "rig_model": "wuzhui",
+      "lying_window": [
+        0,
+        3.0
+      ]
+    },
+    {
+      "id": "wuzhui_collapse_rise",
+      "file": "animations/wuzhui_collapse_rise.animation.json",
+      "mask": "full",
+      "priority": 60,
+      "blend_in": 0.1,
+      "blend_out": 0.25,
+      "hand": "none",
+      "fpv": false,
+      "rig": "beast",
+      "rig_model": "wuzhui",
+      "lying_window": [
+        0,
+        1.31
+      ],
+      "unbalanced_windows": [
+        [
+          0.4,
+          0.7
+        ],
+        [
+          1.31,
+          1.61
+        ]
+      ]
+    },
+    {
+      "id": "yema_mu_walk",
+      "file": "animations/yema_mu_walk.animation.json",
+      "mask": "full",
+      "priority": 0,
+      "blend_in": 0.2,
+      "blend_out": 0.2,
+      "hand": "none",
+      "fpv": false,
+      "rig": "beast",
+      "rig_model": "yema_mu",
+      "ground_speed_px_s": 17.4
+    },
+    {
+      "id": "yema_mu_trot",
+      "file": "animations/yema_mu_trot.animation.json",
+      "mask": "full",
+      "priority": 0,
+      "blend_in": 0.18,
+      "blend_out": 0.18,
+      "hand": "none",
+      "fpv": false,
+      "rig": "beast",
+      "rig_model": "yema_mu",
+      "ground_speed_px_s": 36.0,
+      "airborne_windows": [
+        [
+          0.0181,
+          0.189
+        ],
+        [
+          0.3681,
+          0.539
+        ]
+      ]
+    },
+    {
+      "id": "yema_mu_run",
+      "file": "animations/yema_mu_run.animation.json",
+      "mask": "full",
+      "priority": 0,
+      "blend_in": 0.15,
+      "blend_out": 0.15,
+      "hand": "none",
+      "fpv": false,
+      "rig": "beast",
+      "rig_model": "yema_mu",
+      "ground_speed_px_s": 83.0,
+      "airborne_windows": [
+        [
+          0.0517,
+          0.275
+        ]
+      ]
+    },
+    {
+      "id": "yema_mu_kick",
+      "file": "animations/yema_mu_kick.animation.json",
+      "mask": "full",
+      "priority": 24,
+      "blend_in": 0.06,
+      "blend_out": 0.2,
+      "hand": "none",
+      "fpv": false,
+      "rig": "beast",
+      "rig_model": "yema_mu",
+      "unbalanced_windows": [
+        [
+          0.2,
+          0.46
+        ],
+        [
+          0.64,
+          0.94
+        ]
+      ],
+      "impact_window": [
+        0.42,
+        0.66
+      ],
+      "burst_windows": [
+        [
+          0.34,
+          0.42
+        ]
+      ]
+    },
+    {
+      "id": "yema_mu_hurt_r",
+      "file": "animations/yema_mu_hurt_r.animation.json",
+      "mask": "full",
+      "priority": 30,
+      "blend_in": 0.04,
+      "blend_out": 0.15,
+      "hand": "none",
+      "fpv": false,
+      "rig": "beast",
+      "rig_model": "yema_mu",
+      "reaction": "hit",
+      "burst_windows": [
+        [
+          0.02,
+          0.1
+        ]
+      ]
+    },
+    {
+      "id": "yema_mu_death",
+      "file": "animations/yema_mu_death.animation.json",
+      "mask": "full",
+      "priority": 100,
+      "blend_in": 0.06,
+      "blend_out": 0.2,
+      "hand": "none",
+      "fpv": false,
+      "rig": "beast",
+      "rig_model": "yema_mu",
+      "fall_window": [
+        0.62,
+        1.4
+      ]
+    },
+    {
+      "id": "yema_mu_buck",
+      "file": "animations/yema_mu_buck.animation.json",
+      "mask": "full",
+      "priority": 24,
+      "blend_in": 0.1,
+      "blend_out": 0.2,
+      "hand": "none",
+      "fpv": false,
+      "rig": "beast",
+      "rig_model": "yema_mu",
+      "airborne_windows": [
+        [
+          0.2,
+          0.74
+        ],
+        [
+          1.36,
+          1.58
+        ]
+      ],
+      "unbalanced_windows": [
+        [
+          1.07,
+          1.37
+        ],
+        [
+          1.56,
+          1.86
+        ]
+      ]
+    },
+    {
+      "id": "yema_mu_collapse",
+      "file": "animations/yema_mu_collapse.animation.json",
+      "mask": "full",
+      "priority": 60,
+      "blend_in": 0.08,
+      "blend_out": 0.2,
+      "hand": "none",
+      "fpv": false,
+      "rig": "beast",
+      "rig_model": "yema_mu",
+      "fall_window": [
+        0.98,
+        1.78
+      ]
+    },
+    {
+      "id": "yema_mu_collapse_lie",
+      "file": "animations/yema_mu_collapse_lie.animation.json",
+      "mask": "full",
+      "priority": 60,
+      "blend_in": 0.15,
+      "blend_out": 0.2,
+      "hand": "none",
+      "fpv": false,
+      "rig": "beast",
+      "rig_model": "yema_mu",
+      "lying_window": [
+        0,
+        3.0
+      ]
+    },
+    {
+      "id": "yema_mu_collapse_rise",
+      "file": "animations/yema_mu_collapse_rise.animation.json",
+      "mask": "full",
+      "priority": 60,
+      "blend_in": 0.1,
+      "blend_out": 0.25,
+      "hand": "none",
+      "fpv": false,
+      "rig": "beast",
+      "rig_model": "yema_mu",
+      "lying_window": [
+        0,
+        1.31
+      ],
+      "unbalanced_windows": [
+        [
+          0.4,
+          0.7
+        ],
+        [
+          1.31,
+          1.61
+        ]
+      ]
+    },
+    {
+      "id": "yema_tou_graze",
+      "file": "animations/yema_tou_graze.animation.json",
+      "mask": "full",
+      "priority": 0,
+      "blend_in": 0.45,
+      "blend_out": 0.4,
+      "hand": "none",
+      "fpv": false,
+      "rig": "beast",
+      "rig_model": "yema_tou"
+    },
+    {
+      "id": "yema_tou_walk",
+      "file": "animations/yema_tou_walk.animation.json",
+      "mask": "full",
+      "priority": 0,
+      "blend_in": 0.2,
+      "blend_out": 0.2,
+      "hand": "none",
+      "fpv": false,
+      "rig": "beast",
+      "rig_model": "yema_tou",
+      "ground_speed_px_s": 17.4
+    },
+    {
+      "id": "yema_tou_trot",
+      "file": "animations/yema_tou_trot.animation.json",
+      "mask": "full",
+      "priority": 0,
+      "blend_in": 0.18,
+      "blend_out": 0.18,
+      "hand": "none",
+      "fpv": false,
+      "rig": "beast",
+      "rig_model": "yema_tou",
+      "ground_speed_px_s": 36.0,
+      "airborne_windows": [
+        [
+          0.0181,
+          0.189
+        ],
+        [
+          0.3681,
+          0.539
+        ]
+      ]
+    },
+    {
+      "id": "yema_tou_run",
+      "file": "animations/yema_tou_run.animation.json",
+      "mask": "full",
+      "priority": 0,
+      "blend_in": 0.15,
+      "blend_out": 0.15,
+      "hand": "none",
+      "fpv": false,
+      "rig": "beast",
+      "rig_model": "yema_tou",
+      "ground_speed_px_s": 83.0,
+      "airborne_windows": [
+        [
+          0.0517,
+          0.275
+        ]
+      ]
+    },
+    {
+      "id": "yema_tou_hurt_l",
+      "file": "animations/yema_tou_hurt_l.animation.json",
+      "mask": "full",
+      "priority": 30,
+      "blend_in": 0.04,
+      "blend_out": 0.15,
+      "hand": "none",
+      "fpv": false,
+      "rig": "beast",
+      "rig_model": "yema_tou",
+      "reaction": "hit",
+      "burst_windows": [
+        [
+          0.02,
+          0.1
+        ]
+      ]
+    },
+    {
+      "id": "yema_tou_hurt_r",
+      "file": "animations/yema_tou_hurt_r.animation.json",
+      "mask": "full",
+      "priority": 30,
+      "blend_in": 0.04,
+      "blend_out": 0.15,
+      "hand": "none",
+      "fpv": false,
+      "rig": "beast",
+      "rig_model": "yema_tou",
+      "reaction": "hit",
+      "burst_windows": [
+        [
+          0.02,
+          0.1
+        ]
+      ]
+    },
+    {
+      "id": "yema_tou_halt",
+      "file": "animations/yema_tou_halt.animation.json",
+      "mask": "full",
+      "priority": 20,
+      "blend_in": 0.08,
+      "blend_out": 0.2,
+      "hand": "none",
+      "fpv": false,
+      "rig": "beast",
+      "rig_model": "yema_tou",
+      "airborne_windows": [
+        [
+          0,
+          0.19
+        ]
+      ],
+      "unbalanced_windows": [
+        [
+          0.17,
+          0.36
+        ]
+      ]
+    },
+    {
+      "id": "yema_tou_buck",
+      "file": "animations/yema_tou_buck.animation.json",
+      "mask": "full",
+      "priority": 24,
+      "blend_in": 0.1,
+      "blend_out": 0.2,
+      "hand": "none",
+      "fpv": false,
+      "rig": "beast",
+      "rig_model": "yema_tou",
+      "airborne_windows": [
+        [
+          0.2,
+          0.74
+        ],
+        [
+          1.36,
+          1.58
+        ]
+      ],
+      "unbalanced_windows": [
+        [
+          1.07,
+          1.37
+        ],
+        [
+          1.56,
+          1.86
+        ]
+      ]
+    },
+    {
+      "id": "yema_tou_collapse",
+      "file": "animations/yema_tou_collapse.animation.json",
+      "mask": "full",
+      "priority": 60,
+      "blend_in": 0.08,
+      "blend_out": 0.2,
+      "hand": "none",
+      "fpv": false,
+      "rig": "beast",
+      "rig_model": "yema_tou",
+      "fall_window": [
+        0.98,
+        1.78
+      ]
+    },
+    {
+      "id": "yema_tou_collapse_rise",
+      "file": "animations/yema_tou_collapse_rise.animation.json",
+      "mask": "full",
+      "priority": 60,
+      "blend_in": 0.1,
+      "blend_out": 0.25,
+      "hand": "none",
+      "fpv": false,
+      "rig": "beast",
+      "rig_model": "yema_tou",
+      "lying_window": [
+        0,
+        1.31
+      ],
+      "unbalanced_windows": [
+        [
+          0.4,
+          0.7
+        ],
+        [
+          1.31,
+          1.61
+        ]
+      ]
+    },
+    {
+      "id": "yema_xiao_hurt_r",
+      "file": "animations/yema_xiao_hurt_r.animation.json",
+      "mask": "full",
+      "priority": 30,
+      "blend_in": 0.04,
+      "blend_out": 0.15,
+      "hand": "none",
+      "fpv": false,
+      "rig": "beast",
+      "rig_model": "yema_xiao",
+      "reaction": "hit",
+      "burst_windows": [
+        [
+          0.02,
+          0.1
+        ]
+      ]
+    },
+    {
+      "id": "yema_xiao_halt",
+      "file": "animations/yema_xiao_halt.animation.json",
+      "mask": "full",
+      "priority": 20,
+      "blend_in": 0.08,
+      "blend_out": 0.2,
+      "hand": "none",
+      "fpv": false,
+      "rig": "beast",
+      "rig_model": "yema_xiao",
+      "airborne_windows": [
+        [
+          0,
+          0.19
+        ]
+      ],
+      "unbalanced_windows": [
+        [
+          0.17,
+          0.36
+        ]
+      ]
+    },
+    {
+      "id": "yema_xiao_buck",
+      "file": "animations/yema_xiao_buck.animation.json",
+      "mask": "full",
+      "priority": 24,
+      "blend_in": 0.1,
+      "blend_out": 0.2,
+      "hand": "none",
+      "fpv": false,
+      "rig": "beast",
+      "rig_model": "yema_xiao",
+      "airborne_windows": [
+        [
+          0.2,
+          0.74
+        ],
+        [
+          1.36,
+          1.58
+        ]
+      ],
+      "unbalanced_windows": [
+        [
+          1.07,
+          1.37
+        ],
+        [
+          1.56,
+          1.86
+        ]
+      ]
+    },
+    {
+      "id": "yema_xiao_collapse",
+      "file": "animations/yema_xiao_collapse.animation.json",
+      "mask": "full",
+      "priority": 60,
+      "blend_in": 0.08,
+      "blend_out": 0.2,
+      "hand": "none",
+      "fpv": false,
+      "rig": "beast",
+      "rig_model": "yema_xiao",
+      "fall_window": [
+        0.98,
+        1.78
+      ]
+    },
+    {
+      "id": "yema_xiao_collapse_rise",
+      "file": "animations/yema_xiao_collapse_rise.animation.json",
+      "mask": "full",
+      "priority": 60,
+      "blend_in": 0.1,
+      "blend_out": 0.25,
+      "hand": "none",
+      "fpv": false,
+      "rig": "beast",
+      "rig_model": "yema_xiao",
+      "lying_window": [
+        0,
+        1.31
+      ],
+      "unbalanced_windows": [
+        [
+          0.4,
+          0.7
+        ],
+        [
+          1.31,
+          1.61
+        ]
+      ]
+    },
+    {
+      "id": "zhaoyebai_walk",
+      "file": "animations/zhaoyebai_walk.animation.json",
+      "mask": "full",
+      "priority": 0,
+      "blend_in": 0.2,
+      "blend_out": 0.2,
+      "hand": "none",
+      "fpv": false,
+      "rig": "beast",
+      "rig_model": "zhaoyebai",
+      "ground_speed_px_s": 17.4
+    },
+    {
+      "id": "zhaoyebai_trot",
+      "file": "animations/zhaoyebai_trot.animation.json",
+      "mask": "full",
+      "priority": 0,
+      "blend_in": 0.18,
+      "blend_out": 0.18,
+      "hand": "none",
+      "fpv": false,
+      "rig": "beast",
+      "rig_model": "zhaoyebai",
+      "ground_speed_px_s": 36.0,
+      "airborne_windows": [
+        [
+          0.0181,
+          0.189
+        ],
+        [
+          0.3681,
+          0.539
+        ]
+      ]
+    },
+    {
+      "id": "zhaoyebai_run",
+      "file": "animations/zhaoyebai_run.animation.json",
+      "mask": "full",
+      "priority": 0,
+      "blend_in": 0.15,
+      "blend_out": 0.15,
+      "hand": "none",
+      "fpv": false,
+      "rig": "beast",
+      "rig_model": "zhaoyebai",
+      "ground_speed_px_s": 83.0,
+      "airborne_windows": [
+        [
+          0.0517,
+          0.275
+        ]
+      ]
+    },
+    {
+      "id": "zhaoyebai_hurt_l",
+      "file": "animations/zhaoyebai_hurt_l.animation.json",
+      "mask": "full",
+      "priority": 30,
+      "blend_in": 0.04,
+      "blend_out": 0.15,
+      "hand": "none",
+      "fpv": false,
+      "rig": "beast",
+      "rig_model": "zhaoyebai",
+      "reaction": "hit",
+      "burst_windows": [
+        [
+          0.02,
+          0.1
+        ]
+      ]
+    },
+    {
+      "id": "zhaoyebai_death",
+      "file": "animations/zhaoyebai_death.animation.json",
+      "mask": "full",
+      "priority": 100,
+      "blend_in": 0.06,
+      "blend_out": 0.2,
+      "hand": "none",
+      "fpv": false,
+      "rig": "beast",
+      "rig_model": "zhaoyebai",
+      "fall_window": [
+        0.62,
+        1.4
+      ]
+    },
+    {
+      "id": "zhaoyebai_buck",
+      "file": "animations/zhaoyebai_buck.animation.json",
+      "mask": "full",
+      "priority": 24,
+      "blend_in": 0.1,
+      "blend_out": 0.2,
+      "hand": "none",
+      "fpv": false,
+      "rig": "beast",
+      "rig_model": "zhaoyebai",
+      "airborne_windows": [
+        [
+          0.2,
+          0.74
+        ],
+        [
+          1.36,
+          1.58
+        ]
+      ],
+      "unbalanced_windows": [
+        [
+          1.07,
+          1.37
+        ],
+        [
+          1.56,
+          1.86
+        ]
+      ]
+    },
+    {
+      "id": "zhaoyebai_collapse",
+      "file": "animations/zhaoyebai_collapse.animation.json",
+      "mask": "full",
+      "priority": 60,
+      "blend_in": 0.08,
+      "blend_out": 0.2,
+      "hand": "none",
+      "fpv": false,
+      "rig": "beast",
+      "rig_model": "zhaoyebai",
+      "fall_window": [
+        0.98,
+        1.78
+      ]
+    },
+    {
+      "id": "zhaoyebai_collapse_lie",
+      "file": "animations/zhaoyebai_collapse_lie.animation.json",
+      "mask": "full",
+      "priority": 60,
+      "blend_in": 0.15,
+      "blend_out": 0.2,
+      "hand": "none",
+      "fpv": false,
+      "rig": "beast",
+      "rig_model": "zhaoyebai",
+      "lying_window": [
+        0,
+        3.0
+      ]
+    },
+    {
+      "id": "zhaoyebai_collapse_rise",
+      "file": "animations/zhaoyebai_collapse_rise.animation.json",
+      "mask": "full",
+      "priority": 60,
+      "blend_in": 0.1,
+      "blend_out": 0.25,
+      "hand": "none",
+      "fpv": false,
+      "rig": "beast",
+      "rig_model": "zhaoyebai",
+      "lying_window": [
+        0,
+        1.31
+      ],
+      "unbalanced_windows": [
+        [
+          0.4,
+          0.7
+        ],
+        [
+          1.31,
+          1.61
+        ]
+      ]
+    },
+    {
+      "id": "zhuahuang_walk",
+      "file": "animations/zhuahuang_walk.animation.json",
+      "mask": "full",
+      "priority": 0,
+      "blend_in": 0.2,
+      "blend_out": 0.2,
+      "hand": "none",
+      "fpv": false,
+      "rig": "beast",
+      "rig_model": "zhuahuang",
+      "ground_speed_px_s": 17.4
+    },
+    {
+      "id": "zhuahuang_trot",
+      "file": "animations/zhuahuang_trot.animation.json",
+      "mask": "full",
+      "priority": 0,
+      "blend_in": 0.18,
+      "blend_out": 0.18,
+      "hand": "none",
+      "fpv": false,
+      "rig": "beast",
+      "rig_model": "zhuahuang",
+      "ground_speed_px_s": 36.0,
+      "airborne_windows": [
+        [
+          0.0181,
+          0.189
+        ],
+        [
+          0.3681,
+          0.539
+        ]
+      ]
+    },
+    {
+      "id": "zhuahuang_run",
+      "file": "animations/zhuahuang_run.animation.json",
+      "mask": "full",
+      "priority": 0,
+      "blend_in": 0.15,
+      "blend_out": 0.15,
+      "hand": "none",
+      "fpv": false,
+      "rig": "beast",
+      "rig_model": "zhuahuang",
+      "ground_speed_px_s": 83.0,
+      "airborne_windows": [
+        [
+          0.0517,
+          0.275
+        ]
+      ]
+    },
+    {
+      "id": "zhuahuang_buck",
+      "file": "animations/zhuahuang_buck.animation.json",
+      "mask": "full",
+      "priority": 24,
+      "blend_in": 0.1,
+      "blend_out": 0.2,
+      "hand": "none",
+      "fpv": false,
+      "rig": "beast",
+      "rig_model": "zhuahuang",
+      "airborne_windows": [
+        [
+          0.2,
+          0.74
+        ],
+        [
+          1.36,
+          1.58
+        ]
+      ],
+      "unbalanced_windows": [
+        [
+          1.07,
+          1.37
+        ],
+        [
+          1.56,
+          1.86
+        ]
+      ]
+    },
+    {
+      "id": "zhuahuang_collapse",
+      "file": "animations/zhuahuang_collapse.animation.json",
+      "mask": "full",
+      "priority": 60,
+      "blend_in": 0.08,
+      "blend_out": 0.2,
+      "hand": "none",
+      "fpv": false,
+      "rig": "beast",
+      "rig_model": "zhuahuang",
+      "fall_window": [
+        0.98,
+        1.78
+      ]
+    },
+    {
+      "id": "zhuahuang_collapse_rise",
+      "file": "animations/zhuahuang_collapse_rise.animation.json",
+      "mask": "full",
+      "priority": 60,
+      "blend_in": 0.1,
+      "blend_out": 0.25,
+      "hand": "none",
+      "fpv": false,
+      "rig": "beast",
+      "rig_model": "zhuahuang",
+      "lying_window": [
+        0,
+        1.31
+      ],
+      "unbalanced_windows": [
+        [
+          0.4,
+          0.7
+        ],
+        [
+          1.31,
+          1.61
+        ]
+      ]
+    },
+    {
+      "id": "zhuifeng_walk",
+      "file": "animations/zhuifeng_walk.animation.json",
+      "mask": "full",
+      "priority": 0,
+      "blend_in": 0.2,
+      "blend_out": 0.2,
+      "hand": "none",
+      "fpv": false,
+      "rig": "beast",
+      "rig_model": "zhuifeng",
+      "ground_speed_px_s": 17.4
+    },
+    {
+      "id": "zhuifeng_trot",
+      "file": "animations/zhuifeng_trot.animation.json",
+      "mask": "full",
+      "priority": 0,
+      "blend_in": 0.18,
+      "blend_out": 0.18,
+      "hand": "none",
+      "fpv": false,
+      "rig": "beast",
+      "rig_model": "zhuifeng",
+      "ground_speed_px_s": 36.0,
+      "airborne_windows": [
+        [
+          0.0181,
+          0.189
+        ],
+        [
+          0.3681,
+          0.539
+        ]
+      ]
+    },
+    {
+      "id": "zhuifeng_run",
+      "file": "animations/zhuifeng_run.animation.json",
+      "mask": "full",
+      "priority": 0,
+      "blend_in": 0.15,
+      "blend_out": 0.15,
+      "hand": "none",
+      "fpv": false,
+      "rig": "beast",
+      "rig_model": "zhuifeng",
+      "ground_speed_px_s": 83.0,
+      "airborne_windows": [
+        [
+          0.0517,
+          0.275
+        ]
+      ]
+    },
+    {
+      "id": "zhuifeng_rear",
+      "file": "animations/zhuifeng_rear.animation.json",
+      "mask": "full",
+      "priority": 24,
+      "blend_in": 0.1,
+      "blend_out": 0.25,
+      "hand": "none",
+      "fpv": false,
+      "rig": "beast",
+      "rig_model": "zhuifeng",
+      "unbalanced_windows": [
+        [
+          0.5,
+          0.8
+        ],
+        [
+          1.27,
+          1.57
+        ]
+      ]
+    },
+    {
+      "id": "zhuifeng_kick",
+      "file": "animations/zhuifeng_kick.animation.json",
+      "mask": "full",
+      "priority": 24,
+      "blend_in": 0.06,
+      "blend_out": 0.2,
+      "hand": "none",
+      "fpv": false,
+      "rig": "beast",
+      "rig_model": "zhuifeng",
+      "unbalanced_windows": [
+        [
+          0.2,
+          0.46
+        ],
+        [
+          0.64,
+          0.94
+        ]
+      ],
+      "impact_window": [
+        0.42,
+        0.66
+      ],
+      "burst_windows": [
+        [
+          0.34,
+          0.42
+        ]
+      ]
+    },
+    {
+      "id": "zhuifeng_buck",
+      "file": "animations/zhuifeng_buck.animation.json",
+      "mask": "full",
+      "priority": 24,
+      "blend_in": 0.1,
+      "blend_out": 0.2,
+      "hand": "none",
+      "fpv": false,
+      "rig": "beast",
+      "rig_model": "zhuifeng",
+      "airborne_windows": [
+        [
+          0.2,
+          0.74
+        ],
+        [
+          1.36,
+          1.58
+        ]
+      ],
+      "unbalanced_windows": [
+        [
+          1.07,
+          1.37
+        ],
+        [
+          1.56,
+          1.86
+        ]
+      ]
+    },
+    {
+      "id": "zhuifeng_collapse",
+      "file": "animations/zhuifeng_collapse.animation.json",
+      "mask": "full",
+      "priority": 60,
+      "blend_in": 0.08,
+      "blend_out": 0.2,
+      "hand": "none",
+      "fpv": false,
+      "rig": "beast",
+      "rig_model": "zhuifeng",
+      "fall_window": [
+        0.98,
+        1.78
+      ]
+    },
+    {
+      "id": "zhuifeng_collapse_lie",
+      "file": "animations/zhuifeng_collapse_lie.animation.json",
+      "mask": "full",
+      "priority": 60,
+      "blend_in": 0.15,
+      "blend_out": 0.2,
+      "hand": "none",
+      "fpv": false,
+      "rig": "beast",
+      "rig_model": "zhuifeng",
+      "lying_window": [
+        0,
+        3.0
+      ]
+    },
+    {
+      "id": "zhuifeng_collapse_rise",
+      "file": "animations/zhuifeng_collapse_rise.animation.json",
+      "mask": "full",
+      "priority": 60,
+      "blend_in": 0.1,
+      "blend_out": 0.25,
+      "hand": "none",
+      "fpv": false,
+      "rig": "beast",
+      "rig_model": "zhuifeng",
+      "lying_window": [
+        0,
+        1.31
+      ],
+      "unbalanced_windows": [
+        [
+          0.4,
+          0.7
+        ],
+        [
+          1.31,
+          1.61
+        ]
+      ]
     }
   ]
 }

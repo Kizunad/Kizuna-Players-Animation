@@ -54,7 +54,7 @@ def sway(u: float, bone: str) -> tuple[float, float, float]:
 
 
 POOL = {"species": {"beast": ["tiger", "leopard"], "avian": ["egret", "eagle"]}, "actions": ["walk", "run", "hurt_l", "hurt_r"],
-        "rig_actions": {"avian": ["flap", "fall", "air_hurt_l", "air_hurt_r"]}}
+        "rig_actions": {"avian": ["flap", "fall", "air_hurt_l", "air_hurt_r"]}, "breeds": {"tiger": ["white_brow", "cub"]}}
 
 
 def beast_pool_failures() -> list[str]:
@@ -72,6 +72,18 @@ def beast_pool_failures() -> list[str]:
              (("tiger_fall", "leopard_fall"), False)]
     return [f"兽类日常池：{' / '.join(ids)} {'该放没放' if want else '不该放却放了'}" for ids, want in cases
             if reuse.in_beast_pool(list(ids), clips, POOL) != want]
+
+
+def breed_failures() -> list[str]:
+    """同一物种的不同个体：换成物种的名字再比；没登记的、别的骨架上的不换，换了名也只放同一个动作。"""
+    cases = [("white_brow_swipe", "beast", "tiger_swipe"), ("cub_hurt_l", "beast", "tiger_hurt_l"), ("tiger_swipe", "beast", "tiger_swipe"),
+             ("wolf_swipe", "beast", "wolf_swipe"), ("cub_swipe", "humanoid", "cub_swipe"), ("cubicle_swipe", "beast", "cubicle_swipe")]
+    failures = [f"个体换名：{i} 在 {rig} 上该是 {want}" for i, rig, want in cases if reuse.species_name(i, rig, POOL) != want]
+    clips = {i: {"rig": "beast"} for i in ("cub_walk", "leopard_walk", "cub_swipe", "leopard_swipe", "cub_run")}
+    for ids, want in ((("cub_walk", "leopard_walk"), True), (("cub_swipe", "leopard_swipe"), False), (("cub_run", "leopard_walk"), False)):
+        if reuse.in_beast_pool(list(ids), clips, POOL) != want:
+            failures.append(f"个体进日常池：{' / '.join(ids)} {'该放没放' if want else '不该放却放了'}")
+    return failures
 
 
 def main() -> int:
@@ -99,6 +111,7 @@ def main() -> int:
     if frozenset(("base", "different")) in pairs:
         failures.append("不同的动作被误拦")
     failures += beast_pool_failures()
+    failures += breed_failures()
     for f in failures:
         print("FAIL", f)
     print("剪辑借用检查回归：" + ("通过" if not failures else f"{len(failures)} 处失败"))

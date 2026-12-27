@@ -409,6 +409,8 @@ tasks.register('checkAnimationGates', Exec) {
             // 炼丹工序：掀盖、投药、掐诀控火（文、武）、封炉、开炉取丹、出丹渣。
             'alchemy_lid_open', 'alchemy_feed', 'alchemy_fire_seal_wen', 'alchemy_fire_seal_wu',
             'alchemy_lid_close', 'alchemy_pill_take', 'alchemy_fail',
+            // 二、三阶丹炉隔空托引炉盖：掀盖、封炉、开盖取丹、掀盖出渣。
+            'alchemy_lid_raise', 'alchemy_lid_lower', 'alchemy_ding_take', 'alchemy_ding_fail',
             'medical_wrap_arm_robed', 'medical_wrap_torso_robed',
             'medical_splint_arm_robed',
             // BS3D 快捷栏（Quickbar）六种挂件的取用：剑匣、弓、弩、工具套、食物囊、医药匣。
@@ -535,8 +537,32 @@ tasks.register('checkAnimationGates', Exec) {
             'gesture_steward_take_payment', 'gesture_steward_name_price', 'gesture_steward_know_token',
             'gesture_steward_enrol', 'gesture_steward_strike_name', 'gesture_keeper_pay_carrier',
             'gesture_robber_eye_cargo', 'gesture_escort_cold_look', 'player_sign_roll',
+            // 自己治伤（怪、NPC、同伴共用）：坐、蹲、跪着包扎和上夹板，吞药，探头，甩布起身；_robed 是村民骨架。
+            'medicine_swallow', 'medical_look_out', 'medical_look_out_robed',
+            'medical_drop_and_rise', 'medical_drop_and_rise_robed',
+            'medical_wrap_leg_seated',
+            'medical_wrap_arm_crouched', 'medical_wrap_torso_kneeling',
+            'eat_robed',
+            'medical_wrap_arm_crouched_off',
+            'medical_splint_leg_seated',
+            'medical_salve_torso_robed',
+            'medical_wrap_leg_seated_off',
+            'medical_splint_leg_seated_off',
+            'medical_salve_arm_robed', 'drink_robed',
+            'medical_splint_arm_seated', 'medical_splint_arm_seated_off',
+            'medical_wrap_leg_seated_robed', 'medical_wrap_leg_seated_off_robed', 'medical_splint_leg_seated_robed',
+            'medical_splint_leg_seated_off_robed',
             // 移动（0.1.2 一档）：滑铲贴地、攀沿扒沿。
             'move_slide_enter', 'move_slide', 'move_slide_exit', 'move_ledge_hang', 'move_ledge_climb',
+            // 往上练第一轮：让身、铲过坎、单手挂、看香头，陨铁、宿敌、宝物有主。
+            'slip_left', 'slip_right', 'slip_back_left',
+            'slip_back_right', 'slip_forward', 'slip_duck',
+            'move_slide_hop', 'move_ledge_hang_one', 'idle_incense_gaze',
+            'gesture_passer_seeker_shade', 'gesture_passer_seeker_test_heat', 'gesture_passer_seeker_tongs',
+            'gesture_passer_nemesis_claim', 'gesture_passer_nemesis_heft', 'gesture_passer_nemesis_brandish',
+            'gesture_passer_nemesis_yield', 'gesture_passer_nemesis_offer', 'player_filch_waist',
+            'player_filch_caught', 'gesture_treasure_ungird', 'gesture_treasure_hand_sword',
+            'gesture_treasure_hand_vial',
             'move_roll', 'move_wall_run_up', 'move_slide_jump',
             // 神兵三个人物（0.1.2）：大头目四式和应战、认输，练功的人三掌，费听潮解剑、交剑，玩家骨架。
             'ember_chop', 'ember_chop_off', 'ember_sweep', 'ember_sweep_off',

@@ -71,3 +71,25 @@ GIF 在 `handoff/i5-c4-c8-work/medical-gifs/`（三视角，玩家版 classic、
 - 取下的不是倒放缠绕：缠是绕圈，拆是一把一把往外抽；取夹板是挑结、揭板。
 - 吊臂姿态登记在 `scripts/analyze_animation.py` 的 `ARM_OVERLAY_IDS`：单臂叠加，只量那条手臂。右臂那份在左臂上解好，再跟着胸口左右翻，两边吊得一样弯。
 - 解算 `author_npcd_pa.py --set aids`、`--set undo`，导入 `import_npcd_pa.py` 同名。
+
+## 自己治伤：坐、蹲、跪着处理，村民骨架补齐（2026-12-27）
+
+怪、NPC、同伴自己治伤用，也给玩家骨架的人用。`mask: full`、优先级 19、`fpv: false`，淡入 0.20 s、淡出 0.25 s（`medical_drop_and_rise` 是 0.08、0.12）。除两段抹药停在按住，其余都回到 `stance_idle` 首帧，坐下和起身含在同一段里。`_off` 是伤在右边、左手干活；村民版的右边写作 `_off_robed`。
+
+| ID | 骨架 | 时长 | 关键时刻 |
+| --- | --- | --- | --- |
+| `medical_wrap_leg_seated`、`_off` | 玩家、村民 | 3.0 s | `rub` 1.05、1.38、1.73 各缠一圈，2.08 掖住 |
+| `medical_wrap_arm_crouched`、`_off` | 玩家 | 3.0 s | `rub` 0.87、1.21、1.55，2.05 咬住布头扯紧 |
+| `medical_wrap_torso_kneeling` | 玩家 | 3.0 s | `rub` 0.94、1.58 各绕一回，2.15 打结扯紧 |
+| `medical_splint_leg_seated`、`_off` | 玩家、村民 | 4.0 s | 1.28–1.42 两块板比上去压住，`rub` 1.84、2.34、2.84 各勒一道 |
+| `medical_splint_arm_seated`、`_off` | 玩家 | 4.0 s | 1.34 板子比齐，`rub` 1.97、2.32 各缠一圈，2.85 咬住布头扯紧 |
+| `medicine_swallow` | 玩家 | 1.6 s | `sip` 0.78 药进嘴 |
+| `medical_look_out` | 玩家、村民 | 1.5 s | 0.52–0.66 看左，0.90–1.02 看右 |
+| `medical_drop_and_rise` | 玩家、村民 | 0.6 s | 首帧是低位；`release` 0.26 布脱手 |
+| `medical_salve_arm_robed`、`medical_salve_torso_robed` | 村民 | 3.0 s | 同玩家版：0.90、1.50、2.10 各抹一道，2.60 按住 |
+| `eat_robed`、`drink_robed` | 村民 | 1.6 s | 吃：0.47、1.09 各咬一口；喝：0.60–0.98 仰头 |
+
+- 袍子不能真跪：玩家骨架缠躯干跪右膝，村民腿上两段是袍子铺开坐着，伤腿从袍边屈出来。
+- 坐下起身单脚换位的两小段按 `unbalanced_windows` 申报。
+- `eat_robed`、`drink_robed` 放在 `medical` 分组（`scripts/bbmodel_store.py`）。
+- 设计 `MotionBricks-Intergrate-Test/scripts/heal_actions.py`，解算 `author_heal_pa.py`，导入 `import_heal_pa.py`，出片 `render_heal_mp4.py`。

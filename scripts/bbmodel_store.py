@@ -33,6 +33,9 @@ GROUPS: tuple[tuple[str, tuple[str, ...]], ...] = (
     ("piglin_gold", ("swallow_gold", "gold_cast")),
     ("yunxi", ("yunxi_",)),
     ("piglin_sword", ("piglin_sword_",)),
+    # 往上练第一轮：被动让身、铲过坎、单手挂、看香头，坑边来的人、宿敌、宝物有主的手势；要排在 passer、move、npc_poses 前面。
+    ("progress_a", ("slip_", "move_slide_hop", "move_ledge_hang_one", "idle_incense_gaze", "gesture_passer_seeker_", "gesture_passer_nemesis_",
+                    "player_filch_", "gesture_treasure_")),
     # 0.1.2 路过的江湖人（收旧货的、带伤赶路的、劫道的、逃的追的）的活计和手势；要排在 npc_poses 前面，不然 idle_passer_ 归到那一组。
     ("passer", ("idle_passer_", "gesture_passer_")),
     # 名声访客三位（挑战者、赏金客、慕名行商）的活计和手势；要排在 npc_poses 前面，不然 idle_fame_ 归到那一组。
@@ -102,7 +105,7 @@ GROUPS: tuple[tuple[str, tuple[str, ...]], ...] = (
     ("quanjiao", ("quanjiao_",)),
     ("witch", ("witch_",)),
     ("herb_knife", ("herb_knife_",)),
-    ("medical", ("medical_",)),
+    ("medical", ("medical_", "medicine_", "eat_robed", "drink_robed")),
     ("evoker", ("evoker_",)),
     ("weijian", ("wj_",)),
     ("inner", ("inner_",)),

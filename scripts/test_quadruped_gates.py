@@ -209,6 +209,39 @@ class QuadrupedGateTest(unittest.TestCase):
         frames, times = bodies(clip(CLEAN))
         self.assertTrue(gates.lying_gates(frames, times, None)["pass"])
 
+    def test_lying_window_starts_at_zero_and_loops_lie_throughout(self):
+        self.assertIsNone(gates._lying(clip(CLEAN), {}))
+        self.assertEqual((0.0, 0.6), gates._lying(clip(CLEAN), {"lying_window": [0, 0.6]}))
+        self.assertEqual((0.0, 1.0), gates._lying(clip(CLEAN, loop=True), {"lying_window": [0, 1.0]}))
+        held_clip = clip(CLEAN, loop="hold_on_last_frame")
+        for sampler, entry in ((clip(CLEAN), {"lying_window": [0.1, 0.6]}), (clip(CLEAN), {"lying_window": [0, 1.2]}),
+                               (clip(CLEAN, loop=True), {"lying_window": [0, 0.6]}),
+                               (held_clip, {"lying_window": [0, 0.6]}),
+                               (clip(CLEAN), {"lying_window": [0, 0.6], "fall_window": [0.1, 0.8]})):
+            with self.assertRaises(SystemExit):
+                gates._lying(sampler, entry)
+
+    def test_lying_window_only_checks_its_own_span(self):
+        # 前半段身子沉到胸口贴地，后半段站着：窗口盖到站起来以后就该报「没贴地」。
+        frames, times = bodies(clip(CLEAN))
+        standing = gates.lying_gates(frames, times, None, (0.0, 0.5))
+        self.assertTrue(any("没贴地" in failure for failure in standing["failures"]))
+        low = min(p[1] for bone in ("chest", "hips") for box in frames[0].boxes[bone] for p in frames[0].corners(box))
+        rising = {"root": {"position": {0.0: [0, -low, 0], 0.5: [0, -low, 0], 0.6: [0, 0, 0], 1.0: [0, 0, 0]}}}
+        frames, times = bodies(clip(rising))
+        resting = lambda end: [f for f in gates.lying_gates(frames, times, None, (0.0, end))["failures"] if "没贴地" in f]
+        self.assertEqual([], resting(0.5))
+        self.assertTrue(resting(1.0))
+
+    def test_rolling_over_is_excused_only_inside_unbalanced_windows(self):
+        # 身子侧倾悬着，重心不在贴地面里；豁免窗口盖住就不算，盖不全照样报。
+        tilted = {"root": {"rotation": held([0, 0, 40])}}
+        frames, times = bodies(clip(tilted))
+        outside = lambda windows: gates.lying_gates(frames, times, None, (0.0, 0.5), windows)["max_balance_outside_px"]
+        self.assertGreater(outside([]), gates.BALANCE_MARGIN_PX)
+        self.assertGreater(outside([(0.0, 0.3)]), gates.BALANCE_MARGIN_PX)
+        self.assertEqual(0.0, outside([(0.0, 0.5)]))
+
     def test_real_death_clip_rests_and_is_caught_when_lifted(self):
         root = Path(__file__).resolve().parents[1]
         model = SkeletonModel(load_json(root / "models/quadruped/mountain_wolf.bbmodel"))

@@ -752,6 +752,11 @@ public enum PlayerAnimationAction {
     ALCHEMY_LID_CLOSE("alchemy_lid_close", 30),
     ALCHEMY_PILL_TAKE("alchemy_pill_take", 36),
     ALCHEMY_FAIL("alchemy_fail", 30),
+    // 二、三阶丹炉的盖在头顶上，隔空托引：掀盖、封炉、开盖取丹、掀盖出渣。
+    ALCHEMY_LID_RAISE("alchemy_lid_raise", 30),
+    ALCHEMY_LID_LOWER("alchemy_lid_lower", 30),
+    ALCHEMY_DING_TAKE("alchemy_ding_take", 36),
+    ALCHEMY_DING_FAIL("alchemy_ding_fail", 30),
     /**
      * 江湖往来（搭话）里玩家自己的两个动作：右键搭话成功时抬手打招呼 20 刻，点「告辞」关窗时抱拳告辞 24 刻。
      * _held 是做动作的那只手拿着东西（腕不翻、拳不松），_off 是换左手做（右臂伤了）。

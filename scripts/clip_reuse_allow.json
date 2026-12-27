@@ -57,9 +57,45 @@
         "air_hurt_r",
         "fall"
       ]
+    },
+    "breeds": {
+      "horse": [
+        "aijiao",
+        "bailong",
+        "chitu",
+        "dayuan",
+        "dian",
+        "dilu",
+        "foal",
+        "heizong",
+        "hequ",
+        "huangbiao",
+        "huangmao",
+        "jueying",
+        "junma",
+        "mongol",
+        "nag",
+        "qingcong",
+        "sichuan",
+        "taxue",
+        "wuzhui",
+        "yema_mu",
+        "yema_tou",
+        "yema_xiao",
+        "zhaoyebai",
+        "zhuahuang",
+        "zhuifeng"
+      ]
     }
   },
   "pairs": [
+    {
+      "ids": [
+        "horse_spook_l",
+        "horse_spook_r"
+      ],
+      "reason": "同一个受惊动作的左闪、右闪，按吓它的东西在哪边挑一段播；尾巴两边另写。各匹马自己的一份照此"
+    },
     {
       "ids": [
         "golem_flood",

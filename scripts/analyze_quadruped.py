@@ -14,6 +14,8 @@
   重心改成落在一整圈里着过地的蹄底围成的面里（行进中的平衡靠下一步接住，不是每帧静止站稳）。
 - 倒地：索引写 fall_window（[开始失去支撑, 躺稳]，至多 0.8 s，只给停在末帧的剪辑）。窗口里不查蹄子支撑和重心；躺稳以后改查
   整个身子：胸或胯贴着地，重心落在所有贴地方块围成的面里。这种条目全程查每一块方块都不穿地，不只查蹄子。
+- 躺着：索引写 lying_window（[0, 结束]，从头躺起；循环剪辑要写满整段，停在末帧的不收）。窗口里不查蹄子，按「躺稳以后」查：
+  方块不穿地、胸或胯贴地、重心在贴地面里（unbalanced_windows 照样豁免，翻身用）；出了窗口照常查蹄子和重心。给卧着喘、从地上爬起来这类用。
 - 起势和跟随、峰值先后、多轴、曲线不许按比例复制、角速度和角加加速度、循环接缝：同人形门禁（后几项直接调用人形门禁的实现）。
 - 穿模：不是父子的两根骨，方块两两求定向盒相交深度，减去静止姿态本来就有的重叠后，超过容差即拦（同父的兄弟骨放宽到
   JOINT_OVERLAP_PX）。父子骨在关节处弯折必然互压，腿顶插在所挂躯干块里（肩窝、髋窝），这两种不算。
@@ -315,22 +317,36 @@ def _fall(sampler: AnimationSampler, entry: dict[str, Any]) -> tuple[float, floa
     return start, end
 
 
-def lying_gates(bodies: list[Body], times: list[float], fall: tuple[float, float] | None) -> dict[str, Any]:
-    """倒地剪辑：全程没有方块穿地；躺稳以后躯干贴地，重心在贴地面里。"""
-    if fall is None:
-        return {"pass": True, "applicable": False, "reason": "只查写了 fall_window 的倒地剪辑"}
+def _lying(sampler: AnimationSampler, entry: dict[str, Any]) -> tuple[float, float] | None:
+    if "lying_window" not in entry:
+        return None
+    start, end = map(float, entry["lying_window"])
+    if "fall_window" in entry or sampler.hold or start != 0 or not 0 < end <= sampler.duration + 1e-9 \
+            or sampler.loop and end < sampler.duration - 1e-9:
+        raise SystemExit(f"lying_window 从 0 起、不和 fall_window 同写、不给停在末帧的剪辑；循环剪辑写满整段：{entry.get('id')}")
+    return start, end
+
+
+def lying_gates(bodies: list[Body], times: list[float], fall: tuple[float, float] | None,
+                lying: tuple[float, float] | None = None,
+                unbalanced: list[tuple[float, float]] = ()) -> dict[str, Any]:
+    """倒地、躺着的剪辑：全程没有方块穿地；躺稳以后（或躺着的那段）躯干贴地，重心在贴地面里。"""
+    if fall is None and lying is None:
+        return {"pass": True, "applicable": False, "reason": "只查写了 fall_window 或 lying_window 的剪辑"}
     failures, deepest, worst, floating = [], (0.0, None, None), 0.0, []
     for time, body in zip(times, bodies):
         lows = {bone: min(p[1] for box in boxes for p in body.corners(box)) for bone, boxes in body.boxes.items()}
         bone = min(lows, key=lows.get)
         if -lows[bone] > deepest[0]:
             deepest = (-lows[bone], bone, round(time, 4))
-        if time < fall[1] - 1e-9:
+        if time < fall[1] - 1e-9 if fall else time > lying[1] + 1e-9:
             continue
         if min(lows["chest"], lows["hips"]) > LYING_CONTACT_PX:
             floating.append(round(time, 4))
         hull = _hull([(p[0], p[2]) for boxes in body.boxes.values() for box in boxes for p in body.corners(box)
                       if p[1] <= LYING_CONTACT_PX])
+        if lying and _inside(list(unbalanced), time):  # 借头颈的劲翻身，那一下重心翻过棱去
+            continue
         mass = body.center_of_mass()
         worst = max(worst, _outside_distance(hull, (mass[0], mass[2])))
     if deepest[0] > MAX_PENETRATION_PX:
@@ -541,15 +557,16 @@ def report(sampler: AnimationSampler, entry: dict[str, Any]) -> dict[str, Any]:
     active, _ = effective_bones(sampler, times)
     impact = _windows(entry.get("impact_window") and (
         entry["impact_window"] if isinstance(entry["impact_window"][0], list) else [entry["impact_window"]]))
-    fall = _fall(sampler, entry)
-    # 倒地开始以后蹄子不再承重，那段交给 lying_gates。
-    standing = [i for i, time in enumerate(times) if fall is None or time < fall[0]]
+    fall, lying = _fall(sampler, entry), _lying(sampler, entry)
+    # 倒地开始以后、躺着的时候蹄子不承重，那段交给 lying_gates。
+    standing = [i for i, time in enumerate(times) if (fall is None or time < fall[0]) and (lying is None or time > lying[1])]
     gates = {
         "joint_angles": angle_gates(sampler, bodies, times, entry.get("paws") is True),
         "ground_and_balance": ground_and_balance_gates(sampler, [bodies[i] for i in standing],
                                                        [times[i] for i in standing], _windows(entry.get("airborne_windows")),
-                                                       _unbalanced(entry), _ground_speed(sampler, entry)),
-        "lying": lying_gates(bodies, times, fall),
+                                                       _unbalanced(entry), _ground_speed(sampler, entry)) if standing else {
+            "pass": True, "applicable": False, "reason": "整段躺着，蹄子不承重"},
+        "lying": lying_gates(bodies, times, fall, lying, _unbalanced(entry)),
         "preparation_follow_through": preparation_follow_gates(sampler, times),
         "peak_order": peak_order_gates(sampler, times),
         "full_body": multi_axis_and_participation(sampler, times, active),
