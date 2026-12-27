@@ -15,6 +15,8 @@ public final class EquipVisibilityClientRunner implements ClientModInitializer {
     private boolean finished;
     private final GuardReviewRecording recording = GuardReviewRecording.requested();
     private final FamilyReviewRecording family = FamilyReviewRecording.requested();
+    private final ShieldRecording shield = ShieldRecording.requested();
+    private final WeaponIdleRecording weaponIdle = WeaponIdleRecording.requested();
     private final EatViewProbe eatView = new EatViewProbe();
     private final SpearClickProbe spearClicks = new SpearClickProbe();
     private final SwingCoverProbe swingCover = new SwingCoverProbe();
@@ -33,6 +35,12 @@ public final class EquipVisibilityClientRunner implements ClientModInitializer {
                 return;
             }
             if (family != null && !family.tick(client)) {
+                return;
+            }
+            if (shield != null && !shield.tick(client)) {
+                return;
+            }
+            if (weaponIdle != null && !weaponIdle.tick(client)) {
                 return;
             }
             // 拿矛连点要真实逐帧渲染：戳刺进度越界会在渲染线程直接崩。

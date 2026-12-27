@@ -181,14 +181,20 @@ public final class PlayerPlayback {
 
     public void play(UUID playerId, String animationId, Long startTick, String playId,
                      AnimationClip.Loop loopOverride, float rate) {
-        play(playerId, animationId, new PlayerPlay(startTick, playId, loopOverride, rate));
+        play(playerId, animationId, new PlayerPlay(startTick, playId, loopOverride, rate, 1));
     }
 
     public void play(UUID playerId, String animationId, Long startTick, String playId, float rate) {
-        play(playerId, animationId, new PlayerPlay(startTick, playId, null, rate));
+        play(playerId, animationId, startTick, playId, rate, 1);
     }
 
-    private record PlayerPlay(Long startTick, String playId, AnimationClip.Loop loopOverride, double rate) { }
+    /** strength 是这段剪辑的混合权重 (0,1]，只管画面，见 {@link PlaybackRequest}。 */
+    public void play(UUID playerId, String animationId, Long startTick, String playId, float rate, float strength) {
+        play(playerId, animationId, new PlayerPlay(startTick, playId, null, rate, strength));
+    }
+
+    private record PlayerPlay(Long startTick, String playId, AnimationClip.Loop loopOverride, double rate,
+                              double strength) { }
 
     private void play(UUID playerId, String animationId, PlayerPlay request) {
         if (!onClientThread("play", () -> play(playerId, animationId, request))) {
@@ -213,13 +219,14 @@ public final class PlayerPlayback {
         double rate = request.rate();
         AnimationClip.Loop loopOverride = request.loopOverride();
         if (startTick == null) {
-            playback.play(entry, time, new PlaybackRequest(time, handedness, null, loopOverride, rate));
+            playback.play(entry, time, new PlaybackRequest(time, handedness, null, loopOverride, rate, null,
+                    request.strength()));
             elapsedSeconds = 0;
         } else {
             double startSeconds = startTick / TICKS_PER_SECOND;
             elapsedSeconds = (client.level.getGameTime() - startTick) / TICKS_PER_SECOND;
             PlaybackRequest playbackRequest = new PlaybackRequest(
-                    startSeconds, handedness, request.playId(), loopOverride, rate);
+                    startSeconds, handedness, request.playId(), loopOverride, rate, null, request.strength());
             if (!playback.synchronize(entry, time, playbackRequest, elapsedSeconds)) {
                 return;
             }

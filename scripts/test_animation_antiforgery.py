@@ -276,7 +276,8 @@ def main() -> int:
     read = {}
     for path in animations.glob("*.animation.json"):
         name = path.name.removesuffix(".animation.json")
-        if weapon_of(name) and name.endswith(("_draw", "_stow")):
+        # 只收鞘的拔、收；拔惊蛰（player_thunder_draw）也叫 _draw，剑全程在手里，没有换手时刻，不进这张表。
+        if weapon_of(name) and name.endswith(("_sheath_draw", "_sheath_stow")):
             document = load_json(path)
             start, end = weapon_held_window(AnimationSampler(model, document, next(iter(document["animations"]))))
             read[name] = {"equip": start} if name.endswith("_draw") else {"release": end}

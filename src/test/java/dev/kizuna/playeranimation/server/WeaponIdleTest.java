@@ -27,6 +27,10 @@ class WeaponIdleTest {
         assertTrue(classes.get("sword").contains("weaponidle_sword_toss"));
         assertTrue(classes.get("saber").contains("weaponidle_saber_spin"));
         assertTrue(classes.get("spirit").contains("weaponidle_spirit_orbit"));
+        // 每类兵器都有得挑，拿哪一类都不会站着没动作。
+        for (String kind : List.of("sword", "saber", "dagger", "heavy", "pole", "bow")) {
+            assertTrue(classes.get(kind).size() >= 3, kind);
+        }
     }
 
     @Test

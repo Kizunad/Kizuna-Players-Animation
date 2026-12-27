@@ -37,6 +37,15 @@ GROUPS: tuple[tuple[str, tuple[str, ...]], ...] = (
     ("passer", ("idle_passer_", "gesture_passer_")),
     # 名声访客三位（挑战者、赏金客、慕名行商）的活计和手势；要排在 npc_poses 前面，不然 idle_fame_ 归到那一组。
     ("fame_visitors", ("idle_fame_", "gesture_fame_")),
+    # 镇场之宝（0.1.2）：玩家拔惊蛰，守霜信的人；要排在 npc_poses 前面，不然 idle_frost_keeper_ 归到那一组。
+    ("relic", ("player_thunder_", "idle_frost_keeper_", "gesture_frost_keeper_")),
+    # 走镖（0.1.2）：逐个列名；要排在 baiwei、npc_gestures、npc_poses 前面，gesture_steward_、gesture_escort_、idle_ 那几组还有别人的。
+    ("escort", ("idle_client_hug_crate", "gesture_steward_assign_crate", "gesture_keeper_check_seal",
+                "gesture_client_entrust", "gesture_client_refused", "player_present_crate",
+                "player_set_down_crate", "gesture_robber_seize_crate", "gesture_steward_no_work",
+                "gesture_steward_take_payment", "gesture_steward_name_price", "gesture_steward_know_token",
+                "gesture_steward_enrol", "gesture_steward_strike_name", "gesture_keeper_pay_carrier",
+                "gesture_robber_eye_cargo", "gesture_escort_cold_look", "player_sign_roll")),
     # 白苇馆拜师（0.1.2）：关泊声、执事的手势和看练剑，玩家递帖行礼。要排在 npc_poses、npc_gestures 前面；
     # 渡口线的 gesture_guan_bosheng_ 仍归 npc_gestures，所以关泊声这几段逐个列名。
     ("baiwei", ("idle_guan_watch", "gesture_guan_accept_card", "gesture_guan_decline_card", "gesture_guan_approve",
@@ -68,7 +77,8 @@ GROUPS: tuple[tuple[str, tuple[str, ...]], ...] = (
     ("smith", ("idle_smith_", "gesture_smith_")),
     # 揭榜：逃犯和差人的手势、活计，玩家揭榜文、比对、交信物；要排在 npc_poses 前面，不然 idle_fugitive_ 归到那一组。
     ("bounty", ("idle_fugitive_", "gesture_fugitive_", "gesture_runner_", "player_take_notice", "player_compare_notice",
-                "player_present_proof")),
+                "player_present_proof",
+                "idle_outlaw_", "gesture_outlaw_", "idle_grave_robber_", "gesture_grave_robber_")),  # 末四个是揭榜第二步：大头目、盗墓贼
     # 神兵三个人物：山寨大头目四式和应战、认输，费听潮解剑、交剑，寒玉洞练功的人三掌；要排在 npc_gestures 前面，
     # 费听潮赠卷的 gesture_fei_tingchao_scroll 仍归那一组，所以他这两段写全名。
     ("divine_npc", ("ember_chop", "ember_sweep", "ember_spin", "ember_upcut", "ice_sit_", "gesture_fort_chief_",
@@ -124,7 +134,10 @@ GROUPS: tuple[tuple[str, tuple[str, ...]], ...] = (
     # 神兵待机（0.1.2）：把玩、有灵、练功。
     ("weaponidle", ("weaponidle_",)),
     # 鞘（0.1.2）：四只鞘各自的拔、收，腰上共用的系鞘、解鞘。
-    ("sheath", ("iron_hoop_sheath_", "falling_star_sheath_", "baleful_star_sheath_", "tide_bone_sheath_", "hip_sheath_")),
+    ("sheath", ("iron_hoop_sheath_", "falling_star_sheath_", "baleful_star_sheath_", "tide_bone_sheath_", "hip_sheath_",
+                "flowing_ember_yi_sheath_", "frost_letter_sheath_", "waking_thunder_sheath_", "spring_mirror_sheath_", "cold_halberd_sheath_", "heat_halberd_sheath_")),
+    # 藤牌（0.1.2）：举起、举稳、挡一下、放下。长牌另立一组，不进这里。
+    ("shield", ("rattan_shield_",)),
     # 炼丹工序（掀盖、投药、掐诀控火、封炉、开炉取丹、出丹渣），玩家站在火盆上的一阶丹炉前。
     ("alchemy", ("alchemy_",)),
     # 战斗架势变体（各种徒手架子、各类兵器和杂物的站姿）；要排在 combat 前面，不然 stance_ 归到那一组。

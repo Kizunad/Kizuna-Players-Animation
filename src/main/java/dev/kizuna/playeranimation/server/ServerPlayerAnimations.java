@@ -85,6 +85,9 @@ public final class ServerPlayerAnimations implements ModInitializer {
     /** scrub 进度没变时隔这么多 tick 才重发一次；重发只为让清过播放表的客户端（如资源重载）重新摆好姿态。 */
     static final int SCRUB_REFRESH_TICKS = 20;
     private static final String ANIMATION_INDEX = "assets/" + AnimationPackets.MOD_ID + "/player_anim_index.json";
+    /** 客户端报过「没有这段剪辑」的，每人每段只警告一次：举牌这类反复播的动作缺剪辑时不刷日志。 */
+    private static final Map<UUID, Set<String>> MISSING_CLIPS = new HashMap<>();
+    private static final int MAX_MISSING_CLIPS_LOGGED = 64;
     private record TrackingPair(UUID target, UUID viewer) { }
     private record Receipt(UUID viewer, String request) { }
     private record PlaybackKey(UUID player, String animation) { }
@@ -93,6 +96,15 @@ public final class ServerPlayerAnimations implements ModInitializer {
     /** 第一次挥手时才读索引：只测纯函数的单测没有 Fabric 环境，不能在类初始化里读。 */
     private static final class ClipLayers {
         static final Map<String, ClipLayer> BY_ID = readClipLayers();
+    }
+
+    /** 回执里的说明带剪辑名，按它去重；客户端乱填也只记有限条。 */
+    static boolean worthLogging(Map<UUID, Set<String>> missing, UUID viewer, Result result) {
+        if (result.getCode() != Result.Code.ANIMATION_NOT_FOUND) {
+            return true;
+        }
+        Set<String> seen = missing.computeIfAbsent(viewer, id -> new HashSet<>());
+        return seen.size() < MAX_MISSING_CLIPS_LOGGED && seen.add(result.getDetail());
     }
 
     @Override
@@ -109,7 +121,7 @@ public final class ServerPlayerAnimations implements ModInitializer {
                     SCRUB_RETRIES.failed(viewer.getUUID(), result);
                     return;
                 }
-                if (result.getCode() != Result.Code.OK) {
+                if (result.getCode() != Result.Code.OK && worthLogging(MISSING_CLIPS, viewer.getUUID(), result)) {
                     LOG.warn("客户端 {} 动画请求 {} 返回 {}: {}", viewer.getUUID(), result.getRequestId(),
                             result.getCode(), result.getDetail());
                 }
@@ -146,6 +158,7 @@ public final class ServerPlayerAnimations implements ModInitializer {
             SYNC.removeIf(pair -> pair.target.equals(id) || pair.viewer.equals(id));
             PENDING.keySet().removeIf(receipt -> receipt.viewer.equals(id));
             CONNECTIONS.remove(id);
+            MISSING_CLIPS.remove(id);
         }));
         ServerEntityLevelChangeEvents.AFTER_PLAYER_CHANGE_LEVEL.register((player, origin, destination) -> {
             VANILLA.clear(player.getUUID());
@@ -165,6 +178,7 @@ public final class ServerPlayerAnimations implements ModInitializer {
             PENDING.clear();
             SCRUB_RETRIES.clear();
             CONNECTIONS.clear();
+            MISSING_CLIPS.clear();
             VANILLA.clear();
             WEAPON_IDLE.clear();
         });
@@ -181,7 +195,15 @@ public final class ServerPlayerAnimations implements ModInitializer {
     }
 
     public static String playFrom(ServerPlayer player, String animation, long startTick, float rate) {
-        return playFrom(player, animation, startTick, rate, Audience.EVERYONE);
+        return playFrom(player, animation, startTick, rate, 1, Audience.EVERYONE);
+    }
+
+    /**
+     * 从现在起播，另给这段剪辑的混合权重 strength (0,1]：1 整段生效，0.5 停在底下那层姿势和剪辑姿势的正中间。
+     * 只改画面上动多少，时长、到期、事件都不变；不是伤害、格挡或判定的倍率。
+     */
+    public static String play(ServerPlayer player, String animation, float rate, float strength) {
+        return playFrom(player, animation, player.level().getGameTime(), rate, strength, Audience.EVERYONE);
     }
 
     /**
@@ -189,15 +211,16 @@ public final class ServerPlayerAnimations implements ModInitializer {
      * 但播放包、补发和这段动作的停止都只发给追踪者，不发本人。
      */
     public static String playForTrackers(ServerPlayer player, PlayerAnimationAction action) {
-        return playFrom(player, action.id(), player.level().getGameTime(), 1, Audience.TRACKERS);
+        return playFrom(player, action.id(), player.level().getGameTime(), 1, 1, Audience.TRACKERS);
     }
 
     private static String playFrom(ServerPlayer player, String animation, long startTick, float rate,
-                                   Audience audience) {
+                                   float strength, Audience audience) {
         // 只登记一次起点，后续追踪者重用请求，不重启已经在播放的循环。
         requireServerThread(player);
         AnimationRequests.animationId(animation);
         AnimationPlayer.validatePlaybackRate(rate);
+        AnimationPlayer.validatePlaybackStrength(strength);
         if (startTick < 0 || startTick > player.level().getGameTime()) {
             throw new IllegalArgumentException("起播 tick 必须位于当前世界时间以内");
         }
@@ -209,6 +232,9 @@ public final class ServerPlayerAnimations implements ModInitializer {
                 .setStartTick(startTick);
         if (rate != 1) {
             builder.setPlaybackRate(rate);
+        }
+        if (strength != 1) {
+            builder.setPlaybackStrength(strength);
         }
         PlayRequest request = builder.build();
         // 先通过载荷边界，避免发送失败却留下无法补发的登记状态。

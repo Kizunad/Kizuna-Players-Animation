@@ -67,6 +67,25 @@ class ProtocolContractTest {
     }
 
     @Test
+    void playbackStrengthUsesOptionalFieldSevenAndRejectsInvalidValues() throws Exception {
+        // 混合权重是字段 7 的可选 float；旧请求不携带，越界和进度驱动在网络边界拒绝。
+        byte[] wire = HexFormat.of().parseHex("3d0000003f");
+        PlayRequest half = PlayRequest.parseFrom(wire);
+        assertTrue(half.hasPlaybackStrength());
+        assertEquals(0.5f, half.getPlaybackStrength());
+        assertArrayEquals(wire, half.toByteArray());
+        assertFalse(PlayRequest.getDefaultInstance().hasPlaybackStrength());
+        PlayRequest valid = half.toBuilder().setRequestId("strength").setPlayerUuid(PLAYER).setAnimationId("meditate").build();
+        assertEquals(PLAYER, AnimationRequests.validate(valid).toString());
+        for (float strength : new float[]{0, -1, Float.NaN, Float.NEGATIVE_INFINITY, Float.POSITIVE_INFINITY, 1.1f}) {
+            PlayRequest invalid = valid.toBuilder().setPlaybackStrength(strength).build();
+            assertThrows(IllegalArgumentException.class, () -> AnimationRequests.validate(invalid));
+        }
+        PlayRequest ambiguous = valid.toBuilder().setNormalizedProgress(0.5f).build();
+        assertThrows(IllegalArgumentException.class, () -> AnimationRequests.validate(ambiguous));
+    }
+
+    @Test
     void stopDistinguishesOneAnimationFromAll() throws Exception {
         // 两种停止范围保持独立的 wire tag，调用方不以空字符串隐式表示全部。
         byte[] oneWire = HexFormat.of().parseHex(

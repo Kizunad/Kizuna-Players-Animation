@@ -91,7 +91,8 @@ public final class ClientAnimationNetworking {
         }
         // 在边界区分业务错误，不靠异常文字推断返回码。
         if (!PlayerAnimationClient.ASSETS.animations().containsKey(request.getAnimationId())) {
-            return result(request.getRequestId(), Result.Code.ANIMATION_NOT_FOUND, "客户端未加载动画");
+            return result(request.getRequestId(), Result.Code.ANIMATION_NOT_FOUND,
+                    "客户端未加载动画 " + request.getAnimationId());
         }
         if (client.level == null || client.level.getPlayerByUUID(player) == null) {
             return result(request.getRequestId(), Result.Code.PLAYER_NOT_LOADED, "客户端未加载玩家");
@@ -107,8 +108,12 @@ public final class ClientAnimationNetworking {
             if (request.hasPlaybackRate()) {
                 rate = request.getPlaybackRate();
             }
+            float strength = 1;
+            if (request.hasPlaybackStrength()) {
+                strength = request.getPlaybackStrength();
+            }
             PlayerAnimationClient.PLAYBACK.play(player, request.getAnimationId(),
-                    startTick, request.getRequestId(), rate);
+                    startTick, request.getRequestId(), rate, strength);
         }
         return result(request.getRequestId(), Result.Code.OK, "");
     }

@@ -73,6 +73,17 @@ class AnimationSyncTest {
     }
 
     @Test
+    void lateObserverSnapshotPreservesPlaybackStrength() throws Exception {
+        // 晚加入的人看到的后坐幅度要和别人一样。
+        AnimationSyncState state = new AnimationSyncState();
+        PlayRequest request = play("meditate", 40).toBuilder().setPlaybackStrength(0.4f).build();
+        state.play(PLAYER, request);
+        PlayRequest replay = PlayRequest.parseFrom(state.snapshot(PLAYER).getFirst().toByteArray());
+        assertEquals(request, replay);
+        assertEquals(0.4f, replay.getPlaybackStrength());
+    }
+
+    @Test
     void requestBoundaryRejectsMalformedValuesAndAmbiguousStops() throws Exception {
         PlayRequest valid = play("meditate", 0);
         assertEquals(PLAYER, AnimationRequests.validate(valid));

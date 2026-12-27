@@ -36,6 +36,10 @@ class UpperWhileMovingTest {
             "grave_scabbard_draw", "whetstone_grind", "whetstone_slip",
             "iron_hoop_sheath_draw", "iron_hoop_sheath_stow", "falling_star_sheath_draw",
             "falling_star_sheath_stow", "baleful_star_sheath_draw", "baleful_star_sheath_stow",
+            "flowing_ember_yi_sheath_draw", "flowing_ember_yi_sheath_stow", "frost_letter_sheath_draw",
+            "frost_letter_sheath_stow", "waking_thunder_sheath_draw", "waking_thunder_sheath_stow",
+            "spring_mirror_sheath_draw", "spring_mirror_sheath_stow", "cold_halberd_sheath_draw",
+            "cold_halberd_sheath_stow", "heat_halberd_sheath_draw", "heat_halberd_sheath_stow",
             "tide_bone_sheath_draw", "tide_bone_sheath_stow", "hip_sheath_don",
             "hip_sheath_doff");
     private static final Set<String> HIDDEN_WEAPON_IDS = Set.of("plum_dart_aim", "plum_dart_cock", "plum_dart_draw", "plum_dart_fan",
@@ -53,6 +57,8 @@ class UpperWhileMovingTest {
             "ember_spin", "ember_spin_off",
             "ember_upcut", "ember_upcut_off",
             "ice_sit_push", "ice_sit_press", "ice_sit_backhand");
+    private static final Set<String> RATTAN_SHIELD_IDS = Set.of("rattan_shield_raise", "rattan_shield_hold", "rattan_shield_hit", "rattan_shield_lower",
+            "rattan_shield_raise_off", "rattan_shield_hold_off", "rattan_shield_hit_off", "rattan_shield_lower_off");
     private static final Set<String> ACCESSORY_DRAW_IDS = Set.of("draw_sword_case", "draw_bow", "draw_crossbow",
             "draw_tool_roll", "draw_food_pouch", "draw_medicine_case", "draw_spear_strap",
             "draw_tool_roll_beside", "draw_food_pouch_beside");
@@ -338,6 +344,7 @@ class UpperWhileMovingTest {
         expected.addAll(HIDDEN_WEAPON_IDS);
         // 大头目四式、练功的人三掌：站着整段生效，走动中只取上身。
         expected.addAll(DIVINE_NPC_IDS);
+        expected.addAll(RATTAN_SHIELD_IDS);
         assertEquals(expected, flagged);
         for (String id : expected) {
             assertTrue(SwingProbe.entry(id).upperWhileMoving(), id);

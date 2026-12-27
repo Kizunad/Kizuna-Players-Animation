@@ -79,8 +79,8 @@ public final class PlayerMeshRenderer {
         if (!firstPersonPass) {
             // 第一人称身体这一趟镜头就在身体里，风痕是糊在眼前的一大片（实拍试过），不画；破风声照响，由逻辑 tick 触发。
             extracted.trails(SwingTrails.observe(player, PlayerAnimationClient.PLAYBACK.player(id),
-                    PlayerPlayback.now(tickDelta), frame, SwingTrails.Hand.of(state.rightHandItemStack, right),
-                    SwingTrails.Hand.of(state.leftHandItemStack, left)));
+                    PlayerPlayback.now(tickDelta), frame, new SwingTrails.Hand(state.rightHandItemStack, right),
+                    new SwingTrails.Hand(state.leftHandItemStack, left)));
         }
         return extracted;
     }

@@ -71,6 +71,10 @@ WEAPON_SHAPES: dict[str, dict[str, Any]] = {
     "staff": {"line": ((0.0, 2.0, 13.8), (0.0, 2.0, -17.8))},
     "spear": {"line": ((0.0, 2.0, 16.6), (0.0, 2.0, -20.6))},
     "mace": {"line": ((0.0, 2.7, 5.8), (0.0, -0.8, -14.5)), "head": ((0.0, 0.1, -9.3), (0.0, -0.8, -14.5), 2.6)},
+    # 照照水匕的模型量：比护手双刀短 2。
+    "spring_mirror": {"line": ((0.0, 2.9, 7.7), (0.0, -0.6, -10.1))},
+    # 照寒戟、暑戟的模型量：杆长 25、月牙是薄片（厚 1、宽 4.4），不是锤头那样的方块。
+    "halberd": {"line": ((0.0, 3.5, 10.6), (0.0, -1.3, -14.7)), "head": ((0.0, 0.5, -4.0), (0.0, -0.6, -12.5), (0.5, 2.2))},
     # 短兵照最长的护手双刀量；盾是左手外侧的一面圆板（藤牌：半径 7.4、离手 0.5～4.5），按板面取点，不是中心线。
     "dagger": {"line": ((0.0, 2.9, 7.7), (0.0, -0.8, -12.0))},
     "shield": {"plate": ((0.5, 2.5, 4.5), (0.0, 0.0, 2.0), 7.4)},
@@ -86,6 +90,10 @@ WEAPON_SHAPES: dict[str, dict[str, Any]] = {
 }
 # 剪辑 ID 前缀 → 拿的兵器；先写的先认。新的持械剪辑族必须在这里登记，否则量不到。弓弩、三叉戟的握姿各异，不在内。
 WEAPON_PREFIXES: tuple[tuple[str, str], ...] = (
+    # 大头目右手一直拿着刀。
+    ("idle_outlaw_", "sword"), ("gesture_outlaw_", "sword"),
+    # 拔惊蛰：剑拔出石头以后在右手里。
+    ("player_thunder_draw", "sword"),
     # 山寨大头目拿流火，费听潮拿坠星；ember_ 四式写全名，炽焰呼吸也用 ember_ 开头。
     ("ember_chop", "flowing_ember"), ("ember_sweep", "flowing_ember"), ("ember_spin", "flowing_ember"), ("ember_upcut", "flowing_ember"), ("gesture_fort_chief_", "flowing_ember"),
     ("gesture_fei_tingchao_lay_sword", "falling_star"), ("gesture_fei_tingchao_yield_sword", "falling_star"),
@@ -111,6 +119,9 @@ WEAPON_PREFIXES: tuple[tuple[str, str], ...] = (
     ("player_burial_dig", "sword"),
     # 四只鞘的拔、收。
     ("iron_hoop_sheath_", "sword"), ("falling_star_sheath_", "sword"), ("baleful_star_sheath_", "sword"), ("tide_bone_sheath_", "sword"),
+    # 后六只：匕首、两把短戟照自己的尺寸量。
+    ("flowing_ember_yi_sheath_", "sword"), ("frost_letter_sheath_", "sword"), ("waking_thunder_sheath_", "sword"), ("spring_mirror_sheath_", "spring_mirror"),
+    ("cold_halberd_sheath_", "halberd"), ("heat_halberd_sheath_", "halberd"),
     # 战斗架势变体：按手里拿的类别登记（docs/animation-specs/PROGRESS-stance-variants.md）。
     ("stance_sword_", "sword"), ("stance_saber_", "sword"), ("stance_heavy_", "mace"),
     ("stance_dual_", "dagger"), ("stance_dagger_", "dagger"), ("stance_shield_", "sword"),
@@ -177,6 +188,8 @@ FULL_BODY_IDS = {
     "block_two_hand", "block_two_hand_hit",
     "guard_arms", "guard_arms_lower", "guard_arms_hit",
     "guard_weapon", "guard_weapon_lower", "guard_weapon_hit",
+    "rattan_shield_raise", "rattan_shield_hold", "rattan_shield_hit", "rattan_shield_lower",
+    "rattan_shield_raise_off", "rattan_shield_hold_off", "rattan_shield_hit_off", "rattan_shield_lower_off",
     "door_breaker_knock", "door_breaker_knock_off", "door_breaker_cleave", "door_breaker_cleave_off",
     "door_breaker_ram", "door_breaker_ram_off", "door_breaker_hook", "door_breaker_hook_off",
     "door_breaker_sweep", "door_breaker_sweep_off", "door_breaker_close", "door_breaker_close_off",
@@ -227,6 +240,8 @@ GRIP_IDS = {
     "block_two_hand_hit", "bow_draw", "bow_draw_off", "trident_charge", "trident_charge_off",
     "guard_arms", "guard_arms_lower", "guard_arms_hit",
     "guard_weapon", "guard_weapon_lower", "guard_weapon_hit",
+    "rattan_shield_raise", "rattan_shield_hold", "rattan_shield_hit", "rattan_shield_lower",
+    "rattan_shield_raise_off", "rattan_shield_hold_off", "rattan_shield_hit_off", "rattan_shield_lower_off",
     "door_breaker_knock", "door_breaker_knock_off", "door_breaker_cleave", "door_breaker_cleave_off",
     "door_breaker_ram", "door_breaker_ram_off", "door_breaker_hook", "door_breaker_hook_off",
     "door_breaker_sweep", "door_breaker_sweep_off", "door_breaker_close", "door_breaker_close_off",
@@ -302,13 +317,17 @@ STANCE_VARIANT_LOOP_IDS = {f"stance_{name}_idle" for name in (
     "prop_hoe", "prop_lantern", "spear_back", "staff_armpit", "staff_brow", "staff_shoulders", "whip_swing",
     "whip_wrap")}
 # 尸修拜月、掐的保持循环同样两脚锁定。
-STANDING_LOOP_IDS = ({"sleeve_arrow_ready", "sleeve_arrow_aim", "plum_dart_aim", "plum_dart_cock", "iron_lotus_aim", "locust_stone_aim", "sleeve_arrow_ready_off", "sleeve_arrow_aim_off", "sneak", "stance_idle", "undead_moon_bow_hold", "undead_throttle_hold"} | IDLE_LOOP_IDS
+STANDING_LOOP_IDS = ({"rattan_shield_hold", "rattan_shield_hold_off", "sleeve_arrow_ready", "sleeve_arrow_aim", "plum_dart_aim", "plum_dart_cock", "iron_lotus_aim", "locust_stone_aim", "sleeve_arrow_ready_off", "sleeve_arrow_aim_off", "sneak", "stance_idle", "undead_moon_bow_hold", "undead_throttle_hold"} | IDLE_LOOP_IDS
                      | CALM_LOOP_IDS | STANCE_VARIANT_LOOP_IDS)
 # 坐地与蹲：凡是最低点贴地的骨都算支撑（臀、袍子、大腿、小腿、撑地的手），重心投影落在这些接地点的
 # 包围盒加支撑余量内；坐着的帧不查脚滑，改查臀在着地期间不滑。
 # 算命人生火是单膝跪地（右膝、小腿着地承重），也按触地即支撑查。
 # 求饶是右膝跪地（膝、小腿着地承重），同算命人生火按触地即支撑查；护物求饶站着，不在这里。
 GROUND_SUPPORT_PREFIXES = (
+                           # 揭榜的大头目、盗墓贼：坐着磨刀、扶刀单膝跪、蹲着翻土、跪地抱头，以及从这些姿势起落的几段。
+                           "idle_outlaw_", "gesture_outlaw_", "idle_grave_robber_", "gesture_grave_robber_",
+                           # 守霜信的人盘腿坐着，臀和腿着地，起身从坐着起；拔惊蛰弓步俯身，前脚掌、后脚尖撑着地。
+                           "idle_frost_keeper_", "gesture_frost_keeper_", "player_thunder_",
                            # 大头目认输：右膝跪地，膝和小腿承重，同求饶。
                            "gesture_fort_chief_yield",
                            "stance_unarmed_beast",  # 低伏扑击：右手撑地承重。
@@ -362,7 +381,9 @@ LATERAL_GAIT_IDS = {"stance_walk_left", "stance_walk_right"}
 # （docs/animation-specs/PROGRESS-wayfarer.md C4、C9、C10）。袖手拳背摔转身、回身时右脚离地垫步，各有一段只有左脚着地
 # （docs/animation-specs/villager_shoulder_throw.md 第 3 节）。
 # 挨打反应（惊慌撤步、拔兵器撤步、空手上步）是挨打后的踉跄，迈步那一段单脚撑、重心往迈出的脚上倒（docs/animation-specs/PROGRESS-npc-react.md）。
-UNBALANCED_WINDOW_PREFIXES = (
+UNBALANCED_WINDOW_PREFIXES = ("gesture_client_entrust", "gesture_robber_", "gesture_steward_assign_crate", "gesture_steward_strike_name", "gesture_outlaw_", "gesture_grave_robber_", "idle_grave_robber_cower", "gesture_frost_keeper_",
+                              # 藤牌：举牌、挨打、放下时重心出脚。
+                              "rattan_shield_",
                               # 神兵三个人物：四式踏前、撤步半跪、转身一圈，应战换架、认输落膝起身、交剑退半步，挪脚那一段重心出脚。
                               "ember_chop", "ember_sweep", "ember_spin", "ember_upcut", "gesture_fort_chief_",
                               "gesture_fei_tingchao_yield_sword",
@@ -386,6 +407,8 @@ UNBALANCED_WINDOW_PREFIXES = (
                               "seal_zhenqi_", "venom_zhenqi_", "legwork_zhenqi_",
                               # 神兵待机：换步、收脚。四只鞘的拔收：撤步、收脚。
                               "weaponidle_", "iron_hoop_sheath_", "baleful_star_sheath_", "tide_bone_sheath_",
+                              "flowing_ember_yi_sheath_", "frost_letter_sheath_", "waking_thunder_sheath_", "spring_mirror_sheath_",
+                              "cold_halberd_sheath_", "heat_halberd_sheath_",
                               # 0.1.2 炼丹工序：掀盖后右脚撤半步、出丹渣退一步、武火开马步和收脚，挪脚那一段重心出脚。
                               "alchemy_",
                               # 练身卷蛙跳：起势开脚、蹬地腾空落地那一段重心不在两脚上；收势收脚。
@@ -1390,7 +1413,8 @@ def _weapon_points(origin: Vec, shape: dict[str, Any], outward: float = 1.0) -> 
     points = along(*shape["line"])
     if "head" in shape:
         start, end, half = shape["head"]
-        corners = [(x, y, 0.0) for x in (-half, 0.0, half) for y in (-half, 0.0, half) if (x, y) != (0.0, 0.0)]
+        wide, tall = half if isinstance(half, tuple) else (half, half)
+        corners = [(x, y, 0.0) for x in (-wide, 0.0, wide) for y in (-tall, 0.0, tall) if (x, y) != (0.0, 0.0)]
         points += [add(point, corner) for point in along(start, end) for corner in corners]
     return points
 

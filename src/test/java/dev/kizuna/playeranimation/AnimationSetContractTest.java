@@ -32,6 +32,7 @@ import static org.junit.jupiter.api.Assertions.assertArrayEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertNotEquals;
 import static org.junit.jupiter.api.Assertions.assertNull;
+import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 class AnimationSetContractTest {
@@ -173,6 +174,53 @@ class AnimationSetContractTest {
             "door_breaker_knock", 1.25, "door_breaker_cleave", 1.6, "door_breaker_ram", 1.65,
             "door_breaker_hook", 1.05, "door_breaker_sweep", 2.05, "door_breaker_close", 2.3,
             "door_breaker_chain", 4.25, "door_breaker_finale", 2.9);
+
+    @Test
+    void explicitUnitStrengthChangesNothing() throws Exception {
+        // 缺省 1：姿势、权重、时刻逐帧和旧构造完全一样，淡入淡出那几帧也算在内。
+        AnimationEntry entry = resource("wayfarer_full_draw");
+        AnimationPlayer original = new AnimationPlayer();
+        AnimationPlayer explicit = new AnimationPlayer();
+        original.play(entry, 0, new AnimationPlayer.PlaybackRequest(
+                0, AnimationPlayer.Handedness.RIGHT, null, null, 0.8, null));
+        explicit.play(entry, 0, new AnimationPlayer.PlaybackRequest(
+                0, AnimationPlayer.Handedness.RIGHT, null, null, 0.8, null, 1));
+        for (int frame = 0; frame <= 600; frame++) {
+            double time = frame / 60.0;
+            assertArrayEquals(original.sample(Rig.zeroPose(), time, false /* firstPerson */),
+                    explicit.sample(Rig.zeroPose(), time, false /* firstPerson */));
+            assertEquals(original.active(time), explicit.active(time));
+        }
+    }
+
+    @Test
+    void halfStrengthStopsHalfwayAndKeepsTheClock() throws Exception {
+        // 减半只减动作幅度：每根骨停在底下那层和整段的正中间，剪辑时刻、结束时刻不变。
+        AnimationEntry entry = resource("guard_arms_hit");
+        AnimationPlayer full = new AnimationPlayer();
+        AnimationPlayer half = new AnimationPlayer();
+        full.play(entry, 0, new AnimationPlayer.PlaybackRequest(
+                0, AnimationPlayer.Handedness.RIGHT, null, null));
+        half.play(entry, 0, new AnimationPlayer.PlaybackRequest(
+                0, AnimationPlayer.Handedness.RIGHT, null, null, 1, null, 0.5));
+        Pose[] rest = Rig.zeroPose();
+        double deepest = 0.1;
+        Pose[] whole = full.sample(rest, deepest, false /* firstPerson */);
+        Pose[] mid = half.sample(rest, deepest, false /* firstPerson */);
+        int chest = BoneId.CHEST.ordinal();
+        assertNotEquals(rest[chest], whole[chest]);
+        for (int joint = 0; joint < rest.length; joint++) {
+            assertEquals(rest[joint].blend(whole[joint], 0.5f).rotation().x(), mid[joint].rotation().x(), 1.0e-3);
+        }
+        assertEquals(full.active(deepest).getFirst().time(), half.active(deepest).getFirst().time());
+        double after = entry.clip().duration() + entry.blendOut() + 0.01;
+        assertTrue(full.active(after).isEmpty());
+        assertTrue(half.active(after).isEmpty());
+        for (double strength : new double[]{0, -1, Double.NaN, 1.01}) {
+            assertThrows(IllegalArgumentException.class, () -> new AnimationPlayer.PlaybackRequest(
+                    0, AnimationPlayer.Handedness.RIGHT, null, null, 1, null, strength));
+        }
+    }
 
     @Test
     void explicitUnitRatePreservesPoseWeightsAndEvents() throws Exception {
@@ -713,6 +761,9 @@ class AnimationSetContractTest {
                 "sleeve_arrow_raise_off", "sleeve_arrow_ready_off", "sleeve_arrow_level_off", "sleeve_arrow_aim_off",
                 "sleeve_arrow_fire_off", "sleeve_arrow_snap_off", "sleeve_arrow_ease_off", "sleeve_arrow_lower_off",
                 "draw_dart_pouch",
+                // 藤牌：举起、举稳、挡一下、放下（Forge 按 ID 播）。
+                "rattan_shield_raise", "rattan_shield_hold", "rattan_shield_hit", "rattan_shield_lower",
+                "rattan_shield_raise_off", "rattan_shield_hold_off", "rattan_shield_hit_off", "rattan_shield_lower_off",
                 // 真炁功法：苇间五剑、重脊四刀（整套一条，含副手）。
                 "weijian_zhenqi_chain", "weijian_zhenqi_chain_off", "saber_zhenqi_chain", "saber_zhenqi_chain_off",
                 "ferry_zhenqi_chain", "ferry_zhenqi_chain_off",
@@ -871,14 +922,41 @@ class AnimationSetContractTest {
                 "idle_guest_sip", "idle_disciple_sweep_enter", "idle_disciple_sweep_exit",
                 "idle_innkeeper_wipe_enter", "idle_innkeeper_wipe_exit", "idle_traveler_bound_enter",
                 "idle_traveler_bound_exit", "idle_guest_sip_enter", "idle_guest_sip_exit",
+                // 镇场之宝（0.1.2）：拔惊蛰四段，守霜信的人坐着、睁眼、起身，玩家骨架。
+                "player_thunder_strain", "idle_frost_keeper_sit", "player_thunder_grip",
+                "player_thunder_jolt", "player_thunder_draw", "gesture_frost_keeper_stir",
+                "gesture_frost_keeper_wake",
+                // 揭榜（第二步）：大头目、盗墓贼，玩家骨架。
+                "idle_outlaw_whet", "idle_outlaw_kneel", "idle_grave_robber_sift",
+                "idle_grave_robber_cower", "gesture_outlaw_leave", "gesture_grave_robber_leave",
+                "gesture_outlaw_recognized", "gesture_outlaw_yield", "gesture_outlaw_bargain",
+                "gesture_outlaw_give_scarf", "gesture_grave_robber_throw_dirt", "gesture_grave_robber_yield",
+                "gesture_grave_robber_confess", "gesture_grave_robber_give_spade",
+                // 走镖（0.1.2）：镖局管事、镖师、托镖人、收货掌柜、劫道的和玩家，玩家骨架。
+                "idle_client_hug_crate", "gesture_steward_assign_crate", "gesture_keeper_check_seal",
+                "gesture_client_entrust", "gesture_client_refused", "player_present_crate",
+                "player_set_down_crate", "gesture_robber_seize_crate", "gesture_steward_no_work",
+                "gesture_steward_take_payment", "gesture_steward_name_price", "gesture_steward_know_token",
+                "gesture_steward_enrol", "gesture_steward_strike_name", "gesture_keeper_pay_carrier",
+                "gesture_robber_eye_cargo", "gesture_escort_cold_look", "player_sign_roll",
                 // 移动（0.1.2 一档）：滑铲贴地、攀沿扒沿。
                 "move_slide_enter", "move_slide", "move_slide_exit", "move_ledge_hang", "move_ledge_climb",
                 "move_roll", "move_wall_run_up", "move_slide_jump",
                 "weaponidle_sword_flourish", "weaponidle_sword_toss", "weaponidle_sword_form_one",
                 "weaponidle_saber_spin", "weaponidle_spirit_orbit", "weaponidle_spirit_hover",
+                "weaponidle_sword_listen", "weaponidle_sword_hide", "weaponidle_saber_thumb",
+                "weaponidle_saber_shoulder", "weaponidle_dagger_knuckle", "weaponidle_dagger_swap",
+                "weaponidle_dagger_nails", "weaponidle_heavy_heft", "weaponidle_heavy_rest",
+                "weaponidle_heavy_level", "weaponidle_pole_orbit", "weaponidle_pole_spin",
+                "weaponidle_pole_lean", "weaponidle_bow_pluck", "weaponidle_bow_smooth",
+                "weaponidle_bow_spin",
                 // 鞘（0.1.2）：四只鞘的拔、收，腰上系鞘、解鞘。
                 "iron_hoop_sheath_draw", "iron_hoop_sheath_stow", "falling_star_sheath_draw",
                 "falling_star_sheath_stow", "baleful_star_sheath_draw", "baleful_star_sheath_stow",
+                "flowing_ember_yi_sheath_draw", "flowing_ember_yi_sheath_stow", "frost_letter_sheath_draw",
+                "frost_letter_sheath_stow", "waking_thunder_sheath_draw", "waking_thunder_sheath_stow",
+                "spring_mirror_sheath_draw", "spring_mirror_sheath_stow", "cold_halberd_sheath_draw",
+                "cold_halberd_sheath_stow", "heat_halberd_sheath_draw", "heat_halberd_sheath_stow",
                 "tide_bone_sheath_draw", "tide_bone_sheath_stow", "hip_sheath_don",
                 "hip_sheath_doff",
                 // 路人（0.1.2 路过的江湖人）：收旧货的、带伤赶路的、劫道头目和喽啰、被追杀的、追的人。

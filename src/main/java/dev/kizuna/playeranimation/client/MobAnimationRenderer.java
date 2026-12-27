@@ -77,8 +77,9 @@ public final class MobAnimationRenderer {
             armor.setData(EntityFrame.KEY, frame);
         }
         frame.trails(SwingTrails.observe(entity, PlayerAnimationClient.PLAYBACK.entity(entity.getId()),
-                PlayerPlayback.now(tickDelta), pose, SwingTrails.Hand.of(stack(entity, HumanoidArm.RIGHT), right),
-                SwingTrails.Hand.of(stack(entity, HumanoidArm.LEFT), left)));
+                PlayerPlayback.now(tickDelta), pose,
+                new SwingTrails.Hand(stack(entity, HumanoidArm.RIGHT), right),
+                new SwingTrails.Hand(stack(entity, HumanoidArm.LEFT), left)));
         return frame;
     }
 

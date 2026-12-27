@@ -47,12 +47,19 @@ public final class AnimationPlayer {
      * lane 是接力道，null 表示不接力。同一条道上一次只有一段：新的一段从上一段当时的姿势淡入，盖满以前上一段不退，
      * 底层不会从两段之间透出来；一次性剪辑播完停在末帧等下一段或停止，最多等 {@link #LANE_HOLD_SECONDS} 秒，
      * 再没人接就淡回底层，不会一直僵着。
+     * strength 是这段剪辑的混合权重 (0,1]，乘在淡入淡出上，只管画面：1 是整段生效，0.5 停在下层姿势和剪辑姿势的正中间。
      */
     public record PlaybackRequest(double start, Handedness handedness, String playId,
-                                  AnimationClip.Loop loopOverride, double rate, String lane) {
+                                  AnimationClip.Loop loopOverride, double rate, String lane, double strength) {
         public PlaybackRequest {
             // 本地 API 也可直接创建请求，在进入时钟之前校验倍率。
             validatePlaybackRate(rate);
+            validatePlaybackStrength(strength);
+        }
+
+        public PlaybackRequest(double start, Handedness handedness, String playId,
+                               AnimationClip.Loop loopOverride, double rate, String lane) {
+            this(start, handedness, playId, loopOverride, rate, lane, 1);
         }
 
         public PlaybackRequest(double start, Handedness handedness, String playId,
@@ -153,6 +160,13 @@ public final class AnimationPlayer {
         // 自由播放只允许放慢；所有入口共用这条时钟约束。
         if (!Double.isFinite(rate) || rate <= 0 || rate > 1) {
             throw new IllegalArgumentException("playback_rate 必须是 (0,1] 内的有限值");
+        }
+    }
+
+    public static void validatePlaybackStrength(double strength) {
+        // 混合权重不外推；要完全不显示就不播，所以 0 也拒绝。
+        if (!Double.isFinite(strength) || strength <= 0 || strength > 1) {
+            throw new IllegalArgumentException("playback_strength 必须是 (0,1] 内的有限值");
         }
     }
 
@@ -487,7 +501,7 @@ public final class AnimationPlayer {
             layer(shown, from, now, view, crouching);
         }
         Pose[] next = result.clone();
-        tracks(next, playback, 1, now, view, crouching);
+        tracks(next, playback, (float) playback.strength, now, view, crouching);
         for (int joint = 0; joint < result.length; joint++) {
             result[joint] = result[joint].turn(shown[joint].turn(next[joint], fadeIn), fadeOut);
         }
@@ -653,6 +667,8 @@ public final class AnimationPlayer {
         final double shownAt;
         final double requestedStart;
         double rate;
+        /** 这段剪辑的混合权重，见 {@link PlaybackRequest}。 */
+        final double strength;
         final boolean mirror;
         final long sequence;
         final String playId;
@@ -681,6 +697,7 @@ public final class AnimationPlayer {
             this.shownAt = shownAt;
             this.requestedStart = request.start();
             this.rate = request.rate();
+            this.strength = request.strength();
             this.mirror = request.handedness() == Handedness.LEFT && entry.hand() != AnimationEntry.Hand.NONE;
             this.sequence = sequence;
             this.playId = request.playId();
@@ -823,7 +840,7 @@ public final class AnimationPlayer {
         }
 
         float weight(double now) {
-            return (float) (fadeIn(now) * fadeOut(now));
+            return (float) (fadeIn(now) * fadeOut(now) * strength);
         }
 
         double fadeIn(double now) {

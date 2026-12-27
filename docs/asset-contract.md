@@ -44,9 +44,11 @@ classic 的动画不放在一个 `.bbmodel` 里，按模组分在 `models/player
 | `social.bbmodel` | `gesture_social_`（没名没姓的 NPC 公共「交谈」手势：招呼、打量、见兵器一缩、告辞、扭头不理、指路；玩家版和 `_robed`）、`social_`（玩家自己的打招呼、告辞），见[江湖往来](animation-specs/PROGRESS-social.md) |
 | `common.bbmodel` | `gesture_common_`（日常公用：放下、拾取、递、接，各处共用；玩家版和 `_robed`），见[日常公用四段](animation-specs/PROGRESS-common.md) |
 | `smith.bbmodel` | `idle_smith_`、`gesture_smith_`（铁匠：砧上磨刀、砧上锻打的进出和循环，接过看刃、对光看刃、倒柄递还；玩家版和 `_robed`），见[铁匠](animation-specs/PROGRESS-smith.md) |
-| `bounty.bbmodel` | `idle_fugitive_`、`gesture_fugitive_`（逃犯）、`gesture_runner_`（差人）、`player_take_notice`、`player_compare_notice`、`player_present_proof`（玩家揭榜文、举榜比对、交信物），见[揭榜](animation-specs/PROGRESS-bounty.md) |
+| `bounty.bbmodel` | `idle_fugitive_`、`gesture_fugitive_`（逃犯）、`gesture_runner_`（差人）、`player_take_notice`、`player_compare_notice`、`player_present_proof`（玩家揭榜文、举榜比对、交信物）、`idle_outlaw_`、`gesture_outlaw_`（大头目）、`idle_grave_robber_`、`gesture_grave_robber_`（盗墓贼），见[揭榜](animation-specs/PROGRESS-bounty.md) |
 | `divine_npc.bbmodel` | `ember_chop`、`ember_sweep`、`ember_spin`、`ember_upcut`（山寨大头目流火四式，各带 `_off`）、`gesture_fort_chief_`（应战、认输）、`ice_sit_`（寒玉洞练功的人三掌）、`gesture_fei_tingchao_lay_sword`、`gesture_fei_tingchao_yield_sword`（费听潮解剑、交剑），只做玩家骨架，见[神兵三个人物](animation-specs/PROGRESS-divine-npc.md) |
 | `burial.bbmodel` | `player_burial_`（玩家动土的起手、循环、收手，收遗物、立牌）、`gesture_burial_`（亲友作揖道谢、接过遗物、质问），见[埋人立碑](animation-specs/PROGRESS-burial.md) |
+| `relic.bbmodel` | `player_thunder_`（玩家拔惊蛰）、`idle_frost_keeper_`、`gesture_frost_keeper_`（守霜信的人），见[镇场之宝](animation-specs/PROGRESS-relic.md) |
+| `escort.bbmodel` | 走镖 18 段（管事派镖、托镖人交货、掌柜验封、劫道的、玩家捧箱放箱签名；`gesture_steward_`、`gesture_escort_` 里只收列了全名的），见[走镖](animation-specs/PROGRESS-escort.md) |
 | `lots.bbmodel` | `lots_`（求签：土地庙神龛前上香、摇签筒，玩家专用，见[求签](animation-specs/PROGRESS-lots.md)） |
 | `move.bbmodel` | `move_`（移动：滑铲贴地、攀沿扒沿，玩家专用，位移由程序给，见[移动](animation-specs/PROGRESS-move.md)） |
 | `vehicle.bbmodel` | `vehicle_raft_`（竹筏撑篙）、`vehicle_boat_`（渔船双桨）、`vehicle_crossbow_help_`、`vehicle_crossbow_wait_`（床弩左右帮手推绞盘、站着等，见[床弩帮手](animation-specs/PROGRESS-vehicle-help.md)）、`vehicle_crossbow_`（床弩瞄准、绞弦、装弩枪、击发），只做玩家骨架，见[车船器械](animation-specs/PROGRESS-vehicle.md) |
@@ -160,7 +162,7 @@ classic 的动画不放在一个 `.bbmodel` 里，按模组分在 `models/player
 | `item_rotation` | 可选，持物手挂点的剪辑时间旋转：`[[秒, [x, y, z]], ...]`，至少一个键，时间在剪辑内且严格递增，角度为有限数。角度与 Blockbench 骨骼旋转关键帧同一约定（度），绕本手挂点转（`main` 转 `r_item`、`off` 转 `l_item`，左撇子随剪辑镜像），手里的物品跟着转；相邻键之间按 smoothstep 缓动，每个键都是停顿，首键前取首值、末键后保持。仅用于 `hand: main/off`。挂点跟着接管这条手臂的最高层：上层动画驱动这条手臂（遮罩含这只手、剪辑有这条手臂的轨道）却没写本字段时，挂点转回原版握法；随该层淡入淡出。门禁把它当作挂点的旋转轨道，一起查角速度与角加加速度；`render_animation_gif.py` 预览时挂在挂点上的道具跟着转 |
 | `item_offset` | 可选，持物手挂点的剪辑时间平移：格式和缓动同 `item_rotation`（`[[秒, [x, y, z]], ...]`，至少一个键，时间在剪辑内且严格递增，分量为有限数；相邻键 smoothstep，首键前取首值、末键后保持）。值与 Blockbench 骨骼位移关键帧同一约定（像素，在本手的局部坐标里），把挂点（`main` 挪 `r_item`、`off` 挪 `l_item`，左撇子随剪辑镜像）连同手里的物品一起挪；可以和 `item_rotation` 同时写（先挪后转，转仍绕挪过的挂点）。仅用于 `hand: main/off`。没写这个字段的剪辑挂点位置照旧取下层，旧索引行为不变；跟着接管手臂的最高层、随该层淡入淡出，同 `item_rotation`。门禁采样和预览把它当作挂点的位移轨道。用例：平举水桶把原版水桶从两拳上方挪到拳下 |
 | `aim_windows` | 可选，`[{"start": 秒, "end": 秒, "mode": 模式}, ...]`，模式为 `pitch` 或 `yaw`，剪辑时间，`start < end`、按时间排列且不重叠。权重在段内由起点后 0.15 s 线性升到 1、终点前 0.15 s 线性降到 0（`start` 为 0 或 `end` 等于剪辑长度时那一头不渐变，由剪辑的淡入淡出接手，供举着瞄准的循环用；`start` 为 0 的一段和下层的瞄准段交叉淡化时叠加，其余多段同时生效取最大），再乘该播放实例的淡入淡出权重 w。`pitch`：视线俯仰 × w 加到头部，双臂绕胸坐标系中两肩枢轴连线刚性转同一角度（同 `bow_draw`）；`yaw`：不补俯仰。两种模式下视线层俯仰权重都乘 (1 − w)，偏航照常由视线层给。多段同时生效时取 w 最大的一段 |
-| `swings` | 可选，`[{"start": 秒, "end": 秒, "part": 部位, "weight": 轻重}, ...]`，剪辑时间，`0 ≤ start < end ≤ 时长`。部位为 `main` / `off`（主手、副手里的兵器）、`r_hand` / `l_hand`、`r_foot` / `l_foot`，按右撇子写，镜像播放时左右对调；轻重为 `light` / `heavy`。渲染器读取（`SwingTrails`）：这段时间里该部位拖一条淡出的风痕，起点放一声破风；兵器段只在那只手真拿着东西时生效，空手段只在那只手空着时生效。数值不手写：`SwingWindowsContractTest` 按 1/60 s 采样量部位末端速度（连续高于 4 格/s 且峰值 ≥ 6 格/s 的一段算一次挥击，峰值 ≥ 12 格/s 算重），量得的结果写到 `build/swing-windows.json`，`scripts/apply_swing_windows.py` 并入索引；索引与实测差 0.02 s 以上测试不过。流金剑三式 `piglin_sword_*` 只量索引 `phases` 声明的发力段，段外（端剑、弹回、收势，含 `item_rotation` 转回原版握法）的速度记为零，淡入（`blend_in`）期间也记为零：测量从零姿势淡入，游戏里从架势起手没有这一下，破风声要落在刺、点、斩上。其余剪辑照旧。改了这些剪辑的关键帧要重跑这两步。 |
+| `swings` | 可选，`[{"start": 秒, "end": 秒, "part": 部位, "weight": 轻重}, ...]`，剪辑时间，`0 ≤ start < end ≤ 时长`。部位为 `main` / `off`（主手、副手里的兵器）、`r_hand` / `l_hand`、`r_foot` / `l_foot`，按右撇子写，镜像播放时左右对调；轻重为 `light` / `heavy`。渲染器读取（`SwingTrails`）：这段时间里该部位拖一条淡出的风痕，起点放一声破风；兵器段只在那只手真拿着东西时生效，风痕长短按手里那件的模型量（`WeaponSpan`），能割能刺的（`#meridian:kind/cutting`、`kind/piercing`，和原版剑、斧、矛）外缘最亮，别的是四边淡掉的弧光；空手段只在那只手空着时生效。数值不手写：`SwingWindowsContractTest` 按 1/60 s 采样量部位末端速度（连续高于 4 格/s 且峰值 ≥ 6 格/s 的一段算一次挥击，峰值 ≥ 12 格/s 算重），量得的结果写到 `build/swing-windows.json`，`scripts/apply_swing_windows.py` 并入索引；索引与实测差 0.02 s 以上测试不过。流金剑三式 `piglin_sword_*` 只量索引 `phases` 声明的发力段，段外（端剑、弹回、收势，含 `item_rotation` 转回原版握法）的速度记为零，淡入（`blend_in`）期间也记为零：测量从零姿势淡入，游戏里从架势起手没有这一下，破风声要落在刺、点、斩上。其余剪辑照旧。改了这些剪辑的关键帧要重跑这两步。 |
 | `reaction` | 可选，只接受 `hit`，只用于 `*_hit` 受击后坐：门禁对被动动作免查反向预备，跟随与回落照查；运行时不读取 |
 | `hand_contact_windows` | 可选，`[[开始秒, 结束秒], ...]`。只供门禁声明两手相触时段，运行时不读取：窗口内每帧至少一对「手 ↔ 目标」（手含拇指与两组手指；目标为另一只手、另一条前臂、头、胸、腰、胯、两条大腿）分离轴间隙 ≤ 0.5 px，且所有对穿入 ≤ 0.25 px；窗口外不查。只加要求、不放宽，不设白名单；当前为 `evoker_metal_edge` `[[1.10, 1.52]]`（左剑指贴右手背抹到指尖）、`evoker_fire_burn` `[[0.95, 1.80]]`（两掌相合搓掌、捧到嘴前）、`evoker_wood_thunder` `[[1.40, 1.45]]`（击掌）、`evoker_refine_heart` 每遍 `[T + 1.85, T + 2.30]`（捧掌）与 `[T + 3.50, T + 4.80]`（掌背相靠下插）、`evoker_refine_kidney` 每遍 `[T + 1.90, T + 2.90]`（摩腰到胯侧）与 `[T + 3.60, T + 4.90]`（抚腹摩回腰后）（T = 1、6、…、26，各 12 个窗口）；行药诀服药 `witch_imbibe` `[[0.60, 3.20]]`（左掌贴胸腹导药）、敷两臂 `witch_anoint_arms` `[[0.95, 1.65], [1.85, 2.55]]`（抹右前臂、蹭左臂）、敷两腿 `witch_anoint_legs` `[[1.10, 2.40], [2.53, 2.58]]`（搓大腿、拍腿） |
 
@@ -241,6 +243,8 @@ NPC 日常姿态与烤火（2026-11-27 资源接入，见[总览](animation-spec
 
 暗器另加 `restock`（手里出现下一枚）、`gathered`（捻成三枚）：手里换哪个模型由出暗器的附属按这两个事件做，本模组不处理。
 
+藤牌 `rattan_shield_{raise,hold,hit,lower}`（副手加 `_off`）：举起停在末帧，由调用方接 `hold`；`hit` 叠在 `hold` 上，播完自己停；`lower` 播完自己停。牌在哪只手就播哪一套，别镜像。见[说明](animation-specs/PROGRESS-shield.md)。
+
 穿戴同步从当前进度恢复已经越过的 `equip` 所对应的内部显隐状态，不向公开事件接口补发历史回调。相同起点与请求 ID 的重复同步保留现有显隐状态；新播放才重新初始化。靴子依次恢复两侧：主手模板先恢复惯用手同侧，副手模板先恢复另一侧，左主手随骨架一起镜像；两次事件之间仍持有第二只靴子。
 
 ### 原版特殊状态循环（2026-10-26）
@@ -281,7 +285,7 @@ NPC 日常姿态与烤火（2026-11-27 资源接入，见[总览](animation-spec
 
 | 消息 | 字段与语义 |
 | --- | --- |
-| `PlayRequest` | `request_id`、`player_uuid`、`animation_id`，可选 `start_tick` 或 `normalized_progress`；后者对应客户端主线程的 `PlayerAnimations.scrub`，范围为 `[0,1]`。可选 `playback_rate` 只用于自由播放，缺省 1，有限值 `(0,1]` |
+| `PlayRequest` | `request_id`、`player_uuid`、`animation_id`，可选 `start_tick` 或 `normalized_progress`；后者对应客户端主线程的 `PlayerAnimations.scrub`，范围为 `[0,1]`。可选 `playback_rate` 只用于自由播放，缺省 1，有限值 `(0,1]`；可选 `playback_strength` 是这段剪辑的混合权重，同样只用于自由播放，缺省 1，有限值 `(0,1]` |
 | `StopRequest` | `request_id`、`player_uuid`，以及 `target` 二选一：`animation_id` 停止指定动作，或 `all: true` 停止该玩家全部动作；对应 `stop` / `stopAll` |
 | `Result` | 原样回传 `request_id`，用 `code` 表示处理结果；`detail` 是可省略的诊断文字，调用方按 code 分支，不解析文字 |
 
@@ -291,6 +295,7 @@ NPC 日常姿态与烤火（2026-11-27 资源接入，见[总览](animation-spec
 - `start_tick` 是目标玩家所在世界的非负总 tick，单位为 1/20 秒。服务端发送时设置；客户端只在起播时将世界 tick 映射为本地播放起点，之后按本地动画时钟推进，避免后来进入追踪范围的玩家从头看到循环动作。旧调用方不设置时从收包时刻开始。补发时跳过已经过去的时间线事件；`normalized_progress` 是原版状态 scrub 的互斥路径，收到后不使用自由时钟，连续同 ID 请求只更新游标。`PlayerAnimationAction` 目录中的一次性动作由服务端按资源时长自动停止并移出补发快照，结束已久的一次性动作也不再显示。目录外的自定义动作仍须显式停止循环、保持或一次性动作；返回 `OK` 表示该同步请求已处理。
 - 停止必须显式选择目标；未设置 `target`、空 `animation_id` 或 `all: false` 均为无效请求，不能隐式停止全部。停止不存在或已经停止的动作仍成功，未建立播放器的玩家也视为无需停止；不会因此创建播放状态。
 - `playback_rate` 使用字段 6；不能与 `normalized_progress` 同时出现。剪辑时间为真实经过秒数乘倍率，时间线事件与自然结束一同放慢，淡入淡出仍按真实秒。`ServerPlayerAnimations.play(player, action, rate)`、`playFrom(player, animation, startTick, rate)` 提供倍率入口；旧重载等价于倍率 1，且不写入该字段，保留原字节格式。服务端到期为 `startTick + ceil(naturalDurationTicks / rate)`，超出 tick 表示范围时饱和到最大 tick；补发保留原始起点与倍率并跳过历史事件。`/kpa_server play <player> <animation> [rate]` 可用于验证。实体字节入口暂不支持倍率。
+- `playback_strength` 使用字段 7；不能与 `normalized_progress` 同时出现。它是**这段剪辑的混合权重**，乘在淡入淡出权重上：1 整段生效，0.5 停在底下那层姿势和剪辑姿势的正中间，时长、事件、自然结束都不变。只管画面，**不是伤害、格挡或判定的倍率**，玩法不要读它。用在首末帧和底层同姿势的叠加段上（挡一下的后坐），减半就是后坐减半；首末帧和底层不同的段调它会停在半路，别用。持物轨道仍按权重过半才接管，`item_states` 的段不要低于 0.5。服务端入口 `ServerPlayerAnimations.play(player, animation, rate, strength)`；旧重载等价于 1，且不写入该字段。补发保留原值。实体字节入口暂不支持。
 - 一条可解码的请求处理后返回一个 `Result`；带 `normalized_progress` 的请求（scrub）除外，它每 tick 都可能发，客户端处理成功时不回 `Result`，服务端也不为它登记待回执；处理失败时照常回失败的 `Result`（并记客户端日志），服务端收到 `ANIMATION_NOT_FOUND` 或 `PLAYER_NOT_LOADED` 且该请求仍是登记的 scrub 时，在同一 tick 末把它原样重发给这个观察者，每 tick 至多一次，不等 20 tick 的刷新间隔。`OK` 表示播放已处理或停止已交给播放器；动画可能仍在淡入或淡出，不表示播放结束，也不表示服务端玩法成功。无效请求原样回传能取得且长度合法的 `request_id`，缺失或过长时为空。
 
 | `Result.Code` | 数值 | 语义 |

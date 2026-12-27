@@ -17,13 +17,18 @@ import java.util.function.Predicate;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.SubmitNodeCollector;
 import net.minecraft.client.renderer.rendertype.RenderTypes;
+import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.Identifier;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.sounds.SoundSource;
+import net.minecraft.tags.ItemTags;
+import net.minecraft.tags.TagKey;
 import net.minecraft.world.entity.HumanoidArm;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
 import org.joml.Matrix4f;
 import org.joml.Vector3f;
 
@@ -31,7 +36,8 @@ import org.joml.Vector3f;
  * 挥击的风痕和破风声。剪辑在索引 swings 里标了哪个部位在哪段时间挥过去：这段时间里每帧记下这个部位的两端，
  * 连成一条淡出的带子画出来；起挥那一刻在本机放一声破风。玩家和生物走同一条路，全在客户端，不发包。
  *
- * <p>位置记在实体自己的坐标里，带子跟着人走。兵器的带子从刃根到刃尖；拳脚只记手、脚尖这一点，沿它走过的路画一道十字细条。</p>
+ * <p>位置记在实体自己的坐标里，带子跟着人走。兵器的带子按手里那件的模型量（{@link WeaponSpan}）：
+ * 能割能刺的从刃根到刃尖、外缘最亮；钝器和软兵是一道中间亮、四边都淡掉的弧光。拳脚只记手、脚尖这一点，沿它走过的路画一道十字细条。</p>
  *
  * <p>谁的挥击画风痕由 {@link #drawFor} 定，默认都画；装了功法库时由粘合层接到格斗特效的总开关，只画本机玩家自己的。
  * 破风声不受它管，谁挥都响。</p>
@@ -40,8 +46,8 @@ public final class SwingTrails {
     /** 一条带子上的一处：两端的位置和它已经过去了多久（0 到 1，1 是该消失了）。 */
     public record Edge(Vector3f inner, Vector3f outer, float age) { }
 
-    /** 本帧要画的一条带子；style 为 null 时用通用的样子。 */
-    public record Ribbon(List<Edge> edges, boolean heavy, boolean weapon, Style style) { }
+    /** 本帧要画的一条带子；style 为 null 时用通用的样子，那时 blunt 为 true 是钝器、软兵的弧光。 */
+    public record Ribbon(List<Edge> edges, boolean heavy, boolean weapon, Style style, boolean blunt) { }
 
     /**
      * 一件兵器自己的风痕样子。
@@ -74,24 +80,29 @@ public final class SwingTrails {
         List<Style> styles(LivingEntity entity, HumanoidArm arm, ItemStack stack);
     }
 
-    /** 一只手：拿着什么、这一帧画在哪（没画时 mount 为 null）。 */
-    public record Hand(ItemStack stack, Matrix4f mount) {
-        static Hand of(ItemStack stack, EntityFrame.HeldItem held) {
-            return new Hand(stack, held == null ? null : held.transform());
-        }
-    }
+    /** 一只手：拿着什么、这一帧画的是哪个模型画在哪（没画时 held 为 null）。 */
+    public record Hand(ItemStack stack, EntityFrame.HeldItem held) { }
 
     private enum Kind { WEAPON, HAND, FOOT }
 
     /** strand：同一件兵器拖几道时的第几道，其余都是 0。 */
     private record Limb(Kind kind, boolean right, int strand) { }
 
-    private record Sample(double time, Vector3f inner, Vector3f outer) { }
+    private record Sample(double time, Vector3f inner, Vector3f outer) {
+        TrailCurve.Point innerPoint() {
+            return new TrailCurve.Point(time, inner);
+        }
+
+        TrailCurve.Point outerPoint() {
+            return new TrailCurve.Point(time, outer);
+        }
+    }
 
     private static final class Track {
         final Deque<Sample> samples = new ArrayDeque<>();
         boolean heavy;
         Style style;
+        boolean blunt;
     }
 
     private static final class State {
@@ -101,9 +112,9 @@ public final class SwingTrails {
         double seen;
     }
 
-    /** 兵器在挂点坐标里的刃根和刃尖：照原版手持物（handheld）第三人称的显示变换算出来的。 */
-    private static final Vector3f WEAPON_INNER = new Vector3f(0, 0.2f, 0.03f);
-    private static final Vector3f WEAPON_OUTER = new Vector3f(0, 0.84f, -0.07f);
+    /** 能割、能刺的兵器。前两个标签归伤害仓，没装时不存在；后几个是它们默认收的，照样认得出原版刀剑。 */
+    private static final List<TagKey<Item>> EDGED = List.of(meridian("kind/cutting"), meridian("kind/piercing"),
+            ItemTags.SWORDS, ItemTags.AXES, ItemTags.SPEARS, meridian("sabers"));
     private static final double WEAPON_SECONDS = 0.2;
     /** 样式里残留时间的上限，秒：再长每帧要连的点就太多了。 */
     private static final double MAX_SECONDS = 1;
@@ -120,6 +131,11 @@ public final class SwingTrails {
     /** 带子靠里一侧淡到这么多，看起来是刃尖在发亮。 */
     private static final float INNER_ALPHA_SCALE = 0.12f;
     private static final float FADE_POWER = 1.5f;
+    /** 钝器弧光最亮的一线在里外之间的位置，和它相对刃器的亮度。 */
+    private static final float BLUNT_CORE = 0.6f;
+    private static final float BLUNT_ALPHA_SCALE = 0.6f;
+    /** 钝器弧光最前头这么一段（占残留时间）是渐亮的，不在兵器上切出一条硬边。 */
+    private static final float BLUNT_LEAD = 0.2f;
     private static final float HEAVY_VOLUME = 0.8f;
     private static final float LIGHT_VOLUME = 0.55f;
     private static final float LOW_LAYER_PITCH = 0.85f;
@@ -310,12 +326,20 @@ public final class SwingTrails {
         switch (limb.kind()) {
             case WEAPON -> {
                 Matrix4f socket = Rig.itemTransform(skeleton, matrices, limb.right() ? BoneId.R_ITEM : BoneId.L_ITEM);
+                Matrix4f mount = hand.held() == null ? socket : hand.held().transform();
+                // 跟着兵器真正画出来的位置走（双手持、戳刺、离手都算在里面）。
                 if (track.style == null) {
-                    inner = socket.transformPosition(new Vector3f(WEAPON_INNER));
-                    outer = socket.transformPosition(new Vector3f(WEAPON_OUTER));
+                    boolean edged = edged(hand.stack());
+                    if (track.blunt == edged) {
+                        // 挥到一半换了一类兵器：旧的带子不和新的连在一起。
+                        track.samples.clear();
+                        track.blunt = !edged;
+                    }
+                    WeaponSpan span = hand.held() == null ? WeaponSpan.SWORD
+                            : WeaponSpan.of(hand.held().item(), edged);
+                    inner = mount.transformPosition(new Vector3f(span.inner()));
+                    outer = mount.transformPosition(new Vector3f(span.outer()));
                 } else {
-                    // 有自己样子的兵器跟着它真正画出来的位置走（双手持、戳刺、离手都算在里面）。
-                    Matrix4f mount = hand.mount() == null ? socket : hand.mount();
                     inner = mount.transformPosition(new Vector3f(track.style.inner()));
                     outer = mount.transformPosition(new Vector3f(track.style.outer()));
                 }
@@ -330,6 +354,14 @@ public final class SwingTrails {
             }
         }
         track.samples.addLast(new Sample(now, inner, outer));
+    }
+
+    private static TagKey<Item> meridian(String path) {
+        return TagKey.create(Registries.ITEM, Identifier.fromNamespaceAndPath("meridian", path));
+    }
+
+    private static boolean edged(ItemStack stack) {
+        return stack.is(Items.TRIDENT) || EDGED.stream().anyMatch(stack::is);
     }
 
     private static Vector3f origin(PlayerMeshRenderer.Frame pose, BoneId bone) {
@@ -356,21 +388,24 @@ public final class SwingTrails {
             if (samples.size() < 2) {
                 continue;
             }
-            List<Edge> edges = edges(new ArrayList<>(samples), now, life);
+            // 有自己样子的兵器照样式画，不分刃器钝器。
+            boolean blunt = weapon && style == null && entry.getValue().blunt;
+            List<Edge> edges = edges(new ArrayList<>(samples), now, life, blunt);
             if (weapon) {
-                ribbons.add(new Ribbon(edges, entry.getValue().heavy, true /* weapon */, style));
+                ribbons.add(new Ribbon(edges, entry.getValue().heavy, true /* weapon */, style, blunt));
                 continue;
             }
-            ribbons.add(new Ribbon(streak(edges, false /* upright */), entry.getValue().heavy, false /* weapon */,
-                    null /* style */));
-            ribbons.add(new Ribbon(streak(edges, true /* upright */), entry.getValue().heavy, false /* weapon */,
-                    null /* style */));
+            for (boolean upright : new boolean[] {false, true}) {
+                ribbons.add(new Ribbon(streak(edges, upright), entry.getValue().heavy, false /* weapon */,
+                        null /* style */, false /* blunt */));
+            }
         }
         return ribbons;
     }
 
-    private static List<Edge> edges(List<Sample> samples, double now, double life) {
+    private static List<Edge> edges(List<Sample> samples, double now, double life, boolean blunt) {
         // 相邻两处之间按样条插几段；两头没有邻居时拿自己顶替。
+        // 钝器的弧光淡，折一下就看得见，按取样时刻弯；刃器和拳脚还是原来的弯法。
         List<Edge> edges = new ArrayList<>();
         for (int index = 0; index + 1 < samples.size(); index++) {
             Sample before = samples.get(Math.max(0, index - 1));
@@ -380,9 +415,17 @@ public final class SwingTrails {
             for (int step = 0; step < SUBDIVISIONS; step++) {
                 float amount = step / (float) SUBDIVISIONS;
                 double time = from.time() + (to.time() - from.time()) * amount;
+                float age = (float) ((now - time) / life);
+                if (blunt) {
+                    edges.add(new Edge(
+                            TrailCurve.at(before.innerPoint(), from.innerPoint(), to.innerPoint(), after.innerPoint(),
+                                    amount),
+                            TrailCurve.at(before.outerPoint(), from.outerPoint(), to.outerPoint(), after.outerPoint(),
+                                    amount), age));
+                    continue;
+                }
                 edges.add(new Edge(spline(before.inner(), from.inner(), to.inner(), after.inner(), amount),
-                        spline(before.outer(), from.outer(), to.outer(), after.outer(), amount),
-                        (float) ((now - time) / life)));
+                        spline(before.outer(), from.outer(), to.outer(), after.outer(), amount), age));
             }
         }
         Sample last = samples.getLast();
@@ -438,7 +481,11 @@ public final class SwingTrails {
         }
         collector.submitCustomGeometry(matrices, RenderTypes.lightning(), (pose, buffer) -> {
             for (Ribbon ribbon : ribbons) {
-                draw(ribbon, pose, buffer);
+                if (ribbon.blunt()) {
+                    drawBlunt(ribbon, pose, buffer);
+                } else {
+                    draw(ribbon, pose, buffer);
+                }
             }
         });
     }
@@ -479,6 +526,38 @@ public final class SwingTrails {
             mixed |= Math.round(head + (tail - head) * amount) << shift;
         }
         return mixed;
+    }
+
+    private static void drawBlunt(Ribbon ribbon, PoseStack.Pose pose, VertexConsumer buffer) {
+        // 中间一线最亮，里外两边、最前头和尾巴都淡到没有：看得出抡过去，看不出刃。
+        float strength = (ribbon.heavy() ? HEAVY_ALPHA : LIGHT_ALPHA) * BLUNT_ALPHA_SCALE;
+        for (int index = 0; index + 1 < ribbon.edges().size(); index++) {
+            Edge from = ribbon.edges().get(index);
+            Edge to = ribbon.edges().get(index + 1);
+            Vector3f fromCore = new Vector3f(from.inner()).lerp(from.outer(), BLUNT_CORE);
+            Vector3f toCore = new Vector3f(to.inner()).lerp(to.outer(), BLUNT_CORE);
+            float fromAlpha = strength * fade(from.age()) * lead(from.age());
+            float toAlpha = strength * fade(to.age()) * lead(to.age());
+            half(buffer, pose, from.inner(), to.inner(), fromCore, toCore, fromAlpha, toAlpha);
+            half(buffer, pose, from.outer(), to.outer(), fromCore, toCore, fromAlpha, toAlpha);
+        }
+    }
+
+    private static void half(VertexConsumer buffer, PoseStack.Pose pose, Vector3f fromSide, Vector3f toSide,
+                             Vector3f fromCore, Vector3f toCore, float fromAlpha, float toAlpha) {
+        // 从边上（全透）到中线的一片，两面都画。
+        vertex(buffer, pose, fromSide, trailColor, 0);
+        vertex(buffer, pose, fromCore, trailColor, fromAlpha);
+        vertex(buffer, pose, toCore, trailColor, toAlpha);
+        vertex(buffer, pose, toSide, trailColor, 0);
+        vertex(buffer, pose, toSide, trailColor, 0);
+        vertex(buffer, pose, toCore, trailColor, toAlpha);
+        vertex(buffer, pose, fromCore, trailColor, fromAlpha);
+        vertex(buffer, pose, fromSide, trailColor, 0);
+    }
+
+    private static float lead(float age) {
+        return Math.clamp(age / BLUNT_LEAD, 0, 1);
     }
 
     private static float fade(float age) {

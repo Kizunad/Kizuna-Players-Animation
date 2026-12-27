@@ -12,6 +12,7 @@ import net.minecraft.client.CameraType;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.Screenshot;
 import net.minecraft.world.InteractionHand;
+import net.minecraft.world.entity.Mob;
 import net.minecraft.world.entity.player.ChatVisiblity;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
@@ -202,11 +203,19 @@ final class EatViewProbe {
         var server = client.getSingleplayerServer();
         server.execute(() -> {
             var source = server.createCommandSourceStack();
-            for (String command : List.of("time set noon", "weather clear", "gamemode creative @a", "execute at @p run fill ~-12 ~-1 ~-12 ~12 ~-1 ~24 smooth_sandstone",
+            for (String command : List.of("gamerule spawn_mobs false", "time set noon", "weather clear", "gamemode creative @a", "execute at @p run fill ~-12 ~-1 ~-12 ~12 ~-1 ~24 smooth_sandstone",
                     "execute at @p run fill ~-12 ~ ~-12 ~12 ~4 ~24 air",
                     "execute at @p run tp @p ~ ~ ~ 0 0")) {
                 server.getCommands().performPrefixedCommand(source, command);
             }
+            // 超平坦世界会自然刷史莱姆，蹦到镜头前就算进覆盖面积；直接移除，用 kill 大史莱姆会分裂。
+            List<Mob> mobs = new ArrayList<>();
+            for (var entity : source.getLevel().getAllEntities()) {
+                if (entity instanceof Mob mob) {
+                    mobs.add(mob);
+                }
+            }
+            mobs.forEach(Mob::discard);
         });
         // 界面藏着时原版连第一人称的手也不画，取样会只剩云和碎屑；不靠前面的录制留下什么状态，自己打开。
         oldHudHidden = client.gui.hud.isHidden();
