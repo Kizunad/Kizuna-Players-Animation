@@ -17,8 +17,8 @@
 | `gesture_keeper_pay_carrier` | 掌柜·付酬 | 2.25 s | 停末帧 | 平和站姿 → 平和站姿 | 0.42 grab；1.60 release | — |
 | `gesture_client_entrust` | 托镖人·托付 | 3.00 s | 停末帧 | 抱箱 → 平和站姿 | 0.88 step_l；1.90 release | [[0.65, 0.82], [2.35, 2.47]] |
 | `gesture_client_refused` | 托镖人·被拒 | 2.00 s | 停末帧 | 抱箱 → 抱箱 | — | — |
-| `gesture_robber_eye_cargo` | 劫匪·点箱 | 2.00 s | 停末帧 | 平和站姿 → 平和站姿 | 0.50 step_r；1.72 step_r | [[0.23, 0.47], [1.45, 1.7]] |
-| `gesture_robber_seize_crate` | 劫匪·抄箱 | 2.25 s | 停末帧 | 平和站姿 → 平和站姿 | 0.52 step_l；0.70 grab | [[0.4, 0.45]] |
+| `gesture_passer_robber_eye_cargo` | 劫匪·点箱 | 2.00 s | 停末帧 | 平和站姿 → 平和站姿 | 0.50 step_r；1.72 step_r | [[0.23, 0.47], [1.45, 1.7]] |
+| `gesture_passer_robber_seize_crate` | 劫匪·抄箱 | 2.25 s | 停末帧 | 平和站姿 → 平和站姿 | 0.52 step_l；0.70 grab | [[0.4, 0.45]] |
 | `gesture_escort_cold_look` | 镖师·冷眼挡门 | 2.00 s | 停末帧 | 平和站姿 → 平和站姿 | 0.54 step_l；0.70 grab；1.68 step_l | — |
 | `player_present_crate` | 玩家·递箱 | 1.75 s | 一次 | 平和站姿 → 平和站姿 | 0.70 step_r；1.14 release | — |
 | `player_set_down_crate` | 玩家·放箱 | 2.25 s | 一次 | 平和站姿 → 平和站姿 | 0.94 release；1.58 step_r；2.08 step_r | — |

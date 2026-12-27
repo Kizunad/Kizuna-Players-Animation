@@ -22,11 +22,22 @@ public final class MobAnimationRegistry {
         }
     }
 
+    /** 穿在本体外面的一件（鞍、笼头）：自己的几何，用本体的骨矩阵。 */
+    public record Layer(String geometryId, Skeleton skeleton, SkinnedMesh mesh) {
+        /** 骨架和每根骨的枢轴都一样，才能直接用这具本体的骨矩阵。 */
+        public boolean fits(Skeleton body) {
+            return body.layout() == skeleton.layout() && misfit(body, skeleton) == null;
+        }
+    }
+
     private static final Map<Identifier, Model> ENTITY_MODELS = new HashMap<>();
     /** 按几何 ID 记住每份注册过的几何，供单个实体绑定。 */
     private static final Map<String, Model> GEOMETRIES = new HashMap<>();
     /** 单个实体（客户端实体 ID）绑定的几何，优先于按实体类型的几何。 */
     private static final Map<Integer, Model> ENTITY_BINDINGS = new HashMap<>();
+
+    /** 按贴图认的附加层。 */
+    private static final Map<Identifier, Layer> LAYERS = new HashMap<>();
 
     private MobAnimationRegistry() { }
 
@@ -65,6 +76,57 @@ public final class MobAnimationRegistry {
         GEOMETRIES.put(geometryId, model);
     }
 
+    /** 登记一件附加层：{@code bodyIds} 都要注册过，骨架相同、枢轴逐根一致，有一份不合就整条拒收。 */
+    public static void registerLayer(String texture, String geometryId, byte[] geometryJson, List<String> bodyIds) {
+        Identifier key = Identifier.tryParse(texture);
+        if (texture.isBlank() || key == null) {
+            throw new IllegalArgumentException("附加层的贴图 ID 不合法: " + texture);
+        }
+        if (geometryId.isBlank() || geometryJson.length == 0 || bodyIds.isEmpty()) {
+            throw new IllegalArgumentException("附加层缺少几何 ID、JSON 或本体");
+        }
+        List<Skeleton> bodies = new ArrayList<>();
+        for (String id : bodyIds) {
+            Model body = GEOMETRIES.get(id);
+            if (body == null) {
+                throw new IllegalArgumentException("本体几何没有注册过: " + id);
+            }
+            bodies.add(body.body().skeleton());
+        }
+        var json = JsonParser.parseString(new String(geometryJson, StandardCharsets.UTF_8)).getAsJsonObject();
+        Skeleton skeleton = Skeleton.parseEntity(json, geometryId, bodies.getFirst().layout());
+        for (int index = 0; index < bodies.size(); index++) {
+            Skeleton body = bodies.get(index);
+            if (body.layout() != skeleton.layout()) {
+                throw new IllegalArgumentException("几份本体的骨架不同: " + bodyIds.get(index));
+            }
+            String bone = misfit(body, skeleton);
+            if (bone != null) {
+                throw new IllegalArgumentException("附加层枢轴与本体 " + bodyIds.get(index) + " 不同: " + bone);
+            }
+        }
+        LAYERS.put(key, new Layer(geometryId, skeleton, SkinnedMesh.rigid(skeleton)));
+    }
+
+    static Model geometry(String geometryId) {
+        return GEOMETRIES.get(geometryId);
+    }
+
+    /** 这张贴图登记过的附加层；没登记过返回 null。 */
+    public static Layer layer(Identifier texture) {
+        return LAYERS.get(texture);
+    }
+
+    /** 第一根枢轴不一致的骨名；都一致返回 null。两份几何的骨架必须相同。 */
+    private static String misfit(Skeleton body, Skeleton layer) {
+        for (var bone : body.bones()) {
+            if (!bone.pivot().equals(layer.bone(bone.id()).pivot())) {
+                return bone.id().key();
+            }
+        }
+        return null;
+    }
+
     /** 把单个实体绑到一份已注册的几何；geometryId 为空就解除。没注册过的几何报错，不留半份绑定。 */
     public static void bind(int entityId, String geometryId) {
         if (geometryId == null || geometryId.isEmpty()) {
@@ -88,10 +150,9 @@ public final class MobAnimationRegistry {
         // 外层使用本体同一帧的骨矩阵，绑定枢轴必须一致。
         if (!overlayId.isEmpty()) {
             Skeleton overlaySkeleton = Skeleton.parseEntity(json, overlayId, skeleton.layout());
-            for (var bone : skeleton.bones()) {
-                if (!bone.pivot().equals(overlaySkeleton.bone(bone.id()).pivot())) {
-                    throw new IllegalArgumentException("外层枢轴与本体不同: " + bone.id().key());
-                }
+            String bone = misfit(skeleton, overlaySkeleton);
+            if (bone != null) {
+                throw new IllegalArgumentException("外层枢轴与本体不同: " + bone);
             }
             return new SkinnedMesh(overlaySkeleton);
         }

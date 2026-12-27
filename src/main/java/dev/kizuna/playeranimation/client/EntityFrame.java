@@ -10,6 +10,7 @@ import java.util.IdentityHashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
+import java.util.concurrent.ConcurrentHashMap;
 import java.util.function.Predicate;
 import net.fabricmc.fabric.api.client.rendering.v1.RenderStateDataKey;
 import net.minecraft.client.model.HumanoidModel;
@@ -20,10 +21,13 @@ import net.minecraft.client.renderer.entity.state.EntityRenderState;
 import net.minecraft.client.renderer.entity.state.HumanoidRenderState;
 import net.minecraft.client.renderer.item.ItemStackRenderState;
 import net.minecraft.client.renderer.rendertype.RenderType;
+import net.minecraft.resources.Identifier;
 import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.HumanoidArm;
 import org.joml.Matrix3f;
 import org.joml.Matrix4f;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 /**
  * 一个实体本帧的 PA 渲染数据：extract 时算好骨骼与装备并挂到渲染状态上，
@@ -32,6 +36,10 @@ import org.joml.Matrix4f;
 public final class EntityFrame {
     public static final RenderStateDataKey<EntityFrame> KEY =
             RenderStateDataKey.create(() -> PlayerAnimationClient.ID + ":frame");
+
+    private static final Logger LOGGER = LoggerFactory.getLogger(PlayerAnimationClient.ID);
+    /** 报过「对不上」的附加层，每件只记一次日志。 */
+    private static final Set<String> MISFITS = ConcurrentHashMap.newKeySet();
 
     /** 已解析好的手持物与挂点矩阵，矩阵在原版实体变换之内叠加。 */
     public record HeldItem(ItemStackRenderState item, Matrix4f transform, List<HeldItemEffects.Drawing> effects) {
@@ -130,6 +138,21 @@ public final class EntityFrame {
             register(model, type, new Layer(mob.overlay().surfaces(),
                     surface -> MobAnimationRenderer.visible(model, surface)));
         }
+    }
+
+    /** 渲染层用某张贴图提交的覆盖层：贴图登记过附加层就画那一件，否则照旧画本体的外层。 */
+    public void registerOverlay(Model<?> model, RenderType type, Identifier texture) {
+        MobAnimationRegistry.Layer layer = mob == null ? null : MobAnimationRegistry.layer(texture);
+        if (layer == null) {
+            registerOverlay(model, type);
+            return;
+        }
+        boolean fits = layer.fits(pose.model().skeleton());
+        if (!fits && MISFITS.add(layer.geometryId())) {
+            LOGGER.error("附加层 {} 的枢轴和实体 {} 的本体对不上，这件不画", layer.geometryId(), entityId);
+        }
+        // 对不上时登记一层空的：画错位置不如不画，也不连累本体。
+        register(model, type, new Layer(fits ? layer.mesh().surfaces() : List.of(), surface -> true));
     }
 
     public void registerArmor(Model<?> model, EquipmentSlot slot) {

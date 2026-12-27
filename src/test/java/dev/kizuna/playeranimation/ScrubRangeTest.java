@@ -50,6 +50,17 @@ final class ScrubRangeTest {
     }
 
     @Test
+    void strengthStopsPartWayAndMayChangeOnTheNextSample() {
+        // 送远的一段按比例叠在下面那层上；下一下换了比例，同一个实例跟着换。
+        AnimationPlayer player = new AnimationPlayer();
+        player.scrub(entry(), 0, 1, false /* leftHanded */, 0.4);
+        assertEquals(40, angle(player, 1), EPSILON);
+        player.scrub(entry(), 1, 1, false /* leftHanded */, 0.9);
+        assertEquals(90, angle(player, 2), EPSILON);
+        assertThrows(IllegalArgumentException.class, () -> player.scrub(entry(), 2, 1, false /* leftHanded */, 0));
+    }
+
+    @Test
     void inRangeProgressNeverReachesTheHandler() {
         AnimationPlayer.outOfRangeProgress((id, value) -> {
             throw new AssertionError("范围内的进度不该经过越界处理: " + value);

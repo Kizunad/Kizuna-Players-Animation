@@ -16,6 +16,7 @@ message EntityAnimationRequest {
     Clear clear = 5;
     Automatic automatic = 6;
     BindGeometry bind_geometry = 7;
+    RegisterLayer register_layer = 8;
   }
 }
 
@@ -34,6 +35,17 @@ message RegisterGeometry {
 message BindGeometry {
   int32 entity_id = 1;
   string geometry_id = 2;
+}
+
+// 穿在生物身上的附加层（鞍、笼头一类）：登记以后，生物渲染层凡是用 texture 这张贴图提交的覆盖层，改画这份几何，跟着本体这一帧的骨走；每块只跟自己那根骨，不在关节处揉弯。
+// 每件一张贴图，同一只身上能叠任意几件；哪只穿哪几件由附属自己的渲染层决定。没登记过的贴图照旧画 RegisterGeometry 的外层。
+message RegisterLayer {
+  // 贴图资源 ID，和渲染层提交时用的一致，例如 "ns:textures/entity/tack/saddle.png"。重复登记就替换。
+  string texture = 1;
+  string geometry_id = 2;
+  bytes geometry_json = 3;
+  // 能穿在哪些本体上：都要先 RegisterGeometry 过，骨架相同，每根骨的枢轴和附加层一致。至少一份；有一份对不上就整条拒收。
+  repeated string body_geometry_id = 4;
 }
 
 message Play {

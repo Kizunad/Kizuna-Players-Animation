@@ -1,6 +1,7 @@
 package dev.kizuna.playeranimation;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import com.google.gson.JsonArray;
@@ -24,6 +25,7 @@ import org.junit.jupiter.api.Test;
  * 索引里的 swings 必须和从剪辑里量出来的一致：哪个部位、从几秒到几秒、轻还是重。
  * 量法：部位速度不低于 4 格每秒的连续一段算一次挥动（隔不到 0.08 秒的并成一段），最快处到 6 格每秒、
  * 持续 0.05 秒以上才记；最快处到 12 格每秒算重。
+ * 普攻（attack_main、attack_off）另量 trail：最快处两边速度不低于它八分之一的那一截，只在这一截画风痕。
  * 流金剑按索引 phases 取发力段，剔除淡入。量法见资产契约的 swings 字段。
  * 每次运行都把量出来的结果写到 build/swing-windows.json，改了动作以后照它更新索引。
  */
@@ -249,6 +251,7 @@ class SwingWindowsContractTest {
     private static final double EXTENT_SPEED = 4;
     private static final double QUALIFY_SPEED = 6;
     private static final double HEAVY_SPEED = 12;
+    private static final double STRIKE_SHARE = 1.0 / 8;
     /** 剪辑开头从站姿摆进架势的那一下也很快，但不是挥击；一秒以上的剪辑不记从头开始的那一段。 */
     private static final double ENTRY_SECONDS = 0.02;
     private static final double LONG_CLIP_SECONDS = 1;
@@ -272,7 +275,8 @@ class SwingWindowsContractTest {
     /** 成架、持守中、最后可守刻，以及跨过循环接缝后的离线取样。 */
     private static final List<Integer> GUARD_EXIT_TICKS = List.of(8, 10, 13, 17);
 
-    private record Measured(double start, double end, String part, String weight) { }
+    /** trail 是只画风痕的那一截，null 表示整段都画。 */
+    private record Measured(double start, double end, String part, String weight, SwingProbe.Window trail) { }
 
     @Test
     void indexSwingsMatchTheMeasuredMotion() throws Exception {
@@ -295,8 +299,29 @@ class SwingWindowsContractTest {
                 assertEquals(want.weight(), got.weight().name().toLowerCase(Locale.ROOT), where);
                 assertTrue(Math.abs(want.start() - got.start()) <= TOLERANCE
                         && Math.abs(want.end() - got.end()) <= TOLERANCE, where);
+                double from = want.trail() == null ? want.start() : want.trail().start();
+                double to = want.trail() == null ? want.end() : want.trail().end();
+                assertTrue(Math.abs(from - got.trailStart()) <= TOLERANCE
+                        && Math.abs(to - got.trailEnd()) <= TOLERANCE, where);
             }
         }
+    }
+
+    @Test
+    void trailIsOptionalAndStaysInsideItsSwing() {
+        var plain = swing("");
+        assertTrue(plain.trails(0.1f) && plain.trails(0.5f), "不写 trail 就整段都画");
+        var narrow = swing(", \"trail\": [0.2, 0.3]");
+        assertTrue(narrow.contains(0.1f) && !narrow.trails(0.1f), "起手照样算挥击，但不画风痕");
+        assertTrue(narrow.trails(0.25f) && !narrow.trails(0.4f));
+        for (String bad : List.of("[0.05, 0.3]", "[0.2, 0.6]", "[0.3, 0.2]", "[0.2]", "0.2")) {
+            assertThrows(IllegalArgumentException.class, () -> swing(", \"trail\": " + bad), bad);
+        }
+    }
+
+    private static SwingWindow swing(String extra) {
+        String raw = "[{\"start\": 0.1, \"end\": 0.5, \"part\": \"main\", \"weight\": \"light\"" + extra + "}]";
+        return SwingWindow.parse(com.google.gson.JsonParser.parseString(raw), 0.5f /* duration */).getFirst();
     }
 
     @Test
@@ -503,12 +528,34 @@ class SwingWindowsContractTest {
                 }
                 // 原版挥手很短但极快，按速度会全判成重；它只是普通一击，一律算轻。
                 boolean heavy = window.peak() >= HEAVY_SPEED && !entry.id().startsWith("attack_");
+                // 普攻从抬手到归位一直很快，整段都算挥击；风痕只画劈下去的那一截。
+                boolean plain = entry.id().startsWith("attack_") && (part.equals("main") || part.equals("off"));
                 found.add(new Measured(round(window.start()), round(Math.min(window.end(), entry.clip().duration())),
-                        part, heavy ? "heavy" : "light"));
+                        part, heavy ? "heavy" : "light",
+                        plain ? strike(SwingProbe.speedsFromStance(entry, skeleton, part)) : null));
             }
         }
         found.sort(Comparator.comparingDouble(Measured::start));
         return found;
+    }
+
+    /** 从最快的那一刻往两边走，慢到最快处的 STRIKE_SHARE 以下为止：抬手到顶、劈到底各有这么一顿。
+     * 从架势起量，和游戏里一样；从零姿势起量，头几帧要先甩回架势，抬手到顶那一顿就看不出来。 */
+    private static SwingProbe.Window strike(double[] speeds) {
+        int peak = 0;
+        for (int step = 1; step < speeds.length; step++) {
+            peak = speeds[step] > speeds[peak] ? step : peak;
+        }
+        double slow = speeds[peak] * STRIKE_SHARE;
+        int start = peak;
+        while (start > 0 && speeds[start - 1] >= slow) {
+            start--;
+        }
+        int end = peak + 1;
+        while (end < speeds.length && speeds[end] >= slow) {
+            end++;
+        }
+        return new SwingProbe.Window(round(start * SwingProbe.STEP), round(end * SwingProbe.STEP), speeds[peak]);
     }
 
     private static boolean recorded(AnimationEntry entry, SwingProbe.Window window) {
@@ -565,8 +612,10 @@ class SwingWindowsContractTest {
             for (int window = 0; window < windows.size(); window++) {
                 Measured one = windows.get(window);
                 out.append(String.format(Locale.ROOT,
-                        "%s{\"start\": %s, \"end\": %s, \"part\": \"%s\", \"weight\": \"%s\"}",
-                        window == 0 ? "" : ", ", one.start(), one.end(), one.part(), one.weight()));
+                        "%s{\"start\": %s, \"end\": %s, \"part\": \"%s\", \"weight\": \"%s\"%s}",
+                        window == 0 ? "" : ", ", one.start(), one.end(), one.part(), one.weight(),
+                        one.trail() == null ? "" : ", \"trail\": [" + one.trail().start() + ", "
+                                + one.trail().end() + "]"));
             }
             out.append(index + 1 < clips.size() ? "],\n" : "]\n");
         }

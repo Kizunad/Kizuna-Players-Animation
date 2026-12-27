@@ -288,6 +288,14 @@ tasks.register('checkAnimationGates', Exec) {
             'changbing_huishen_chema', 'changbing_huishen_chema_off',
             'changbing_sao_tiedi', 'changbing_sao_tiedi_off',
             'changbing_lun', 'changbing_lun_off',
+            // 长兵器左键送远（long_reach 组）
+            'spear_lunge', 'spear_lunge_off',
+            'spear_lunge_near', 'spear_lunge_near_off',
+            'attack_staff', 'attack_staff_off',
+            'attack_staff_near', 'attack_staff_near_off',
+            'attack_longaxe', 'attack_longaxe_off',
+            'attack_longaxe_near', 'attack_longaxe_near_off',
+            // 完：长兵器左键
             'changbing_chuo_huagan', 'changbing_chuo_huagan_off',
             'changbing_chuo_tabu', 'changbing_chuo_tabu_off',
             'changbing_chuo_huidian', 'changbing_chuo_huidian_off',
@@ -533,10 +541,10 @@ tasks.register('checkAnimationGates', Exec) {
             // 走镖（0.1.2）：镖局管事、镖师、托镖人、收货掌柜、劫道的和玩家，玩家骨架。
             'idle_client_hug_crate', 'gesture_steward_assign_crate', 'gesture_keeper_check_seal',
             'gesture_client_entrust', 'gesture_client_refused', 'player_present_crate',
-            'player_set_down_crate', 'gesture_robber_seize_crate', 'gesture_steward_no_work',
+            'player_set_down_crate', 'gesture_passer_robber_seize_crate', 'gesture_steward_no_work',
             'gesture_steward_take_payment', 'gesture_steward_name_price', 'gesture_steward_know_token',
             'gesture_steward_enrol', 'gesture_steward_strike_name', 'gesture_keeper_pay_carrier',
-            'gesture_robber_eye_cargo', 'gesture_escort_cold_look', 'player_sign_roll',
+            'gesture_passer_robber_eye_cargo', 'gesture_escort_cold_look', 'player_sign_roll',
             // 自己治伤（怪、NPC、同伴共用）：坐、蹲、跪着包扎和上夹板，吞药，探头，甩布起身；_robed 是村民骨架。
             'medicine_swallow', 'medical_look_out', 'medical_look_out_robed',
             'medical_drop_and_rise', 'medical_drop_and_rise_robed',
@@ -552,6 +560,100 @@ tasks.register('checkAnimationGates', Exec) {
             'medical_splint_arm_seated', 'medical_splint_arm_seated_off',
             'medical_wrap_leg_seated_robed', 'medical_wrap_leg_seated_off_robed', 'medical_splint_leg_seated_robed',
             'medical_splint_leg_seated_off_robed',
+            // 取下治疗物（0.1.2）：揭膏药、解止血带、解吊臂带、摘眼罩、解蒙眼布，臂、腿和眼罩带 _off，玩家骨架。
+            'medical_peel_plaster_arm', 'medical_peel_plaster_leg', 'medical_peel_plaster_torso',
+            'medical_untie_tourniquet_arm', 'medical_untie_tourniquet_leg', 'medical_eyepatch_doff',
+            'medical_blindfold_doff', 'medical_sling_take_off_left', 'medical_sling_take_off_right',
+            'medical_peel_plaster_arm_off', 'medical_peel_plaster_leg_off', 'medical_untie_tourniquet_arm_off',
+            'medical_untie_tourniquet_leg_off', 'medical_eyepatch_doff_off',
+            // 弩和猎弓（0.1.2）：手弩上弦、平举、射，连弩装匣、端着、扳杠射，猎弓拉弓撒放，各带副手版，玩家骨架。
+            'hand_crossbow_hold', 'repeating_crossbow_hold', 'hand_crossbow_charge',
+            'hand_crossbow_fire', 'repeating_crossbow_load', 'repeating_crossbow_fire',
+            'hunting_bow_draw', 'hand_crossbow_hold_off', 'repeating_crossbow_hold_off',
+            'hand_crossbow_charge_off', 'hand_crossbow_fire_off', 'repeating_crossbow_load_off',
+            'repeating_crossbow_fire_off', 'hunting_bow_draw_off',
+            // 出身支线（0.1.2）：灯草鬼、卢婶、蒯家旺、孩子娘、贾铁口，活计进、循环、出和手势，玩家骨架。
+            'idle_branch_roof_thief', 'idle_branch_escort_mother', 'idle_branch_escort_mother_bowl',
+            'idle_branch_mill_owner', 'idle_branch_mill_owner_heap', 'idle_branch_sick_child_mother',
+            'idle_branch_false_star', 'idle_branch_roof_thief_enter', 'idle_branch_roof_thief_exit',
+            'idle_branch_escort_mother_enter', 'idle_branch_escort_mother_exit', 'idle_branch_mill_owner_enter',
+            'idle_branch_mill_owner_exit', 'idle_branch_sick_child_mother_enter', 'idle_branch_sick_child_mother_exit',
+            'idle_branch_false_star_enter', 'idle_branch_false_star_exit', 'gesture_branch_roof_thief_talk',
+            'gesture_branch_roof_thief_giveup', 'gesture_branch_escort_mother_talk', 'gesture_branch_escort_mother_lift',
+            'gesture_branch_escort_mother_bowl', 'gesture_branch_mill_owner_talk', 'gesture_branch_mill_owner_dump',
+            'gesture_branch_sick_child_mother_talk', 'gesture_branch_sick_child_mother_cup', 'gesture_branch_false_star_talk',
+            'gesture_branch_false_star_last', 'gesture_branch_escort_mother_beckon', 'gesture_branch_mill_owner_purse',
+            'gesture_branch_false_star_bluff',
+            // 出身支线（0.1.2）：韩掌鞭、老火、豆苗儿、岳守时、山雀、年轻镖师扒饭，活计进、循环、出和手势，玩家骨架。
+            'idle_branch_mule_captain', 'idle_branch_caravan_cook', 'idle_branch_mule_boy',
+            'idle_branch_caravan_timekeeper', 'idle_branch_cliff_guide', 'idle_branch_young_escort_eat',
+            'idle_branch_mule_captain_enter', 'idle_branch_mule_captain_exit', 'idle_branch_caravan_cook_enter',
+            'idle_branch_caravan_cook_exit', 'idle_branch_mule_boy_enter', 'idle_branch_mule_boy_exit',
+            'idle_branch_caravan_timekeeper_enter', 'idle_branch_caravan_timekeeper_exit', 'idle_branch_cliff_guide_enter',
+            'idle_branch_cliff_guide_exit', 'idle_branch_young_escort_eat_enter', 'idle_branch_young_escort_eat_exit',
+            'gesture_branch_mule_captain_talk', 'gesture_branch_mule_captain_bell', 'gesture_branch_caravan_cook_talk',
+            'gesture_branch_caravan_cook_spatula', 'gesture_branch_mule_boy_talk', 'gesture_branch_mule_boy_reins',
+            'gesture_branch_caravan_timekeeper_talk', 'gesture_branch_caravan_timekeeper_plaque', 'gesture_branch_cliff_guide_talk',
+            'gesture_branch_cliff_guide_crack',
+            // 出身支线（0.1.2）：桑知苦、连横舟、来买消息的人、客栈伙计，活计进、循环、出和手势，玩家骨架。
+            'idle_branch_lame_healer', 'idle_branch_unsworn_brother', 'idle_branch_tip_buyer',
+            'idle_branch_inn_clerk', 'idle_branch_lame_healer_enter', 'idle_branch_lame_healer_exit',
+            'idle_branch_unsworn_brother_enter', 'idle_branch_unsworn_brother_exit', 'idle_branch_tip_buyer_enter',
+            'idle_branch_tip_buyer_exit', 'idle_branch_inn_clerk_enter', 'idle_branch_inn_clerk_exit',
+            'gesture_branch_lame_healer_talk', 'gesture_branch_lame_healer_offer', 'gesture_branch_tip_buyer_talk',
+            'gesture_branch_tip_buyer_pay', 'gesture_branch_inn_clerk_talk', 'gesture_branch_inn_clerk_mirror',
+            'gesture_branch_unsworn_brother_talk', 'gesture_branch_unsworn_brother_share',
+            // 出身支线（0.1.2）：年轻镖师、老汉、船姑娘、白巾拳手，山雀、岳守时、连横舟后来加要的几段，玩家骨架。
+            'idle_branch_young_escort', 'idle_branch_village_spokesman', 'idle_branch_cliff_guide_prone',
+            'idle_branch_caravan_timekeeper_hurt', 'idle_branch_unsworn_brother_sling', 'idle_branch_boat_sister',
+            'idle_branch_young_escort_enter', 'idle_branch_young_escort_exit', 'idle_branch_village_spokesman_enter',
+            'idle_branch_village_spokesman_exit', 'idle_branch_cliff_guide_prone_enter', 'idle_branch_cliff_guide_prone_exit',
+            'idle_branch_caravan_timekeeper_hurt_enter', 'idle_branch_caravan_timekeeper_hurt_exit', 'idle_branch_unsworn_brother_sling_enter',
+            'idle_branch_unsworn_brother_sling_exit', 'idle_branch_boat_sister_enter', 'idle_branch_boat_sister_exit',
+            'gesture_branch_young_escort_talk', 'gesture_branch_village_spokesman_talk', 'gesture_branch_caravan_timekeeper_cover',
+            'gesture_branch_unsworn_brother_raise', 'gesture_branch_boat_sister_talk', 'gesture_branch_boat_sister_leave_boat',
+            'gesture_branch_thin_boxer_split',
+            // 出身支线（0.1.2）：里正褚有田、胖婶、何长脚，活计进、循环、出和手势，玩家骨架。
+            'idle_branch_bell_headman', 'idle_branch_bell_headman_measure', 'idle_branch_feast_cook',
+            'idle_branch_porter_head', 'idle_branch_bell_headman_enter', 'idle_branch_bell_headman_exit',
+            'idle_branch_bell_headman_measure_enter', 'idle_branch_bell_headman_measure_exit', 'idle_branch_feast_cook_enter',
+            'idle_branch_feast_cook_exit', 'idle_branch_porter_head_enter', 'idle_branch_porter_head_exit',
+            'gesture_branch_bell_headman_talk', 'gesture_branch_bell_headman_read', 'gesture_branch_feast_cook_talk',
+            'gesture_branch_feast_cook_pot', 'gesture_branch_porter_head_talk', 'gesture_branch_porter_head_abacus',
+            // 出身支线（0.1.2）：阿樟、春苗，活计进、循环、出和手势，玩家骨架。
+            'idle_branch_joiner', 'idle_branch_joiner_wait', 'idle_branch_tofu_girl',
+            'idle_branch_joiner_enter', 'idle_branch_joiner_exit', 'idle_branch_tofu_girl_enter',
+            'idle_branch_tofu_girl_exit', 'gesture_branch_joiner_talk', 'gesture_branch_joiner_chest',
+            'gesture_branch_joiner_drop', 'gesture_branch_tofu_girl_talk',
+            // 出身支线（0.1.2）：闻素、路小棠，春苗坐箱子，活计进、循环、出和手势，玩家骨架。
+            'idle_branch_manual_sister', 'idle_branch_manual_brother', 'idle_branch_tofu_girl_sit',
+            'idle_branch_manual_sister_enter', 'idle_branch_manual_sister_exit', 'idle_branch_manual_brother_enter',
+            'idle_branch_manual_brother_exit', 'gesture_branch_manual_sister_talk', 'gesture_branch_manual_sister_bow',
+            'gesture_branch_manual_brother_talk', 'gesture_branch_manual_brother_trace', 'gesture_branch_tofu_girl_sit',
+            // 出身支线（0.1.2）：看星星的外乡人，路小棠、毛豆、闻素后来加要的几段，活计进、循环、出和手势，玩家骨架。
+            'idle_branch_star_seeker', 'idle_branch_manual_brother_search', 'idle_branch_manual_brother_pebble',
+            'idle_branch_rope_boy_incense', 'idle_branch_manual_sister_stand', 'idle_branch_star_seeker_enter',
+            'idle_branch_star_seeker_exit', 'idle_branch_manual_brother_search_enter', 'idle_branch_manual_brother_search_exit',
+            'idle_branch_manual_brother_pebble_enter', 'idle_branch_manual_brother_pebble_exit', 'idle_branch_rope_boy_incense_enter',
+            'idle_branch_rope_boy_incense_exit', 'idle_branch_manual_sister_stand_enter', 'idle_branch_manual_sister_stand_exit',
+            'gesture_branch_star_seeker_talk', 'gesture_branch_star_seeker_draw', 'gesture_branch_rope_boy_flag',
+            // 出身支线（0.1.2）：米三担、阿满，活计进、循环、出和手势，玩家骨架。
+            'idle_branch_mule_driver', 'idle_branch_bacon_boy', 'idle_branch_bacon_boy_mimic',
+            'idle_branch_bacon_boy_fallen', 'idle_branch_bacon_boy_ready', 'idle_branch_mule_driver_enter',
+            'idle_branch_mule_driver_exit', 'idle_branch_bacon_boy_enter', 'idle_branch_bacon_boy_exit',
+            'idle_branch_bacon_boy_mimic_enter', 'idle_branch_bacon_boy_mimic_exit', 'gesture_branch_mule_driver_talk',
+            'gesture_branch_mule_driver_stroke', 'gesture_branch_mule_driver_rise', 'gesture_branch_bacon_boy_talk',
+            'gesture_branch_bacon_boy_getup',
+            // 出身支线（0.1.2）：钱串子、屠掌柜、谈砚农、毛豆、酒肆掌柜，活计进、循环、出和手势，玩家骨架。
+            'idle_branch_coffin_debtor', 'idle_branch_coffin_debtor_sit', 'idle_branch_coffin_debtor_dead',
+            'idle_branch_pork_creditor', 'idle_branch_survey_clerk', 'idle_branch_rope_boy',
+            'idle_branch_wine_keeper', 'idle_branch_pork_creditor_enter', 'idle_branch_pork_creditor_exit',
+            'idle_branch_survey_clerk_enter', 'idle_branch_survey_clerk_exit', 'idle_branch_rope_boy_enter',
+            'idle_branch_rope_boy_exit', 'idle_branch_wine_keeper_enter', 'idle_branch_wine_keeper_exit',
+            'gesture_branch_coffin_debtor_talk', 'gesture_branch_coffin_debtor_dead', 'gesture_branch_coffin_debtor_sneeze',
+            'gesture_branch_pork_creditor_talk', 'gesture_branch_pork_creditor_halt', 'gesture_branch_survey_clerk_talk',
+            'gesture_branch_survey_clerk_redraw', 'gesture_branch_rope_boy_talk', 'gesture_branch_rope_boy_stake',
+            'gesture_branch_wine_keeper_talk', 'gesture_branch_wine_keeper_page',
             // 移动（0.1.2 一档）：滑铲贴地、攀沿扒沿。
             'move_slide_enter', 'move_slide', 'move_slide_exit', 'move_ledge_hang', 'move_ledge_climb',
             // 往上练第一轮：让身、铲过坎、单手挂、看香头，陨铁、宿敌、宝物有主。
@@ -754,7 +856,7 @@ loom {
             source sourceSets.clientTest
             runDir clienttestRunDirectory
             programArgs '--quickPlaySingleplayer', 'animation-test'
-            if (System.getenv('KPA_WEAPONIDLE_FRAMES')) {
+            if (System.getenv('KPA_WEAPONIDLE_FRAMES') || System.getenv('KPA_CLIP_FRAMES')) {
                 // 实拍要交 720 高的片子，缺省窗口只有 480。
                 programArgs '--width', '1280', '--height', '720'
             }

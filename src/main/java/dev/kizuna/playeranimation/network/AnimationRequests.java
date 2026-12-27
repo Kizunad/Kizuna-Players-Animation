@@ -30,9 +30,6 @@ public final class AnimationRequests {
         }
         if (request.hasPlaybackStrength()) {
             AnimationPlayer.validatePlaybackStrength(request.getPlaybackStrength());
-            if (request.hasNormalizedProgress()) {
-                throw new IllegalArgumentException("playback_strength 不能与 normalized_progress 同时设置");
-            }
         }
         return player;
     }

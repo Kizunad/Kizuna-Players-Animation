@@ -81,7 +81,7 @@ public final class PlayerPlayback {
             players.put(id, playback);
         }
         if (playback != null) {
-            SpearPoses.update(playback, playback, state, now);
+            SpearPoses.updatePlayer(playback, state, now);
         }
         return playback;
     }
@@ -117,7 +117,12 @@ public final class PlayerPlayback {
     }
 
     public void scrub(UUID playerId, String animationId, float normalizedProgress) {
-        if (!onClientThread("scrub", () -> scrub(playerId, animationId, normalizedProgress))) {
+        scrub(playerId, animationId, normalizedProgress, 1);
+    }
+
+    /** strength 是这段剪辑的混合权重 (0,1]，只管画面，见 {@link PlaybackRequest}。 */
+    public void scrub(UUID playerId, String animationId, float normalizedProgress, float strength) {
+        if (!onClientThread("scrub", () -> scrub(playerId, animationId, normalizedProgress, strength))) {
             return;
         }
         Minecraft client = Minecraft.getInstance();
@@ -132,7 +137,7 @@ public final class PlayerPlayback {
         }
         AnimationPlayer playback = players.computeIfAbsent(playerId, ignored -> new AnimationPlayer());
         beginEquip(player, entry);
-        playback.scrub(entry, now(0), normalizedProgress, player.getMainArm() == HumanoidArm.LEFT);
+        playback.scrub(entry, now(0), normalizedProgress, player.getMainArm() == HumanoidArm.LEFT, strength);
     }
 
     public void scrubPuppet(AbstractClientPlayer puppet, String animationId, float normalizedProgress) {

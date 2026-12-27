@@ -97,8 +97,13 @@ public final class ClientAnimationNetworking {
         if (client.level == null || client.level.getPlayerByUUID(player) == null) {
             return result(request.getRequestId(), Result.Code.PLAYER_NOT_LOADED, "客户端未加载玩家");
         }
+        float strength = 1;
+        if (request.hasPlaybackStrength()) {
+            strength = request.getPlaybackStrength();
+        }
         if (request.hasNormalizedProgress()) {
-            PlayerAnimationClient.PLAYBACK.scrub(player, request.getAnimationId(), request.getNormalizedProgress());
+            PlayerAnimationClient.PLAYBACK.scrub(player, request.getAnimationId(), request.getNormalizedProgress(),
+                    strength);
         } else {
             Long startTick = null;
             if (request.hasStartTick()) {
@@ -107,10 +112,6 @@ public final class ClientAnimationNetworking {
             float rate = 1;
             if (request.hasPlaybackRate()) {
                 rate = request.getPlaybackRate();
-            }
-            float strength = 1;
-            if (request.hasPlaybackStrength()) {
-                strength = request.getPlaybackStrength();
             }
             PlayerAnimationClient.PLAYBACK.play(player, request.getAnimationId(),
                     startTick, request.getRequestId(), rate, strength);

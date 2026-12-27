@@ -54,6 +54,20 @@ public enum PlayerAnimationAction {
     /** 戳刺整段对应原版挥手进度，第一人称仍使用原版双手。 */
     SPEAR_STAB("spear_stab", 23),
     SPEAR_STAB_OFF("spear_stab_off", 23),
+    /** 长兵器左键送远：枪矛戟、棍杖、长柄斧，只给玩家播；_near 是贴身时的近版，和远版同长、同一套时刻。 */
+    SPEAR_LUNGE("spear_lunge", 23),
+    SPEAR_LUNGE_OFF("spear_lunge_off", 23),
+    SPEAR_LUNGE_NEAR("spear_lunge_near", 23),
+    SPEAR_LUNGE_NEAR_OFF("spear_lunge_near_off", 23),
+    ATTACK_STAFF("attack_staff", 10),
+    ATTACK_STAFF_OFF("attack_staff_off", 10),
+    ATTACK_STAFF_NEAR("attack_staff_near", 10),
+    ATTACK_STAFF_NEAR_OFF("attack_staff_near_off", 10),
+    ATTACK_LONGAXE("attack_longaxe", 10),
+    ATTACK_LONGAXE_OFF("attack_longaxe_off", 10),
+    ATTACK_LONGAXE_NEAR("attack_longaxe_near", 10),
+    ATTACK_LONGAXE_NEAR_OFF("attack_longaxe_near_off", 10),
+    // 完：长兵器左键送远
     USE_ITEM("use_item", 8),
     USE_ITEM_OFF("use_item_off", 8),
     PLACE_BLOCK("place_block", 10),

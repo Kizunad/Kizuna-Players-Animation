@@ -16,7 +16,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 import bbmodel_store
 from animation_analysis import AnimationSampler, SkeletonModel, attach_item_rotation, load_json, sample_times
-from analyze_animation import (hand_contact_gates, report, velocity_gates, weapon_body_gates, weapon_held_window,
+from analyze_animation import (ground_and_center_gates, hand_contact_gates, planted_foot_slip, report, velocity_gates, weapon_body_gates, weapon_held_window,
                                weapon_of)
 
 
@@ -217,6 +217,30 @@ def main() -> int:
     sway = swayed["ground_and_center"]
     assert sway["standing_checks"] == "applied" and not sway["pass"], sway
     assert max(sway["support_foot_slip_px"].values()) > 0.5, sway
+    # 脚滑只看鞋底钉没钉住：两脚跟着胯前后滑 1.2 px 也拒绝（以前只量左右和上下，漏掉前后）；记过旧账的放行，比旧账更深仍拒绝。
+    glided = shifted_pelvis(akimbo, lambda time: (0.0, 0.0, 1.2 * math.sin(math.pi * time / 12) ** 2))
+    glide = gates_of(model, glided)["ground_and_center"]
+    assert not glide["pass"] and max(glide["support_foot_slip_px"].values()) > 0.5, glide
+    sampler = AnimationSampler(model, glided, next(iter(glided["animations"])))
+    depth = max(glide["support_foot_slip_px"].values())
+    assert ground_and_center_gates(sampler, sample_times(sampler), depth)["pass"], "登记过的脚滑旧账应放行"
+    assert not ground_and_center_gates(sampler, sample_times(sampler), depth - 0.1)["pass"], "比登记更深的脚滑应拒绝"
+    # 踩着脚尖抬跟、以跟为轴拧脚、脚跟滚到脚尖：都不算滑；整只脚平移 1 px 算滑。
+    steps = [index / 10 for index in range(11)]
+    still_toe, still_heel = [(0.0, 0.0, -4.0)] * 11, [(0.0, 0.0, 2.0)] * 11
+    assert planted_foot_slip(still_toe, [(0.0, 2.0 * u, 2.0 - u) for u in steps]) < 1e-9, "抬跟不算滑"
+    assert planted_foot_slip([(3.0 * u, 0.0, -4.0 + u) for u in steps], still_heel) < 1e-9, "拧脚不算滑"
+    turn = [math.radians(90 * u) for u in steps]
+    assert planted_foot_slip([(-3 * math.sin(a), 0.0, -3 * math.cos(a)) for a in turn],
+                             [(3 * math.sin(a), 0.0, 3 * math.cos(a)) for a in turn]) < 0.05, "以脚掌为轴旋身不算滑"
+    assert planted_foot_slip([(-2 * math.sin(a), -0.07, -2 * math.cos(a)) for a in turn], [(0.0, 0.33, 0.0)] * 11,
+                             [(2 * math.sin(a), 0.77, 2 * math.cos(a)) for a in turn]) < 1e-9, "抬着脚跟以前掌旋身不算滑"
+    roll_toe = [(0.0, max(0.0, 1.0 - 2 * u), -4.0 + max(0.0, 1.0 - 2 * u)) for u in steps]
+    roll_heel = [(0.0, max(0.0, 2 * u - 1.0), 2.0 - max(0.0, 2 * u - 1.0)) for u in steps]
+    assert planted_foot_slip(roll_toe, roll_heel) < 0.05, "脚跟滚到脚尖不算滑"
+    for axis in ((1.0, 0.0), (0.0, 1.0)):
+        slide_points = [[(x + axis[0] * u, 0.0, z + axis[1] * u) for u in steps] for x, z in ((0.0, -4.0), (0.0, 2.0))]
+        assert abs(planted_foot_slip(*slide_points) - 1.0) < 1e-6, "整只脚平移 1 px 应量出 1 px"
     # 村民几何：玩家版抱臂放到村民骨架上前臂穿进躯干（拒绝），村民版放行。
     robed = SkeletonModel(load_json(root / "models/robed_skeleton.bbmodel"))
     crossed = load_json(animations / "idle_arms_crossed.animation.json")

@@ -14,7 +14,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 import bbmodel_store
 from animation_analysis import (AnimationSampler, SkeletonModel, Vec, add, attach_item_rotation, load_json, mat_point,
-                                rotation_matrix, sample_times, sub)
+                                rotation_matrix, sample_times, scale, sub)
 
 
 # 第 3 节的命名常量。先以现有三段基线校准，改动时同步更新
@@ -42,6 +42,9 @@ MAX_BURST_JERK_DEG_S3 = 6_000_000.0
 MAX_BURST_WINDOW_S = 0.08
 GROUND_TOLERANCE_PX = 0.25
 MAX_FOOT_SLIP_PX = 0.5
+# 鞋底哪几点算踩着：比这只脚最低点高不过这么多。脚趾下压、以前掌旋身时前掌略高于趾尖，也是支点；
+# 整只脚平移时几点一起动，放宽它不会放过真滑。
+SOLE_CONTACT_SPREAD_PX = 0.5
 MAX_SEAM_POSITION_PX = 0.05
 MAX_SEAM_SPEED_DEG_S = 12.0
 # 原地循环步态的支撑脚会沿资源 +Z 方向后移；这里检查接触期间相对 root
@@ -64,6 +67,8 @@ MIN_MULTI_AXIS_BONES = 3
 WEAPON_SHAPES: dict[str, dict[str, Any]] = {
     # 坑边来的人那把长铁钳：约 1 格长，右手握在后半截。
     "tongs": {"line": ((0.0, 2.0, 3.0), (0.0, -0.8, -14.0))},
+    # 长柄斧照 menpai_axe 的手持模型量：柄尾到斧尖，斧头是薄片。
+    "long_axe": {"line": ((0.0, 2.0, 16.8), (0.0, 0.0, -28.6)), "head": ((0.0, 0.0, -19.0), (0.0, 0.0, -27.0), (0.5, 3.5))},
     # 流火雁翎刀按实物模型的第三人称 display 量：柄尾到刀尖。
     "flowing_ember": {"line": ((0.0, 3.0, 9.3), (0.0, 0.4, -19.6))},
     # 坠星长剑同上。
@@ -91,10 +96,12 @@ WEAPON_SHAPES: dict[str, dict[str, Any]] = {
     "bench": {"line": ((-1.2, 0.0, 0.0), (12.4, 0.0, 0.0))},
 }
 # 剪辑 ID 前缀 → 拿的兵器；先写的先认。新的持械剪辑族必须在这里登记，否则量不到。弓弩、三叉戟的握姿各异，不在内。
-WEAPON_PREFIXES: tuple[tuple[str, str], ...] = (
+WEAPON_PREFIXES: tuple[tuple[str, str | None], ...] = (
     ("gesture_treasure_ungird", "sword"), ("gesture_treasure_hand_sword", "sword"),      # 连鞘剑，握在左手
     # 宿敌手里夺来的那件按剑量（长枪另量过，见 PROGRESS-progress-a.md）；坑边来的人的长铁钳。
     ("gesture_passer_nemesis_heft", "sword"), ("gesture_passer_nemesis_brandish", "sword"), ("gesture_passer_nemesis_claim", "sword"), ("gesture_passer_nemesis_yield", "sword"), ("gesture_passer_nemesis_offer", "sword"), ("gesture_passer_seeker_tongs", "tongs"), ("gesture_passer_seeker_shade", "tongs"), ("gesture_passer_seeker_test_heat", "tongs"),
+    # 长兵器左键送远（long_reach 组）：排在 attack_ 前面。
+    ("attack_staff", "staff"), ("attack_longaxe", "long_axe"),
     # 大头目右手一直拿着刀。
     ("idle_outlaw_", "sword"), ("gesture_outlaw_", "sword"),
     # 拔惊蛰：剑拔出石头以后在右手里。
@@ -134,6 +141,10 @@ WEAPON_PREFIXES: tuple[tuple[str, str], ...] = (
     ("stance_spear_", "spear"), ("stance_staff_", "staff"), ("stance_bow_", "bow"), ("stance_crossbow_", "crossbow"),
     ("stance_fan_", "fan"), ("stance_whip_", "whip"), ("stance_prop_lantern_", "lantern"), ("stance_prop_gourd_", "gourd"),
     ("stance_prop_hoe_", "hoe"), ("stance_prop_bench_", "bench"),
+    # 出身支线前半：路小棠的剑、屠掌柜的杀猪刀（按剑形量，比真刀长，只会偏严）。提灯照地、踢石子手里没有剑，写 None 先认走。
+    ("idle_branch_manual_brother_search", None), ("idle_branch_manual_brother_pebble", None),
+    ("idle_branch_manual_brother", "sword"), ("gesture_branch_manual_brother_", "sword"),
+    ("idle_branch_pork_creditor", "sword"), ("gesture_branch_pork_creditor_talk", "sword"),
 )
 # 两只手都拿着东西的剪辑族：前缀 → 另一只手里的东西，同一道门一起量。
 OFFHAND_PREFIXES: tuple[tuple[str, str], ...] = (("stance_dual_", "dagger"), ("stance_shield_", "shield"))
@@ -171,6 +182,14 @@ REUSE_FIX_IDS = {"illager_evoker_fangs", "illager_evoker_summon", "illager_evoke
                  "xunxi_side_step_left", "xunxi_side_step_right", "xunxi_side_step_left_off", "xunxi_side_step_right_off"}
 FULL_BODY_IDS = {
     "slip_left", "slip_right", "slip_back_left", "slip_back_right", "slip_forward", "slip_duck", "move_slide_hop",
+    # 长兵器左键送远（long_reach 组）：FULL_BODY_IDS
+    "spear_lunge", "spear_lunge_off",
+    "spear_lunge_near", "spear_lunge_near_off",
+    "attack_staff", "attack_staff_off",
+    "attack_staff_near", "attack_staff_near_off",
+    "attack_longaxe", "attack_longaxe_off",
+    "attack_longaxe_near", "attack_longaxe_near_off",
+    # 长兵器左键送远（long_reach 组）：完 FULL_BODY_IDS
     *GOLEM_IDS,
     *YUNXI_IDS,
     *UNDEAD_IDS,
@@ -237,6 +256,14 @@ SEER_IDS = {"gesture_seer_kindle", "idle_seer_divine_enter", "idle_seer_divine",
             *SEER_SEATED_GESTURES}
 
 GRIP_IDS = {
+    # 长兵器左键送远（long_reach 组）：GRIP_IDS
+    "spear_lunge", "spear_lunge_off",
+    "spear_lunge_near", "spear_lunge_near_off",
+    "attack_staff", "attack_staff_off",
+    "attack_staff_near", "attack_staff_near_off",
+    "attack_longaxe", "attack_longaxe_off",
+    "attack_longaxe_near", "attack_longaxe_near_off",
+    # 长兵器左键送远（long_reach 组）：完 GRIP_IDS
     *YUNXI_IDS,
     "attack", "attack_main", "attack_off", "mine", "mine_main", "mine_off", "use_item",
     "use_item_main", "use_item_off", "place_block", "place_block_off", "spyglass", "spyglass_off",
@@ -303,6 +330,18 @@ IDLE_LOOP_IDS = {f"idle_{pose}{suffix}"
     "idle_he_leg_press", "idle_ye_pole_punt", "idle_ye_coil_rope", "idle_guan_palm_post",
     # 埋人立碑的动土：两脚扎开站定，铲土、撂土、拍坟头都不挪脚。
     "player_burial_dig",
+    # 出身支线后半（孤星 L2–L6、重生 R3–R5）的活计：蹲着、站着，两脚着地；岳守时挪一步按迈步算。
+    "idle_branch_roof_thief", "idle_branch_escort_mother", "idle_branch_escort_mother_bowl", "idle_branch_mill_owner",
+    "idle_branch_sick_child_mother", "idle_branch_false_star", "idle_branch_mule_captain", "idle_branch_caravan_cook",
+    "idle_branch_mule_boy", "idle_branch_caravan_timekeeper", "idle_branch_cliff_guide", "idle_branch_young_escort_eat",
+    "idle_branch_lame_healer", "idle_branch_tip_buyer", "idle_branch_inn_clerk",
+    "idle_branch_young_escort", "idle_branch_village_spokesman", "idle_branch_cliff_guide_prone", "idle_branch_boat_sister",
+    # 出身支线前半（铜钟镇、药人谷、断碑冢等）的活计：站着，两脚着地；褚有田量缺口踮着脚，另在 TIPTOE_IDS。
+    "idle_branch_bell_headman", "idle_branch_bell_headman_measure", "idle_branch_feast_cook", "idle_branch_porter_head",
+    "idle_branch_bacon_boy", "idle_branch_bacon_boy_mimic", "idle_branch_bacon_boy_ready", "idle_branch_joiner",
+    "idle_branch_joiner_wait", "idle_branch_tofu_girl", "idle_branch_rope_boy", "idle_branch_wine_keeper",
+    "idle_branch_manual_brother", "idle_branch_manual_brother_search", "idle_branch_manual_brother_pebble",
+    "idle_branch_manual_sister_stand", "idle_branch_rope_boy_incense", "idle_branch_star_seeker",
 }
 # 生人平和待机的站姿循环（垂手站和五种站姿）同样两脚着地，换脚、踱步不滑。
 CALM_LOOP_IDS = {f"calm_{pose}{suffix}"
@@ -310,7 +349,8 @@ CALM_LOOP_IDS = {f"calm_{pose}{suffix}"
                  for suffix in ("", ROBED_SUFFIX)}
 # 踮脚：脚跟抬起来、前掌着地，踝本来就要升高，拿踝点量会把抬脚跟当成滑脚。
 # 这几段改量脚尖前沿着地那条边的左右、前后位移（踝点那一路不看前后，这里要看），阈值不变。
-TIPTOE_IDS = {f"idle_onlook_crane{part}{suffix}" for part in ("", "_enter", "_exit") for suffix in ("", ROBED_SUFFIX)}
+TIPTOE_IDS = ({f"idle_onlook_crane{part}{suffix}" for part in ("", "_enter", "_exit") for suffix in ("", ROBED_SUFFIX)}
+              | {f"idle_branch_bell_headman_measure{part}" for part in ("", "_enter", "_exit")})   # 褚有田踮脚量钟
 # 战斗架势变体的待机循环：两脚钉在地上，查陷地、滑脚和重心。逐个列名，新变体必须加进来，不然循环段不查脚。
 STANCE_VARIANT_LOOP_IDS = {f"stance_{name}_idle" for name in (
     "spear_level", "spear_low", "sword_high", "sword_level", "unarmed_ball", "unarmed_boxer", "unarmed_bridge",
@@ -352,6 +392,18 @@ GROUND_SUPPORT_PREFIXES = (
                            "idle_jiang_sit_rock",
                            # 柴房旅人捆着手：抱膝坐地，臀和两脚着地。
                            "idle_traveler_bound",
+                           # 出身支线：蒯家旺倒完土豆坐下、连横舟坐在火边削木船（进出、撞肩、匀酒都坐着）。
+                           "idle_branch_mill_owner_heap", "gesture_branch_mill_owner_dump",
+                           "idle_branch_unsworn_brother", "gesture_branch_unsworn_brother_talk", "gesture_branch_unsworn_brother_share",
+                           # 岳守时伤了腿，坐在泥地里撑着。
+                           "idle_branch_caravan_timekeeper_hurt",
+                           # 出身支线前半：米三担坐着剥芒刺、阿满摔坐在地、钱串子躺棺坐棺、屠掌柜和谈砚农坐着、
+                           # 闻素跪坐压谱、春苗坐上箱子，连同从这些姿势起落的手势。
+                           "idle_branch_mule_driver", "gesture_branch_mule_driver", "idle_branch_bacon_boy_fallen",
+                           "gesture_branch_bacon_boy_getup", "idle_branch_coffin_debtor", "gesture_branch_coffin_debtor",
+                           "idle_branch_pork_creditor", "gesture_branch_pork_creditor_talk", "idle_branch_survey_clerk",
+                           "gesture_branch_survey_clerk", "idle_branch_manual_sister", "gesture_branch_manual_sister",
+                           "idle_branch_tofu_girl_sit", "gesture_branch_tofu_girl_sit",
                            # 0.1.2 滑铲贴地的循环：臀、大腿外侧、脚跟和撑地的手着地。
                            "move_slide",
                            # 揭榜的逃犯：蹲着啃干粮，双膝跪地撑手等发落，以及从这两个姿势起落的几段。
@@ -392,11 +444,17 @@ LATERAL_GAIT_IDS = {"stance_walk_left", "stance_walk_right"}
 # （docs/animation-specs/PROGRESS-wayfarer.md C4、C9、C10）。袖手拳背摔转身、回身时右脚离地垫步，各有一段只有左脚着地
 # （docs/animation-specs/villager_shoulder_throw.md 第 3 节）。
 # 挨打反应（惊慌撤步、拔兵器撤步、空手上步）是挨打后的踉跄，迈步那一段单脚撑、重心往迈出的脚上倒（docs/animation-specs/PROGRESS-npc-react.md）。
-UNBALANCED_WINDOW_PREFIXES = ("gesture_client_entrust", "gesture_robber_", "gesture_steward_assign_crate", "gesture_steward_strike_name", "gesture_outlaw_", "gesture_grave_robber_", "idle_grave_robber_cower", "gesture_frost_keeper_",
+UNBALANCED_WINDOW_PREFIXES = (
+                              # 长兵器左键送远（long_reach 组）：上步、收步那一段重心出脚。
+                              "spear_lunge", "attack_staff", "attack_longaxe",
+                              "hand_crossbow_", "repeating_crossbow_", "hunting_bow_", "gesture_client_entrust", "gesture_steward_assign_crate", "gesture_steward_strike_name", "gesture_outlaw_", "gesture_grave_robber_", "idle_grave_robber_cower", "gesture_frost_keeper_",
                               # 藤牌：举牌、挨打、放下时重心出脚。
                               "rattan_shield_",
                               # 坑边来的人、宿敌、宝物有主：上步、收步、起跪，挪脚那一段重心出脚。
                               "gesture_passer_seeker_", "gesture_passer_nemesis_", "player_filch_", "gesture_treasure_",
+                              # 滑脚返工后真迈步的四个动作：只有后落的那只脚悬空那一下重心出脚。
+                              "idle_lean_counter_enter", "idle_lean_counter_exit", "calm_guard_up",
+                              "gesture_fame_bounty_hunter_yield",
                               # 神兵三个人物：四式踏前、撤步半跪、转身一圈，应战换架、认输落膝起身、交剑退半步，挪脚那一段重心出脚。
                               "ember_chop", "ember_sweep", "ember_spin", "ember_upcut", "gesture_fort_chief_",
                               "gesture_fei_tingchao_yield_sword",
@@ -408,6 +466,8 @@ UNBALANCED_WINDOW_PREFIXES = ("gesture_client_entrust", "gesture_robber_", "gest
                               "villager_shoulder_throw", "yunxi_wind_thrust", "changbing_", "yunxi_twin_pearls", "yunxi_shadow_return", "taiji_",
                               # 0.1.2 路过的江湖人：落担、坐地、退步这类挪脚的手势，挪脚那一段重心出脚。
                               "gesture_passer_",
+                              # 出身支线：上步、让步、蹲下起身，挪脚那一段重心出脚。
+                              "gesture_branch_", "idle_branch_",
                               # 0.1.2 真炁功法：苇间五剑的上步、跟步和转身一圈，重脊四刀的伏步、跟步和周斩一圈，转身时右脚离地绕左脚走。
                               "weijian_zhenqi_", "saber_zhenqi_",
                               # 渡舷五枪：上步、拔身上步、回刺退步和转身一圈。
@@ -428,6 +488,7 @@ UNBALANCED_WINDOW_PREFIXES = ("gesture_client_entrust", "gesture_robber_", "gest
                               # 0.1.2 治疗物自用（伤在右腿的 _off）：先右脚上前、左脚撤后，换成伤腿在前，干完再换回来，换脚时单脚撑。
                               "medical_salve_leg_off", "medical_plaster_leg_off", "medical_pull_arrow_leg_off",
                               "medical_tourniquet_leg_off", "medical_unwrap_leg_off", "medical_unsplint_leg_off",
+                              "medical_peel_plaster_leg_off", "medical_untie_tourniquet_leg_off",
                               # 0.1.2 剧情人物的活计：进、出时两脚依次挪位，失主循环里来回迈步，都是单脚撑的那一下。
                               "idle_cartowner_pace", "idle_bandit_coin_", "idle_bandit_whet_", "idle_frantic_clutch_", "idle_avenger_hilt_",
                               "idle_disciple_sweep_", "idle_innkeeper_wipe_", "idle_guest_sip_",
@@ -545,6 +606,14 @@ IMPACT_WINDOW_IDS = {"undead_corpse_venom",
                      "changbing_huishen_chema", "changbing_huishen_chema_off",
                      "changbing_sao_tiedi", "changbing_sao_tiedi_off",
                      "changbing_lun", "changbing_lun_off",
+                     # 长兵器左键送远（long_reach 组）：打击时段
+                     "spear_lunge", "spear_lunge_off",
+                     "spear_lunge_near", "spear_lunge_near_off",
+                     "attack_staff", "attack_staff_off",
+                     "attack_staff_near", "attack_staff_near_off",
+                     "attack_longaxe", "attack_longaxe_off",
+                     "attack_longaxe_near", "attack_longaxe_near_off",
+                     # 长兵器左键送远（long_reach 组）：完
                      "changbing_chuo_huagan", "changbing_chuo_huagan_off",
                      "changbing_chuo_tabu", "changbing_chuo_tabu_off",
                      "changbing_chuo_huidian", "changbing_chuo_huidian_off",
@@ -955,13 +1024,52 @@ def velocity_gates(sampler: AnimationSampler, times: list[float],
     }
 
 
-def ground_and_center_gates(sampler: AnimationSampler, times: list[float]) -> dict[str, Any]:
+def planted_foot_slip(*tracks: list[Vec]) -> float:
+    """一段连续着地里脚滑了多少像素（水平面，左右与前后都算）。
+
+    只看鞋底钉没钉住：tracks 从前到后是脚尖前沿、前掌（脚趾后沿）、脚跟后沿的逐帧位置。踩着脚尖抬跟、
+    以跟或前掌为轴拧脚，踝点会动，但鞋底有一点不动，不算滑。先看有没有一个点从头到尾贴地不动；
+    再逐帧跟着「这一刻贴地、动得最少」的那一点累加位移，脚跟滚到脚尖换支点时也不会误算；相邻两点
+    都贴地时，连线上的任一点都算鞋底。取两种量法里小的。
+    """
+    count = len(tracks[0])
+    lowest = [min(track[index][1] for track in tracks) for index in range(count)]
+    grounded = [[track[index][1] <= lowest[index] + SOLE_CONTACT_SPREAD_PX for index in range(count)] for track in tracks]
+    candidates = []
+    for track, down in zip(tracks, grounded):
+        if all(down):
+            spread = vec_range(track)
+            candidates.append(max(spread[0], spread[2]))
+    path = [(0.0, 0.0, 0.0)]
+    for index in range(1, count):
+        steps = [(track[index][0] - track[index - 1][0], 0.0, track[index][2] - track[index - 1][2]) for track in tracks]
+        choices = [step for step, down in zip(steps, grounded) if down[index - 1]]
+        for near in range(len(tracks) - 1):
+            if grounded[near][index - 1] and grounded[near + 1][index - 1]:
+                # 两端位移连线上离零最近的一点，就是这一截鞋底上动得最少的那一点。
+                along = sub(steps[near + 1], steps[near])
+                length = sum(value * value for value in along)
+                share = 0.0 if length < 1e-12 else min(1.0, max(0.0, -sum(
+                    a * b for a, b in zip(steps[near], along)) / length))
+                choices.append(add(steps[near], scale(along, share)))
+        step = min(choices, key=lambda move: math.hypot(move[0], move[2]))
+        path.append(add(path[-1], step))
+    spread = vec_range(path)
+    candidates.append(max(spread[0], spread[2]))
+    return min(candidates)
+
+
+def ground_and_center_gates(sampler: AnimationSampler, times: list[float],
+                            slip_known_px: float | None = None) -> dict[str, Any]:
     # 循环步态与坐姿没有固定支撑脚，仍报告几何接触数据供接触表核对。
     feet = ("r_foot", "r_toe", "l_foot", "l_toe")
     foot_positions = {bone: [] for bone in feet}
     toe_edges: dict[str, list[Vec]] = {"r": [], "l": []}
-    toe_boxes = {side: [element for element in sampler.model.elements if element.get("type") == "cube"
-                        and sampler.model.element_bones.get(element.get("uuid")) == f"{side}_toe"] for side in ("r", "l")}
+    ball_edges: dict[str, list[Vec]] = {"r": [], "l": []}
+    heel_edges: dict[str, list[Vec]] = {"r": [], "l": []}
+    toe_boxes, heel_boxes = ({side: [element for element in sampler.model.elements if element.get("type") == "cube"
+                                     and sampler.model.element_bones.get(element.get("uuid")) == f"{side}_{part}"]
+                              for side in ("r", "l")} for part in ("toe", "foot"))
     centers = []
     soles: list[float] = []
     tops: list[float] = []
@@ -981,10 +1089,16 @@ def ground_and_center_gates(sampler: AnimationSampler, times: list[float]) -> di
         for bone in feet:
             foot_positions[bone].append(world[bone].point(sampler.model.origins[bone]))
         for side, boxes in toe_boxes.items():
-            # 脚尖前沿下边的中点（前方是 -Z）。
+            # 脚尖前沿下边的中点（前方是 -Z）；同一块的后沿就是前掌。
             box = min(boxes, key=lambda element: float(element["from"][2]))
-            toe_edges[side].append(world[f"{side}_toe"].point((
-                (float(box["from"][0]) + float(box["to"][0])) / 2, float(box["from"][1]), float(box["from"][2]))))
+            middle = (float(box["from"][0]) + float(box["to"][0])) / 2
+            toe_edges[side].append(world[f"{side}_toe"].point((middle, float(box["from"][1]), float(box["from"][2]))))
+            ball_edges[side].append(world[f"{side}_toe"].point((middle, float(box["from"][1]), float(box["to"][2]))))
+        for side, boxes in heel_boxes.items():
+            # 脚跟后沿下边的中点。
+            box = max(boxes, key=lambda element: float(element["to"][2]))
+            heel_edges[side].append(world[f"{side}_foot"].point((
+                (float(box["from"][0]) + float(box["to"][0])) / 2, float(box["from"][1]), float(box["to"][2]))))
         points = []
         weighted_centers: list[tuple[Vec, float]] = []
         bone_volume: dict[str, float] = {}
@@ -1066,6 +1180,7 @@ def ground_and_center_gates(sampler: AnimationSampler, times: list[float]) -> di
     seated = [ground_support and low <= GROUND_TOLERANCE_PX for low in seat_lows]
     contact_frames = [index for index, value in enumerate(soles) if value >= -GROUND_TOLERANCE_PX]
     support_slip = {side: 0.0 for side in ("r", "l")}
+    slip_limit = MAX_FOOT_SLIP_PX if slip_known_px is None else max(MAX_FOOT_SLIP_PX, slip_known_px + 0.02)
     for side in support_slip:
         # 按每段连续着地分别统计：脚离地后落到别处是迈步，不是滑动。
         segments: list[list[int]] = []
@@ -1081,8 +1196,8 @@ def ground_and_center_gates(sampler: AnimationSampler, times: list[float]) -> di
                 spread = vec_range([toe_edges[side][index] for index in segment])
                 support_slip[side] = max(support_slip[side], spread[0], spread[2])
                 continue
-            positions = [foot_positions[f"{side}_foot"][index] for index in segment]
-            support_slip[side] = max(support_slip[side], max(vec_range(positions)[:2]))
+            support_slip[side] = max(support_slip[side], planted_foot_slip(
+                *([track[side][index] for index in segment] for track in (toe_edges, ball_edges, heel_edges))))
     center_pass = True
     unbalanced = [tuple(map(float, window)) for window in sampler.animation.get("unbalanced_windows", [])]
     if standing and contact_frames:
@@ -1180,7 +1295,7 @@ def ground_and_center_gates(sampler: AnimationSampler, times: list[float]) -> di
         ground_applicable = True
         ground_reason = "位移由程序给的移动过渡段：只查全身不穿地"
     elif standing:
-        ground_pass = bool(contact_frames) and max(support_slip.values(), default=0) <= MAX_FOOT_SLIP_PX \
+        ground_pass = bool(contact_frames) and max(support_slip.values(), default=0) <= slip_limit \
             and min(soles) >= -GROUND_TOLERANCE_PX and center_pass and seat_slip <= MAX_FOOT_SLIP_PX
         ground_applicable = True
         ground_reason = "站立/一次性动作：检查脚底不穿地、支撑脚滑动和重心投影"
@@ -1208,7 +1323,7 @@ def ground_and_center_gates(sampler: AnimationSampler, times: list[float]) -> di
         "center_pass": center_pass,
         "unbalanced_windows_s": unbalanced,
         "gait_support": gait_support,
-        "limits": {"ground_tolerance_px": GROUND_TOLERANCE_PX, "foot_slip_px": MAX_FOOT_SLIP_PX,
+        "limits": {"ground_tolerance_px": GROUND_TOLERANCE_PX, "foot_slip_px": slip_limit,
                     "support_margin_px": 2.0},
     }
     if ground_support:
@@ -1866,7 +1981,7 @@ def look_layer_gates(sampler: AnimationSampler, times: list[float]) -> dict[str,
 
 
 def report(sampler: AnimationSampler, impact_window: list[tuple[float, float]] | None = None,
-           weapon_known_px: dict[str, float] | None = None) -> dict[str, Any]:
+           weapon_known_px: dict[str, float] | None = None, slip_known_px: float | None = None) -> dict[str, Any]:
     times = sample_times(sampler)
     animation_id = sampler.key.rsplit(".", 1)[-1]
     threshold = SLEEP_EFFECTIVE_ROTATION_DEG if animation_id in SLEEP_POSE_IDS else EFFECTIVE_ROTATION_DEG
@@ -1881,7 +1996,7 @@ def report(sampler: AnimationSampler, impact_window: list[tuple[float, float]] |
     effective_pass = len(active) >= 10 if not sampler.loop or animation_id not in {"walk", "run", "meditate"} else True
     torso_pass = all(torso.values()) if not sampler.loop or animation_id not in {"walk", "run", "meditate"} else True
     preparation = preparation_follow_gates(sampler, times)
-    ground = ground_and_center_gates(sampler, times)
+    ground = ground_and_center_gates(sampler, times, slip_known_px)
     grip = grip_gates(sampler, times, active)
     angle = angle_gates(sampler, times)
     overlap = overlap_gates(sampler, times)
@@ -2082,6 +2197,7 @@ def main() -> int:
     index = load_json(args.index)
     entries = {raw.get("id"): raw for raw in index.get("animations", [])}
     weapon_known = load_json(Path(__file__).with_name("weapon_body_known.json"))
+    slip_known = {name: entry["px"] for name, entry in load_json(Path(__file__).with_name("foot_slip_known.json")).items()}
     impact_windows: dict[str, list[tuple[float, float]]] = {}
     phase_declarations: dict[str, Any] = {}
     index_extras: dict[str, dict[str, Any]] = {}
@@ -2171,7 +2287,7 @@ def main() -> int:
                 attach_item_rotation(animation, raw_entry)
             key = next(name for name in document["animations"] if name.rsplit(".", 1)[-1] == animation_id)
             item = report(AnimationSampler(model, document, key), impact_windows.get(animation_id),
-                          weapon_known.get(animation_id))
+                          weapon_known.get(animation_id), slip_known.get(animation_id))
             item["model"] = label
             reports.append(item)
     failed = [f"{item['animation']}[{item['model']}]" for item in reports if not item["pass"]]

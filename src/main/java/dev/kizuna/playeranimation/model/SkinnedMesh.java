@@ -42,12 +42,23 @@ public final class SkinnedMesh {
     private final int textureHeight;
 
     public SkinnedMesh(Skeleton skeleton) {
+        this(skeleton, true);
+    }
+
+    /** 每块只跟自己那根骨、不在关节处揉弯：鞍、笼头这类硬东西用。它们的方块碰巧挨着，不代表那里是关节。 */
+    public static SkinnedMesh rigid(Skeleton skeleton) {
+        return new SkinnedMesh(skeleton, false);
+    }
+
+    private SkinnedMesh(Skeleton skeleton, boolean jointed) {
         // 膨胀以完整原版部件为基准，使分段后的 UV 仍对应原版外层的同一像素位置。
         boneCount = skeleton.layout().size();
         textureWidth = skeleton.textureWidth();
         textureHeight = skeleton.textureHeight();
         collectSkinBounds(skeleton);
-        collectSeams(skeleton);
+        if (jointed) {
+            collectSeams(skeleton);
+        }
         Map<Skeleton.Cube, List<FaceGrid>> grids = bakeGrids(skeleton);
         surfaces = bakeSurfaces(skeleton, grids, collectCuts(skeleton, grids));
     }

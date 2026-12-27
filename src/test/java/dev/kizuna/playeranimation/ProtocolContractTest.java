@@ -68,7 +68,7 @@ class ProtocolContractTest {
 
     @Test
     void playbackStrengthUsesOptionalFieldSevenAndRejectsInvalidValues() throws Exception {
-        // 混合权重是字段 7 的可选 float；旧请求不携带，越界和进度驱动在网络边界拒绝。
+        // 混合权重是字段 7 的可选 float；旧请求不携带，越界在网络边界拒绝，和进度驱动可以一起用。
         byte[] wire = HexFormat.of().parseHex("3d0000003f");
         PlayRequest half = PlayRequest.parseFrom(wire);
         assertTrue(half.hasPlaybackStrength());
@@ -81,8 +81,8 @@ class ProtocolContractTest {
             PlayRequest invalid = valid.toBuilder().setPlaybackStrength(strength).build();
             assertThrows(IllegalArgumentException.class, () -> AnimationRequests.validate(invalid));
         }
-        PlayRequest ambiguous = valid.toBuilder().setNormalizedProgress(0.5f).build();
-        assertThrows(IllegalArgumentException.class, () -> AnimationRequests.validate(ambiguous));
+        PlayRequest scrubbed = valid.toBuilder().setNormalizedProgress(0.5f).build();
+        assertEquals(PLAYER, AnimationRequests.validate(scrubbed).toString());
     }
 
     @Test

@@ -180,6 +180,13 @@ public final class AnimationPlayer {
      * 因而不会反复触发淡入或丢失当前的上层叠加。
      */
     public void scrub(AnimationEntry entry, double now, float normalizedProgress, boolean leftHanded) {
+        scrub(entry, now, normalizedProgress, leftHanded, 1);
+    }
+
+    /** strength 是这段剪辑的混合权重 (0,1]，见 {@link PlaybackRequest}；同一段剪辑下一次取样可以换。 */
+    public void scrub(AnimationEntry entry, double now, float normalizedProgress, boolean leftHanded,
+                      double strength) {
+        validatePlaybackStrength(strength);
         if (!Float.isFinite(normalizedProgress) || normalizedProgress < 0 || normalizedProgress > 1) {
             normalizedProgress = outOfRange.accept(entry.id(), normalizedProgress);
         }
@@ -188,13 +195,14 @@ public final class AnimationPlayer {
             if (playback.scrub && playback.entry.id().equals(entry.id()) && playback.mirror == mirror
                     && Double.isNaN(playback.stopped)) {
                 playback.updateScrub(now, normalizedProgress);
+                playback.strength = strength;
                 return;
             }
         }
         // 自由播放与 scrub 不能同时占用同一动作 ID；旧实例从当前姿态淡出。
         stop(entry.id(), now);
         Handedness handedness = leftHanded ? Handedness.LEFT : Handedness.RIGHT;
-        PlaybackRequest request = new PlaybackRequest(now, handedness, null, null);
+        PlaybackRequest request = new PlaybackRequest(now, handedness, null, null, 1, null, strength);
         Playback playback = new Playback(entry, request, sequence++, PlaybackMode.SCRUB, now, shownAt(now, now));
         playback.scrubFrom = normalizedProgress;
         playback.scrubTarget = normalizedProgress;
@@ -668,7 +676,7 @@ public final class AnimationPlayer {
         final double requestedStart;
         double rate;
         /** 这段剪辑的混合权重，见 {@link PlaybackRequest}。 */
-        final double strength;
+        double strength;
         final boolean mirror;
         final long sequence;
         final String playId;

@@ -40,6 +40,7 @@ public final class EntityAnimationApi {
             case CLEAR -> clear(request);
             case AUTOMATIC -> automatic(request);
             case BIND_GEOMETRY -> bind(request);
+            case REGISTER_LAYER -> registerLayer(request);
             case OPERATION_NOT_SET -> response(request.getRequestId(), EntityAnimationResponse.Code.INVALID_REQUEST,
                     "缺少操作");
         };
@@ -97,6 +98,19 @@ public final class EntityAnimationApi {
                     geometry.getGeometryId(), geometry.getGeometryJson().toByteArray(), geometry.getEntityTypesList(),
                     geometry.getOverlayGeometryId(), RigLayout.of(geometry.getRig()));
             MobAnimationRegistry.register(registration);
+            return response(request.getRequestId(), EntityAnimationResponse.Code.OK, "");
+        } catch (RuntimeException exception) {
+            return response(request.getRequestId(), EntityAnimationResponse.Code.GEOMETRY_INVALID,
+                    exception.getMessage());
+        }
+    }
+
+    private static EntityAnimationResponse registerLayer(EntityAnimationRequest request) {
+        // 和本体登记一样：全部校验过才替换，几何有问题只回报错，不影响已有的层。
+        var layer = request.getRegisterLayer();
+        try {
+            MobAnimationRegistry.registerLayer(layer.getTexture(), layer.getGeometryId(),
+                    layer.getGeometryJson().toByteArray(), layer.getBodyGeometryIdList());
             return response(request.getRequestId(), EntityAnimationResponse.Code.OK, "");
         } catch (RuntimeException exception) {
             return response(request.getRequestId(), EntityAnimationResponse.Code.GEOMETRY_INVALID,

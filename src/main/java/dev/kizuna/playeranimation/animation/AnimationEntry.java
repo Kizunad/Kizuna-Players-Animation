@@ -377,6 +377,14 @@ public record AnimationEntry(String id, String file, Mask mask, int priority, fl
                 "taiji_yutiao_longmen", "taiji_yutiao_longmen_off",
                 "taiji_wulong_jiaozhu", "taiji_wulong_jiaozhu_off",
                 "taiji_fengsao_meihua", "taiji_fengsao_meihua_off",
+                // 长兵器左键送远（long_reach 组）
+                "spear_lunge", "spear_lunge_off",
+                "spear_lunge_near", "spear_lunge_near_off",
+                "attack_staff", "attack_staff_off",
+                "attack_staff_near", "attack_staff_near_off",
+                "attack_longaxe", "attack_longaxe_off",
+                "attack_longaxe_near", "attack_longaxe_near_off",
+                // 完：长兵器左键
                 "changbing_chuo_huagan", "changbing_chuo_huagan_off",
                 "changbing_chuo_tabu", "changbing_chuo_tabu_off",
                 "changbing_chuo_huidian", "changbing_chuo_huidian_off",

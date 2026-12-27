@@ -17,6 +17,7 @@ public final class EquipVisibilityClientRunner implements ClientModInitializer {
     private final FamilyReviewRecording family = FamilyReviewRecording.requested();
     private final ShieldRecording shield = ShieldRecording.requested();
     private final WeaponIdleRecording weaponIdle = WeaponIdleRecording.requested();
+    private final ClipListRecording clips = ClipListRecording.requested();
     private final EatViewProbe eatView = new EatViewProbe();
     private final SpearClickProbe spearClicks = new SpearClickProbe();
     private final SwingCoverProbe swingCover = new SwingCoverProbe();
@@ -41,6 +42,9 @@ public final class EquipVisibilityClientRunner implements ClientModInitializer {
                 return;
             }
             if (weaponIdle != null && !weaponIdle.tick(client)) {
+                return;
+            }
+            if (clips != null && !clips.tick(client)) {
                 return;
             }
             // 拿矛连点要真实逐帧渲染：戳刺进度越界会在渲染线程直接崩。
@@ -85,6 +89,7 @@ public final class EquipVisibilityClientRunner implements ClientModInitializer {
                         DiscoverySelectors.selectClass(SwingCoverClientTest.class),
                         DiscoverySelectors.selectClass(HeldItemEffectsClientTest.class),
                         DiscoverySelectors.selectClass(RenderGuardClientTest.class),
+                        DiscoverySelectors.selectClass(LateSwingClientTest.class),
                         DiscoverySelectors.selectClass(ItemStatePropertyClientTest.class),
                         DiscoverySelectors.selectClass(EatViewClientTest.class),
                         // 断线越线程的压力复现可能把共享播放表改坏，排在最后，不连累别的测试。

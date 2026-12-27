@@ -24,6 +24,8 @@ GROUPS: tuple[tuple[str, tuple[str, ...]], ...] = (
     ("batch_a", ("changbing_chuo_huagan", "changbing_chuo_huagan_off", "changbing_chuo_tabu", "changbing_chuo_tabu_off", "changbing_chuo_huidian", "changbing_chuo_huidian_off", "changbing_chuo_dianxi", "changbing_chuo_dianxi_off", "changbing_tiao_shudun", "changbing_tiao_shudun_off", "changbing_chuo_suohou", "changbing_chuo_suohou_off", "changbing_huishen_chema", "changbing_huishen_chema_off", "changbing_sao_tiedi", "changbing_sao_tiedi_off", "changbing_lun", "changbing_lun_off", "dao_pumo_beipai", "dao_pumo_beipai_off", "dao_xiepi_yaza", "dao_xiepi_yaza_off", "dao_tiedi_huansao", "dao_tiedi_huansao_off", "dao_cebai_jiehou", "dao_cebai_jiehou_off", "dao_puliao_kangzhuang", "dao_puliao_kangzhuang_off", "dao_dinghuan", "dao_dinghuan_off", "quanjiao_zhiquan_daofu", "quanjiao_zhiquan_daofu_off", "quanjiao_zhiquan_chonghe", "quanjiao_zhiquan_chonghe_off", "quanjiao_baiquan_hengbai", "quanjiao_baiquan_hengbai_off", "inner_tuimo", "inner_dangang", "inner_chenzhuang", "quanjiao_dian_zuanye", "quanjiao_dian_zuanye_off", "inner_jishi", "inner_tahui", "inner_bengyan", "dao_houliao_dicao", "dao_houliao_dicao_off", "dao_pumo_fanmo", "dao_pumo_fanmo_off", "dao_puliao_tiaohou", "dao_puliao_tiaohou_off",)),
     # 第二批功法（第 30–36 部）的拳掌指爪；batch_a 再往里加会超过 50 MB，合并时过不了大文件那道门。
     ("batch_b", ("quanjiao_tuizhang_tiexiong", "quanjiao_tuizhang_tiexiong_off", "quanjiao_tuizhang_shuangan", "quanjiao_tuizhang_shuangan_off", "quanjiao_pizhang_pailei", "quanjiao_pizhang_pailei_off", "quanjiao_tuizhang_fanan", "quanjiao_tuizhang_fanan_off", "quanjiao_tuizhang_hezhang", "quanjiao_tuizhang_hezhang_off", "quanjiao_baiquan_sanzhuang", "quanjiao_baiquan_sanzhuang_off", "quanjiao_dian_dianjian", "quanjiao_dian_dianjian_off", "quanjiao_dian_chuoxi", "quanjiao_dian_chuoxi_off", "quanjiao_dian_shuanglian", "quanjiao_dian_shuanglian_off", "quanjiao_dian_jiebei", "quanjiao_dian_jiebei_off", "quanjiao_dian_yuesuo", "quanjiao_dian_yuesuo_off", "quanjiao_zhua_fumian", "quanjiao_zhua_fumian_off", "quanjiao_zhua_yangshou", "quanjiao_zhua_yangshou_off", "quanjiao_zhua_hekou", "quanjiao_zhua_hekou_off", "quanjiao_zhua_raowan", "quanjiao_zhua_raowan_off", "quanjiao_baiquan_luannao", "quanjiao_baiquan_luannao_off", "quanjiao_zhua_chenjian", "quanjiao_zhua_chenjian_off", "quanjiao_zhua_ningwan", "quanjiao_zhua_ningwan_off", "quanjiao_zhua_jiuling", "quanjiao_zhua_jiuling_off", "quanjiao_dian_ningzhi", "quanjiao_dian_ningzhi_off", "quanjiao_dian_tanzhi", "quanjiao_dian_tanzhi_off", "quanjiao_tuizhang_fubing", "quanjiao_tuizhang_fubing_off", "quanjiao_dian_xunbi", "quanjiao_dian_xunbi_off", "quanjiao_dian_ningqi", "quanjiao_dian_ningqi_off", "quanjiao_dian_shanbei", "quanjiao_dian_shanbei_off", "quanjiao_dian_kouding", "quanjiao_dian_kouding_off", "quanjiao_zhua_banzhua", "quanjiao_zhua_banzhua_off", "quanjiao_zhua_guadi", "quanjiao_zhua_guadi_off", "quanjiao_dian_chuxiu", "quanjiao_dian_chuxiu_off")),
+    # 长兵器左键送远（枪、棍、长柄斧，只给玩家播）；要排在 combat 和 BASE 前面。
+    ("long_reach", ("spear_lunge", "attack_staff", "attack_longaxe")),
     # 棍族（第 37–40 部）。
     ("staff", ("gun_",)),
     ("long_weapon", ("changbing_",)),
@@ -36,24 +38,40 @@ GROUPS: tuple[tuple[str, tuple[str, ...]], ...] = (
     # 往上练第一轮：被动让身、铲过坎、单手挂、看香头，坑边来的人、宿敌、宝物有主的手势；要排在 passer、move、npc_poses 前面。
     ("progress_a", ("slip_", "move_slide_hop", "move_ledge_hang_one", "idle_incense_gaze", "gesture_passer_seeker_", "gesture_passer_nemesis_",
                     "player_filch_", "gesture_treasure_")),
+    # 走镖（0.1.2）：逐个列名；要排在 passer（劫匪两段名字带 passer）、baiwei、npc_gestures、npc_poses 前面，gesture_steward_、gesture_escort_、idle_ 那几组还有别人的。
+    ("escort", ("idle_client_hug_crate", "gesture_steward_assign_crate", "gesture_keeper_check_seal",
+                "gesture_client_entrust", "gesture_client_refused", "player_present_crate",
+                "player_set_down_crate", "gesture_passer_robber_seize_crate", "gesture_steward_no_work",
+                "gesture_steward_take_payment", "gesture_steward_name_price", "gesture_steward_know_token",
+                "gesture_steward_enrol", "gesture_steward_strike_name", "gesture_keeper_pay_carrier",
+                "gesture_passer_robber_eye_cargo", "gesture_escort_cold_look", "player_sign_roll")),
     # 0.1.2 路过的江湖人（收旧货的、带伤赶路的、劫道的、逃的追的）的活计和手势；要排在 npc_poses 前面，不然 idle_passer_ 归到那一组。
     ("passer", ("idle_passer_", "gesture_passer_")),
     # 名声访客三位（挑战者、赏金客、慕名行商）的活计和手势；要排在 npc_poses 前面，不然 idle_fame_ 归到那一组。
     ("fame_visitors", ("idle_fame_", "gesture_fame_")),
     # 镇场之宝（0.1.2）：玩家拔惊蛰，守霜信的人；要排在 npc_poses 前面，不然 idle_frost_keeper_ 归到那一组。
     ("relic", ("player_thunder_", "idle_frost_keeper_", "gesture_frost_keeper_")),
-    # 走镖（0.1.2）：逐个列名；要排在 baiwei、npc_gestures、npc_poses 前面，gesture_steward_、gesture_escort_、idle_ 那几组还有别人的。
-    ("escort", ("idle_client_hug_crate", "gesture_steward_assign_crate", "gesture_keeper_check_seal",
-                "gesture_client_entrust", "gesture_client_refused", "player_present_crate",
-                "player_set_down_crate", "gesture_robber_seize_crate", "gesture_steward_no_work",
-                "gesture_steward_take_payment", "gesture_steward_name_price", "gesture_steward_know_token",
-                "gesture_steward_enrol", "gesture_steward_strike_name", "gesture_keeper_pay_carrier",
-                "gesture_robber_eye_cargo", "gesture_escort_cold_look", "player_sign_roll")),
+    # 弩和猎弓（0.1.2）：手弩、十矢连弩、猎弓，主手和 _off。
+    ("crossbow", ("hand_crossbow_", "repeating_crossbow_", "hunting_bow_")),
+    # 出身支线前半十五位的活计和手势；逐人列名，要排在 npc_poses、npc_gestures 和泛用的 branch 组前面。
+    ("branch_a1", ("idle_branch_bell_headman", "gesture_branch_bell_headman", "idle_branch_feast_cook", "gesture_branch_feast_cook",
+                  "idle_branch_porter_head", "gesture_branch_porter_head", "idle_branch_mule_driver", "gesture_branch_mule_driver",
+                  "idle_branch_bacon_boy", "gesture_branch_bacon_boy", "idle_branch_joiner", "gesture_branch_joiner",
+                  "idle_branch_tofu_girl", "gesture_branch_tofu_girl", "idle_branch_coffin_debtor", "gesture_branch_coffin_debtor")),
+    ("branch_a2", ("idle_branch_pork_creditor", "gesture_branch_pork_creditor", "idle_branch_manual_sister", "gesture_branch_manual_sister",
+                  "idle_branch_manual_brother", "gesture_branch_manual_brother", "idle_branch_survey_clerk", "gesture_branch_survey_clerk",
+                  "idle_branch_rope_boy", "gesture_branch_rope_boy", "idle_branch_wine_keeper", "gesture_branch_wine_keeper",
+                  "idle_branch_star_seeker", "gesture_branch_star_seeker")),
     # 白苇馆拜师（0.1.2）：关泊声、执事的手势和看练剑，玩家递帖行礼。要排在 npc_poses、npc_gestures 前面；
     # 渡口线的 gesture_guan_bosheng_ 仍归 npc_gestures，所以关泊声这几段逐个列名。
     ("baiwei", ("idle_guan_watch", "gesture_guan_accept_card", "gesture_guan_decline_card", "gesture_guan_approve",
                 "gesture_guan_correct_", "gesture_guan_receive_blade", "gesture_guan_slow_palm", "gesture_guan_give_copy",
                 "gesture_guan_hang_plate", "gesture_guan_farewell_pupil", "gesture_steward_", "pupil_")),
+    # 出身支线后半（0.1.2，孤星 L2–L6、重生 R2–R5）各人的活计和手势；要排在 npc_poses、npc_gestures 前面。
+    *((f"branch_b{number}", tuple(f"{kind}_branch_{who}" for who in people for kind in ("idle", "gesture"))) for number, people in enumerate((
+        ("roof_thief", "escort_mother", "mill_owner"), ("sick_child_mother", "false_star", "mule_captain"),
+        ("caravan_cook", "mule_boy", "caravan_timekeeper"), ("cliff_guide", "young_escort", "lame_healer"),
+        ("unsworn_brother", "tip_buyer", "inn_clerk"), ("village_spokesman", "boat_sister", "thin_boxer")), 1)),
     # 比武围观：圈外看热闹的街坊（玩家版和 _robed）；要排在 npc_poses 前面，不然 idle_onlook_ 归到那一组。
     ("onlook", ("idle_onlook_", "gesture_onlook_")),
     # 陈恪（守墓人线的剑客）的专属手势和抱剑等人；要排在 npc_poses 前面，不然 idle_chenke_ 归到那一组。

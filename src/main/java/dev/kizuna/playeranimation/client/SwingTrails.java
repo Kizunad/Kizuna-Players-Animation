@@ -185,8 +185,11 @@ public final class SwingTrails {
         State state = state(entity, now);
         boolean draw = drawn.test(entity);
         if (animation != null) {
-            swinging(animation, now, !right.stack().isEmpty(), !left.stack().isEmpty(), (limb, swing, key) -> {
+            swinging(animation, now, !right.stack().isEmpty(), !left.stack().isEmpty(), (limb, swing, key, time) -> {
                 sound(state, entity, limb, swing, key, now);
+                if (!swing.trails(time)) {
+                    return;
+                }
                 Hand hand = limb.right() ? right : left;
                 boolean heavy = swing.weight() == SwingWindow.Weight.HEAVY;
                 List<Style> own = limb.kind() == Kind.WEAPON ? styles(entity, limb, hand) : List.of();
@@ -238,11 +241,11 @@ public final class SwingTrails {
         boolean offItem = !entity.getOffhandItem().isEmpty();
         State state = state(entity, now);
         swinging(animation, now, mainRight ? mainItem : offItem, mainRight ? offItem : mainItem,
-                (limb, swing, key) -> sound(state, entity, limb, swing, key, now));
+                (limb, swing, key, time) -> sound(state, entity, limb, swing, key, now));
     }
 
     private interface Swinging {
-        void accept(Limb limb, SwingWindow swing, String key);
+        void accept(Limb limb, SwingWindow swing, String key, float time);
     }
 
     private static State state(LivingEntity entity, double now) {
@@ -266,7 +269,8 @@ public final class SwingTrails {
                 }
                 Limb limb = limb(swing.part(), active.mirrored());
                 if (applies(limb, rightItem, leftItem)) {
-                    each.accept(limb, swing, active.entry().id() + '/' + swing.start() + '/' + swing.part());
+                    each.accept(limb, swing, active.entry().id() + '/' + swing.start() + '/' + swing.part(),
+                            active.time());
                 }
             }
         }

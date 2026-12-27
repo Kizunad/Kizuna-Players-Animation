@@ -59,6 +59,12 @@ class UpperWhileMovingTest {
             "ice_sit_push", "ice_sit_press", "ice_sit_backhand");
     private static final Set<String> RATTAN_SHIELD_IDS = Set.of("rattan_shield_raise", "rattan_shield_hold", "rattan_shield_hit", "rattan_shield_lower",
             "rattan_shield_raise_off", "rattan_shield_hold_off", "rattan_shield_hit_off", "rattan_shield_lower_off");
+    private static final Set<String> CROSSBOW_IDS = Set.of(
+            "hand_crossbow_hold", "hand_crossbow_hold_off", "hand_crossbow_charge", "hand_crossbow_charge_off",
+            "hand_crossbow_fire", "hand_crossbow_fire_off",
+            "repeating_crossbow_hold", "repeating_crossbow_hold_off", "repeating_crossbow_load", "repeating_crossbow_load_off",
+            "repeating_crossbow_fire", "repeating_crossbow_fire_off",
+            "hunting_bow_draw", "hunting_bow_draw_off");
     private static final Set<String> ACCESSORY_DRAW_IDS = Set.of("draw_sword_case", "draw_bow", "draw_crossbow",
             "draw_tool_roll", "draw_food_pouch", "draw_medicine_case", "draw_spear_strap",
             "draw_tool_roll_beside", "draw_food_pouch_beside");
@@ -139,6 +145,10 @@ class UpperWhileMovingTest {
             "changbing_huishen_chema", "changbing_huishen_chema_off",
             "changbing_sao_tiedi", "changbing_sao_tiedi_off",
             "changbing_lun", "changbing_lun_off",
+            // 长兵器左键送远（long_reach 组）
+            "spear_lunge", "spear_lunge_off",
+            "spear_lunge_near", "spear_lunge_near_off",
+            // 完：长兵器左键
             "changbing_chuo_huagan", "changbing_chuo_huagan_off",
             "changbing_chuo_tabu", "changbing_chuo_tabu_off",
             "changbing_chuo_huidian", "changbing_chuo_huidian_off",
@@ -345,6 +355,8 @@ class UpperWhileMovingTest {
         // 大头目四式、练功的人三掌：站着整段生效，走动中只取上身。
         expected.addAll(DIVINE_NPC_IDS);
         expected.addAll(RATTAN_SHIELD_IDS);
+        // 弩和猎弓 14 段（手弩、十矢连弩、猎弓）：站着整段生效，走动中只取上身。
+        expected.addAll(CROSSBOW_IDS);
         assertEquals(expected, flagged);
         for (String id : expected) {
             assertTrue(SwingProbe.entry(id).upperWhileMoving(), id);

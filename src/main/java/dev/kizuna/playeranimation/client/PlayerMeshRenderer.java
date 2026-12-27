@@ -8,12 +8,14 @@ import dev.kizuna.playeranimation.model.Rig;
 import dev.kizuna.playeranimation.model.Skeleton;
 import dev.kizuna.playeranimation.model.SkinnedMesh;
 import dev.kizuna.playeranimation.model.Vec3;
+import dev.kizuna.playeranimation.network.AnimationPackets;
 import java.util.EnumSet;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
 import java.util.UUID;
 import java.util.function.Predicate;
+import net.fabricmc.fabric.api.client.networking.v1.ClientPlayNetworking;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.model.geom.ModelPart;
 import net.minecraft.client.model.geom.PartPose;
@@ -32,6 +34,7 @@ import net.minecraft.world.entity.HumanoidArm;
 import net.minecraft.world.entity.player.PlayerModelType;
 import net.minecraft.world.item.ItemDisplayContext;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.SwingAnimationType;
 import org.joml.Matrix4f;
 import org.joml.Vector3f;
 
@@ -47,7 +50,13 @@ public final class PlayerMeshRenderer {
     public static EntityFrame extract(AbstractClientPlayer player, AvatarRenderState state, PlayerModel vanilla,
                                       float tickDelta) {
         // 先套一次原版姿态，读出各部件变换；提交阶段原版还会再套一次，部件显隐在绘制时读取。
+        float attackTime = state.attackTime;
+        if (swingHasClip(state)) {
+            // 挥手的剪辑由服务端推进度，晚到一刻以上；这期间套原版挥臂，手会先弹起来再跳回站姿。
+            state.attackTime = 0;
+        }
         vanilla.setupAnim(state);
+        state.attackTime = attackTime;
         boolean firstPersonPass = FirstPersonBody.rendering(player);
         // 第一人称身体这一趟也是完整身体，只有独立手臂入口按 fpv 取样。
         Frame frame = frame(player, state, vanilla, tickDelta, false /* firstPerson */);
@@ -83,6 +92,13 @@ public final class PlayerMeshRenderer {
                     new SwingTrails.Hand(state.leftHandItemStack, left)));
         }
         return extracted;
+    }
+
+    /** 这一下挥手会有剪辑来画：挥砍、挖、放方块都有；戳刺另走 SpearPoses，声明不摆臂的保留原版。服务器没装本模组就没人推进度。 */
+    private static boolean swingHasClip(AvatarRenderState state) {
+        return state.attackTime > 0 && state.swingAnimationType == SwingAnimationType.WHACK
+                && PlayerAnimationClient.ASSETS.animations().containsKey("attack_main")
+                && ClientPlayNetworking.canSend(AnimationPackets.RESULT);
     }
 
     public static Frame frame(AbstractClientPlayer player, AvatarRenderState state, PlayerModel vanilla,

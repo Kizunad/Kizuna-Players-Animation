@@ -5,6 +5,7 @@ import dev.kizuna.playeranimation.animation.AnimationPlayer;
 import dev.kizuna.playeranimation.model.BoneId;
 import dev.kizuna.playeranimation.model.Pose;
 import dev.kizuna.playeranimation.model.Vec3;
+import dev.kizuna.playeranimation.server.LongSwings;
 import java.util.Map;
 import net.minecraft.client.renderer.entity.state.ArmedEntityRenderState;
 import net.minecraft.core.component.DataComponents;
@@ -41,8 +42,18 @@ final class SpearPoses {
                 || state.swingAnimationType == SwingAnimationType.STAB && state.attackTime > 0;
     }
 
-    /** above 是出招剪辑所在的那一层：玩家与矛同层，生物是自动层上面的显式动作层，没有时为 null。 */
+    /** 真玩家：长兵器左键由服务端发进度（{@link LongSwings}），这里不再画短的那下戳刺。生物不走这个入口。 */
+    static void updatePlayer(AnimationPlayer playback, ArmedEntityRenderState state, double now) {
+        update(playback, playback, state, now, true);
+    }
+
     static void update(AnimationPlayer playback, AnimationPlayer above, ArmedEntityRenderState state, double now) {
+        update(playback, above, state, now, false);
+    }
+
+    /** above 是出招剪辑所在的那一层：玩家与矛同层，生物是自动层上面的显式动作层，没有时为 null。 */
+    private static void update(AnimationPlayer playback, AnimationPlayer above, ArmedEntityRenderState state,
+                               double now, boolean player) {
         // 主副手模板由惯用手镜像；两手持矛可同时保持，挥手只覆盖正在戳刺的一侧。
         if (!eligible(state)) {
             for (String action : new String[]{"spear_charge", "spear_charge_off", "spear_stab", "spear_stab_off"}) {
@@ -66,7 +77,7 @@ final class SpearPoses {
             String stab = "spear_stab" + suffix;
             AnimationEntry stabEntry = PlayerAnimationClient.ASSETS.animations().get(stab);
             if (state.swingAnimationType == SwingAnimationType.STAB && state.attackArm == arm && state.attackTime > 0
-                    && stabEntry != null) {
+                    && stabEntry != null && !(player && LongSwings.of(stack) != null)) {
                 // 原版 getAttackAnim 在上一挥未完又重挥、挥手时长中途变长时会插值到 1 以上；
                 // 原版矛姿态各段都先 Mth.clamp 到 [0,1]，越过 1 就停在戳到底的那一帧，这里同样夹到 1。
                 // 功法出手带出的那次挥手，起手时若被式的剪辑盖住，整下戳刺都不画。

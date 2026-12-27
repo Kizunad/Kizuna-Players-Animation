@@ -26,7 +26,7 @@ message PlayRequest {
   // 可选：自由播放倍率，有限值 (0,1]，缺省为 1；与 normalized_progress 互斥。
   // 剪辑与事件时间同步放慢，淡入淡出仍使用真实秒数。
   optional float playback_rate = 6;
-  // 可选：这段剪辑的混合权重，有限值 (0,1]，缺省为 1；与 normalized_progress 互斥。
+  // 可选：这段剪辑的混合权重，有限值 (0,1]，缺省为 1；和 normalized_progress 一起用时每次取样都可以换。
   // 只乘在淡入淡出权重上：0.5 就是停在下层姿势和这段剪辑姿势的正中间。只管画面，不是伤害、格挡或判定的倍率。
   optional float playback_strength = 7;
 }

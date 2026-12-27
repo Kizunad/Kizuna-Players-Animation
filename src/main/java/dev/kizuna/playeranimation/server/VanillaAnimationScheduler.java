@@ -122,6 +122,10 @@ final class VanillaAnimationScheduler {
         /** 这一下挥手起手时已被式的剪辑盖住：整下不画，剪辑收掉以后也不补尾巴。 */
         boolean covered;
         float previousSwing;
+        /** 长兵器：这一下算哪一类、送远的那段占几成，起手时定；不是长兵器时 kind 为 null。 */
+        LongSwings.Kind kind;
+        boolean offHand;
+        float share;
 
         boolean begins(String next, float swing) {
             // 没在挥、换了动作，或原版进度回退（挥到一半重挥）都算新的一下。
@@ -551,7 +555,10 @@ final class VanillaAnimationScheduler {
         ItemStack swung = player.getItemInHand(hand);
         boolean mining = isDigger(swung);
         boolean placing = swung.getItem() instanceof BlockItem;
-        String action = swingAction(swung.getSwingAnimation().type(), placing, mining, hand);
+        LongSwings.Kind kind = LongSwings.of(swung);
+        boolean offHand = hand == InteractionHand.OFF_HAND;
+        String action = kind != null ? kind.near(offHand)
+                : swingAction(swung.getSwingAnimation().type(), placing, mining, hand);
         if (action == null) {
             // 交还原版挥臂时丢掉上一次挥手的状态，刺完或换到矛后不再补播旧剪辑的收势。
             attacks.remove(id);
@@ -563,6 +570,9 @@ final class VanillaAnimationScheduler {
         if (state.begins(action, swing)) {
             // 只在起手时定一次：普攻挥到一半才起式，照旧由式的剪辑在上层盖住，不从中间掐断。
             state.covered = ServerPlayerAnimations.coversSwing(player, action);
+            state.kind = kind;
+            state.offHand = offHand;
+            state.share = kind == null || state.covered ? 0 : LongSwings.share(player, swung, kind);
         }
         state.previousSwing = swing;
         if (state.covered) {
@@ -573,14 +583,19 @@ final class VanillaAnimationScheduler {
             state.swinging = true;
             return;
         }
-        if (!action.equals(state.action) || mining && state.tool == null) {
-            state.tool = mining ? new ToolSwingState() : null;
+        boolean digging = mining && kind == null;
+        if (!action.equals(state.action) || digging && state.tool == null) {
+            state.tool = digging ? new ToolSwingState() : null;
         }
         if (!state.swinging || !action.equals(state.action)) {
             state.action = action;
             state.tailStart = -1;
         }
         state.swinging = true;
+        if (kind != null) {
+            drawLong(player, state, kind.whole ? clampProgress(swing) : 0.60f * clampProgress(swing), desired);
+            return;
+        }
         desired.add(action);
         float progress = state.tool == null ? 0.60f * clampProgress(swing)
                 : state.tool.progress(true, swing,
@@ -588,13 +603,23 @@ final class VanillaAnimationScheduler {
         syncScrub(player, action, progress, desired);
     }
 
+    /** 近身的一段打底，送远的一段按比例叠在上面；两段走同一个进度。先发打底的，客户端按先后叠层。 */
+    private static void drawLong(ServerPlayer player, AttackState state, float progress, Set<String> desired) {
+        syncScrub(player, state.kind.near(state.offHand), progress, desired);
+        String far = state.kind.far(state.offHand);
+        if (state.share > 0 && playable(far)) {
+            desired.add(far);
+            ServerPlayerAnimations.scrub(player, far, progress, state.share);
+        }
+    }
+
     private void scheduleHandSwingTail(ServerPlayer player, Set<String> desired) {
         AttackState state = attacks.get(player.getUUID());
         if (state == null || state.swinging || state.action == null) {
             return;
         }
-        if (state.covered) {
-            // 被盖住的那一下没有画过，也就没有收势可播。
+        if (state.covered || state.kind != null && state.kind.whole) {
+            // 刺完就收，没有尾段；被盖住的那一下没有画过，也就没有收势可播。
             attacks.remove(player.getUUID());
             return;
         }
@@ -607,7 +632,14 @@ final class VanillaAnimationScheduler {
                         player.level().getGameTime(), state.durationTicks);
         if (progress >= 1) {
             ServerPlayerAnimations.stop(player, state.action);
+            if (state.kind != null) {
+                ServerPlayerAnimations.stop(player, state.kind.far(state.offHand));
+            }
             attacks.remove(player.getUUID());
+            return;
+        }
+        if (state.kind != null) {
+            drawLong(player, state, progress, desired);
             return;
         }
         desired.add(state.action);

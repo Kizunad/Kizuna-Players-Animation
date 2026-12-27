@@ -258,6 +258,12 @@ public final class ServerPlayerAnimations implements ModInitializer {
      * 只移动 scrub 游标，不按本地时钟自由播放；晚加入观察者直接收到最新进度。
      */
     public static String scrub(ServerPlayer player, String animation, float normalizedProgress) {
+        return scrub(player, animation, normalizedProgress, 1);
+    }
+
+    /** strength 是这段剪辑的混合权重 (0,1]，只管画面：0.5 停在下层姿势和这段姿势的正中间。 */
+    static String scrub(ServerPlayer player, String animation, float normalizedProgress, float strength) {
+        AnimationPlayer.validatePlaybackStrength(strength);
         requireServerThread(player);
         AnimationRequests.animationId(animation);
         if (!Float.isFinite(normalizedProgress) || normalizedProgress < 0 || normalizedProgress > 1) {
@@ -267,15 +273,20 @@ public final class ServerPlayerAnimations implements ModInitializer {
         PlayRequest previous = STATE.saved(player.getUUID(), animation);
         if (previous != null && previous.hasNormalizedProgress()
                 && previous.getNormalizedProgress() == normalizedProgress
+                && (previous.hasPlaybackStrength() ? previous.getPlaybackStrength() : 1) == strength
                 && now >= previous.getStartTick() && now - previous.getStartTick() < SCRUB_REFRESH_TICKS) {
             // 进度没变：客户端已经停在这个进度上，不重发。登记照旧挪到末尾，晚加入的观察者补发顺序不变。
             STATE.play(player.getUUID(), previous);
             return previous.getRequestId();
         }
         String requestId = UUID.randomUUID().toString();
-        PlayRequest request = PlayRequest.newBuilder().setRequestId(requestId)
+        var builder = PlayRequest.newBuilder().setRequestId(requestId)
                 .setPlayerUuid(player.getStringUUID()).setAnimationId(animation)
-                .setStartTick(now).setNormalizedProgress(normalizedProgress).build();
+                .setStartTick(now).setNormalizedProgress(normalizedProgress);
+        if (strength != 1) {
+            builder.setPlaybackStrength(strength);
+        }
+        PlayRequest request = builder.build();
         checkSize(request);
         STATE.play(player.getUUID(), request);
         FINITE_EXPIRIES.remove(new PlaybackKey(player.getUUID(), animation));
