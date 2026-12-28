@@ -112,7 +112,7 @@ WEAPON_PREFIXES: tuple[tuple[str, str | None], ...] = (
     ("gate_", "staff"), ("gun_", "staff"),
     ("ferry_", "spear"), ("changbing_", "spear"), ("spear_", "spear"),
     ("hammer_", "mace"), ("chui_", "mace"),
-    ("door_breaker_", "axe"), ("illager_vindicator_", "axe"),
+    ("door_breaker_", "axe"), ("player_hungry_box_pry", "axe"), ("illager_vindicator_", "axe"),
     ("dao_", "sword"), ("saber_", "sword"), ("weijian_", "sword"), ("wj_", "sword"), ("yunxi_", "sword"),
     ("taiji_", "sword"), ("piglin_sword_", "sword"), ("xunxi_held_thrust", "sword"), ("xunxi_back_lift", "sword"),
     ("attack_", "sword"), ("block_one_hand", "sword"), ("block_two_hand", "sword"), ("guard_weapon", "sword"),
@@ -145,7 +145,13 @@ WEAPON_PREFIXES: tuple[tuple[str, str | None], ...] = (
     ("idle_branch_manual_brother_search", None), ("idle_branch_manual_brother_pebble", None),
     ("idle_branch_manual_brother", "sword"), ("gesture_branch_manual_brother_", "sword"),
     ("idle_branch_pork_creditor", "sword"), ("gesture_branch_pork_creditor_talk", "sword"),
+    # 发袖箭时另一只手拿着的兵器，按剑量；在哪只手见 OTHER_HAND_WEAPON_PREFIXES。
+    ("sleeve_arrow_level_armed", "sword"), ("sleeve_arrow_aim_armed", "sword"),
+    ("sleeve_arrow_fire_armed", "sword"), ("sleeve_arrow_ease_armed", "sword"),
 )
+# 兵器不在出招那只手上：_off 是左臂发箭，剑在右手；没有 _off 的反过来。
+OTHER_HAND_WEAPON_PREFIXES = ("sleeve_arrow_level_armed", "sleeve_arrow_aim_armed",
+                              "sleeve_arrow_fire_armed", "sleeve_arrow_ease_armed")
 # 两只手都拿着东西的剪辑族：前缀 → 另一只手里的东西，同一道门一起量。
 OFFHAND_PREFIXES: tuple[tuple[str, str], ...] = (("stance_dual_", "dagger"), ("stance_shield_", "shield"))
 WEAPON_BODY_TOLERANCE_PX = 1.0
@@ -342,6 +348,10 @@ IDLE_LOOP_IDS = {f"idle_{pose}{suffix}"
     "idle_branch_joiner_wait", "idle_branch_tofu_girl", "idle_branch_rope_boy", "idle_branch_wine_keeper",
     "idle_branch_manual_brother", "idle_branch_manual_brother_search", "idle_branch_manual_brother_pebble",
     "idle_branch_manual_sister_stand", "idle_branch_rope_boy_incense", "idle_branch_star_seeker",
+    # 踏江老人背手看水。
+    "idle_river_elder",
+    # 蹲着按函、转铜片，搂着石匣站着，两手盘闸轮：脚都不挪。
+    "player_wax_case_press", "player_qi_path_hold", "player_casket_hold", "player_sluice_turn",
 }
 # 生人平和待机的站姿循环（垂手站和五种站姿）同样两脚着地，换脚、踱步不滑。
 CALM_LOOP_IDS = {f"calm_{pose}{suffix}"
@@ -363,7 +373,7 @@ STANCE_VARIANT_LOOP_IDS = {f"stance_{name}_idle" for name in (
     "prop_hoe", "prop_lantern", "spear_back", "staff_armpit", "staff_brow", "staff_shoulders", "whip_swing",
     "whip_wrap")}
 # 尸修拜月、掐的保持循环同样两脚锁定。
-STANDING_LOOP_IDS = ({"rattan_shield_hold", "rattan_shield_hold_off", "sleeve_arrow_ready", "sleeve_arrow_aim", "plum_dart_aim", "plum_dart_cock", "iron_lotus_aim", "locust_stone_aim", "sleeve_arrow_ready_off", "sleeve_arrow_aim_off", "sneak", "stance_idle", "undead_moon_bow_hold", "undead_throttle_hold"} | IDLE_LOOP_IDS
+STANDING_LOOP_IDS = ({"rattan_shield_hold", "rattan_shield_hold_off", "sleeve_arrow_ready", "sleeve_arrow_aim", "plum_dart_aim", "plum_dart_cock", "iron_lotus_aim", "locust_stone_aim", "sleeve_arrow_ready_off", "sleeve_arrow_aim_off", "sleeve_arrow_aim_armed", "sleeve_arrow_aim_armed_off", "sneak", "stance_idle", "undead_moon_bow_hold", "undead_throttle_hold"} | IDLE_LOOP_IDS
                      | CALM_LOOP_IDS | STANCE_VARIANT_LOOP_IDS)
 # 坐地与蹲：凡是最低点贴地的骨都算支撑（臀、袍子、大腿、小腿、撑地的手），重心投影落在这些接地点的
 # 包围盒加支撑余量内；坐着的帧不查脚滑，改查臀在着地期间不滑。
@@ -376,6 +386,8 @@ GROUND_SUPPORT_PREFIXES = (
                            "idle_outlaw_", "gesture_outlaw_", "idle_grave_robber_", "gesture_grave_robber_",
                            # 守霜信的人盘腿坐着，臀和腿着地，起身从坐着起；拔惊蛰弓步俯身，前脚掌、后脚尖撑着地。
                            "idle_frost_keeper_", "gesture_frost_keeper_", "player_thunder_",
+                           # 单膝跪地：喂饿匣、埋匣起土、铁匠跪着拖匣开匣，膝和小腿算支撑。
+                           "player_hungry_box_", "player_cache_bury", "player_cache_unearth", "gesture_backroom_drag_case", "gesture_backroom_wait", "gesture_backroom_open_case",
                            # 大头目认输：右膝跪地，膝和小腿承重，同求饶。
                            "gesture_fort_chief_yield",
                            "stance_unarmed_beast",  # 低伏扑击：右手撑地承重。
@@ -433,7 +445,9 @@ GAIT_IDS = {"walk", "run", "sneak_walk", "stance_walk_forward", "stance_walk_bac
             # 0.1.3 镖队商人牵着骡子走。
             "idle_passer_convoy_lead",
             # 战斗架势·低伏扑击：手脚并用的爬行，现成的架势步子对不上，自己一套。
-            "stance_unarmed_beast_walk", "stance_unarmed_beast_run"}
+            "stance_unarmed_beast_walk", "stance_unarmed_beast_run",
+            # 水宫：抱石匣走、在水底走，涉水；宿主按水平距离推进度。
+            "player_casket_walk", "player_casket_wade", "player_wade_walk"}
 # 侧滑步的支撑脚沿 X 后移，循环支撑检查改查 X 向速度。
 LATERAL_GAIT_IDS = {"stance_walk_left", "stance_walk_right"}
 # 失衡窗口（索引字段 unbalanced_windows）：验收规则允许闪避类写明失衡，窗口内不查重心投影。
@@ -455,6 +469,8 @@ UNBALANCED_WINDOW_PREFIXES = (
                               # 滑脚返工后真迈步的四个动作：只有后落的那只脚悬空那一下重心出脚。
                               "idle_lean_counter_enter", "idle_lean_counter_exit", "calm_guard_up",
                               "gesture_fame_bounty_hunter_yield",
+    # 往上练第一轮（docs/animation-specs/PROGRESS-treasure.md）：跺水、推浪、点水单脚站着那几下，开箱搬匣放葫芦迈步那几下。
+    "river_", "player_hungry_box_", "player_wax_case_", "player_qi_", "player_casket_", "player_sluice_", "player_pack_", "player_cache_", "gesture_backroom_", "gesture_cache_",
                               # 神兵三个人物：四式踏前、撤步半跪、转身一圈，应战换架、认输落膝起身、交剑退半步，挪脚那一段重心出脚。
                               "ember_chop", "ember_sweep", "ember_spin", "ember_upcut", "gesture_fort_chief_",
                               "gesture_fei_tingchao_yield_sword",
@@ -523,7 +539,8 @@ LOOK_LAYER_SYMMETRY_TOLERANCE_DEG = 0.05
 # 流金剑的抖三点相隔 0.1 s、弹的回弹与反手横斩都超过一次性动作上限（docs/animation-specs/piglin_sword_quiver.md、
 # piglin_sword_spring_back.md 第 5 节）；绕不声明。
 # 尸修尸毒的斜抓超过一次性动作上限（docs/animation-specs/undead_corpse_venom.md 第 5 节）。
-IMPACT_WINDOW_IDS = {"undead_corpse_venom",
+IMPACT_WINDOW_IDS = {"river_stomp_ring", "river_push_wave",
+                     "undead_corpse_venom",
                      # 山寨大头目流火四式、寒玉洞练功的人三掌：出手段各一窗（≤ 0.35 s）。
                      "ember_chop", "ember_chop_off",
                      "ember_sweep", "ember_sweep_off",
@@ -533,6 +550,7 @@ IMPACT_WINDOW_IDS = {"undead_corpse_venom",
                      # 暗器出手：袖箭压腕弹起、甩镖弹指都在一两刻里走完（≤ 0.25 s）。
                      "sleeve_arrow_fire", "sleeve_arrow_snap", "plum_dart_throw", "plum_dart_toss", "plum_dart_fan",
                      "iron_lotus_flick", "locust_stone_hurl", "sleeve_arrow_fire_off", "sleeve_arrow_snap_off",
+                     "sleeve_arrow_fire_armed", "sleeve_arrow_fire_armed_off",
                      # 0.1.2 真炁功法：一条剪辑连着五剑（四刀），每一剑的出剑段各一窗（≤ 0.35 s）。
                      "weijian_zhenqi_chain", "weijian_zhenqi_chain_off", "saber_zhenqi_chain", "saber_zhenqi_chain_off",
                      "ferry_zhenqi_chain", "ferry_zhenqi_chain_off",
@@ -1567,7 +1585,11 @@ def weapon_body_gates(sampler: AnimationSampler, times: list[float], known_px: d
     weapon = weapon_of(animation_id)
     if weapon is None:
         return {"pass": True, "applicable": False, "reason": "不是登记过的持械剪辑"}
-    socket = f"{'l' if animation_id.removesuffix(ROBED_SUFFIX).endswith('_off') or animation_id.removesuffix(ROBED_SUFFIX) in LEFT_HAND_WEAPON_IDS else 'r'}_item"
+    name = animation_id.removesuffix(ROBED_SUFFIX)
+    left = name.endswith("_off") or name in LEFT_HAND_WEAPON_IDS
+    if name.startswith(OTHER_HAND_WEAPON_PREFIXES):
+        left = not left
+    socket = "l_item" if left else "r_item"
     held = [(socket, _weapon_points(sampler.model.origins[socket], WEAPON_SHAPES[weapon]))]
     offhand = next((shape for prefix, shape in OFFHAND_PREFIXES if animation_id.startswith(prefix)), None)
     if offhand is not None:

@@ -150897,6 +150897,1645 @@
           ]
         ]
       ]
+    },
+    {
+      "id": "sleeve_arrow_level_armed",
+      "file": "animations/sleeve_arrow_level_armed.animation.json",
+      "mask": "full",
+      "priority": 18,
+      "blend_in": 0.08,
+      "blend_out": 0.15,
+      "hand": "main",
+      "fpv": false,
+      "phases": [
+        {
+          "id": "arm",
+          "chain": [
+            "r_upper_arm",
+            "r_forearm",
+            "r_hand"
+          ],
+          "start": 0.13,
+          "end": 0.33
+        }
+      ],
+      "unbalanced_windows": [
+        [
+          0.06,
+          0.3
+        ]
+      ],
+      "upper_while_moving": true,
+      "aim_windows": [
+        {
+          "start": 0.05,
+          "end": 0.35,
+          "mode": "pitch"
+        }
+      ],
+      "fpv_offset": {
+        "arms": [
+          [
+            0,
+            [
+              0,
+              2.6,
+              -4
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "id": "sleeve_arrow_aim_armed",
+      "file": "animations/sleeve_arrow_aim_armed.animation.json",
+      "mask": "full",
+      "priority": 18,
+      "blend_in": 0.08,
+      "blend_out": 0.15,
+      "hand": "main",
+      "fpv": false,
+      "upper_while_moving": true,
+      "aim_windows": [
+        {
+          "start": 0,
+          "end": 2.6,
+          "mode": "pitch"
+        }
+      ],
+      "fpv_offset": {
+        "arms": [
+          [
+            0,
+            [
+              0,
+              2.6,
+              -4
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "id": "sleeve_arrow_fire_armed",
+      "file": "animations/sleeve_arrow_fire_armed.animation.json",
+      "mask": "full",
+      "priority": 18,
+      "blend_in": 0.05,
+      "blend_out": 0.15,
+      "hand": "main",
+      "fpv": false,
+      "phases": [
+        {
+          "id": "recoil",
+          "start": 0.06,
+          "end": 0.3,
+          "chain": [
+            "r_hand",
+            "r_forearm",
+            "r_upper_arm"
+          ]
+        }
+      ],
+      "impact_window": [
+        0.04,
+        0.24
+      ],
+      "upper_while_moving": true,
+      "aim_windows": [
+        {
+          "start": 0,
+          "end": 0.6,
+          "mode": "pitch"
+        }
+      ],
+      "fpv_offset": {
+        "arms": [
+          [
+            0,
+            [
+              0,
+              2.6,
+              -4
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "id": "sleeve_arrow_ease_armed",
+      "file": "animations/sleeve_arrow_ease_armed.animation.json",
+      "mask": "full",
+      "priority": 18,
+      "blend_in": 0.08,
+      "blend_out": 0.15,
+      "hand": "main",
+      "fpv": false,
+      "phases": [
+        {
+          "id": "arm",
+          "chain": [
+            "r_upper_arm",
+            "r_forearm",
+            "r_hand"
+          ],
+          "start": 0,
+          "end": 0.27
+        }
+      ],
+      "unbalanced_windows": [
+        [
+          0.1,
+          0.24
+        ],
+        [
+          0.27,
+          0.37
+        ]
+      ],
+      "upper_while_moving": true,
+      "aim_windows": [
+        {
+          "start": 0,
+          "end": 0.25,
+          "mode": "pitch"
+        }
+      ],
+      "fpv_offset": {
+        "arms": [
+          [
+            0,
+            [
+              0,
+              2.6,
+              -4
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "id": "sleeve_arrow_level_armed_off",
+      "file": "animations/sleeve_arrow_level_armed_off.animation.json",
+      "mask": "full",
+      "priority": 18,
+      "blend_in": 0.08,
+      "blend_out": 0.15,
+      "hand": "off",
+      "fpv": false,
+      "phases": [
+        {
+          "id": "l_arm",
+          "chain": [
+            "l_upper_arm",
+            "l_forearm",
+            "l_hand"
+          ],
+          "start": 0.13,
+          "end": 0.33
+        }
+      ],
+      "unbalanced_windows": [
+        [
+          0.06,
+          0.3
+        ]
+      ],
+      "upper_while_moving": true,
+      "aim_windows": [
+        {
+          "start": 0.05,
+          "end": 0.35,
+          "mode": "pitch"
+        }
+      ],
+      "fpv_offset": {
+        "arms": [
+          [
+            0,
+            [
+              0,
+              2.6,
+              -4
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "id": "sleeve_arrow_aim_armed_off",
+      "file": "animations/sleeve_arrow_aim_armed_off.animation.json",
+      "mask": "full",
+      "priority": 18,
+      "blend_in": 0.08,
+      "blend_out": 0.15,
+      "hand": "off",
+      "fpv": false,
+      "upper_while_moving": true,
+      "aim_windows": [
+        {
+          "start": 0,
+          "end": 2.6,
+          "mode": "pitch"
+        }
+      ],
+      "fpv_offset": {
+        "arms": [
+          [
+            0,
+            [
+              0,
+              2.6,
+              -4
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "id": "sleeve_arrow_fire_armed_off",
+      "file": "animations/sleeve_arrow_fire_armed_off.animation.json",
+      "mask": "full",
+      "priority": 18,
+      "blend_in": 0.05,
+      "blend_out": 0.15,
+      "hand": "off",
+      "fpv": false,
+      "phases": [
+        {
+          "id": "recoil",
+          "start": 0.06,
+          "end": 0.3,
+          "chain": [
+            "l_hand",
+            "l_forearm",
+            "l_upper_arm"
+          ]
+        }
+      ],
+      "impact_window": [
+        0.04,
+        0.24
+      ],
+      "upper_while_moving": true,
+      "aim_windows": [
+        {
+          "start": 0,
+          "end": 0.6,
+          "mode": "pitch"
+        }
+      ],
+      "fpv_offset": {
+        "arms": [
+          [
+            0,
+            [
+              0,
+              2.6,
+              -4
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "id": "sleeve_arrow_ease_armed_off",
+      "file": "animations/sleeve_arrow_ease_armed_off.animation.json",
+      "mask": "full",
+      "priority": 18,
+      "blend_in": 0.08,
+      "blend_out": 0.15,
+      "hand": "off",
+      "fpv": false,
+      "phases": [
+        {
+          "id": "l_arm",
+          "chain": [
+            "l_upper_arm",
+            "l_forearm",
+            "l_hand"
+          ],
+          "start": 0,
+          "end": 0.27
+        }
+      ],
+      "unbalanced_windows": [
+        [
+          0.1,
+          0.24
+        ],
+        [
+          0.27,
+          0.37
+        ]
+      ],
+      "upper_while_moving": true,
+      "aim_windows": [
+        {
+          "start": 0,
+          "end": 0.25,
+          "mode": "pitch"
+        }
+      ],
+      "fpv_offset": {
+        "arms": [
+          [
+            0,
+            [
+              0,
+              2.6,
+              -4
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "id": "idle_river_elder",
+      "file": "animations/idle_river_elder.animation.json",
+      "mask": "full",
+      "priority": 6,
+      "blend_in": 0.2,
+      "blend_out": 0.15,
+      "hand": "main",
+      "fpv": false
+    },
+    {
+      "id": "river_stomp_ring",
+      "file": "animations/river_stomp_ring.animation.json",
+      "mask": "full",
+      "priority": 24,
+      "blend_in": 0.1,
+      "blend_out": 0.15,
+      "hand": "main",
+      "fpv": true,
+      "phases": [
+        {
+          "id": "arm",
+          "chain": [
+            "r_upper_arm",
+            "r_forearm",
+            "r_hand"
+          ],
+          "start": 0.5,
+          "end": 0.9
+        }
+      ],
+      "impact_window": [
+        0.6,
+        0.8
+      ],
+      "unbalanced_windows": [
+        [
+          0.66,
+          0.74
+        ],
+        [
+          1.18,
+          1.37
+        ]
+      ]
+    },
+    {
+      "id": "river_push_wave",
+      "file": "animations/river_push_wave.animation.json",
+      "mask": "full",
+      "priority": 24,
+      "blend_in": 0.1,
+      "blend_out": 0.15,
+      "hand": "main",
+      "fpv": true,
+      "phases": [
+        {
+          "id": "body",
+          "chain": [
+            "pelvis",
+            "waist",
+            "chest"
+          ],
+          "start": 0.72,
+          "end": 1.02
+        },
+        {
+          "id": "arm",
+          "chain": [
+            "r_upper_arm",
+            "r_forearm",
+            "r_hand"
+          ],
+          "start": 0.72,
+          "end": 1.08
+        }
+      ],
+      "impact_window": [
+        0.8,
+        1.05
+      ]
+    },
+    {
+      "id": "river_elder_part",
+      "file": "animations/river_elder_part.animation.json",
+      "mask": "full",
+      "priority": 6,
+      "blend_in": 0.1,
+      "blend_out": 0.15,
+      "hand": "main",
+      "fpv": false,
+      "phases": []
+    },
+    {
+      "id": "player_hungry_box_feed",
+      "file": "animations/player_hungry_box_feed.animation.json",
+      "mask": "full",
+      "priority": 24,
+      "blend_in": 0.2,
+      "blend_out": 0.15,
+      "hand": "main",
+      "fpv": true
+    },
+    {
+      "id": "player_wax_case_press",
+      "file": "animations/player_wax_case_press.animation.json",
+      "mask": "full",
+      "priority": 24,
+      "blend_in": 0.2,
+      "blend_out": 0.15,
+      "hand": "main",
+      "fpv": true
+    },
+    {
+      "id": "player_qi_path_hold",
+      "file": "animations/player_qi_path_hold.animation.json",
+      "mask": "full",
+      "priority": 24,
+      "blend_in": 0.2,
+      "blend_out": 0.15,
+      "hand": "main",
+      "fpv": true
+    },
+    {
+      "id": "player_wax_case_carry",
+      "file": "animations/player_wax_case_carry.animation.json",
+      "mask": "upper",
+      "priority": 5,
+      "blend_in": 0.2,
+      "blend_out": 0.15,
+      "hand": "none",
+      "fpv": false
+    },
+    {
+      "id": "player_hungry_box_feed_enter",
+      "file": "animations/player_hungry_box_feed_enter.animation.json",
+      "mask": "full",
+      "priority": 24,
+      "blend_in": 0.1,
+      "blend_out": 0.2,
+      "hand": "main",
+      "fpv": true,
+      "phases": [
+        {
+          "id": "arm",
+          "chain": [
+            "r_upper_arm",
+            "r_forearm",
+            "r_hand"
+          ],
+          "start": 0.15,
+          "end": 0.65
+        }
+      ]
+    },
+    {
+      "id": "player_hungry_box_feed_exit",
+      "file": "animations/player_hungry_box_feed_exit.animation.json",
+      "mask": "full",
+      "priority": 24,
+      "blend_in": 0.1,
+      "blend_out": 0.2,
+      "hand": "main",
+      "fpv": true,
+      "phases": [
+        {
+          "id": "body",
+          "chain": [
+            "pelvis",
+            "waist",
+            "chest"
+          ],
+          "start": 0.1,
+          "end": 0.4
+        }
+      ]
+    },
+    {
+      "id": "player_hungry_box_feed_full",
+      "file": "animations/player_hungry_box_feed_full.animation.json",
+      "mask": "full",
+      "priority": 24,
+      "blend_in": 0.1,
+      "blend_out": 0.2,
+      "hand": "main",
+      "fpv": true,
+      "phases": [
+        {
+          "id": "body",
+          "chain": [
+            "pelvis",
+            "waist",
+            "chest"
+          ],
+          "start": 0.16,
+          "end": 0.54
+        },
+        {
+          "id": "arm",
+          "chain": [
+            "r_upper_arm",
+            "r_forearm",
+            "r_hand"
+          ],
+          "start": 0.16,
+          "end": 0.8
+        }
+      ]
+    },
+    {
+      "id": "player_wax_case_press_enter",
+      "file": "animations/player_wax_case_press_enter.animation.json",
+      "mask": "full",
+      "priority": 24,
+      "blend_in": 0.1,
+      "blend_out": 0.2,
+      "hand": "main",
+      "fpv": true,
+      "phases": [
+        {
+          "id": "arm",
+          "chain": [
+            "r_upper_arm",
+            "r_forearm",
+            "r_hand"
+          ],
+          "start": 0.13,
+          "end": 0.54
+        }
+      ],
+      "unbalanced_windows": [
+        [
+          0.1,
+          0.22
+        ],
+        [
+          0.33,
+          0.47
+        ]
+      ]
+    },
+    {
+      "id": "player_wax_case_press_exit",
+      "file": "animations/player_wax_case_press_exit.animation.json",
+      "mask": "full",
+      "priority": 24,
+      "blend_in": 0.1,
+      "blend_out": 0.2,
+      "hand": "main",
+      "fpv": true,
+      "phases": [
+        {
+          "id": "body",
+          "chain": [
+            "pelvis",
+            "waist",
+            "chest"
+          ],
+          "start": 0.1,
+          "end": 0.4
+        }
+      ],
+      "unbalanced_windows": [
+        [
+          0.2,
+          0.32
+        ],
+        [
+          0.43,
+          0.54
+        ]
+      ]
+    },
+    {
+      "id": "player_wax_case_press_done",
+      "file": "animations/player_wax_case_press_done.animation.json",
+      "mask": "full",
+      "priority": 24,
+      "blend_in": 0.1,
+      "blend_out": 0.2,
+      "hand": "main",
+      "fpv": true,
+      "phases": [
+        {
+          "id": "body",
+          "chain": [
+            "pelvis",
+            "waist",
+            "chest"
+          ],
+          "start": 0.5,
+          "end": 1.3
+        },
+        {
+          "id": "arm",
+          "chain": [
+            "r_upper_arm",
+            "r_forearm",
+            "r_hand"
+          ],
+          "start": 0.16,
+          "end": 0.82
+        }
+      ],
+      "unbalanced_windows": [
+        [
+          0.48,
+          0.62
+        ],
+        [
+          0.78,
+          0.92
+        ]
+      ]
+    },
+    {
+      "id": "player_qi_path_enter",
+      "file": "animations/player_qi_path_enter.animation.json",
+      "mask": "full",
+      "priority": 24,
+      "blend_in": 0.1,
+      "blend_out": 0.2,
+      "hand": "main",
+      "fpv": true,
+      "phases": [
+        {
+          "id": "body",
+          "chain": [
+            "pelvis",
+            "waist",
+            "chest"
+          ],
+          "start": 0.15,
+          "end": 0.56
+        }
+      ],
+      "unbalanced_windows": [
+        [
+          0.11,
+          0.25
+        ],
+        [
+          0.35,
+          0.52
+        ]
+      ]
+    },
+    {
+      "id": "player_qi_path_turn",
+      "file": "animations/player_qi_path_turn.animation.json",
+      "mask": "full",
+      "priority": 24,
+      "blend_in": 0.1,
+      "blend_out": 0.2,
+      "hand": "main",
+      "fpv": true,
+      "phases": [
+        {
+          "id": "arm",
+          "chain": [
+            "r_upper_arm",
+            "r_forearm",
+            "r_hand"
+          ],
+          "start": 0.1,
+          "end": 0.4
+        }
+      ]
+    },
+    {
+      "id": "player_qi_path_exit",
+      "file": "animations/player_qi_path_exit.animation.json",
+      "mask": "full",
+      "priority": 24,
+      "blend_in": 0.1,
+      "blend_out": 0.2,
+      "hand": "main",
+      "fpv": true,
+      "phases": [
+        {
+          "id": "body",
+          "chain": [
+            "pelvis",
+            "waist",
+            "chest"
+          ],
+          "start": 0.2,
+          "end": 0.6
+        }
+      ],
+      "unbalanced_windows": [
+        [
+          0.3,
+          0.5
+        ],
+        [
+          0.6,
+          0.75
+        ]
+      ]
+    },
+    {
+      "id": "player_wax_case_lift",
+      "file": "animations/player_wax_case_lift.animation.json",
+      "mask": "full",
+      "priority": 24,
+      "blend_in": 0.1,
+      "blend_out": 0.2,
+      "hand": "main",
+      "fpv": true,
+      "phases": [
+        {
+          "id": "body",
+          "chain": [
+            "pelvis",
+            "waist",
+            "chest"
+          ],
+          "start": 0.18,
+          "end": 0.62
+        },
+        {
+          "id": "arm",
+          "chain": [
+            "r_upper_arm",
+            "r_forearm",
+            "r_hand"
+          ],
+          "start": 0.18,
+          "end": 0.6
+        }
+      ],
+      "unbalanced_windows": [
+        [
+          0.15,
+          0.3
+        ],
+        [
+          0.4,
+          0.57
+        ],
+        [
+          1.3,
+          1.42
+        ],
+        [
+          1.55,
+          1.7
+        ]
+      ]
+    },
+    {
+      "id": "player_wax_case_set_down",
+      "file": "animations/player_wax_case_set_down.animation.json",
+      "mask": "full",
+      "priority": 24,
+      "blend_in": 0.1,
+      "blend_out": 0.2,
+      "hand": "main",
+      "fpv": true,
+      "phases": [
+        {
+          "id": "body",
+          "chain": [
+            "pelvis",
+            "waist",
+            "chest"
+          ],
+          "start": 0.16,
+          "end": 0.76
+        },
+        {
+          "id": "arm",
+          "chain": [
+            "r_upper_arm",
+            "r_forearm",
+            "r_hand"
+          ],
+          "start": 0.74,
+          "end": 1.12
+        }
+      ],
+      "unbalanced_windows": [
+        [
+          0.18,
+          0.3
+        ],
+        [
+          0.4,
+          0.52
+        ],
+        [
+          0.96,
+          1.09
+        ],
+        [
+          1.2,
+          1.34
+        ]
+      ]
+    },
+    {
+      "id": "player_qi_gourd_set_down",
+      "file": "animations/player_qi_gourd_set_down.animation.json",
+      "mask": "full",
+      "priority": 24,
+      "blend_in": 0.1,
+      "blend_out": 0.2,
+      "hand": "main",
+      "fpv": true,
+      "phases": [
+        {
+          "id": "body",
+          "chain": [
+            "pelvis",
+            "waist",
+            "chest"
+          ],
+          "start": 0.14,
+          "end": 0.64
+        },
+        {
+          "id": "arm",
+          "chain": [
+            "r_upper_arm",
+            "r_forearm",
+            "r_hand"
+          ],
+          "start": 0.2,
+          "end": 0.6
+        }
+      ],
+      "unbalanced_windows": [
+        [
+          0.11,
+          0.24
+        ],
+        [
+          0.35,
+          0.45
+        ],
+        [
+          1.36,
+          1.69
+        ]
+      ]
+    },
+    {
+      "id": "player_qi_gourd_cork",
+      "file": "animations/player_qi_gourd_cork.animation.json",
+      "mask": "full",
+      "priority": 24,
+      "blend_in": 0.1,
+      "blend_out": 0.2,
+      "hand": "main",
+      "fpv": true,
+      "phases": [
+        {
+          "id": "body",
+          "chain": [
+            "pelvis",
+            "waist",
+            "chest"
+          ],
+          "start": 0.6,
+          "end": 1.4
+        },
+        {
+          "id": "arm",
+          "chain": [
+            "r_upper_arm",
+            "r_forearm",
+            "r_hand"
+          ],
+          "start": 1.3,
+          "end": 1.6
+        }
+      ],
+      "unbalanced_windows": [
+        [
+          0.11,
+          0.25
+        ],
+        [
+          0.35,
+          0.49
+        ],
+        [
+          1.3,
+          1.44
+        ],
+        [
+          1.53,
+          1.65
+        ]
+      ]
+    },
+    {
+      "id": "player_qi_gourd_pour",
+      "file": "animations/player_qi_gourd_pour.animation.json",
+      "mask": "full",
+      "priority": 24,
+      "blend_in": 0.2,
+      "blend_out": 0.15,
+      "hand": "main",
+      "fpv": true
+    },
+    {
+      "id": "player_hungry_box_pry",
+      "file": "animations/player_hungry_box_pry.animation.json",
+      "mask": "full",
+      "priority": 24,
+      "blend_in": 0.2,
+      "blend_out": 0.15,
+      "hand": "main",
+      "fpv": true
+    },
+    {
+      "id": "player_hungry_box_carry",
+      "file": "animations/player_hungry_box_carry.animation.json",
+      "mask": "upper",
+      "priority": 5,
+      "blend_in": 0.2,
+      "blend_out": 0.15,
+      "hand": "none",
+      "fpv": false
+    },
+    {
+      "id": "player_qi_gourd_pour_enter",
+      "file": "animations/player_qi_gourd_pour_enter.animation.json",
+      "mask": "full",
+      "priority": 24,
+      "blend_in": 0.1,
+      "blend_out": 0.2,
+      "hand": "main",
+      "fpv": true,
+      "phases": [
+        {
+          "id": "arm",
+          "chain": [
+            "r_upper_arm",
+            "r_forearm",
+            "r_hand"
+          ],
+          "start": 0.5,
+          "end": 0.95
+        }
+      ],
+      "unbalanced_windows": [
+        [
+          0.13,
+          0.29
+        ],
+        [
+          0.45,
+          0.55
+        ]
+      ]
+    },
+    {
+      "id": "player_qi_gourd_pour_exit",
+      "file": "animations/player_qi_gourd_pour_exit.animation.json",
+      "mask": "full",
+      "priority": 24,
+      "blend_in": 0.1,
+      "blend_out": 0.2,
+      "hand": "main",
+      "fpv": true,
+      "phases": [
+        {
+          "id": "arm",
+          "chain": [
+            "r_upper_arm",
+            "r_forearm",
+            "r_hand"
+          ],
+          "start": 0.13,
+          "end": 0.5
+        }
+      ],
+      "unbalanced_windows": [
+        [
+          0.23,
+          0.37
+        ],
+        [
+          0.51,
+          0.65
+        ]
+      ]
+    },
+    {
+      "id": "player_hungry_box_pry_enter",
+      "file": "animations/player_hungry_box_pry_enter.animation.json",
+      "mask": "full",
+      "priority": 24,
+      "blend_in": 0.1,
+      "blend_out": 0.2,
+      "hand": "main",
+      "fpv": true,
+      "phases": [
+        {
+          "id": "arm",
+          "chain": [
+            "r_upper_arm",
+            "r_forearm",
+            "r_hand"
+          ],
+          "start": 0.05,
+          "end": 0.35
+        }
+      ]
+    },
+    {
+      "id": "player_hungry_box_pry_give",
+      "file": "animations/player_hungry_box_pry_give.animation.json",
+      "mask": "full",
+      "priority": 24,
+      "blend_in": 0.1,
+      "blend_out": 0.2,
+      "hand": "main",
+      "fpv": true,
+      "phases": [
+        {
+          "id": "arm",
+          "chain": [
+            "r_upper_arm",
+            "r_forearm",
+            "r_hand"
+          ],
+          "start": 0.16,
+          "end": 0.74
+        }
+      ]
+    },
+    {
+      "id": "player_hungry_box_lift",
+      "file": "animations/player_hungry_box_lift.animation.json",
+      "mask": "full",
+      "priority": 24,
+      "blend_in": 0.1,
+      "blend_out": 0.2,
+      "hand": "main",
+      "fpv": true,
+      "phases": [
+        {
+          "id": "body",
+          "chain": [
+            "pelvis",
+            "waist",
+            "chest"
+          ],
+          "start": 1.14,
+          "end": 1.64
+        }
+      ],
+      "unbalanced_windows": [
+        [
+          0.51,
+          0.55
+        ],
+        [
+          1.5,
+          1.57
+        ]
+      ]
+    },
+    {
+      "id": "player_hungry_box_set_down",
+      "file": "animations/player_hungry_box_set_down.animation.json",
+      "mask": "full",
+      "priority": 24,
+      "blend_in": 0.1,
+      "blend_out": 0.2,
+      "hand": "main",
+      "fpv": true,
+      "phases": [
+        {
+          "id": "body",
+          "chain": [
+            "pelvis",
+            "waist",
+            "chest"
+          ],
+          "start": 0.18,
+          "end": 0.8
+        }
+      ],
+      "unbalanced_windows": [
+        [
+          0.53,
+          0.59
+        ],
+        [
+          1.15,
+          1.2
+        ]
+      ]
+    },
+    {
+      "id": "gesture_backroom_wait",
+      "file": "animations/gesture_backroom_wait.animation.json",
+      "mask": "full",
+      "priority": 6,
+      "blend_in": 0.2,
+      "blend_out": 0.15,
+      "hand": "main",
+      "fpv": false
+    },
+    {
+      "id": "gesture_backroom_shutter",
+      "file": "animations/gesture_backroom_shutter.animation.json",
+      "mask": "full",
+      "priority": 6,
+      "blend_in": 0.1,
+      "blend_out": 0.15,
+      "hand": "main",
+      "fpv": false,
+      "phases": [
+        {
+          "id": "body",
+          "chain": [
+            "pelvis",
+            "waist",
+            "chest"
+          ],
+          "start": 0.8,
+          "end": 1.24
+        },
+        {
+          "id": "arm",
+          "chain": [
+            "r_upper_arm",
+            "r_forearm",
+            "r_hand"
+          ],
+          "start": 2.05,
+          "end": 2.55
+        }
+      ],
+      "unbalanced_windows": [
+        [
+          1.18,
+          1.54
+        ],
+        [
+          3.45,
+          3.59
+        ],
+        [
+          3.73,
+          3.87
+        ]
+      ]
+    },
+    {
+      "id": "gesture_backroom_drag_case",
+      "file": "animations/gesture_backroom_drag_case.animation.json",
+      "mask": "full",
+      "priority": 6,
+      "blend_in": 0.1,
+      "blend_out": 0.15,
+      "hand": "main",
+      "fpv": false,
+      "phases": [
+        {
+          "id": "body",
+          "chain": [
+            "pelvis",
+            "waist",
+            "chest"
+          ],
+          "start": 1.0,
+          "end": 2.0
+        },
+        {
+          "id": "arm",
+          "chain": [
+            "r_upper_arm",
+            "r_forearm",
+            "r_hand"
+          ],
+          "start": 2.24,
+          "end": 2.9
+        }
+      ]
+    },
+    {
+      "id": "gesture_backroom_open_case",
+      "file": "animations/gesture_backroom_open_case.animation.json",
+      "mask": "full",
+      "priority": 6,
+      "blend_in": 0.1,
+      "blend_out": 0.15,
+      "hand": "main",
+      "fpv": false,
+      "phases": [
+        {
+          "id": "body",
+          "chain": [
+            "pelvis",
+            "waist",
+            "chest"
+          ],
+          "start": 2.7,
+          "end": 3.9
+        },
+        {
+          "id": "arm",
+          "chain": [
+            "r_upper_arm",
+            "r_forearm",
+            "r_hand"
+          ],
+          "start": 2.2,
+          "end": 3.0
+        }
+      ]
+    },
+    {
+      "id": "player_cache_hold",
+      "file": "animations/player_cache_hold.animation.json",
+      "mask": "upper",
+      "priority": 5,
+      "blend_in": 0.2,
+      "blend_out": 0.15,
+      "hand": "none",
+      "fpv": false
+    },
+    {
+      "id": "player_cache_bury",
+      "file": "animations/player_cache_bury.animation.json",
+      "mask": "full",
+      "priority": 24,
+      "blend_in": 0.1,
+      "blend_out": 0.2,
+      "hand": "main",
+      "fpv": true,
+      "phases": [
+        {
+          "id": "body",
+          "chain": [
+            "pelvis",
+            "waist",
+            "chest"
+          ],
+          "start": 3.4,
+          "end": 4.6
+        },
+        {
+          "id": "arm",
+          "chain": [
+            "r_upper_arm",
+            "r_forearm",
+            "r_hand"
+          ],
+          "start": 2.4,
+          "end": 2.8
+        }
+      ]
+    },
+    {
+      "id": "player_cache_unearth",
+      "file": "animations/player_cache_unearth.animation.json",
+      "mask": "full",
+      "priority": 24,
+      "blend_in": 0.1,
+      "blend_out": 0.2,
+      "hand": "main",
+      "fpv": true,
+      "phases": [
+        {
+          "id": "body",
+          "chain": [
+            "pelvis",
+            "waist",
+            "chest"
+          ],
+          "start": 2.12,
+          "end": 2.54
+        },
+        {
+          "id": "arm",
+          "chain": [
+            "r_upper_arm",
+            "r_forearm",
+            "r_hand"
+          ],
+          "start": 2.0,
+          "end": 2.6
+        }
+      ]
+    },
+    {
+      "id": "gesture_cache_recite",
+      "file": "animations/gesture_cache_recite.animation.json",
+      "mask": "full",
+      "priority": 6,
+      "blend_in": 0.1,
+      "blend_out": 0.15,
+      "hand": "main",
+      "fpv": false,
+      "phases": [
+        {
+          "id": "arm",
+          "chain": [
+            "r_upper_arm",
+            "r_forearm",
+            "r_hand"
+          ],
+          "start": 0.52,
+          "end": 1.0
+        }
+      ]
+    },
+    {
+      "id": "player_casket_hold",
+      "file": "animations/player_casket_hold.animation.json",
+      "mask": "full",
+      "priority": 5,
+      "blend_in": 0.2,
+      "blend_out": 0.15,
+      "hand": "none",
+      "fpv": true
+    },
+    {
+      "id": "player_casket_walk",
+      "file": "animations/player_casket_walk.animation.json",
+      "mask": "full",
+      "priority": 5,
+      "blend_in": 0.2,
+      "blend_out": 0.15,
+      "hand": "none",
+      "fpv": true
+    },
+    {
+      "id": "player_casket_wade",
+      "file": "animations/player_casket_wade.animation.json",
+      "mask": "full",
+      "priority": 5,
+      "blend_in": 0.2,
+      "blend_out": 0.15,
+      "hand": "none",
+      "fpv": true
+    },
+    {
+      "id": "player_sluice_turn",
+      "file": "animations/player_sluice_turn.animation.json",
+      "mask": "full",
+      "priority": 24,
+      "blend_in": 0.2,
+      "blend_out": 0.15,
+      "hand": "main",
+      "fpv": true
+    },
+    {
+      "id": "player_wade_walk",
+      "file": "animations/player_wade_walk.animation.json",
+      "mask": "full",
+      "priority": 5,
+      "blend_in": 0.2,
+      "blend_out": 0.15,
+      "hand": "none",
+      "fpv": true
+    },
+    {
+      "id": "player_casket_lift",
+      "file": "animations/player_casket_lift.animation.json",
+      "mask": "full",
+      "priority": 24,
+      "blend_in": 0.1,
+      "blend_out": 0.2,
+      "hand": "main",
+      "fpv": true,
+      "phases": [
+        {
+          "id": "body",
+          "chain": [
+            "pelvis",
+            "waist",
+            "chest"
+          ],
+          "start": 1.36,
+          "end": 2.44
+        },
+        {
+          "id": "arm",
+          "chain": [
+            "r_upper_arm",
+            "r_forearm",
+            "r_hand"
+          ],
+          "start": 0.18,
+          "end": 0.66
+        }
+      ],
+      "unbalanced_windows": [
+        [
+          0.16,
+          0.52
+        ],
+        [
+          2.18,
+          2.27
+        ],
+        [
+          2.5,
+          2.62
+        ]
+      ]
+    },
+    {
+      "id": "player_casket_set",
+      "file": "animations/player_casket_set.animation.json",
+      "mask": "full",
+      "priority": 24,
+      "blend_in": 0.1,
+      "blend_out": 0.2,
+      "hand": "main",
+      "fpv": true,
+      "phases": [
+        {
+          "id": "body",
+          "chain": [
+            "pelvis",
+            "waist",
+            "chest"
+          ],
+          "start": 0.18,
+          "end": 0.84
+        },
+        {
+          "id": "arm",
+          "chain": [
+            "r_upper_arm",
+            "r_forearm",
+            "r_hand"
+          ],
+          "start": 0.92,
+          "end": 1.48
+        }
+      ],
+      "unbalanced_windows": [
+        [
+          0.21,
+          0.32
+        ],
+        [
+          0.45,
+          0.57
+        ],
+        [
+          1.66,
+          1.77
+        ],
+        [
+          1.88,
+          2.0
+        ]
+      ]
+    },
+    {
+      "id": "player_sluice_turn_enter",
+      "file": "animations/player_sluice_turn_enter.animation.json",
+      "mask": "full",
+      "priority": 24,
+      "blend_in": 0.1,
+      "blend_out": 0.2,
+      "hand": "main",
+      "fpv": true,
+      "phases": [
+        {
+          "id": "body",
+          "chain": [
+            "pelvis",
+            "waist",
+            "chest"
+          ],
+          "start": 0.16,
+          "end": 0.94
+        },
+        {
+          "id": "arm",
+          "chain": [
+            "r_upper_arm",
+            "r_forearm",
+            "r_hand"
+          ],
+          "start": 0.55,
+          "end": 0.95
+        }
+      ],
+      "unbalanced_windows": [
+        [
+          0.15,
+          0.3
+        ],
+        [
+          0.45,
+          0.59
+        ]
+      ]
+    },
+    {
+      "id": "player_sluice_turn_exit",
+      "file": "animations/player_sluice_turn_exit.animation.json",
+      "mask": "full",
+      "priority": 24,
+      "blend_in": 0.1,
+      "blend_out": 0.2,
+      "hand": "main",
+      "fpv": true,
+      "phases": [
+        {
+          "id": "body",
+          "chain": [
+            "pelvis",
+            "waist",
+            "chest"
+          ],
+          "start": 0.4,
+          "end": 0.84
+        },
+        {
+          "id": "arm",
+          "chain": [
+            "r_upper_arm",
+            "r_forearm",
+            "r_hand"
+          ],
+          "start": 0.36,
+          "end": 0.78
+        }
+      ],
+      "unbalanced_windows": [
+        [
+          0.5,
+          0.67
+        ],
+        [
+          0.85,
+          1.0
+        ]
+      ]
+    },
+    {
+      "id": "player_pack_throw_off",
+      "file": "animations/player_pack_throw_off.animation.json",
+      "mask": "full",
+      "priority": 24,
+      "blend_in": 0.1,
+      "blend_out": 0.2,
+      "hand": "main",
+      "fpv": true,
+      "phases": [
+        {
+          "id": "body",
+          "chain": [
+            "pelvis",
+            "waist",
+            "chest"
+          ],
+          "start": 0.9,
+          "end": 1.12
+        },
+        {
+          "id": "arm",
+          "chain": [
+            "r_upper_arm",
+            "r_forearm",
+            "r_hand"
+          ],
+          "start": 0.88,
+          "end": 1.16
+        }
+      ],
+      "unbalanced_windows": [
+        [
+          0.9,
+          1.02
+        ],
+        [
+          1.3,
+          1.42
+        ]
+      ]
     }
   ]
 }

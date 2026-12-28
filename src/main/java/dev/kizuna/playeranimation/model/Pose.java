@@ -1,5 +1,6 @@
 package dev.kizuna.playeranimation.model;
 
+import org.joml.Matrix4f;
 import org.joml.Quaternionf;
 import org.joml.Vector3f;
 
@@ -32,6 +33,15 @@ public record Pose(Vec3 position, Vec3 rotation) {
         // 次序和 Rig 组骨骼矩阵时一致。
         return new Quaternionf().rotationZYX((float) Math.toRadians(degrees.z()), (float) Math.toRadians(degrees.y()),
                 (float) Math.toRadians(degrees.x()));
+    }
+
+    /**
+     * 上身换到另一副胯上时腰该转多少：{@code R(腰') = R(底下的胯)⁻¹ · R(自己的胯) · R(自己的腰)}，
+     * 腰以上在模型空间里的朝向不变。三个参数和返回值都是度，次序同 Rig。
+     */
+    public static Vec3 overHips(Vec3 below, Vec3 own, Vec3 waist) {
+        Quaternionf turned = quaternion(below).conjugate().mul(quaternion(own)).mul(quaternion(waist));
+        return Rig.localPose(turned.get(new Matrix4f()), Vec3.ZERO).rotation();
     }
 
     public Pose mirrored() {

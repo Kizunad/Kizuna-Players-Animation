@@ -439,6 +439,7 @@ Gradle `checkAnimationGates` 同时覆盖这 22 段。状态切换回归的有�
 新增兵器穿身门禁（2026-12-23，`weapon_body`）：持械剪辑按 `WEAPON_PREFIXES` 认兵器（剑刀、斧、棍、矛、锤），
 每帧量兵器中心线（锤连锤头）扎进头、胸、腰、胯方块的深度，容差 `1.0 px`；挂点旋转和平移照算。
 新的持械剪辑族必须在 `WEAPON_PREFIXES` 登记，否则量不到；弓弩、三叉戟不在内，腿和兵器粗细不查。
+兵器不在出招那只手上的（一只手发袖箭、另一只手拿着剑）另登记 `OTHER_HAND_WEAPON_PREFIXES`：`_off` 按左手发箭、右手持械量，没有 `_off` 的反过来。
 立门禁时主线已有 60 段超过容差，深度记在 `scripts/weapon_body_known.json`：这些剪辑只许变浅，修好一段删一条，不许往里加新剪辑。
 
 拔、收剪辑只量兵器在手的时段（2026-12-24，`weapon_held_window`）：ID 以 `_draw` 结尾的从 timeline 的 `equip` 起量，以 `_stow` 结尾的量到 `release` 止，

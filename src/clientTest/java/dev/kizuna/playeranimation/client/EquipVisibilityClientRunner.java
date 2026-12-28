@@ -18,6 +18,8 @@ public final class EquipVisibilityClientRunner implements ClientModInitializer {
     private final ShieldRecording shield = ShieldRecording.requested();
     private final WeaponIdleRecording weaponIdle = WeaponIdleRecording.requested();
     private final ClipListRecording clips = ClipListRecording.requested();
+    private final StanceDuoRecording duo = StanceDuoRecording.requested();
+    private final StanceReviewRecording stances = new StanceReviewRecording();
     private final EatViewProbe eatView = new EatViewProbe();
     private final SpearClickProbe spearClicks = new SpearClickProbe();
     private final SwingCoverProbe swingCover = new SwingCoverProbe();
@@ -30,6 +32,11 @@ public final class EquipVisibilityClientRunner implements ClientModInitializer {
         // 进入真实集成世界后在客户端主线程执行测试，结束后正常关闭客户端和服务器。
         ClientTickEvents.END_CLIENT_TICK.register(client -> {
             if (finished || client.level == null || client.player == null) {
+                return;
+            }
+            if (duo != null) {
+                // 起两个客户端互看架势，只录这一样，报告自己写。
+                duo.tick(client);
                 return;
             }
             if (recording != null && !recording.tick(client)) {
@@ -45,6 +52,10 @@ public final class EquipVisibilityClientRunner implements ClientModInitializer {
                 return;
             }
             if (clips != null && !clips.tick(client)) {
+                return;
+            }
+            // 战斗架势走真实发包切六种，边走边核对摆的是选的那一种；设了帧目录才存图。
+            if (!stances.tick(client)) {
                 return;
             }
             // 拿矛连点要真实逐帧渲染：戳刺进度越界会在渲染线程直接崩。

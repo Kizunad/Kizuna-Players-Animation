@@ -7,6 +7,7 @@ import dev.kizuna.playeranimation.animation.AnimationEntry;
 import dev.kizuna.playeranimation.animation.AnimationPlayer;
 import dev.kizuna.playeranimation.animation.ItemStates;
 import dev.kizuna.playeranimation.animation.PlayerAnimationAction;
+import dev.kizuna.playeranimation.animation.StanceCatalog;
 import dev.kizuna.playeranimation.model.BoneId;
 import dev.kizuna.playeranimation.model.Pose;
 import dev.kizuna.playeranimation.model.Rig;
@@ -60,16 +61,22 @@ class AnimationSetContractTest {
             }
         }
         JsonObject index = JsonParser.parseString(Files.readString(INDEX)).getAsJsonObject();
+        // 战斗架势的变体由 StanceCatalog 按类选用，不进动作目录，也不算目录外。
+        Set<String> stances = Set.copyOf(StanceCatalog.clips());
         Set<String> indexed = new java.util.TreeSet<>();
         java.util.List<String> missing = new java.util.ArrayList<>();
         for (var element : index.getAsJsonArray("animations")) {
             String id = element.getAsJsonObject().get("id").getAsString();
             indexed.add(id);
-            if (PlayerAnimationAction.find(id) == null && !outside.contains(id)) {
+            if (PlayerAnimationAction.find(id) == null && !outside.contains(id) && !stances.contains(id)) {
                 missing.add(id);
             }
         }
         assertTrue(missing.isEmpty(), "这些剪辑既不在动作目录里，也没登记为目录外：" + missing);
+        for (String id : stances) {
+            assertTrue(indexed.contains(id), "架势名录里有索引没有的剪辑：" + id);
+            assertFalse(outside.contains(id), "架势名录会选用的剪辑不要再登记为目录外：" + id);
+        }
         for (String id : outside) {
             assertTrue(indexed.contains(id), "目录外登记了索引里没有的剪辑：" + id);
             assertNull(PlayerAnimationAction.find(id), "已在动作目录里的剪辑不要再登记为目录外：" + id);
@@ -768,6 +775,8 @@ class AnimationSetContractTest {
                 "locust_stone_draw", "locust_stone_aim", "locust_stone_hurl", "locust_stone_lower",
                 "sleeve_arrow_raise_off", "sleeve_arrow_ready_off", "sleeve_arrow_level_off", "sleeve_arrow_aim_off",
                 "sleeve_arrow_fire_off", "sleeve_arrow_snap_off", "sleeve_arrow_ease_off", "sleeve_arrow_lower_off",
+                "sleeve_arrow_level_armed", "sleeve_arrow_aim_armed", "sleeve_arrow_fire_armed", "sleeve_arrow_ease_armed",
+                "sleeve_arrow_level_armed_off", "sleeve_arrow_aim_armed_off", "sleeve_arrow_fire_armed_off", "sleeve_arrow_ease_armed_off",
                 "draw_dart_pouch",
                 // 藤牌：举起、举稳、挡一下、放下（Forge 按 ID 播）。
                 "rattan_shield_raise", "rattan_shield_hold", "rattan_shield_hit", "rattan_shield_lower",
@@ -1058,6 +1067,31 @@ class AnimationSetContractTest {
                 "gesture_branch_pork_creditor_talk", "gesture_branch_pork_creditor_halt", "gesture_branch_survey_clerk_talk",
                 "gesture_branch_survey_clerk_redraw", "gesture_branch_rope_boy_talk", "gesture_branch_rope_boy_stake",
                 "gesture_branch_wine_keeper_talk", "gesture_branch_wine_keeper_page",
+                // 踏江残页（0.1.2）：顿足生澜、推浪送舟，渡口老人背手站着、点水那一脚，玩家骨架。
+                "idle_river_elder", "river_stomp_ring", "river_push_wave",
+                "river_elder_part",
+                // 新箱子（0.1.2）：喂饿匣、按冷蜡函、接气路，抱起放下和抱着走，放葫芦、塞塞子，玩家骨架。
+                "player_hungry_box_feed", "player_wax_case_press", "player_qi_path_hold",
+                "player_wax_case_carry", "player_hungry_box_feed_enter", "player_hungry_box_feed_exit",
+                "player_hungry_box_feed_full", "player_wax_case_press_enter", "player_wax_case_press_exit",
+                "player_wax_case_press_done", "player_qi_path_enter", "player_qi_path_turn",
+                "player_qi_path_exit", "player_wax_case_lift", "player_wax_case_set_down",
+                "player_qi_gourd_set_down", "player_qi_gourd_cork",
+                // 新箱子补三组（0.1.2）：倒葫芦、撬饿匣、搬饿匣，玩家骨架。
+                "player_qi_gourd_pour", "player_hungry_box_pry", "player_hungry_box_carry",
+                "player_qi_gourd_pour_enter", "player_qi_gourd_pour_exit", "player_hungry_box_pry_enter",
+                "player_hungry_box_pry_give", "player_hungry_box_lift", "player_hungry_box_set_down",
+                // 好货在后堂（0.1.2）：铁匠上门板、拖长匣、开匣让人看，玩家骨架。
+                "gesture_backroom_wait", "gesture_backroom_shutter", "gesture_backroom_drag_case",
+                "gesture_backroom_open_case",
+                // 埋一只匣（0.1.2）：徒手埋匣、起土、托着匣，守匣的人念字，玩家骨架。
+                "player_cache_hold", "player_cache_bury", "player_cache_unearth",
+                "gesture_cache_recite",
+                // 地下水宫（0.1.2）：抱石匣、陆上走、水底走，盘闸轮，涉水，扔包，玩家骨架。
+                "player_casket_hold", "player_casket_walk", "player_casket_wade",
+                "player_sluice_turn", "player_wade_walk", "player_casket_lift",
+                "player_casket_set", "player_sluice_turn_enter", "player_sluice_turn_exit",
+                "player_pack_throw_off",
                 // 移动（0.1.2 一档）：滑铲贴地、攀沿扒沿。
                 "move_slide_enter", "move_slide", "move_slide_exit", "move_ledge_hang", "move_ledge_climb",
                 // 往上练第一轮：让身、铲过坎、单手挂、看香头，陨铁、宿敌、宝物有主。

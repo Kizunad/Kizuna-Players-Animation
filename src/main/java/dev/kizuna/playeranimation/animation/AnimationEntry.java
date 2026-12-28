@@ -473,10 +473,13 @@ public record AnimationEntry(String id, String file, Mask mask, int priority, fl
                 "hammer_zhenqi_chain", "hammer_zhenqi_chain_off",
                 // 截脉指、藏鸩爪、千里腿的真炁连招：每一下各一窗。
                 "seal_zhenqi_chain", "venom_zhenqi_chain", "legwork_zhenqi_chain",
+                // 残页凑绝学：顿足生澜落脚、推浪送舟推到各一窗。
+                "river_stomp_ring", "river_push_wave",
                 // 练身卷蛙跳：蹬地起跳、落地压下各一窗。
                 "frog_jump",
                 "sleeve_arrow_fire", "sleeve_arrow_snap", "plum_dart_throw", "plum_dart_toss", "plum_dart_fan",
                 "iron_lotus_flick", "locust_stone_hurl", "sleeve_arrow_fire_off", "sleeve_arrow_snap_off",
+                "sleeve_arrow_fire_armed", "sleeve_arrow_fire_armed_off",
                 // 劫掠兽四式（四足骨架，见 docs/animation-specs/ravager.md）：挑、顶角、蛮冲落地、践踏砸蹄。
                 "ravager_toss", "ravager_gore", "ravager_charge", "ravager_trample",
                 // 山狼（四足骨架，见 docs/animation-specs/mountain_wolf.md）：扑咬合口、撕扯甩头。

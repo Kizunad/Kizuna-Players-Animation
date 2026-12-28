@@ -32,6 +32,12 @@ public final class AnimationPlayer {
     private static final Set<BoneId> FORWARD_CLAMPED = EnumSet.of(BoneId.ROOT, BoneId.PELVIS);
     /** 实体刚进视野时，服务端会把它正在播的动作连同原起点一并补发；这段时间里收到的算补发。 */
     private static final double CATCH_UP_SECONDS = 0.25;
+    /** 循环在下、其余在上，再按优先级；架势的上身层总压在架势的步子上面，步子换得再晚也一样。 */
+    private static final Comparator<Playback> LAYER_ORDER =
+            Comparator.comparingInt((Playback p) -> p.loop() == AnimationClip.Loop.REPEAT ? 0 : 1)
+                    .thenComparingInt(p -> p.entry.priority())
+                    .thenComparingInt(p -> p.stance == StancePart.UPPER ? 1 : 0)
+                    .thenComparingLong(p -> p.sequence);
     private final List<Playback> playing = new ArrayList<>();
     private final Map<String, Swing> swings = new HashMap<>();
     private long sequence;
@@ -43,6 +49,8 @@ public final class AnimationPlayer {
 
     public enum Handedness { RIGHT, LEFT }
     private enum PlaybackMode { FREE, SCRUB }
+    /** 架势的三层：站姿或步子、走跑时压在步子上的上身、进入和退出段。由 {@link StancePlayback} 起停。 */
+    enum StancePart { BASE, UPPER, PASS }
     /**
      * lane 是接力道，null 表示不接力。同一条道上一次只有一段：新的一段从上一段当时的姿势淡入，盖满以前上一段不退，
      * 底层不会从两段之间透出来；一次性剪辑播完停在末帧等下一段或停止，最多等 {@link #LANE_HOLD_SECONDS} 秒，
@@ -208,8 +216,7 @@ public final class AnimationPlayer {
         playback.scrubTarget = normalizedProgress;
         playback.scrubUpdatedAt = now;
         playing.add(playback);
-        playing.sort(Comparator.comparingInt((Playback p) -> p.loop() == AnimationClip.Loop.REPEAT ? 0 : 1)
-                .thenComparingInt(p -> p.entry.priority()).thenComparingLong(p -> p.sequence));
+        playing.sort(LAYER_ORDER);
     }
 
     /** 原版一下挥手：上次取样的进度，以及起手时是否已被出招剪辑盖住。 */
@@ -297,8 +304,7 @@ public final class AnimationPlayer {
             return;
         }
         playing.add(playback);
-        playing.sort(Comparator.comparingInt((Playback p) -> p.loop() == AnimationClip.Loop.REPEAT ? 0 : 1)
-                .thenComparingInt(p -> p.entry.priority()).thenComparingLong(p -> p.sequence));
+        playing.sort(LAYER_ORDER);
     }
 
     /** 取下这条接力道上正在播的一段，冻在此刻；道是 null、或道上没有在播的（已经在淡出的不算），返回 null。 */
@@ -357,10 +363,56 @@ public final class AnimationPlayer {
     public void stop(String id, double now) {
         // 停止时冻结当前动画时间，淡出只改变它相对下层的权重。
         for (Playback playback : playing) {
-            if ((id == null || playback.entry.id().equals(id)) && Double.isNaN(playback.stopped)) {
+            // 架势跟着「摆没摆架势」走，不受别处停全部、停同名的影响。
+            if (playback.stance == null && (id == null || playback.entry.id().equals(id))
+                    && Double.isNaN(playback.stopped)) {
                 playback.stopped = now;
             }
         }
+    }
+
+    /** 起一层架势；start 是剪辑的零点，可以晚于 now（等进入段播完），也可以早于 now（接着原来的呼吸）。 */
+    void playStance(StancePart part, AnimationEntry entry, double now, double start, Handedness handedness) {
+        String lane = part == StancePart.PASS ? null : "stance_" + part;
+        Playback from = takeOver(lane, now);
+        PlaybackRequest request = new PlaybackRequest(start, handedness, null, null, 1, lane);
+        Playback playback = new Playback(entry, request, sequence++, PlaybackMode.FREE, start,
+                from == null ? shownAt(start, now) : now);
+        playback.from = from;
+        playback.stance = part;
+        playing.add(playback);
+        playing.sort(LAYER_ORDER);
+    }
+
+    /** 上身层不淡入，立刻满权重：它接的正是底下刚才那个姿势。 */
+    void showStanceUpper() {
+        for (Playback playback : playing) {
+            if (playback.stance == StancePart.UPPER && Double.isNaN(playback.stopped)) {
+                playback.shownAt = Double.NEGATIVE_INFINITY;
+            }
+        }
+    }
+
+    /** 收掉一层架势，part 为 null 是全部；immediately 为 true 时不淡出，底下已经是同一个姿势才能这样收。 */
+    void endStance(StancePart part, double now, boolean immediately) {
+        for (Playback playback : playing) {
+            if (playback.stance != null && (part == null || playback.stance == part)
+                    && Double.isNaN(playback.stopped)) {
+                playback.stopped = immediately ? Double.NEGATIVE_INFINITY : now;
+            }
+        }
+        if (immediately) {
+            playing.removeIf(playback -> playback.stopped == Double.NEGATIVE_INFINITY);
+        }
+    }
+
+    private boolean stanceShown(double now) {
+        for (Playback playback : playing) {
+            if (playback.stance != null && playback.weight(now) > 0) {
+                return true;
+            }
+        }
+        return false;
     }
 
     public boolean empty() {
@@ -490,6 +542,10 @@ public final class AnimationPlayer {
             if (view == View.FIRST_PERSON_ARMS && !playback.entry.firstPerson()) {
                 continue;
             }
+            if (view == View.FIRST_PERSON_BODY && playback.stance != null) {
+                // 架势只给别人和第三人称看：举在脸前的拳、横在胸前的刀会一直挡着自己的镜头。
+                continue;
+            }
             layer(result, playback, now, view, crouching);
         }
         return result;
@@ -519,6 +575,10 @@ public final class AnimationPlayer {
         AnimationEntry entry = playback.entry;
         float time = playback.time(now);
         AnimationEntry.Mask mask = effectiveMask(playback, now, crouching);
+        // 只取上身的一层从腰起，胯听底下的；底下的胯转过多少要在腰上抵掉，不然侧身的架子走起来变正，
+        // 站着侧身出手又会打偏。
+        Vec3 hips = view != View.FIRST_PERSON_BODY && mask == AnimationEntry.Mask.UPPER && counterHips(playback, now)
+                ? result[BoneId.PELVIS.index()].rotation() : null;
         for (var trackEntry : entry.clip().tracks().entrySet()) {
             Joint source = trackEntry.getKey();
             if (!mask.includes(source) || skipsTrack(view, entry, source)) {
@@ -543,12 +603,30 @@ public final class AnimationPlayer {
             if (track.rotation() != null) {
                 Vec3 raw = track.rotation().sample(time, playback.loop() == AnimationClip.Loop.REPEAT);
                 rotation = blockbenchRotation(raw, playback.mirror);
+                if (hips != null && source == BoneId.WAIST) {
+                    rotation = Pose.overHips(hips, ownHips(playback, time), rotation);
+                }
             }
             result[target.index()] = lower.blend(new Pose(position, rotation), weight);
         }
         if (entry.rig() == RigLayout.HUMANOID) {
             blendSockets(result, playback, mask, time, weight);
         }
+    }
+
+    private boolean counterHips(Playback playback, double now) {
+        return playback.stance == StancePart.UPPER
+                || playback.stance == null && upperOverlay(playback.entry.id()) && stanceShown(now);
+    }
+
+    /** 架势上身层自己的胯转角；叠在架势上的普通动作按胯朝前算，架势淡掉以后和原来的样子一致。 */
+    private static Vec3 ownHips(Playback playback, float time) {
+        AnimationClip.Track track = playback.entry.clip().tracks().get(BoneId.PELVIS);
+        if (playback.stance == null || track == null || track.rotation() == null) {
+            return Vec3.ZERO;
+        }
+        return blockbenchRotation(track.rotation().sample(time, playback.loop() == AnimationClip.Loop.REPEAT),
+                playback.mirror);
     }
 
     private static boolean skipsTrack(View view, AnimationEntry entry, Joint bone) {
@@ -607,6 +685,9 @@ public final class AnimationPlayer {
     }
 
     private AnimationEntry.Mask effectiveMask(Playback playback, double now, boolean crouching) {
+        if (playback.stance != null) {
+            return playback.stance == StancePart.UPPER ? AnimationEntry.Mask.UPPER : playback.entry.mask();
+        }
         if (playback.entry.mask() == AnimationEntry.Mask.FULL
                 && (stanceOverlay(playback.entry.id()) || playback.entry.upperWhileMoving())) {
             // 格挡、受击、调息、蓄力的腿锁在架势踝位：静止架势上整段生效，移动底层、闪避、轻步和跃步上只取上身。
@@ -628,7 +709,7 @@ public final class AnimationPlayer {
         // 架势底层（含静止的 stance_idle）是错步站姿：原版剪辑的腿是并步零位，整段生效会拖动脚，只取上身。
         boolean movingBase = crouching || climbing || playing.stream().anyMatch(lower -> !lower.finished(now)
                 && lower.weight(now) > 0 && (lowerBase(lower.entry.id()) || movingStance(lower.entry.id())
-                || lower.entry.id().equals("stance_idle") || stanceOverlay(lower.entry.id())));
+                || lower.stance != null || lower.entry.id().equals("stance_idle") || stanceOverlay(lower.entry.id())));
         return movingBase ? AnimationEntry.Mask.UPPER : AnimationEntry.Mask.FULL;
     }
 
@@ -651,8 +732,8 @@ public final class AnimationPlayer {
 
     private static boolean movingStance(String id) {
         // 跃步在列：怪物下层没有 jump，跃步中出上身动作时腿仍须是跃步。
-        return id.startsWith("stance_walk_") || id.equals("stance_run") || id.equals("stance_enter")
-                || id.equals("stance_exit") || id.startsWith("dodge_") || id.startsWith("technique_dash_")
+        // 架势除了站着的 _idle，进、退、走、跑都在动腿。
+        return id.startsWith("stance_") && !id.endsWith("_idle") || id.startsWith("dodge_") || id.startsWith("technique_dash_")
                 || id.equals("technique_leap");
     }
 
@@ -672,7 +753,9 @@ public final class AnimationPlayer {
         final AnimationEntry entry;
         double start;
         /** 淡入的起点，见 {@link AnimationPlayer#shownAt}。 */
-        final double shownAt;
+        double shownAt;
+        /** 架势的哪一层；不是架势时为 null。 */
+        StancePart stance;
         final double requestedStart;
         double rate;
         /** 这段剪辑的混合权重，见 {@link PlaybackRequest}。 */

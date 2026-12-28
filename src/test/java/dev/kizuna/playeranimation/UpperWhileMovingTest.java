@@ -50,6 +50,8 @@ class UpperWhileMovingTest {
             "iron_lotus_draw", "iron_lotus_aim", "iron_lotus_flick", "iron_lotus_lower",
             "sleeve_arrow_raise_off", "sleeve_arrow_ready_off", "sleeve_arrow_level_off", "sleeve_arrow_aim_off",
             "sleeve_arrow_fire_off", "sleeve_arrow_snap_off", "sleeve_arrow_ease_off", "sleeve_arrow_lower_off",
+            "sleeve_arrow_level_armed", "sleeve_arrow_aim_armed", "sleeve_arrow_fire_armed", "sleeve_arrow_ease_armed",
+            "sleeve_arrow_level_armed_off", "sleeve_arrow_aim_armed_off", "sleeve_arrow_fire_armed_off", "sleeve_arrow_ease_armed_off",
             "draw_dart_pouch");
     private static final Set<String> DIVINE_NPC_IDS = Set.of(
             "ember_chop", "ember_chop_off",

@@ -30,6 +30,7 @@ public final class PlayerAnimationClient implements ClientModInitializer {
         PlayerAnimationHostImpl.bind(EntityAnimationApi::exchange);
         ClientTickEvents.END_CLIENT_TICK.register(client -> LocalAnimationClock.tick(client.level, client.isPaused()));
         ClientAnimationNetworking.register();
+        PlayerStances.register();
         AnimationArrowProperty.register();
         AnimationItemStateProperty.register();
         // 全身第一人称这一趟出错时这一帧不画身体，手臂入口随之放出原版手臂。
@@ -43,6 +44,7 @@ public final class PlayerAnimationClient implements ClientModInitializer {
         ClientPlayConnectionEvents.DISCONNECT.register((handler, client) -> onDisconnect(client));
         ClientEntityEvents.ENTITY_UNLOAD.register((entity, world) -> {
             PLAYBACK.remove(entity.getUUID());
+            PlayerStances.forget(entity.getUUID());
             PLAYBACK.remove(entity.getId());
             RenderGuard.forget(entity.getId());
         });

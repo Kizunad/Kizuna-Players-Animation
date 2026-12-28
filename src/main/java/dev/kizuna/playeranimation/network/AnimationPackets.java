@@ -15,6 +15,10 @@ public final class AnimationPackets {
     public static final CustomPacketPayload.Type<Payload> PLAY = type("play");
     public static final CustomPacketPayload.Type<Payload> STOP = type("stop");
     public static final CustomPacketPayload.Type<Payload> RESULT = type("result");
+    /** 服务端告诉客户端：谁此刻摆着哪种架势。 */
+    public static final CustomPacketPayload.Type<Payload> STANCE = type("stance");
+    /** 客户端请求进出架势、换某一类的架势。 */
+    public static final CustomPacketPayload.Type<Payload> STANCE_REQUEST = type("stance_request");
     public static final int MAX_BYTES = 32 * 1024;
 
     private AnimationPackets() { }
@@ -23,10 +27,12 @@ public final class AnimationPackets {
     public record Payload(CustomPacketPayload.Type<Payload> type, byte[] bytes) implements CustomPacketPayload { }
 
     public static void register() {
-        // 两端都登记三条通道：play/stop 由服务端发往客户端，result 由客户端回执。
+        // 两端都登记全部通道：play/stop/stance 由服务端发往客户端，result/stance_request 由客户端发出。
         PayloadTypeRegistry.clientboundPlay().register(PLAY, codec(PLAY));
         PayloadTypeRegistry.clientboundPlay().register(STOP, codec(STOP));
+        PayloadTypeRegistry.clientboundPlay().register(STANCE, codec(STANCE));
         PayloadTypeRegistry.serverboundPlay().register(RESULT, codec(RESULT));
+        PayloadTypeRegistry.serverboundPlay().register(STANCE_REQUEST, codec(STANCE_REQUEST));
     }
 
     public static <T extends MessageLite> T read(Payload payload, Parser<T> parser)

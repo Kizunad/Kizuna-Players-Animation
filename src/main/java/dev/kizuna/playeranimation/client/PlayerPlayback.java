@@ -86,6 +86,12 @@ public final class PlayerPlayback {
         return playback;
     }
 
+    /** 架势层起播用：没有播放器就现建一个，不然没有别的动画时架势没处挂。 */
+    AnimationPlayer playerForStance(UUID id) {
+        prepareWorld(Minecraft.getInstance());
+        return players.computeIfAbsent(id, ignored -> new AnimationPlayer());
+    }
+
     public AnimationPlayer entity(int id) { return entities.get(id); }
 
     public AnimationPlayer automaticEntity(int id) {

@@ -57,3 +57,24 @@ message Result {
   Code code = 2;
   string detail = 3; // 可省略的诊断文字，不作为程序分支或稳定错误码。
 }
+
+// 客户端请求进出战斗架势，或换某一类的架势。只管样子：服务端不据此放行任何招式。
+message StanceRequest {
+  oneof action {
+    bool standing = 1; // true 进架势，false 退出。
+    StanceChoice choice = 2;
+  }
+}
+
+// 每一类各记一种，存在服务端，随玩家存档。
+message StanceChoice {
+  string stance_class = 1; // 类名，例如 unarmed、sword。
+  string variant = 2; // 这一类里的变体名，例如 sword_high。
+}
+
+// 谁此刻摆着哪种架势；进、退、换手里的东西、换选择时各发一次，刚看见这个人时补发。
+message StanceState {
+  string player_uuid = 1;
+  string variant = 2; // 空串是没有摆架势。
+  bool already_standing = 3; // 补发：早就摆着了，不播进入段。
+}

@@ -182,6 +182,7 @@ public final class ServerPlayerAnimations implements ModInitializer {
             VANILLA.clear();
             WEAPON_IDLE.clear();
         });
+        ServerPlayerStances.register();
         registerCommands();
     }
 
@@ -627,7 +628,8 @@ public final class ServerPlayerAnimations implements ModInitializer {
                                                 stop(EntityArgument.getPlayer(context, "player"),
                                                         StringArgumentType.getString(context, "animation"));
                                                 return 1;
-                                            })))));
+                                            }))))
+                    .then(ServerPlayerStances.command()));
         });
     }
 

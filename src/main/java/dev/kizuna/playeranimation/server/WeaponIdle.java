@@ -88,7 +88,7 @@ public final class WeaponIdle {
         watch.position = player.position();
         boolean swapped = watch.weapon != weapon.getItem();
         watch.weapon = weapon.getItem();
-        if (moved || swapped || fighting || disturbed(player)
+        if (moved || swapped || fighting || disturbed(player) || ServerPlayerStances.standing(player)
                 || ServerPlayerAnimations.playsOver(player, CLIP_PRIORITY, watch.playing)) {
             interrupt(player, watch);
             return;

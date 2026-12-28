@@ -104,6 +104,9 @@ GROUPS: tuple[tuple[str, tuple[str, ...]], ...] = (
     # 费听潮赠卷的 gesture_fei_tingchao_scroll 仍归那一组，所以他这两段写全名。
     ("divine_npc", ("ember_chop", "ember_sweep", "ember_spin", "ember_upcut", "ice_sit_", "gesture_fort_chief_",
                     "gesture_fei_tingchao_lay_sword", "gesture_fei_tingchao_yield_sword")),
+    # 往上练第一轮：水宫、饿匣和冷蜡函、养气葫芦、踏江残页、铁匠后堂、埋匣；idle_river_ 要排在 npc_poses 前面。
+    ("treasure", ("river_", "idle_river_", "player_hungry_box_", "player_wax_case_", "player_qi_", "player_casket_", "player_sluice_", "player_wade_", "player_pack_",
+                  "player_cache_", "gesture_backroom_", "gesture_cache_")),
     # 埋人立碑：玩家动土（起手、循环、收手）、收遗物、立牌；亲友作揖道谢、接过遗物、质问。
     ("burial", ("player_burial_", "gesture_burial_")),
     ("npc_poses", ("campfire_", "idle_", "gesture_meiwang_", "gesture_seer_",

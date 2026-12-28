@@ -48,6 +48,7 @@ classic 的动画不放在一个 `.bbmodel` 里，按模组分在 `models/player
 | `smith.bbmodel` | `idle_smith_`、`gesture_smith_`（铁匠：砧上磨刀、砧上锻打的进出和循环，接过看刃、对光看刃、倒柄递还；玩家版和 `_robed`），见[铁匠](animation-specs/PROGRESS-smith.md) |
 | `bounty.bbmodel` | `idle_fugitive_`、`gesture_fugitive_`（逃犯）、`gesture_runner_`（差人）、`player_take_notice`、`player_compare_notice`、`player_present_proof`（玩家揭榜文、举榜比对、交信物）、`idle_outlaw_`、`gesture_outlaw_`（大头目）、`idle_grave_robber_`、`gesture_grave_robber_`（盗墓贼），见[揭榜](animation-specs/PROGRESS-bounty.md) |
 | `divine_npc.bbmodel` | `ember_chop`、`ember_sweep`、`ember_spin`、`ember_upcut`（山寨大头目流火四式，各带 `_off`）、`gesture_fort_chief_`（应战、认输）、`ice_sit_`（寒玉洞练功的人三掌）、`gesture_fei_tingchao_lay_sword`、`gesture_fei_tingchao_yield_sword`（费听潮解剑、交剑），只做玩家骨架，见[神兵三个人物](animation-specs/PROGRESS-divine-npc.md) |
+| `treasure.bbmodel` | `river_`、`idle_river_`（踏江残页两式、渡口老人）、`player_hungry_box_`、`player_wax_case_`、`player_qi_`（饿匣、冷蜡函、接气路、养气葫芦）、`player_casket_`、`player_sluice_`、`player_wade_`、`player_pack_`（水宫：石匣、拧闸、涉水、扔包）、`gesture_backroom_`（铁匠后堂）、`player_cache_`、`gesture_cache_`（埋匣、起土、念字），只做玩家骨架，见[残页、新箱子、水宫、后堂、埋匣](animation-specs/PROGRESS-treasure.md) |
 | `burial.bbmodel` | `player_burial_`（玩家动土的起手、循环、收手，收遗物、立牌）、`gesture_burial_`（亲友作揖道谢、接过遗物、质问），见[埋人立碑](animation-specs/PROGRESS-burial.md) |
 | `relic.bbmodel` | `player_thunder_`（玩家拔惊蛰）、`idle_frost_keeper_`、`gesture_frost_keeper_`（守霜信的人），见[镇场之宝](animation-specs/PROGRESS-relic.md) |
 | `escort.bbmodel` | 走镖 18 段（管事派镖、托镖人交货、掌柜验封、劫道的、玩家捧箱放箱签名；`gesture_steward_`、`gesture_escort_` 里只收列了全名的），见[走镖](animation-specs/PROGRESS-escort.md) |
