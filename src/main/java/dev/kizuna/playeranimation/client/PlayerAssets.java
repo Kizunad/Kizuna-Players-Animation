@@ -54,17 +54,21 @@ public final class PlayerAssets implements ResourceManagerReloadListener {
             Model newClassic = new Model(classicSkeleton, new SkinnedMesh(classicSkeleton));
             Model newSlim = new Model(slimSkeleton, new SkinnedMesh(slimSkeleton));
             Map<String, AnimationEntry> entries = new LinkedHashMap<>();
-            Map<Identifier, JsonObject> files = new LinkedHashMap<>();
+            // 文件的 JSON 树比剪辑大得多，两千多份一起留着要 2 GB 以上：转成剪辑就丢，只留手上这一份，
+            // 索引里挨着的几个动作写在同一个文件里时不重读。
+            Identifier heldId = null;
+            JsonObject held = null;
             JsonObject index = read(manager, indexId);
             for (var element : JsonInput.array(index, "animations")) {
                 JsonObject raw = element.getAsJsonObject();
                 String name = JsonInput.string(raw, "id");
                 Identifier file = id(JsonInput.string(raw, "file"));
-                // 同文件的多个动作只解析一次 JSON，但各自保持独立播放参数。
-                if (!files.containsKey(file)) {
-                    files.put(file, read(manager, file));
+                if (!file.equals(heldId)) {
+                    held = null;
+                    held = read(manager, file);
+                    heldId = file;
                 }
-                AnimationClip clip = AnimationClip.parse(files.get(file),
+                AnimationClip clip = AnimationClip.parse(held,
                         "animation." + PlayerAnimationClient.ID + ".player." + name,
                         message -> PlayerAnimationClient.LOG.error("{} [{}]: {}", file, name, message),
                         AnimationEntry.rigOf(raw));

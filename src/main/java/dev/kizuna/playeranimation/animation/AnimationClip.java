@@ -5,6 +5,7 @@ import com.google.gson.JsonObject;
 import dev.kizuna.playeranimation.model.Joint;
 import dev.kizuna.playeranimation.model.RigLayout;
 import dev.kizuna.playeranimation.model.Vec3;
+import java.nio.FloatBuffer;
 import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.HashMap;
@@ -12,6 +13,7 @@ import java.util.List;
 import java.util.Map;
 import java.util.Set;
 import java.util.function.Consumer;
+import java.util.function.UnaryOperator;
 
 public record AnimationClip(float duration, Loop loop, Map<Joint, Track> tracks, List<TimelineEvent> events,
                             RigLayout rig) {
@@ -54,6 +56,8 @@ public record AnimationClip(float duration, Loop loop, Map<Joint, Track> tracks,
             }
         }
         Map<Joint, Track> tracks = new HashMap<>();
+        Map<FloatBuffer, float[]> clocks = new HashMap<>();
+        UnaryOperator<float[]> shared = times -> clocks.computeIfAbsent(FloatBuffer.wrap(times), unused -> times);
         for (var entry : JsonInput.object(animation, "bones").entrySet()) {
             Joint bone;
             try {
@@ -86,8 +90,8 @@ public record AnimationClip(float duration, Loop loop, Map<Joint, Track> tracks,
                     }
                 }
             }
-            Channel position = raw.has("position") ? Channel.parse(raw.get("position"), duration) : null;
-            Channel rotation = raw.has("rotation") ? Channel.parse(raw.get("rotation"), duration) : null;
+            Channel position = raw.has("position") ? Channel.parse(raw.get("position"), duration, shared) : null;
+            Channel rotation = raw.has("rotation") ? Channel.parse(raw.get("rotation"), duration, shared) : null;
             if (position != null || rotation != null) {
                 tracks.put(bone, new Track(position, rotation));
             }
